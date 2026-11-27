@@ -5,8 +5,8 @@
     "numen": {
       "wsUrl": "ws://127.0.0.1:9944",
       "metadata": ".papi/metadata/numen.scale",
-      "genesis": "0xc7d0d27ef337ea6b19121d73cc65c699fc2317d223203f8a2b35f03120dc15ee",
-      "codeHash": "0x6064c794fd6358cce3499e4883ace1d62e1799b9d8283d449eae6ab7462d7db2"
+      "genesis": "0xc3ef542845f16c33832b2387f0537badbd6a4bdb5a444711b5496067dfd5aa1c",
+      "codeHash": "0xc44854afc3c61e2d376a459d6cd98b9af7b542c41326eac199a157b4d9d077fc"
     },
     "numenFrontier": {
       "metadata": ".papi/metadata/numenFrontier.scale",

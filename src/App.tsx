@@ -67,7 +67,7 @@ import { UnlockModal } from '@/accounts/UnlockModal'
 import { ValidatorModal } from '@/accounts/ValidatorModal'
 import { GovernanceView } from '@/governance/GovernanceView'
 import { BridgeView } from '@/bridge/BridgeView'
-import { voters } from '@/governance/Voter'
+import { useDispatchVoters } from '@/governance/Voter'
 import { isSystemGroup, UNGROUPED_ID } from '@/accounts/layout'
 import { useAccountsStore } from '@/accounts/store'
 import { useAccounts, useShownEvmAddress } from '@/accounts/useAccounts'
@@ -259,7 +259,7 @@ export function App() {
   const targetGroup =
     modal && 'id' in modal ? store.layout.groups.find((group) => group.id === modal.id) : undefined
 
-  const delegators = voters(accounts)
+  const delegators = useDispatchVoters(accounts)
 
   // Taken off the address bar once read, so a reload does not ask again
   useEffect(() => {

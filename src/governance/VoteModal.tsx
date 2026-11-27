@@ -2,16 +2,17 @@ import { Fragment, useId } from 'react'
 import { AmountField } from '@/accounts/AmountField'
 import { CallModal, useCall } from '@/accounts/Authorize'
 import { ConvictionField } from '@/accounts/ConvictionField'
-import { useSymbol, useTracks } from '@/chain/queries'
+import { useFacts, useFeeEstimate, useSymbol, useTracks } from '@/chain/queries'
 import { trackLabel, type Ballot, type Referendum } from '@/chain/governance'
 import {
   batched,
+  payableOf,
   totalOf,
   type AccountBalance,
   type Conviction,
   type Operation,
 } from '@/chain/types'
-import { amountProblem, formatAmount, parseAmount } from '@/lib/balance'
+import { amountOrZero, amountProblem, formatAmount, parseAmount } from '@/lib/balance'
 import { cn } from '@/lib/cn'
 import { Item, ItemGroup, ItemSeparator } from '@/components/ui/item'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -31,6 +32,21 @@ const SIDES = [
 
 type Side = (typeof SIDES)[number]['id']
 
+/**
+ * EIP-1559 wallets check twice the base fee up front, and a conviction vote
+ * freezes what sits behind it, so an EVM voter keeps four fees clear to submit
+ * now and still pass the pool check when unlocking later.
+ */
+export function evmVotable(
+  votable: bigint,
+  payable: bigint,
+  fee: bigint | undefined,
+): bigint | undefined {
+  if (fee === undefined) return undefined
+  if (payable < 2n * fee || votable <= 4n * fee) return 0n
+  return votable - 4n * fee
+}
+
 interface VoteProps {
   referendum: Referendum
   accounts: Voters
@@ -46,6 +62,7 @@ interface VoteProps {
  */
 export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps) {
   const symbol = useSymbol()
+  const { data: facts } = useFacts()
   const { data: tracks } = useTracks()
   const [address, setAddress] = useField('address', accounts[0].address)
   const [side, setSide] = useField<Side>('side', 'aye')
@@ -58,15 +75,23 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
   const account = voter.account
   const balance = balances[account.address]
   const votable = balance ? totalOf(balance) : 0n
+  const payable = balance ? payableOf(balance, facts?.existentialDeposit ?? 0n) : 0n
 
   const ballotFor = (planck: bigint): Ballot =>
     side === 'abstain' ? { kind: 'abstain', amount: planck } : { kind: side, conviction, amount: planck }
+
+  const viaEvm = account.source === 'evm'
+  const probe = voter.wrap({ kind: 'vote', poll: referendum.index, ballot: ballotFor(1n) })
+  const { data: evmFee } = useFeeEstimate(viaEvm ? voter.signer.address : undefined, viaEvm ? probe : null)
+  const maxVote = viaEvm ? evmVotable(votable, payable, facts ? evmFee : undefined) : votable
 
   const form = () => {
     const problem = amountProblem(amount)
     if (problem) return call.refuse(problem)
     const planck = parseAmount(amount)
     if (planck > votable) return call.refuse('Enter an amount within what this account holds')
+    if (maxVote === undefined) return false
+    if (planck > maxVote) return call.refuse('Enter an amount that leaves room for the fees')
 
     return call.run(
       voter.submit({ kind: 'vote', poll: referendum.index, ballot: ballotFor(planck) }, call.password),
@@ -78,9 +103,14 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
       title={`Vote on referendum ${referendum.index}`}
       submitLabel="Sign and send"
       busy={call.busy}
+      disabled={maxVote === undefined}
       from={voter.signer.address}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap({ kind: 'vote', poll: referendum.index, ballot: ballotFor(votable) })}
+      operation={voter.wrap({
+        kind: 'vote',
+        poll: referendum.index,
+        ballot: ballotFor(amountOrZero(amount) || 1n),
+      })}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -96,7 +126,11 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
         accounts={accounts}
         voter={voter}
         onChange={setAddress}
-        aside={`${formatAmount(votable, { precision: 4 })} ${symbol} to vote`}
+        aside={
+          maxVote === undefined
+            ? 'Estimating…'
+            : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
+        }
       />
 
       <FieldSet className="mt-3.5">
@@ -120,7 +154,7 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
         <ConvictionField value={conviction} onChange={setConviction} />
       )}
 
-      <AmountField label="Amount" value={amount} onChange={setAmount} max={votable} />
+      <AmountField label="Amount" value={amount} onChange={setAmount} max={maxVote} />
     </CallModal>
   )
 }
@@ -211,6 +245,7 @@ export function VoteManyModal({
   onClose: () => void
 }) {
   const symbol = useSymbol()
+  const { data: facts } = useFacts()
   const { data: tracks } = useTracks()
   const [address, setAddress] = useField('address', accounts[0].address)
   const [conviction, setConviction] = useField<Conviction>('conviction', 'Locked1x')
@@ -222,6 +257,7 @@ export function VoteManyModal({
   const account = voter.account
   const balance = balances[account.address]
   const votable = balance ? totalOf(balance) : 0n
+  const payable = balance ? payableOf(balance, facts?.existentialDeposit ?? 0n) : 0n
   const chosen = referenda.filter((referendum) => sides[referendum.index])
 
   const ballotFor = (planck: bigint, side: Side): Ballot =>
@@ -236,6 +272,17 @@ export function VoteManyModal({
       ballot: ballotFor(planck, sides[referendum.index] as Side),
     }))
 
+  const viaEvm = account.source === 'evm'
+  const sampleCalls =
+    chosen.length > 0
+      ? callsFor(1n)
+      : referenda[0]
+        ? [{ kind: 'vote' as const, poll: referenda[0].index, ballot: ballotFor(1n, 'aye') }]
+        : []
+  const probe = sampleCalls.length > 0 ? voter.wrap(batched(sampleCalls)) : null
+  const { data: evmFee } = useFeeEstimate(viaEvm ? voter.signer.address : undefined, viaEvm ? probe : null)
+  const maxVote = viaEvm ? evmVotable(votable, payable, facts ? evmFee : undefined) : votable
+
   const form = () => {
     if (chosen.length === 0) return call.refuse('Say how at least one of these should go')
 
@@ -243,6 +290,8 @@ export function VoteManyModal({
     if (problem) return call.refuse(problem)
     const planck = parseAmount(amount)
     if (planck > votable) return call.refuse('Enter an amount within what this account holds')
+    if (maxVote === undefined) return false
+    if (planck > maxVote) return call.refuse('Enter an amount that leaves room for the fees')
 
     return call.run(voter.submit(batched(callsFor(planck)), call.password))
   }
@@ -252,10 +301,11 @@ export function VoteManyModal({
       title="Batch vote"
       submitLabel="Sign and send"
       busy={call.busy}
+      disabled={maxVote === undefined}
       width={640}
       from={voter.signer.address}
       needsPassword={voter.needsPassword}
-      operation={chosen.length > 0 ? voter.wrap(batched(callsFor(votable))) : null}
+      operation={chosen.length > 0 ? voter.wrap(batched(callsFor(amountOrZero(amount) || 1n))) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -272,7 +322,11 @@ export function VoteManyModal({
         accounts={accounts}
         voter={voter}
         onChange={setAddress}
-        aside={`${formatAmount(votable, { precision: 4 })} ${symbol} to vote`}
+        aside={
+          maxVote === undefined
+            ? 'Estimating…'
+            : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
+        }
       />
 
       <ItemGroup variant="outline" className="mt-3.5">
@@ -311,7 +365,7 @@ export function VoteManyModal({
       <div className="mt-3.5 grid grid-cols-2 gap-x-3.5 gap-y-2.5 *:mt-0 max-[560px]:grid-cols-1">
         <ConvictionField value={conviction} onChange={setConviction} />
 
-        <AmountField label="Amount" value={amount} onChange={setAmount} max={votable} />
+        <AmountField label="Amount" value={amount} onChange={setAmount} max={maxVote} />
       </div>
     </CallModal>
   )

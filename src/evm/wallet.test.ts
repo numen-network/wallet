@@ -5,7 +5,9 @@ import { NETWORKS, UNIT } from '@/chain/config'
 import { createMockRepository } from '@/chain/mock'
 import { publicKeyOf } from '@/lib/address'
 import {
+  dispatchCall,
   refusalMessage,
+  sendDispatch,
   withdrawCall,
   withdrawFee,
   type EthereumProvider,
@@ -46,6 +48,58 @@ describe('the call that brings funds back from the EVM', () => {
 
   it('takes the key with or without its prefix, since both name the same account', () => {
     expect(withdrawCall(KEY, UNIT)).toBe(withdrawCall(`0x${KEY}`, UNIT))
+  })
+})
+
+describe('the call that dispatches a SCALE payload from an EVM wallet', () => {
+  const FROM = '0xf24FF3a9CF04c71Dbc94D0b566f7A27B94566cac'
+
+  it('encodes IDispatch.dispatch(bytes) with byte length and right-padded 32-byte words', () => {
+    const short = dispatchCall('0x1234ab')
+    expect(short).toBe(
+      `0xab7fff18${'20'.padStart(64, '0')}${'3'.padStart(64, '0')}${'1234ab'.padEnd(64, '0')}`,
+    )
+
+    const empty = dispatchCall('0x')
+    expect(empty).toBe(`0xab7fff18${'20'.padStart(64, '0')}${'0'.padStart(64, '0')}`)
+
+    const thirtyThree = `0x${'aa'.repeat(33)}`
+    expect(dispatchCall(thirtyThree)).toHaveLength(2 + 8 + 64 + 64 + 128)
+  })
+
+  it('switches the wallet onto Numen before sending to the dispatch precompile', async () => {
+    const facts = await createMockRepository('revive').facts()
+    const asked: { method: string; params?: unknown }[] = []
+    const txHash = `0x${'cd'.repeat(32)}`
+    const wallet = fakeWallet({}, async (args) => {
+      asked.push(args)
+      if (args.method === 'eth_chainId') return '0x1'
+      if (args.method === 'eth_sendTransaction') return txHash
+      return null
+    })
+
+    const returned = await sendDispatch(
+      wallet,
+      NETWORKS.local,
+      facts,
+      FROM,
+      facts.dispatchPrecompile!,
+      '0xdeadbeef',
+    )
+
+    expect(returned).toBe(txHash)
+    expect(asked.map((entry) => entry.method)).toEqual([
+      'eth_chainId',
+      'wallet_addEthereumChain',
+      'eth_sendTransaction',
+    ])
+    expect(asked[2]?.params).toEqual([
+      {
+        from: FROM,
+        to: '0x0000000000000000000000000000000008030000',
+        data: dispatchCall('0xdeadbeef'),
+      },
+    ])
   })
 })
 

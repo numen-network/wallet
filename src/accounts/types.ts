@@ -62,6 +62,23 @@ export function signsAlone(account: Account): boolean {
 }
 
 /**
+ * Connected from an EVM browser wallet on a chain that mounts the whitelisted
+ * call dispatcher, with that wallet currently announced to the page.
+ */
+export function canEvmDispatch(
+  account: Account,
+  dispatchPrecompile: string | null | undefined,
+  evmWallets: readonly { info: { rdns: string } }[],
+): boolean {
+  return (
+    account.source === 'evm' &&
+    Boolean(dispatchPrecompile) &&
+    Boolean(account.evmAddress) &&
+    Boolean(account.evmWallet && evmWallets.some((wallet) => wallet.info.rdns === account.evmWallet))
+  )
+}
+
+/**
  * Who here can put a call together for this account. A multisig wants one of
  * its signatories and a proxied account the proxy it named. An account that
  * signs for itself wants nobody, so it gets nobody.

@@ -22,6 +22,7 @@ import {
 import { getFakeTxCreator, signatureExtensionTxCreator } from 'polkadot-api/tx-creator'
 import { getWsProvider } from 'polkadot-api/ws'
 import { quoteGasPaymentCall, readBridgeFee } from '@/evm/bridge'
+import { dispatchCall } from '@/evm/wallet'
 import {
   balanceOfCall,
   DECIMALS_CALL,
@@ -135,6 +136,11 @@ const AUTHORIZED = {
 interface Health {
   peers: number
   isSyncing: boolean
+}
+
+interface EthReceipt {
+  blockNumber: string | null
+  status?: string
 }
 
 /**
@@ -663,6 +669,13 @@ export function createPapiRepository(network: Network): ChainRepository {
   let constants: Promise<ChainFacts> | null = null
   const chainFacts = () => (constants ??= readFacts())
 
+  const readDispatchPrecompile = async (): Promise<string | null> => {
+    if ((await layer) !== 'revive') return null
+    const { compat } = await revive.getStaticApis()
+    if (!compat.constants.Precompiles.Dispatch.isCompatible()) return null
+    return (await revive.constants.Precompiles.Dispatch()).toLowerCase()
+  }
+
   const readFacts = async (): Promise<ChainFacts> => {
     const [
       ss58Prefix,
@@ -684,6 +697,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       preimageBaseDeposit,
       preimageByteDeposit,
       balancesErc20,
+      dispatchPrecompile,
       evmChainId,
       treasuryPalletId,
       validatorStake,
@@ -711,6 +725,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       api.constants.Origins.PreimageBaseDeposit(),
       api.constants.Origins.PreimageByteDeposit(),
       api.constants.Precompiles.BalancesErc20(),
+      readDispatchPrecompile(),
       api.query.EVMChainId.ChainId.getValue(),
       api.constants.Treasury.PalletId(),
       api.constants.Validator.LockAmount(),
@@ -746,6 +761,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       genesis: genesisHash,
       evmChainId: Number(evmChainId),
       balancesErc20,
+      dispatchPrecompile,
       existentialDeposit,
       blockSeconds: Number(blockSeconds),
       voteLockingPeriod,
@@ -1854,7 +1870,42 @@ export function createPapiRepository(network: Network): ChainRepository {
     },
 
     async estimateFee(from: string, operation: Operation): Promise<bigint> {
-      return (await build(operation)).getEstimatedFees(getFakeTxCreator(from))
+      const tx = await build(operation)
+      if (fallbackAccount(from) === from) {
+        const { dispatchPrecompile } = await chainFacts()
+        if (dispatchPrecompile) {
+          const encoded = await tx.getEncodedData()
+          const data = hexToU8a(dispatchCall(toHex(encoded)))
+          const [{ weight }, [gasPrice = 0n]] = await Promise.all([
+            revive.apis.TransactionPaymentCallApi.query_call_info(
+              asCall(tx.decodedCall),
+              encoded.length,
+            ),
+            revive.apis.ReviveApi.gas_price(),
+          ])
+          const ethCall = revive.tx.Revive.eth_call({
+            dest: dispatchPrecompile,
+            value: [0n, 0n, 0n, 0n],
+            weight_limit: {
+              ref_time: weight.ref_time + BigInt(encoded.length) * 1_000n + 2_000_000n,
+              proof_size: weight.proof_size,
+            },
+            eth_gas_limit: [0n, 0n, 0n, 0n],
+            data,
+            transaction_encoded: new Uint8Array(0),
+            effective_gas_price: [0n, 0n, 0n, 0n],
+            encoded_len: data.length + 140,
+            authorization_list: [],
+          })
+          const fee = await ethCall.getEstimatedFees(getFakeTxCreator(from))
+          if (gasPrice === 0n) return fee
+          const dryRunGas = (fee + gasPrice - 1n) / gasPrice
+          // eth_estimate_gas stops its binary search within 1.5% above the dry run
+          const estimatedGas = (dryRunGas * 1_016n + 999n) / 1_000n
+          return estimatedGas * gasPrice
+        }
+      }
+      return tx.getEstimatedFees(getFakeTxCreator(from))
     },
 
     async split(groups: Operation[][]): Promise<Operation[][]> {
@@ -1903,6 +1954,88 @@ export function createPapiRepository(network: Network): ChainRepository {
           sentNonces.delete(account.address)
           throw problem
         })
+    },
+
+    async submitEvm(
+      _address: string,
+      operation: Operation,
+      send: (to: string, scaleHex: string) => Promise<string>,
+      onProgress?: (progress: TxProgress) => void,
+    ): Promise<string> {
+      const [{ dispatchPrecompile }, tx] = await Promise.all([chainFacts(), build(operation)])
+      if (!dispatchPrecompile) {
+        throw new Error('This chain does not dispatch calls for EVM wallets')
+      }
+      const scaleHex = toHex(await tx.getEncodedData())
+      const txHash = await send(dispatchPrecompile, scaleHex)
+      onProgress?.({ stage: 'signed', hash: txHash })
+      onProgress?.({ stage: 'broadcast', hash: txHash })
+
+      return new Promise<string>((resolve, reject) => {
+        let settled = false
+        let inBlock = false
+        let checking = false
+        let queued = false
+        let finalizedHeight = 0
+
+        const done = (finish: () => void) => {
+          if (settled) return
+          settled = true
+          bestSub.unsubscribe()
+          finalSub.unsubscribe()
+          finish()
+        }
+
+        const check = async () => {
+          if (settled) return
+          if (checking) {
+            queued = true
+            return
+          }
+          checking = true
+          try {
+            const receipt = await client._request<EthReceipt | null, [string]>(
+              'eth_getTransactionReceipt',
+              [txHash],
+            )
+            if (!receipt?.blockNumber || settled) return
+            if (receipt.status === '0x0') {
+              done(() => reject(new Error('Transaction reverted on chain')))
+              return
+            }
+            if (!inBlock) {
+              inBlock = true
+              onProgress?.({ stage: 'inBlock', hash: txHash })
+            }
+            if (finalizedHeight >= Number.parseInt(receipt.blockNumber, 16)) {
+              done(() => {
+                onProgress?.({ stage: 'finalized', hash: txHash })
+                resolve(txHash)
+              })
+            }
+          } catch {
+            // Next block retries the receipt lookup
+          } finally {
+            checking = false
+            if (queued && !settled) {
+              queued = false
+              void check()
+            }
+          }
+        }
+
+        const bestSub = client.bestBlocks$.subscribe({
+          next: () => void check(),
+          error: (problem: unknown) => done(() => reject(refused(problem))),
+        })
+        const finalSub = client.finalizedBlock$.subscribe({
+          next: (block) => {
+            finalizedHeight = block.number
+            void check()
+          },
+          error: (problem: unknown) => done(() => reject(refused(problem))),
+        })
+      })
     },
 
     disconnect() {

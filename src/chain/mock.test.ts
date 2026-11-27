@@ -209,13 +209,36 @@ describe('the EVM layer on the mock chain', () => {
 
   it('tells whoever listens once the runtime moves to pallet-revive', async () => {
     const chain = createMockRepository()
+    expect((await chain.facts()).dispatchPrecompile).toBeNull()
+    await expect(
+      chain.submitEvm(reviveAccount(H160), { kind: 'vest' }, async () => '0x0'),
+    ).rejects.toThrow('does not dispatch')
+
     const seen: string[] = []
     const stop = chain.subscribeRuntime((evm) => seen.push(evm))
     await Promise.resolve()
     globalThis.dispatchEvent(new Event('numen-mock-upgrade'))
 
     expect(seen).toEqual(['frontier', 'revive'])
+    expect((await chain.facts()).dispatchPrecompile).toBe(
+      '0x0000000000000000000000000000000008030000',
+    )
     expect(await chain.evmAccount(H160)).toBe(reviveAccount(H160))
+
+    const sent = chain.submitEvm(
+      reviveAccount(H160),
+      { kind: 'vote', poll: 1, ballot: { kind: 'aye', conviction: 'Locked1x', amount: UNIT } },
+      async () => `0x${'ab'.repeat(32)}`,
+    )
+    await vi.advanceTimersByTimeAsync(750)
+    await expect(sent).resolves.toBe(`0x${'ab'.repeat(32)}`)
+    expect(await chain.votingFor(reviveAccount(H160))).toContainEqual({
+      track: 31,
+      kind: 'voting',
+      ongoing: [1],
+      ended: [],
+    })
+
     stop()
     chain.disconnect()
   })

@@ -11,6 +11,7 @@ import {
   type Charge,
 } from '@/chain/queries'
 import { ChainError } from '@/chain/refusal'
+import { sendDispatch, USER_REJECTED, useEvmWallets, wasRejected } from '@/evm/wallet'
 import { payableOf, type Operation, type TxProgress } from '@/chain/types'
 import { cn } from '@/lib/cn'
 import { formatAmount } from '@/lib/balance'
@@ -209,7 +210,11 @@ export function useCall(onClose?: () => void) {
       setBusy(true)
       launch([sending].flat(), options)
         .then(() => onClose?.())
-        .catch((problem: unknown) => setError(problem instanceof Error ? problem.message : String(problem)))
+        .catch((problem: unknown) => {
+          if (!wasRejected(problem)) {
+            setError(problem instanceof Error ? problem.message : String(problem))
+          }
+        })
         .finally(() => setBusy(false))
       return false
     },
@@ -251,6 +256,9 @@ export function useLaunch() {
     // Read now, since the dialog is gone by the time anything fails
     const fields = scope?.snapshot()
     const settled = await Promise.allSettled(sending)
+    if (settled.length > 0 && settled.every((r) => r.status === 'rejected' && wasRejected(r.reason))) {
+      throw (settled[0] as PromiseRejectedResult).reason
+    }
     const parts = settled.map((result) => {
       if (result.status === 'fulfilled') return result.value
       if (result.reason instanceof Unsent) return result.reason.part
@@ -437,10 +445,38 @@ export function useSubmit(account: Account) {
 
 /** useSubmit for a dialog that signs as several accounts, named at each send. */
 export function useSend() {
-  const { repository } = useChain()
+  const { repository, network } = useChain()
+  const { data: facts } = useFacts()
+  const evmWallets = useEvmWallets()
   const track = useTrack()
 
   return (account: Account, operation: Operation, password: string): Sending => {
+    if (account.source === 'evm') {
+      const wallet = account.evmWallet
+        ? evmWallets.find((entry) => entry.info.rdns === account.evmWallet)
+        : undefined
+      if (!wallet || !account.evmAddress || !facts) {
+        return Promise.reject(
+          new Unsent('Connect the EVM wallet for this account first', {
+            address: account.address,
+            operation,
+          }),
+        )
+      }
+      return track(
+        account,
+        operation,
+        (onProgress) =>
+          repository.submitEvm(
+            account.address,
+            operation,
+            (to, scaleHex) => sendDispatch(wallet, network, facts, account.evmAddress!, to, scaleHex),
+            onProgress,
+          ),
+        true,
+      )
+    }
+
     let signing: WalletAccount
     try {
       signing = signerFor(account, password)
@@ -475,16 +511,18 @@ function useTrack() {
   const remember = useCallsStore((state) => state.remember)
   const advance = useSessionStore((state) => state.advance)
   const fail = useSessionStore((state) => state.fail)
+  const drop = useSessionStore((state) => state.drop)
   const refresh = useRefresh()
 
   return (
     account: Account,
     operation: Operation,
     send: (onProgress: (progress: TxProgress) => void) => Promise<string>,
+    evm = false,
   ): Sending =>
     new Promise((resolve, reject) => {
       const part = { address: account.address, operation }
-      const id = record(account.address, operation)
+      const id = record(account.address, operation, evm)
       let signed = false
 
       // What the log shows in place of a hand written line per kind of call
@@ -513,6 +551,11 @@ function useTrack() {
         // What a screen reads is only wrong once the chain has agreed
         .then(() => refresh(staleFor(operation)))
         .catch((problem: unknown) => {
+          if (!signed && wasRejected(problem)) {
+            drop(id)
+            reject(Object.assign(new Unsent('Cancelled in wallet', part), { code: USER_REJECTED }))
+            return
+          }
           const message = problem instanceof Error ? problem.message : 'The chain refused it'
           fail(id, message, problem instanceof ChainError ? problem.detail : undefined)
           if (!signed) reject(new Unsent(message, part))

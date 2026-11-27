@@ -222,6 +222,8 @@ const PREIMAGE_DEPOSIT = 5n * UNIT + 214n * UNIT / 100n
  * this file, but kept at the runtime's own figures so the UI reads the same
  * here as it does against a node.
  */
+const DISPATCH_PRECOMPILE = '0x0000000000000000000000000000000008030000'
+
 const FACTS: ChainFacts = {
   ss58Prefix: SS58_PREFIX,
   decimals: DECIMALS,
@@ -229,6 +231,7 @@ const FACTS: ChainFacts = {
   genesis: `0x${'11'.repeat(32)}`,
   evmChainId: 320262,
   balancesErc20: '0x0000000000000000000000000000000000000802',
+  dispatchPrecompile: null,
   existentialDeposit: UNIT / 1_000_000n,
   blockSeconds: 10,
   voteLockingPeriod: (7 * 24 * 3600) / 10,
@@ -1044,7 +1047,7 @@ export function createMockRepository(
    * get there. batch_all is atomic on a real chain. This is not one, so a call
    * that throws part way leaves whatever ran before it standing.
    */
-  const apply = async (account: WalletAccount, operation: Operation) => {
+  const apply = async (account: Pick<WalletAccount, 'address'>, operation: Operation) => {
     const from = read(account.address)
 
     switch (operation.kind) {
@@ -1578,7 +1581,10 @@ export function createMockRepository(
 
   return {
     async facts(): Promise<ChainFacts> {
-      return facts
+      return {
+        ...facts,
+        dispatchPrecompile: evm === 'revive' ? DISPATCH_PRECOMPILE : null,
+      }
     },
 
     // Invented like everything else here, and steady so it reads as a stub
@@ -1849,6 +1855,23 @@ export function createMockRepository(
     ): Promise<string> {
       const hash = receipt(`${account.address}:${operation.kind}:${(nonce += 1)}`)
       return walk(hash, onProgress, () => apply(account, operation))
+    },
+
+    async submitEvm(
+      address: string,
+      operation: Operation,
+      send: (to: string, scaleHex: string) => Promise<string>,
+      onProgress?: (progress: TxProgress) => void,
+    ): Promise<string> {
+      if (evm !== 'revive') {
+        throw new Error('This chain does not dispatch calls for EVM wallets')
+      }
+      const returned = await send(DISPATCH_PRECOMPILE, encodeCall(operation))
+      const txHash =
+        typeof returned === 'string' && /^0x[0-9a-f]{64}$/i.test(returned)
+          ? returned
+          : receipt(`${address}:${operation.kind}:${(nonce += 1)}`)
+      return walk(txHash, onProgress, () => apply({ address }, operation))
     },
 
     disconnect() {

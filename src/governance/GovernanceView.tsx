@@ -31,7 +31,7 @@ import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
 import { Tip } from '@/ui/Tip'
 import { toastProblem } from '@/ui/Toast'
 import { ToolButton, ToolLink } from '@/ui/ToolButton'
-import { voters } from './Voter'
+import { useDispatchVoters, voters } from './Voter'
 import {
   DepositModal,
   EditTextModal,
@@ -91,7 +91,7 @@ export function GovernanceView({
   onVoteTaken: () => void
 }) {
   const { network } = useChain()
-  const mine = accounts.map((account) => account.address)
+  const mine = accounts.filter((account) => account.source !== 'evm').map((account) => account.address)
   const { data: referenda, isPending } = useReferenda()
   const { data: tracks } = useTracks()
   const { data: spends } = useSpends()
@@ -115,7 +115,9 @@ export function GovernanceView({
   }, [vote, referenda])
 
   const signers = voters(accounts)
+  const dispatchers = useDispatchVoters(accounts)
   const canSign = signers !== null
+  const canDispatch = dispatchers !== null
   const running = [...(referenda ?? [])].sort(newestFirst)
   const board = bounties ?? []
   // A spend already paid leaves a record behind that clears itself, and there
@@ -127,6 +129,7 @@ export function GovernanceView({
   const ready = booked.filter((spend) => spendState(spend, head?.number ?? 0) === 'ready')
   // One tab over both, since a deposit is a deposit whatever is holding it
   const owed = [...(settled ?? []), ...(preimages ?? [])]
+  const refundable = (settled ?? []).length > 0 || (canSign && (preimages ?? []).length > 0)
 
   const counts: Record<Tab, number> = {
     referenda: running.length,
@@ -144,13 +147,20 @@ export function GovernanceView({
 
   // The row keeps every button whatever the tab shows, so idle carries the
   // reason one has nothing to do
-  const pill = (label: string, icon: ReactNode, opens: Modal, idle: string | null = null) => (
-    <Tip text={canSign ? idle : 'No account here can sign'}>
+  const pill = (
+    label: string,
+    icon: ReactNode,
+    opens: Modal,
+    idle: string | null = null,
+    allowed = canDispatch,
+    whyNot = 'No account here can sign',
+  ) => (
+    <Tip text={allowed ? idle : whyNot}>
       <span className="inline-flex has-[:disabled]:cursor-not-allowed">
         <ToolButton
           icon={icon}
           label={label}
-          disabled={!canSign || idle !== null}
+          disabled={!allowed || idle !== null}
           onClick={() => setModal(opens)}
         />
       </span>
@@ -162,7 +172,14 @@ export function GovernanceView({
       <section className={cn(SHELL, 'flex flex-wrap items-center gap-3 pt-6 pb-1.5')}>
         <TabBar options={TABS.map((option) => ({ ...option, count: counts[option.id] }))} />
         <div className="ml-auto flex flex-wrap gap-2 max-[560px]:ml-0">
-          {pill('Referendum', <Plus />, { kind: 'propose' })}
+          {pill(
+            'Referendum',
+            <Plus />,
+            { kind: 'propose' },
+            null,
+            canSign,
+            canDispatch ? 'Opening a referendum needs a Numen account' : 'No account here can sign',
+          )}
           {pill(
             'Batch vote',
             <Vote />,
@@ -179,7 +196,7 @@ export function GovernanceView({
             'Return every deposit',
             <LockOpen />,
             { kind: 'returnAll' },
-            owed.length > 0 ? null : 'Nothing to hand back',
+            refundable ? null : 'Nothing to hand back',
           )}
           <ToolLink
             href={explorerGovernance(network)}
@@ -209,7 +226,7 @@ export function GovernanceView({
                   tracks={tracks}
                   height={head?.number ?? 0}
                   issuance={issuance}
-                  canSign={canSign}
+                  canSign={canDispatch}
                   mine={mine}
                   {...actions}
                 />
@@ -231,7 +248,7 @@ export function GovernanceView({
                   key={spend.index}
                   spend={spend}
                   height={head?.number ?? 0}
-                  canSign={canSign}
+                  canSign={canDispatch}
                   onPayout={(chosen) => setModal({ kind: 'payout', spend: chosen })}
                 />
               ))}
@@ -277,7 +294,7 @@ export function GovernanceView({
                 <SettledCard
                   key={entry.index}
                   settled={entry}
-                  canSign={canSign}
+                  canSign={canDispatch}
                   onRefundSubmission={({ index, submission }) =>
                     submission &&
                     setModal({
@@ -312,21 +329,21 @@ export function GovernanceView({
         retrying={dialog.scope.retrying}
         reopen={dialog.scope.reopen}
       >
-        {signers && modal?.kind === 'vote' && (
+        {dispatchers && modal?.kind === 'vote' && (
           <VoteModal
             referendum={modal.referendum}
-            accounts={signers}
+            accounts={dispatchers}
             balances={balances}
             onClose={close}
           />
         )}
 
-        {signers && modal?.kind === 'removeVote' && (
-          <RemoveVoteModal referendum={modal.referendum} accounts={signers} onClose={close} />
+        {dispatchers && modal?.kind === 'removeVote' && (
+          <RemoveVoteModal referendum={modal.referendum} accounts={dispatchers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'deposit' && (
-          <DepositModal referendum={modal.referendum} accounts={signers} onClose={close} />
+        {dispatchers && modal?.kind === 'deposit' && (
+          <DepositModal referendum={modal.referendum} accounts={dispatchers} onClose={close} />
         )}
 
         {signers && modal?.kind === 'editText' && (
@@ -338,12 +355,12 @@ export function GovernanceView({
           />
         )}
 
-        {signers && modal?.kind === 'refund' && (
+        {dispatchers && modal?.kind === 'refund' && (
           <RefundModal
             poll={modal.poll}
             held={modal.held}
             kind={modal.call}
-            accounts={signers}
+            accounts={dispatchers}
             onClose={close}
           />
         )}
@@ -360,28 +377,28 @@ export function GovernanceView({
           <PreimageModal preimage={modal.preimage} accounts={signers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'payout' && (
-          <PayoutModal spend={modal.spend} accounts={signers} onClose={close} />
+        {dispatchers && modal?.kind === 'payout' && (
+          <PayoutModal spend={modal.spend} accounts={dispatchers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'voteAll' && (
+        {dispatchers && modal?.kind === 'voteAll' && (
           <VoteManyModal
             referenda={running}
-            accounts={signers}
+            accounts={dispatchers}
             balances={balances}
             onClose={close}
           />
         )}
 
-        {signers && modal?.kind === 'claimAll' && (
-          <ClaimAllModal spends={ready} accounts={signers} onClose={close} />
+        {dispatchers && modal?.kind === 'claimAll' && (
+          <ClaimAllModal spends={ready} accounts={dispatchers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'returnAll' && (
+        {dispatchers && modal?.kind === 'returnAll' && (
           <ReturnAllModal
             settled={settled ?? []}
             preimages={preimages ?? []}
-            accounts={signers}
+            accounts={dispatchers}
             onClose={close}
           />
         )}

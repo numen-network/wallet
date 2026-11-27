@@ -19,6 +19,8 @@ export interface Submission {
   operation: Operation
   stage: TxStage
   hash: string
+  /** Sent as an Ethereum transaction rather than a Substrate extrinsic. */
+  evm?: boolean | undefined
   /**
    * What went out, under the runtime's own name for it and argument by
    * argument. Kept here rather than worked out again on the page, so the log
@@ -34,10 +36,11 @@ export interface Submission {
 
 interface SessionState {
   submissions: Submission[]
-  record: (address: string, operation: Operation) => string
+  record: (address: string, operation: Operation, evm?: boolean) => string
   encode: (id: string, call: { name: string; args: CallArg[] }) => void
   advance: (id: string, stage: TxStage, hash: string) => void
   fail: (id: string, error: string, detail?: string) => void
+  drop: (id: string) => void
   forAccount: (address: string) => Submission[]
 }
 
@@ -73,9 +76,20 @@ export const useSessionStore = create<SessionState>((set, get) => {
   return {
     submissions: read(),
 
-    record: (address, operation) => {
+    record: (address, operation, evm) => {
       const id = `s${(counter += 1)}-${Date.now()}`
-      save([{ id, address, operation, stage: 'signed', hash: '', at: Date.now() }, ...get().submissions])
+      save([
+        {
+          id,
+          address,
+          operation,
+          stage: 'signed',
+          hash: '',
+          ...(evm ? { evm: true } : {}),
+          at: Date.now(),
+        },
+        ...get().submissions,
+      ])
       return id
     },
 
@@ -84,6 +98,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
     advance: (id, stage, hash) => patch(id, { stage, hash }),
 
     fail: (id, error, detail) => patch(id, { error, detail }),
+
+    drop: (id) => save(get().submissions.filter((entry) => entry.id !== id)),
 
     forAccount: (address) => get().submissions.filter((entry) => entry.address === address),
   }

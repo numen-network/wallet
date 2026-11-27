@@ -48,7 +48,7 @@ import { WalletIcon } from '@/evm/WalletControls'
 import { addNetwork, refusalMessage, useEvmWallets, wasRejected } from '@/evm/wallet'
 import { useClaim } from './Authorize'
 import { useSessionStore } from './session'
-import { CANNOT_SEND, canSend, signsAlone, type Account } from './types'
+import { CANNOT_SEND, canEvmDispatch, canSend, signsAlone, type Account } from './types'
 import { useShownEvmAddress } from './useAccounts'
 
 /**
@@ -280,6 +280,7 @@ function CardBody({
   const asked = pendingWith(identity) !== null
   // Only an account connected from a browser EVM wallet signs via that wallet
   const viaEvm = account.source === 'evm'
+  const evmDispatches = canEvmDispatch(account, facts?.dispatchPrecompile, evmWallets)
   const shut = !viaEvm && !canSend(account)
   const { address: shownEvm, mapped } = useShownEvmAddress(account)
   // Which registrar this account is, if the chain lists it as one
@@ -336,6 +337,21 @@ function CardBody({
       ]
     : []
 
+  const delegateItems = [
+    ...(canSend(account) || evmDispatches
+      ? [
+          { label: 'Delegate votes', icon: <Handshake />, onSelect: ask('delegate') },
+          { label: 'Take a delegation back', icon: <Handshake />, onSelect: ask('undelegate') },
+        ]
+      : []),
+    ...(canSend(account)
+      ? [
+          { label: 'Add proxy', icon: <Waypoints />, onSelect: ask('addProxy') },
+          { label: 'Remove proxy', icon: <Waypoints />, onSelect: ask('removeProxy') },
+        ]
+      : []),
+  ]
+
   const menu: MenuSection[] = [
     {
       label: 'Account',
@@ -376,7 +392,7 @@ function CardBody({
         ...(signsAlone(account)
           ? [{ label: 'Sign a message', icon: <Signature />, onSelect: ask('sign') }]
           : []),
-        ...(canSend(account)
+        ...(canSend(account) || evmDispatches
           ? [
               { label: 'Vesting', icon: <PiggyBank />, onSelect: ask('vesting') },
               { label: 'Release vote locks', icon: <LockOpen />, onSelect: ask('unlock') },
@@ -396,19 +412,7 @@ function CardBody({
           },
         ]
       : []),
-    ...(canSend(account)
-      ? [
-          {
-            label: 'Delegate',
-            items: [
-              { label: 'Delegate votes', icon: <Handshake />, onSelect: ask('delegate') },
-              { label: 'Take a delegation back', icon: <Handshake />, onSelect: ask('undelegate') },
-              { label: 'Add proxy', icon: <Waypoints />, onSelect: ask('addProxy') },
-              { label: 'Remove proxy', icon: <Waypoints />, onSelect: ask('removeProxy') },
-            ],
-          },
-        ]
-      : []),
+    ...(delegateItems.length > 0 ? [{ label: 'Delegate', items: delegateItems }] : []),
     {
       items: [
         { label: 'Forget this account', icon: <Trash2 />, danger: true, onSelect: ask('forget') },

@@ -109,12 +109,21 @@ export function refusalMessage(error: unknown, wallet: EvmWallet, network: Netwo
 }
 
 const WITHDRAW = u8aToHex(keccakAsU8a('withdraw(bytes32,uint256)').subarray(0, 4))
+const DISPATCH = u8aToHex(keccakAsU8a('dispatch(bytes)').subarray(0, 4))
 
 const word = (hex: string) => hex.replace(/^0x/, '').padStart(64, '0')
 
 /** A call that moves `amount` from whoever sends it to a substrate account. */
 export function withdrawCall(publicKey: string, amount: bigint): string {
   return `${WITHDRAW}${word(publicKey)}${word(amount.toString(16))}`
+}
+
+/** ABI call to `IDispatch.dispatch(bytes)` over a SCALE encoded runtime call. */
+export function dispatchCall(scaleHex: string): string {
+  const body = scaleHex.replace(/^0x/i, '').toLowerCase()
+  const bytes = body.length / 2
+  const padded = body.padEnd(Math.ceil(body.length / 64) * 64, '0')
+  return `${DISPATCH}${word('20')}${word(bytes.toString(16))}${padded}`
 }
 
 /** Accounts the wallet has already exposed to this page, without opening a prompt. */
@@ -208,6 +217,23 @@ export async function sendToken(
     method: 'eth_sendTransaction',
     params: [{ from, to: token, data: transferCall(to, amount) }],
   })
+}
+
+/** Hands the wallet a whitelisted runtime call to send to the dispatch precompile. */
+export async function sendDispatch(
+  wallet: EvmWallet,
+  network: Network,
+  facts: ChainFacts,
+  from: string,
+  to: string,
+  scaleHex: string,
+): Promise<string> {
+  const provider = await onNumen(wallet, network, facts)
+
+  return (await provider.request({
+    method: 'eth_sendTransaction',
+    params: [{ from, to, data: dispatchCall(scaleHex) }],
+  })) as string
 }
 
 export async function addNetwork(

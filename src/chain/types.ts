@@ -482,6 +482,8 @@ export interface ChainFacts {
   evmChainId: number
   /** EVM address of the native balance ERC20 facade. A withdrawal is a call to it. */
   balancesErc20: string
+  /** EVM address of the whitelisted call dispatcher, null on runtimes without it. */
+  dispatchPrecompile: string | null
   existentialDeposit: bigint
   /** Target seconds per block, which turns block counts into something readable. */
   blockSeconds: number
@@ -632,6 +634,16 @@ export interface ChainRepository {
   submit(
     account: WalletAccount,
     operation: Operation,
+    onProgress?: (progress: TxProgress) => void,
+  ): Promise<string>
+  /**
+   * Hands the encoded call to `send` so an EVM wallet can submit it to the
+   * dispatch precompile, then follows the transaction hash to finality.
+   */
+  submitEvm(
+    address: string,
+    operation: Operation,
+    send: (to: string, scaleHex: string) => Promise<string>,
     onProgress?: (progress: TxProgress) => void,
   ): Promise<string>
   disconnect(): void

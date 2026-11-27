@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { AddressField } from '@/accounts/AddressField'
 import { SignerField, useSigning } from '@/accounts/Authorize'
-import { canSend, signersFor, type Account } from '@/accounts/types'
+import { canEvmDispatch, canSend, signersFor, type Account } from '@/accounts/types'
+import { useFacts } from '@/chain/queries'
+import { useEvmWallets } from '@/evm/wallet'
 
 /**
  * At least one account, which is what every dialog here needs before it can
@@ -10,9 +12,22 @@ import { canSend, signersFor, type Account } from '@/accounts/types'
  */
 export type Voters = [Account, ...Account[]]
 
-export function voters(accounts: Account[]): Voters | null {
-  const [first, ...rest] = accounts.filter(canSend)
+export function voters(
+  accounts: Account[],
+  allow: (account: Account) => boolean = canSend,
+): Voters | null {
+  const [first, ...rest] = accounts.filter(allow)
   return first ? [first, ...rest] : null
+}
+
+/** Accounts that can act directly or through the EVM dispatch precompile. */
+export function useDispatchVoters(accounts: Account[]): Voters | null {
+  const { data: facts } = useFacts()
+  const evmWallets = useEvmWallets()
+  return voters(
+    accounts,
+    (account) => canSend(account) || canEvmDispatch(account, facts?.dispatchPrecompile, evmWallets),
+  )
 }
 
 /**

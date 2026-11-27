@@ -1,7 +1,16 @@
 import { useId, type ReactNode } from 'react'
-import { useFees, useSplits, useSymbol, useTracks, useVotingFor, type Charge } from '@/chain/queries'
+import {
+  useFacts,
+  useFees,
+  useSplits,
+  useSymbol,
+  useTracks,
+  useVotingFor,
+  type Charge,
+} from '@/chain/queries'
 import {
   batched,
+  payableOf,
   totalOf,
   type AccountBalance,
   type Conviction,
@@ -177,15 +186,39 @@ function chargesOf(accounts: Account[], plans: Operation[][], voter: Voter): Cha
   })
 }
 
+const PROBE_DELEGATE = 'nu3oNksEGXV3Tsr4sBeRUpcfA5zYp4VvZ7t9uKVPMAe2UCo98'
+const PROBE_FALLBACK = 'nu2uaQWzSyDzXHrgd78sQL2871qL2LpPU6kHeeb4ETtXfnASg'
+
+const probeTarget = (from: string) => (from === PROBE_DELEGATE ? PROBE_FALLBACK : PROBE_DELEGATE)
+
 /**
- * What each account can put behind a delegation. The chain takes the fee
- * before the call runs, and the lock leaves nothing for the next part's fee,
- * so an account paying its own keeps twice its fees back. Twice covers a fee
- * that rises between the quote and the block. Undefined until they are priced.
+ * What each account can put behind a delegation. A substrate signer keeps
+ * twice its fees back. An EVM wallet checks twice the worst-case fee up front
+ * on both delegating and undelegating, so an EVM account keeps three fees
+ * clear even though the dispatch precompile refunds unused weight.
  */
-function useLockable(accounts: Account[], charges: Charge[][] | undefined, held: (account: Account) => bigint) {
+export function lockableFor(
+  account: Pick<Account, 'source'>,
+  held: bigint,
+  payable: bigint,
+  own: bigint,
+): bigint {
+  if (account.source === 'evm') {
+    if (payable < 2n * own || held <= 3n * own) return 0n
+    return held - 3n * own
+  }
+  const left = held - 2n * own
+  return left > 0n ? left : 0n
+}
+
+function useLockable(
+  accounts: Account[],
+  charges: Charge[][] | undefined,
+  balances: Record<string, AccountBalance>,
+) {
   const fees = useFees(charges?.flat() ?? [])
-  if (!charges || !fees) return undefined
+  const { data: facts } = useFacts()
+  if (!charges || !fees || !facts) return undefined
   let at = 0
   return accounts.map((account, index) => {
     const mine = charges[index]!
@@ -194,8 +227,10 @@ function useLockable(accounts: Account[], charges: Charge[][] | undefined, held:
       (sum, charge, place) => (charge.from === account.address ? sum + priced[place]! : sum),
       0n,
     )
-    const left = held(account) - 2n * own
-    return left > 0n ? left : 0n
+    const balance = balances[account.address]
+    const held = balance ? totalOf(balance) : 0n
+    const payable = balance ? payableOf(balance, facts.existentialDeposit) : 0n
+    return lockableFor(account, held, payable, own)
   })
 }
 
@@ -274,13 +309,13 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
   const [amount, setAmount] = useField('amount', '')
   const call = useCall(onClose)
   const held = heldBy(balances, voter.account)
-  const target = resolveAddress(terms.to) ?? voter.account.address
+  const target = resolveAddress(terms.to) ?? probeTarget(voter.account.address)
   const planck = amountProblem(amount) ? held : parseAmount(amount)
   const parts = usePlans([voter.account], (_, has) => planOf(terms.tracks, terms, target, planck, has))?.[0]
   const lockable = useLockable(
     [voter.account],
     parts && chargesOf([voter.account], [parts], voter),
-    () => held,
+    balances,
   )?.[0]
 
   const form = () => {
@@ -351,14 +386,12 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
   const send = useSend()
   const call = useCall(onClose)
   const many = picked.length > 1
-  const target = resolveAddress(terms.to) ?? voter.account.address
+  const target = resolveAddress(terms.to) ?? probeTarget(voter.account.address)
   // Priced on all of it first, since what each can lock is what is left after its fees
   const probe = usePlans(picked, (account, has) =>
     planOf(terms.tracks, terms, target, heldBy(balances, account), has),
   )
-  const lockable = useLockable(picked, probe && chargesOf(picked, probe, voter), (account) =>
-    heldBy(balances, account),
-  )
+  const lockable = useLockable(picked, probe && chargesOf(picked, probe, voter), balances)
   const plans = usePlans(picked, (account, has) => {
     const amount = lockable?.[picked.indexOf(account)] ?? 0n
     return amount > 0n ? planOf(terms.tracks, terms, target, amount, has) : []

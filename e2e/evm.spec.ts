@@ -822,3 +822,127 @@ test('keeps an EVM account its group and name through the upgrade to pallet-revi
   expect(stored.names).toEqual({ [MIRROR_REVIVE]: 'Trading' })
   expect(stored.evmWallets).toEqual(['io.metamask'])
 })
+
+test('votes, batch votes, delegates, and links EVM dispatch transactions to /tx/ in Activity', async ({
+  page,
+}) => {
+  test.skip(!onRevive(), 'Frontier has no dispatch precompile for EVM governance')
+  await withEvmWallet(page)
+  await watching(page, [], { evmWallets: ['io.metamask'] })
+
+  await page.getByRole('tab', { name: 'Governance' }).click()
+  await expect(page.getByRole('button', { name: 'Referendum', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Batch vote' })).toBeEnabled()
+
+  const pollOne = page
+    .getByRole('region', { name: 'Running referenda' })
+    .locator('article')
+    .filter({ hasText: '#1' })
+  await pollOne.getByRole('button', { name: 'Vote' }).click()
+
+  const voteDialog = page.getByRole('dialog')
+  await expect(voteDialog.getByText(/Estimated fee/)).toBeVisible()
+  await voteDialog.getByRole('button', { name: 'MAX' }).click()
+  const maxFilled = await voteDialog.getByPlaceholder('0.0').inputValue()
+  expect(maxFilled).toBe('160986.974400003733360987')
+  await expect(voteDialog.getByText('160,986.9744 tNUMN to vote')).toBeVisible()
+  await voteDialog.getByPlaceholder('0.0').fill('160986.99')
+  await voteDialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(voteDialog.getByText('Enter an amount that leaves room for the fees')).toBeVisible()
+  await voteDialog.getByRole('button', { name: 'MAX' }).click()
+  await voteDialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Vote counted')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Batch vote' }).click()
+  const batchDialog = page.getByRole('dialog')
+  await batchDialog.getByRole('combobox', { name: 'Vote on referendum 1' }).click()
+  await page.getByRole('option', { name: 'Aye', exact: true }).click()
+  await batchDialog.getByRole('combobox', { name: 'Vote on referendum 3' }).click()
+  await page.getByRole('option', { name: 'Abstain', exact: true }).click()
+  await batchDialog.getByPlaceholder('0.0').fill('10')
+  await batchDialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('All of it went through')).toBeVisible()
+
+  const sent = (
+    (await calls(page)) as unknown as Array<{
+      method: string
+      params: Array<{ from: string; to: string; data: string }>
+    }>
+  ).filter((entry) => entry.method === 'eth_sendTransaction')
+  expect(sent).toHaveLength(2)
+  expect(sent[0]!.params[0]!.from).toBe(EVM)
+  expect(sent[0]!.params[0]!.to).toBe('0x0000000000000000000000000000000008030000')
+  expect(sent[0]!.params[0]!.data.startsWith('0xab7fff18')).toBe(true)
+
+  await page.getByRole('button', { name: 'Activity' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Activity' })
+  await expect(sheet.getByRole('link', { name: /^0x/ }).first()).toHaveAttribute('href', /\/tx\/0x/)
+  await page.keyboard.press('Escape')
+
+  await page.getByRole('tab', { name: 'Accounts' }).click()
+  await card(page, 'MetaMask').getByRole('button', { name: 'Account menu' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Vesting' })).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: 'Release vote locks' })).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: 'Add proxy' })).toHaveCount(0)
+  await expect(page.getByRole('menuitem', { name: /on chain identity/ })).toHaveCount(0)
+  await expect(page.getByRole('menuitem', { name: 'Seat and session keys' })).toHaveCount(0)
+  await page.getByRole('menuitem', { name: 'Delegate votes' }).click()
+
+  const delegateDialog = page.getByRole('dialog')
+  await delegateDialog.getByLabel('Root').check()
+  await expect(delegateDialog.getByText(/Estimated fee/)).toBeVisible()
+  await expect(delegateDialog.getByText(/tNUMN to delegate/)).toBeVisible()
+  await fillAddress(page, delegateDialog, 'Delegate to', VAULT)
+  await delegateDialog.getByPlaceholder('0.0').fill('5')
+  await delegateDialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Votes delegated')).toBeVisible()
+})
+
+test('keeps the vote dialog open with no error when the EVM wallet user cancels signing', async ({
+  page,
+}) => {
+  test.skip(!onRevive(), 'Frontier has no dispatch precompile for EVM governance')
+  await withEvmWallet(page, 'reject')
+  await watching(page, [], { evmWallets: ['io.metamask'] })
+
+  await page.getByRole('tab', { name: 'Governance' }).click()
+  await page
+    .getByRole('region', { name: 'Running referenda' })
+    .locator('article')
+    .filter({ hasText: '#1' })
+    .getByRole('button', { name: 'Vote' })
+    .click()
+
+  const dialog = page.getByRole('dialog')
+  await dialog.getByPlaceholder('0.0').fill('10')
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+
+  await expect(dialog.getByRole('heading', { name: 'Vote on referendum 1' })).toBeVisible()
+  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+
+  await page.getByRole('button', { name: 'Activity' }).click()
+  await expect(page.getByRole('dialog', { name: 'Activity' }).getByText(/Nothing sent yet/)).toBeVisible()
+})
+
+test('keeps governance voting shut on Frontier and unlocks it when pallet-revive lands', async ({
+  page,
+}) => {
+  test.skip(onRevive(), 'Starts on Frontier before upgrading')
+  await withEvmWallet(page)
+  await watching(page, [], { evmWallets: ['io.metamask'] })
+
+  await page.getByRole('tab', { name: 'Governance' }).click()
+  const pollOne = page
+    .getByRole('region', { name: 'Running referenda' })
+    .locator('article')
+    .filter({ hasText: '#1' })
+  await expect(pollOne.getByText('Approval')).toBeVisible()
+  await expect(pollOne.getByRole('button', { name: 'Vote' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Batch vote' })).toBeDisabled()
+
+  await page.evaluate(() => window.dispatchEvent(new Event('numen-mock-upgrade')))
+
+  await expect(pollOne.getByRole('button', { name: 'Vote' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Batch vote' })).toBeEnabled()
+})

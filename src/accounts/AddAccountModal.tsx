@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useChain } from '@/chain/provider'
+import { useFacts } from '@/chain/queries'
 import type { EvmLayer } from '@/chain/types'
 import { WalletIcon } from '@/evm/WalletControls'
 import { useEvmWallets, wasRejected, type EvmWallet } from '@/evm/wallet'
@@ -153,6 +154,7 @@ export function AddAccountModal({
   onClose,
 }: AddAccountModalProps) {
   const { repository, evm } = useChain()
+  const { data: facts } = useFacts()
   const addWatch = useAccountsStore((s) => s.addWatch)
   const moveAccount = useAccountsStore((s) => s.moveAccount)
   const importSuri = useAccountsStore((s) => s.importSuri)
@@ -437,7 +439,9 @@ export function AddAccountModal({
 
           <p className={cn('mt-3.5', LEDE)}>
             {selectedExtension?.kind === 'evm'
-              ? 'Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account.'
+              ? facts?.dispatchPrecompile
+                ? 'Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account.'
+                : 'Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account.'
               : 'Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over.'}
           </p>
         </>

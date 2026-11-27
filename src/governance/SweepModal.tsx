@@ -1,3 +1,4 @@
+import type { Account } from '@/accounts/types'
 import { CallModal, useCall } from '@/accounts/Authorize'
 import { refundsSubmission, type NotedPreimage, type Settled, type Spend } from '@/chain/governance'
 import { useSymbol } from '@/chain/queries'
@@ -32,7 +33,7 @@ function Sweep({
   onClose,
 }: {
   title: string
-  plan: (signer: string) => Plan
+  plan: (signer: Account) => Plan
   accounts: Voters
   onClose: () => void
 }) {
@@ -41,7 +42,7 @@ function Sweep({
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
-  const { calls, worth, says } = plan(voter.account.address)
+  const { calls, worth, says } = plan(voter.account)
   const operation = batched(calls)
 
   return (
@@ -128,7 +129,8 @@ export function ReturnAllModal({
       accounts={accounts}
       onClose={onClose}
       plan={(signer) => {
-        const mine = preimages.filter((preimage) => preimage.who === signer)
+        const mine =
+          signer.source === 'evm' ? [] : preimages.filter((preimage) => preimage.who === signer.address)
         return {
           calls: [
             ...refunds,

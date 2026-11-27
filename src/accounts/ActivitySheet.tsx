@@ -1,5 +1,5 @@
 import { Fragment, useEffect } from 'react'
-import { explorerAccount, explorerExtrinsic } from '@/chain/config'
+import { explorerAccount, explorerExtrinsic, explorerTx } from '@/chain/config'
 import { useChain } from '@/chain/provider'
 import { useSymbol } from '@/chain/queries'
 import { shorten } from '@/lib/address'
@@ -54,7 +54,7 @@ function Row({
       value: (
         <span className="flex items-center gap-1.5">
           <a
-            href={explorerExtrinsic(network, entry.hash)}
+            href={entry.evm ? explorerTx(network, entry.hash) : explorerExtrinsic(network, entry.hash)}
             target="_blank"
             rel="noopener"
             className="hover:text-primary"

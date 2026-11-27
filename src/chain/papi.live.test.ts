@@ -1155,10 +1155,16 @@ describe.skipIf(REVIVE)('the EVM layer under Frontier', () => {
   it('maps no Numen account to an H160 and leaves nothing to claim', async () => {
     expect(await repository.evmAddressOf(alice.address)).toBeNull()
     expect(await repository.claimable(strangerH160())).toBe(0n)
+    expect((await repository.facts()).dispatchPrecompile).toBeNull()
   })
 })
 
 describe.runIf(REVIVE)('the EVM layer under pallet-revive', () => {
+  it('publishes the whitelisted call dispatcher address', async () => {
+    expect((await repository.facts()).dispatchPrecompile).toBe(
+      '0x0000000000000000000000000000000008030000',
+    )
+  })
   it('maps an H160 and an account the way ReviveApi does', async () => {
     const h160 = await api.apis.ReviveApi.address(alice.address)
     expect(await repository.evmAddressOf(alice.address)).toBe(h160)
