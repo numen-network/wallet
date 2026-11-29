@@ -397,7 +397,7 @@ export function GovernanceView({
           <ReturnAllModal
             settled={settled ?? []}
             preimages={preimages ?? []}
-            accounts={dispatchers}
+            accounts={(settled ?? []).length > 0 ? dispatchers : (signers ?? dispatchers)}
             onClose={close}
           />
         )}

@@ -733,6 +733,42 @@ test('a watched account adds no preimage to return', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Return every deposit' })).toBeDisabled()
 })
 
+test('returning every deposit picks the account whose preimage is left', async ({ page }) => {
+  await createKey(page)
+  await governance(page)
+
+  await tab(page, 'Deposits to return')
+  await page.getByRole('button', { name: 'Return every deposit' }).click()
+  let dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Account password').fill(PASSWORD)
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Nothing to hand back')).toBeVisible()
+
+  await page.getByRole('tab', { name: 'Accounts' }).click()
+  await page.getByRole('button', { name: 'Account', exact: true }).click()
+  dialog = page.getByRole('dialog')
+  await dialog.getByRole('radio', { name: 'New account' }).check()
+  await dialog.getByLabel('Name').fill('Second')
+  await dialog.getByLabel('Password', { exact: true }).fill(PASSWORD)
+  await dialog.getByLabel('Repeat password').fill(PASSWORD)
+  await dialog.getByRole('button', { name: 'Create' }).click()
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Done' }).click()
+
+  await governance(page)
+  await tab(page, 'Deposits to return')
+  await page.getByRole('button', { name: 'Return every deposit' }).click()
+  dialog = page.getByRole('dialog')
+  await expectAddress(dialog, 'Voting as', 'Second')
+  await expect(dialog.getByText('0 deposits from finished referenda, and 1 preimage')).toBeVisible()
+  await expect(dialog.getByText('over 1 call')).toBeVisible()
+
+  await dialog.getByLabel('Account password').fill(PASSWORD)
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Preimage cleared')).toBeVisible()
+  await expect(page.getByText('Nothing to hand back')).toBeVisible()
+})
+
 test('every ready spend is claimed at once', async ({ page }) => {
   await createKey(page)
   await governance(page)

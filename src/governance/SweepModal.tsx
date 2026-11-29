@@ -38,7 +38,10 @@ function Sweep({
   onClose: () => void
 }) {
   const symbol = useSymbol()
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField(
+    'address',
+    (accounts.find((account) => plan(account).calls.length > 0) ?? accounts[0]).address,
+  )
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
@@ -54,7 +57,7 @@ function Sweep({
       footNote={`${formatAmount(worth, { precision: 0 })} ${symbol} over ${plural(calls.length, 'call')}`}
       from={voter.signer.address}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={calls.length > 0 ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
