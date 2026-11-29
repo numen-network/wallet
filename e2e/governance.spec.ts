@@ -708,6 +708,31 @@ test('a whole board of deposits goes back in one signature', async ({ page }) =>
   await expect(page.getByText('Nothing to hand back')).toBeVisible()
 })
 
+test('a watched account adds no preimage to return', async ({ page }) => {
+  await createKey(page)
+  await governance(page)
+
+  await tab(page, 'Deposits to return')
+  await page.getByRole('button', { name: 'Return every deposit' }).click()
+  const sweep = page.getByRole('dialog')
+  await sweep.getByLabel('Account password').fill(PASSWORD)
+  await sweep.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Nothing to hand back')).toBeVisible()
+
+  await page.getByRole('tab', { name: 'Accounts' }).click()
+  await page.getByRole('button', { name: 'Account', exact: true }).click()
+  const add = page.getByRole('dialog')
+  await add.getByRole('radio', { name: 'Watch only' }).check()
+  await add.getByLabel('Name').fill('Watched')
+  await fillAddress(page, add, 'Address', BENEFICIARY)
+  await add.getByRole('button', { name: 'Add', exact: true }).click()
+
+  await governance(page)
+  await tab(page, 'Deposits to return')
+  await expect(page.getByText('Nothing to hand back')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Return every deposit' })).toBeDisabled()
+})
+
 test('every ready spend is claimed at once', async ({ page }) => {
   await createKey(page)
   await governance(page)

@@ -91,7 +91,8 @@ export function GovernanceView({
   onVoteTaken: () => void
 }) {
   const { network } = useChain()
-  const mine = accounts.filter((account) => account.source !== 'evm').map((account) => account.address)
+  const signers = voters(accounts)
+  const mine = signers?.map((account) => account.address) ?? []
   const { data: referenda, isPending } = useReferenda()
   const { data: tracks } = useTracks()
   const { data: spends } = useSpends()
@@ -114,7 +115,6 @@ export function GovernanceView({
     else toastProblem(`Referendum #${vote} is not running`)
   }, [vote, referenda])
 
-  const signers = voters(accounts)
   const dispatchers = useDispatchVoters(accounts)
   const canSign = signers !== null
   const canDispatch = dispatchers !== null
@@ -129,7 +129,6 @@ export function GovernanceView({
   const ready = booked.filter((spend) => spendState(spend, head?.number ?? 0) === 'ready')
   // One tab over both, since a deposit is a deposit whatever is holding it
   const owed = [...(settled ?? []), ...(preimages ?? [])]
-  const refundable = (settled ?? []).length > 0 || (canSign && (preimages ?? []).length > 0)
 
   const counts: Record<Tab, number> = {
     referenda: running.length,
@@ -196,7 +195,7 @@ export function GovernanceView({
             'Return every deposit',
             <LockOpen />,
             { kind: 'returnAll' },
-            refundable ? null : 'Nothing to hand back',
+            owed.length > 0 ? null : 'Nothing to hand back',
           )}
           <ToolLink
             href={explorerGovernance(network)}

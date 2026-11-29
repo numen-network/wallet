@@ -1713,8 +1713,8 @@ export function createMockRepository(
      * asking is handed one to reclaim.
      */
     async preimages(owners: string[]): Promise<NotedPreimage[]> {
-      const [first] = owners
-      if (!first || cleared.has(first)) return []
+      const first = owners.find((owner) => !cleared.has(owner))
+      if (!first) return []
       return [
         {
           hash: receipt(`preimage ${first}`),
