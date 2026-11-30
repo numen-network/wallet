@@ -380,8 +380,10 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
   const [addresses, setAddresses] = useField('picked', () => [
     (delegators.find((entry) => entry.address === from) ?? delegators[0]).address,
   ])
-  const chosen = delegators.filter((entry) => addresses.includes(entry.address))
+  const chosenSet = new Set(addresses)
+  const chosen = delegators.filter((entry) => chosenSet.has(entry.address))
   const picked: Voters = chosen[0] ? [chosen[0], ...chosen.slice(1)] : [delegators[0]]
+  const pickedSet = new Set<Account>(picked)
   const voter = useVoter(delegators, picked[0].address)
   const send = useSend()
   const call = useCall(onClose)
@@ -461,7 +463,7 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
       <TermsFields
         terms={terms}
         setTerms={setTerms}
-        others={accounts.filter((entry) => !picked.includes(entry))}
+        others={accounts.filter((entry) => !pickedSet.has(entry))}
       />
       <AmountField label="Amount" value="All each account holds, less fees" onChange={() => {}} readOnly />
     </CallPage>

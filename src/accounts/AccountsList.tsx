@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useMemo } from 'react'
 import { useSymbol } from '@/chain/queries'
 import { totalOf, type AccountBalance } from '@/chain/types'
 import { cn } from '@/lib/cn'
@@ -55,16 +55,22 @@ export function TickHead({
  */
 function toggled(picked: Voters, entries: Account[]): Voters {
   const base: Account[] = picked.every(signsAlone) ? picked : []
+  const held = new Set(base)
   const joining = entries.filter(signsAlone)
-  const next = joining.every((entry) => base.includes(entry))
-    ? base.filter((entry) => !joining.includes(entry))
-    : [...base, ...joining.filter((entry) => !base.includes(entry))]
+  const clear = joining.every((entry) => held.has(entry))
+  const clearing = clear ? new Set(joining) : null
+  const next = clearing
+    ? base.filter((entry) => !clearing.has(entry))
+    : [...base, ...joining.filter((entry) => !held.has(entry))]
   const [first, ...rest] = next
   return first ? [first, ...rest] : picked
 }
 
-function tickOf(picked: Account[], entries: Account[]) {
-  const ticked = entries.filter((entry) => picked.includes(entry)).length
+function tickOf(picked: ReadonlySet<Account>, entries: Account[]) {
+  let ticked = 0
+  for (const entry of entries) {
+    if (picked.has(entry)) ticked++
+  }
   if (ticked === 0) return false
   return ticked === entries.length ? true : 'indeterminate'
 }
@@ -89,12 +95,14 @@ export function AccountsList({
   const symbol = useSymbol()
   const groups = useAccountsStore((state) => state.layout.groups)
   const id = useId()
+  const pickedSet = useMemo(() => new Set(value), [value])
   const held = value.reduce((sum, account) => {
     const balance = balances[account.address]
     return balance ? sum + totalOf(balance) : sum
   }, 0n)
-  const alone = accounts.filter(signsAlone)
-  const all = tickOf(value, alone) === true
+  const alone = useMemo(() => accounts.filter(signsAlone), [accounts])
+  const sections = useMemo(() => filed(accounts, groups), [accounts, groups])
+  const all = tickOf(pickedSet, alone) === true
 
   return (
     <FieldSet className="gap-0">
@@ -108,12 +116,12 @@ export function AccountsList({
 
       <div className={cn(TICK_BOX, 'max-h-80 overflow-auto')}>
         <div className="grid grid-cols-4 gap-0.5 p-1 max-[560px]:grid-cols-2">
-          {filed(accounts, groups).map((section) => (
+          {sections.map((section) => (
             <div key={section.name} role="group" aria-label={section.name || undefined} className="contents">
               <GroupRow
                 id={`${id}-${section.name}`}
                 name={section.name}
-                tick={tickOf(value, section.items.filter(signsAlone))}
+                tick={tickOf(pickedSet, section.items.filter(signsAlone))}
                 disabled={!section.items.some(signsAlone)}
                 onToggle={() => onChange(toggled(value, section.items))}
               />
@@ -123,12 +131,12 @@ export function AccountsList({
                   htmlFor={`${id}-${entry.address}`}
                   className={cn(
                     'flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-1.5 hover:bg-muted',
-                    value.includes(entry) && 'bg-primary/5',
+                    pickedSet.has(entry) && 'bg-primary/5',
                   )}
                 >
                   <Checkbox
                     id={`${id}-${entry.address}`}
-                    checked={value.includes(entry)}
+                    checked={pickedSet.has(entry)}
                     onCheckedChange={() =>
                       onChange(signsAlone(entry) ? toggled(value, [entry]) : [entry])
                     }

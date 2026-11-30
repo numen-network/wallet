@@ -367,8 +367,12 @@ export function useShownEvmAddress(account: Account | undefined): {
 /** Every account here that a token can be sent to, under the H160 that reaches it. */
 export function useEvmRecipients(accounts: Account[]): { address: string; name: string }[] {
   const { evm } = useChain()
-  return accounts.flatMap((account) => {
-    const address = account.evmAddress ?? (evm === 'revive' ? reviveAddress(account.address) : null)
-    return address ? [{ address, name: account.name }] : []
-  })
+  return useMemo(
+    () =>
+      accounts.flatMap((account) => {
+        const address = account.evmAddress ?? (evm === 'revive' ? reviveAddress(account.address) : null)
+        return address ? [{ address, name: account.name }] : []
+      }),
+    [accounts, evm],
+  )
 }

@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react'
+import { useVirtualizer } from '@tanstack/react-virtual'
 import { useChain } from '@/chain/provider'
 import { useBalances, useEvmAccount, useStanding, useSymbol } from '@/chain/queries'
 import { labelOf } from '@/chain/identity'
@@ -19,6 +20,7 @@ import { Identicon } from '@/ui/Identicon'
 import { ChevronDown } from 'lucide-react'
 import { BOX } from '@/ui/Field'
 import { IdentityVerdict } from './IdentityVerdict'
+import type { Group } from './layout'
 import { useAccountsStore } from './store'
 
 /**
@@ -31,22 +33,34 @@ export interface Pickable {
 }
 
 const WIDE = 'w-full'
+const EMPTY_OWNERS: ReadonlyMap<string, string> = new Map()
+const cachedOwners = new WeakMap<Group[], ReadonlyMap<string, string>>()
+
+function ownH160s(groups: Group[]): ReadonlyMap<string, string> {
+  const cached = cachedOwners.get(groups)
+  if (cached) return cached
+
+  const map = new Map<string, string>()
+  for (const group of groups) {
+    for (const address of group.accounts) {
+      if (isSubstrateAddress(address) && fallbackAccount(address) !== address) {
+        map.set(reviveAddress(address), address)
+      }
+    }
+  }
+  cachedOwners.set(groups, map)
+  return map
+}
 
 /**
  * The wallet's own Numen accounts by the H160 pallet-revive derives for them.
  * Until the chain maps that H160 back, it names the fallback account instead,
  * which is not the account the H160 belongs to.
  */
-function useOwnH160s(): Map<string, string> {
+function useOwnH160s(): ReadonlyMap<string, string> {
   const { evm } = useChain()
   const groups = useAccountsStore((state) => state.layout.groups)
-  return useMemo(() => {
-    if (evm !== 'revive') return new Map()
-    const numen = groups
-      .flatMap((group) => group.accounts)
-      .filter((address) => isSubstrateAddress(address) && fallbackAccount(address) !== address)
-    return new Map(numen.map((address) => [reviveAddress(address), address]))
-  }, [evm, groups])
+  return evm === 'revive' ? ownH160s(groups) : EMPTY_OWNERS
 }
 
 /**
@@ -54,18 +68,12 @@ function useOwnH160s(): Map<string, string> {
  * Any other comes from the chain and stays undefined until it answers. Null is
  * input that names no account.
  */
-function useAccountOf(input: string): string | null | undefined {
-  const owners = useOwnH160s()
+function useAccountOf(input: string, owners: ReadonlyMap<string, string>): string | null | undefined {
   const trimmed = input.trim()
   const h160 = isEvmAddress(trimmed) ? trimmed.toLowerCase() : null
   const own = h160 ? owners.get(h160) : undefined
   const { data } = useEvmAccount(own ? null : h160)
   return h160 ? (own ?? data) : resolveAddress(trimmed)
-}
-
-/** An EVM address has a face too, the one its Numen account wears. */
-function Face({ address, size }: { address: string; size: number }) {
-  return <Identicon address={useAccountOf(address) ?? ''} size={size} />
 }
 
 /**
@@ -75,8 +83,8 @@ function Face({ address, size }: { address: string; size: number }) {
  * A display name on its own is only a claim, and picking the wrong address is
  * the mistake this list exists to prevent.
  */
-function Chain({ shown }: { shown: string }) {
-  const { data: standing } = useStanding(useAccountOf(shown) ?? '')
+function Chain({ account, shown }: { account: string; shown: string }) {
+  const { data: standing } = useStanding(account)
   const named = standing ? labelOf(standing) : ''
 
   return (
@@ -92,26 +100,188 @@ function Chain({ shown }: { shown: string }) {
   )
 }
 
+function OptionContent({
+  entry,
+  owners,
+}: {
+  entry: Pickable
+  owners: ReadonlyMap<string, string>
+}) {
+  const account = useAccountOf(entry.address, owners) ?? ''
+
+  return (
+    <>
+      <Identicon address={account} size={26} />
+      <span className="min-w-0 flex-1 truncate">{entry.name}</span>
+      <Chain account={account} shown={entry.address} />
+    </>
+  )
+}
+
 /** The board's own filing, so a long list reads the way the accounts page does. */
 export function filed<T extends Pickable>(choices: readonly T[], groups: { name: string; accounts: string[] }[]) {
   // The group carries the order the board draws, so the walk is over the group
   // rather than over the choices. Filtering the choices instead files every
   // entry under the right heading in the order they happened to be collected
   const offered = new Map(choices.map((entry) => [entry.address, entry]))
+  const placed = new Set<string>()
   const known = groups
     .map((group) => ({
       name: group.name,
-      items: group.accounts
-        .map((address) => offered.get(address))
-        .filter((entry): entry is T => entry !== undefined),
+      items: group.accounts.flatMap((address) => {
+        const entry = offered.get(address)
+        if (!entry) return []
+        placed.add(address)
+        return [entry]
+      }),
     }))
     .filter((section) => section.items.length > 0)
 
-  const loose = choices.filter(
-    (entry) => !groups.some((group) => group.accounts.includes(entry.address)),
-  )
+  const loose = choices.filter((entry) => !placed.has(entry.address))
 
   return loose.length > 0 ? [...known, { name: '', items: loose }] : known
+}
+
+type ListRow<T extends Pickable> =
+  | { kind: 'heading'; key: string; name: string }
+  | { kind: 'item'; key: string; entry: T }
+
+function rowsOf<T extends Pickable>(
+  choices: readonly T[],
+  groups: { name: string; accounts: string[] }[],
+): ListRow<T>[] {
+  const rows: ListRow<T>[] = []
+  for (const section of filed(choices, groups)) {
+    if (section.name) rows.push({ kind: 'heading', key: `group:${section.name}`, name: section.name })
+    for (const entry of section.items) {
+      rows.push({ kind: 'item', key: `item:${entry.address}`, entry })
+    }
+  }
+  return rows
+}
+
+const INITIAL_LIST_RECT = { width: 320, height: 280 }
+
+function AddressMenu<T extends Pickable>({
+  choices,
+  groups,
+  owners,
+  evm,
+  verbatim,
+  placeholder,
+  readOnly,
+  typed,
+  onTyped,
+  accepts,
+  shown,
+  onTake,
+  onPick,
+}: {
+  choices: readonly T[]
+  groups: Group[]
+  owners: ReadonlyMap<string, string>
+  evm: boolean
+  verbatim: boolean
+  placeholder: string
+  readOnly: boolean
+  typed: string
+  onTyped: (next: string) => void
+  accepts: (input: string) => boolean
+  shown: (address: string, account: string | null | undefined) => string
+  onTake: (address: string) => void
+  onPick: (entry: T) => void
+}) {
+  const [listEl, setListEl] = useState<HTMLDivElement | null>(null)
+  const typedAccount = useAccountOf(typed, owners)
+  // An H160 typed into a Numen box goes out as the account the chain says it spends from
+  const typedTakes = evm || verbatim || !isEvmAddress(typed.trim()) ? typed : typedAccount
+  const rows = useMemo(() => rowsOf(choices, groups), [choices, groups])
+
+  const virtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => listEl,
+    estimateSize: (index) => (rows[index]?.kind === 'heading' ? 24 : 46),
+    overscan: 8,
+    initialRect: INITIAL_LIST_RECT,
+  })
+
+  return (
+    <Command
+      // The list is names and addresses, and neither is worth fuzzy matching
+      shouldFilter={false}
+    >
+      {!readOnly && (
+        <CommandInput
+          value={typed}
+          onValueChange={(next) => {
+            if (listEl) listEl.scrollTop = 0
+            onTyped(next)
+          }}
+          placeholder={placeholder}
+        />
+      )}
+
+      <CommandList ref={setListEl}>
+        {!readOnly && typed !== '' && !accepts(typed) && (
+          <p className="px-3 py-2.5 text-[13.5px] text-destructive">
+            {evm ? 'Not an EVM address' : 'Not a Numen or EVM address'}
+          </p>
+        )}
+        {!readOnly && accepts(typed) && (
+          <CommandItem
+            value={typed}
+            disabled={!typedTakes}
+            onSelect={() => typedTakes && onTake(typedTakes)}
+          >
+            <Identicon address={typedAccount ?? ''} size={26} />
+            Use this address
+            <span className="ml-auto pl-4 font-mono text-[13px] text-dim">
+              {shown(typed, typedAccount)}
+            </span>
+          </CommandItem>
+        )}
+
+        {rows.length > 0 && (
+          <CommandGroup>
+            <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
+              {virtualizer.getVirtualItems().map((virtualRow) => {
+                const row = rows[virtualRow.index]!
+                if (row.kind === 'heading') {
+                  return (
+                    <div
+                      key={row.key}
+                      data-index={virtualRow.index}
+                      ref={virtualizer.measureElement}
+                      cmdk-group-heading=""
+                      aria-hidden
+                      className="absolute top-0 left-0 w-full"
+                      style={{ transform: `translateY(${virtualRow.start}px)` }}
+                    >
+                      {row.name}
+                    </div>
+                  )
+                }
+
+                return (
+                  <CommandItem
+                    key={row.key}
+                    data-index={virtualRow.index}
+                    ref={virtualizer.measureElement}
+                    value={`${row.entry.name} ${row.entry.address}`}
+                    onSelect={() => onPick(row.entry)}
+                    className="absolute top-0 left-0 w-full"
+                    style={{ transform: `translateY(${virtualRow.start}px)` }}
+                  >
+                    <OptionContent entry={row.entry} owners={owners} />
+                  </CommandItem>
+                )
+              })}
+            </div>
+          </CommandGroup>
+        )}
+      </CommandList>
+    </Command>
+  )
 }
 
 /**
@@ -164,20 +334,21 @@ export function AddressField<T extends Pickable>({
 }) {
   const symbol = useSymbol()
   const groups = useAccountsStore((state) => state.layout.groups)
+  const owners = useOwnH160s()
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState('')
 
-  const resolved = useAccountOf(value) ?? null
-  const typedAccount = useAccountOf(typed)
+  const resolved = useAccountOf(value, owners) ?? null
   const accepts = (input: string) =>
     isEvmAddress(input.trim()) || (!evm && resolveAddress(input) !== null)
   const shown = (address: string, account: string | null | undefined) =>
     evm ? shorten(address) : shorten(account ?? '')
-  // An H160 typed into a Numen box goes out as the account the chain says it spends from
-  const typedTakes = evm || verbatim || !isEvmAddress(typed.trim()) ? typed : typedAccount
   const known = accounts.find((entry) => entry.address === value || entry.address === resolved)
   // A list whose only entry is what is already there is not a choice
-  const choices = accounts.filter((entry) => entry.address !== value)
+  const choices = useMemo(
+    () => accounts.filter((entry) => entry.address !== value),
+    [accounts, value],
+  )
   // Only what the box is pointed at, so nothing is read until it is a place
   const balances = useBalances(resolved ? [resolved] : [])
   const landing = resolved ? balances[resolved] : undefined
@@ -248,58 +419,23 @@ export function AddressField<T extends Pickable>({
         collisionPadding={8}
         className="w-(--radix-popover-trigger-width) p-1.5"
       >
-        <Command
-          // The list is names and addresses, and neither is worth fuzzy matching
-          shouldFilter={!readOnly ? false : true}
-          filter={(candidate, search) =>
-            candidate.toLowerCase().includes(search.toLowerCase()) ? 1 : 0
-          }
-        >
-          {!readOnly && (
-            <CommandInput
-              value={typed}
-              onValueChange={setTyped}
-              placeholder={placeholder}
-            />
-          )}
-
-          <CommandList>
-            {!readOnly && typed !== '' && !accepts(typed) && (
-              <p className="px-3 py-2.5 text-[13.5px] text-destructive">
-                {evm ? 'Not an EVM address' : 'Not a Numen or EVM address'}
-              </p>
-            )}
-            {!readOnly && accepts(typed) && (
-              <CommandItem
-                value={typed}
-                disabled={!typedTakes}
-                onSelect={() => typedTakes && take(typedTakes)}
-              >
-                <Identicon address={typedAccount ?? ''} size={26} />
-                Use this address
-                <span className="ml-auto pl-4 font-mono text-[13px] text-dim">
-                  {shown(typed, typedAccount)}
-                </span>
-              </CommandItem>
-            )}
-
-            {filed(choices, groups).map((section) => (
-              <CommandGroup key={section.name} heading={section.name || undefined}>
-                {section.items.map((entry) => (
-                  <CommandItem
-                    key={entry.address}
-                    value={`${entry.name} ${entry.address}`}
-                    onSelect={() => (onPick ? (onPick(entry), setOpen(false)) : take(entry.address))}
-                  >
-                    <Face address={entry.address} size={26} />
-                    <span className="min-w-0 flex-1 truncate">{entry.name}</span>
-                    <Chain shown={entry.address} />
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            ))}
-          </CommandList>
-        </Command>
+        {open && (
+          <AddressMenu
+            choices={choices}
+            groups={groups}
+            owners={owners}
+            evm={evm}
+            verbatim={verbatim}
+            placeholder={placeholder}
+            readOnly={readOnly}
+            typed={typed}
+            onTyped={setTyped}
+            accepts={accepts}
+            shown={shown}
+            onTake={take}
+            onPick={(entry) => (onPick ? (onPick(entry), setOpen(false)) : take(entry.address))}
+          />
+        )}
       </PopoverContent>
     </Popover>
   )
