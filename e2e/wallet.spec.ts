@@ -619,3 +619,34 @@ test('one QR code goes behind a cover without moving the other', async ({ page }
   await card(page, 'Bridge').getByRole('button', { name: 'Receive' }).click()
   await expect(page.getByRole('dialog').getByRole('img', { name: `QR code for ${bridge()}` })).toBeVisible()
 })
+
+test('digits around x keep the letter glyph in an address', async ({ page }) => {
+  const addr = 'nu2w51G2x8axRd4XWCLFKXfvugjNWMqtdiaAYofShApmA67qj'
+  await page.goto('/')
+  await page.evaluate(
+    (layout) => localStorage.setItem('numen-wallet-v1', JSON.stringify(layout)),
+    {
+      ...LAYOUT,
+      groups: [{ id: 'main', name: 'Main', accounts: [addr], collapsed: false }],
+      watch: [{ address: addr, evmAddress: null, name: 'Hyper' }],
+    },
+  )
+  await page.reload()
+  await card(page, 'Hyper').getByRole('button', { name: 'Receive' }).click()
+
+  const line = page.getByRole('dialog').getByText(addr)
+  await expect(line).toBeVisible()
+  const widths = await line.evaluate(async (el, text) => {
+    await document.fonts.ready
+    const node = el.firstChild!
+    const glyphWidth = (at: number) => {
+      const range = document.createRange()
+      range.setStart(node, at)
+      range.setEnd(node, at + 1)
+      return range.getBoundingClientRect().width
+    }
+    return [glyphWidth(text.indexOf('2x8') + 1), glyphWidth(text.indexOf('axR') + 1)]
+  }, addr)
+
+  expect(widths[0]).toBe(widths[1])
+})

@@ -169,6 +169,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 14px;
+  font-variant-ligatures: no-contextual;
   /* Digits line up in columns without a monospace face */
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
