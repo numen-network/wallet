@@ -113,37 +113,62 @@ test('the picker files accounts the way the board does', async ({ page }) => {
 })
 
 test('shows the EVM row only for an account that has one', async ({ page }) => {
-  test.skip(onRevive(), 'pallet-revive gives Numen accounts an H160 too')
+  test.skip(onRevive(), 'pallet-revive gives Numen accounts a gated Numen-only 0x trigger')
   await open(page)
 
   await expect(card(page, 'Bridge').getByText('EVM')).toBeVisible()
   await expect(card(page, 'Vault').getByText('EVM')).toHaveCount(0)
+  await expect(card(page, 'Vault').getByRole('button', { name: 'View Numen-only 0x address' })).toHaveCount(0)
 })
 
-test('gives a Numen account its H160, and marks one the chain has not seen', async ({ page }) => {
+test('gates a Numen account derived H160 behind the network check and marks unactivated accounts', async ({
+  page,
+}) => {
   test.skip(!onRevive(), 'Frontier maps no Numen account to an H160')
   await open(page)
 
   await expect(card(page, 'Bridge').getByText('0x1234…5678')).toBeVisible()
-  await expect(card(page, 'Vault').getByText('0x484d…f816')).toBeVisible()
-  await expect(card(page, 'Spare').getByText('0x2c53…8c57')).toBeVisible()
+  await expect(card(page, 'Vault').getByText('0x484d…f816')).toHaveCount(0)
+  await expect(card(page, 'Spare').getByText('0x2c53…8c57')).toHaveCount(0)
+  await expect(card(page, 'Vault').getByRole('button', { name: 'View Numen-only 0x address' })).toBeVisible()
+  await expect(card(page, 'Spare').getByRole('button', { name: 'View Numen-only 0x address' })).toBeVisible()
 
+  // Receive defaults to nu… alone; derived 0x is gated behind the sender network check
   await card(page, 'Vault').getByRole('button', { name: 'Receive' }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByText(VAULT)).toBeVisible()
+  await expect(dialog.getByText(VAULT_EVM)).toHaveCount(0)
+
+  await dialog.getByRole('button', { name: /Receive from MetaMask or an EVM app/ }).click()
+  await expect(dialog.getByRole('heading', { name: "Check sender's network" })).toBeVisible()
+  await expect(dialog.getByText(VAULT_EVM)).toHaveCount(0)
+
+  // Picking an external chain or exchange stops without revealing any 0x
+  await dialog.getByRole('button', { name: /Ethereum, Base, other chains, or an exchange/ }).click()
+  await expect(dialog.getByRole('heading', { name: 'Cannot receive from other networks' })).toBeVisible()
+  await expect(dialog.getByText(VAULT_EVM)).toHaveCount(0)
+
+  await dialog.getByRole('button', { name: 'Back' }).click()
+  await dialog.getByRole('button', { name: /Numen network/ }).click()
+  await expect(dialog.getByRole('heading', { name: 'Numen-only 0x address' })).toBeVisible()
   await expect(dialog.getByText(VAULT_EVM)).toBeVisible()
   await expect(dialog.getByText('Not activated')).toHaveCount(0)
   await dialog.getByRole('button', { name: 'Done' }).click()
 
-  await card(page, 'Spare').getByRole('button', { name: 'Receive' }).click()
+  // The card trigger jumps straight to the network check
+  await card(page, 'Spare').getByRole('button', { name: 'View Numen-only 0x address' }).click()
+  await expect(dialog.getByRole('heading', { name: "Check sender's network" })).toBeVisible()
+  await expect(dialog.getByText(SPARE_EVM)).toHaveCount(0)
+  await dialog.getByRole('button', { name: /Numen network/ }).click()
   await expect(dialog.getByText(SPARE_EVM)).toBeVisible()
   await expect(dialog.getByText('Not activated')).toBeVisible()
   await dialog.getByRole('button', { name: 'Done' }).click()
 
-  // Tokens sit at the H160 whether or not the chain has mapped it yet
+  // Tokens sit at the H160 whether or not the chain has mapped it yet, while the box stays nu…
   await card(page, 'Spare').getByRole('button', { name: 'Tokens' }).click()
   const balances = page.getByRole('dialog', { name: 'Token balances' })
   await expect(balances).toBeVisible()
+  await expect(balances.getByText('0x2c53…8c57')).toHaveCount(0)
 
   // The H160 is still Spare's, so the face is too, not the fallback account's
   const face = (scope: Locator) =>

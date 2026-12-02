@@ -8,7 +8,7 @@ import { useField } from '@/ui/reopen'
 import { AddressField } from './AddressField'
 import { AmountField } from './AmountField'
 import { CallModal, SignerField, useCall, useSigning } from './Authorize'
-import { TokenField, tokenReaches, TokenRecipientField } from './TokenFields'
+import { TokenField, tokenReaches, TokenRecipientField, tokenTarget } from './TokenFields'
 import { useHoldings } from './tokens'
 import type { Account } from './types'
 
@@ -34,7 +34,7 @@ export function TokenSendModal({
   initial: Holding
   onClose: () => void
 }) {
-  const { repository } = useChain()
+  const { evm, repository } = useChain()
   const symbol = useSymbol()
   // Until the chain answers, the holding the dialog opened with stands in for it
   const holdings = useHoldings(source) ?? [initial]
@@ -47,14 +47,14 @@ export function TokenSendModal({
   const { signer, bench, choose, wrap, submit, needsPassword } = useSigning(account, signers)
 
   const holding = holdings.find((entry) => entry.token.address === picked)
-  const target = to.trim()
-  const reaches = holding !== undefined && tokenReaches(source, holding.token.address, target)
+  const resolved = tokenTarget(to, evm)
+  const reaches = holding !== undefined && tokenReaches(source, holding.token.address, to, evm)
   // Priced on the smallest amount to the real recipient, so a balance it has yet
   // to start shows up. Until there is a recipient, the sender's H160 stands in
   const probe = holding && {
     from: account.address,
     token: holding.token.address,
-    to: reaches ? target : source,
+    to: reaches && resolved ? resolved : source,
     amount: 1n,
   }
   const { data: quote } = useTokenQuote(probe ?? null)
@@ -70,7 +70,13 @@ export function TokenSendModal({
 
   const form = () => {
     if (!holding || !token) return false
-    setToError(reaches ? '' : 'Enter an EVM address other than the sender and the token')
+    setToError(
+      reaches
+        ? ''
+        : evm === 'revive'
+          ? 'Enter a Numen or EVM address other than the sender and the token'
+          : 'Enter an EVM address other than the sender and the token',
+    )
 
     const problem = amountProblem(amount, 1n, token.decimals)
     if (problem) {
@@ -83,15 +89,15 @@ export function TokenSendModal({
       return false
     }
     setAmountError('')
-    if (!reaches) return false
+    if (!reaches || !resolved) return false
 
     // Measured again on the real amount, since sending the last of a balance
     // frees a slot and the cap has to fit what this transfer does
     return call.run(
       repository
-        .quoteTokenTransfer(account.address, token.address, target, planck)
+        .quoteTokenTransfer(account.address, token.address, resolved, planck)
         .then(({ limits }) =>
-          submit({ kind: 'sendToken', token, to: target, amount: planck, limits }, call.password),
+          submit({ kind: 'sendToken', token, to: resolved, amount: planck, limits }, call.password),
         ),
     )
   }
@@ -120,10 +126,10 @@ export function TokenSendModal({
     >
       <AddressField
         label="From"
-        value={source}
+        value={account.evmAddress ?? account.address}
         onChange={() => {}}
-        accounts={[{ address: source, name: account.name }]}
-        evm
+        accounts={[{ address: account.evmAddress ?? account.address, name: account.name }]}
+        evm={account.evmAddress !== null}
         readOnly
       />
 

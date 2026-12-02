@@ -18,6 +18,7 @@ import { DECIMALS, explorerAccount } from '@/chain/config'
 import {
   Award,
   Ban,
+  ChevronRight,
   GitBranch,
   Coins,
   Handshake,
@@ -58,6 +59,7 @@ import { useShownEvmAddress } from './useAccounts'
 export type CardAction =
   | 'send'
   | 'receive'
+  | 'receiveEvm'
   | 'renameAccount'
   | 'forget'
   | 'backup'
@@ -454,8 +456,29 @@ function CardBody({
           >
             {standing && <IdentityMark standing={standing} />}
           </AddressRow>
-          {shownEvm && (
-            <AddressRow kind="EVM" label="EVM" full={shownEvm} short={shorten(shownEvm)} />
+          {account.evmAddress ? (
+            <AddressRow
+              kind="EVM"
+              label="EVM"
+              full={account.evmAddress}
+              short={shorten(account.evmAddress)}
+            />
+          ) : (
+            shownEvm && (
+              <div className="mt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  data-nodrag
+                  className="gap-1 bg-muted font-semibold text-muted-foreground hover:text-foreground"
+                  onClick={ask('receiveEvm')}
+                >
+                  View Numen-only 0x address
+                  <ChevronRight className="size-3" />
+                </Button>
+              </div>
+            )
           )}
         </div>
 

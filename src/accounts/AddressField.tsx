@@ -193,8 +193,13 @@ function AddressMenu<T extends Pickable>({
 }) {
   const [listEl, setListEl] = useState<HTMLDivElement | null>(null)
   const typedAccount = useAccountOf(typed, owners)
+  const trimmed = typed.trim()
   // An H160 typed into a Numen box goes out as the account the chain says it spends from
-  const typedTakes = evm || verbatim || !isEvmAddress(typed.trim()) ? typed : typedAccount
+  const typedTakes = isEvmAddress(trimmed)
+    ? evm || verbatim
+      ? trimmed
+      : typedAccount
+    : typedAccount
   const rows = useMemo(() => rowsOf(choices, groups), [choices, groups])
 
   const virtualizer = useVirtualizer({
@@ -342,7 +347,9 @@ export function AddressField<T extends Pickable>({
   const accepts = (input: string) =>
     isEvmAddress(input.trim()) || (!evm && resolveAddress(input) !== null)
   const shown = (address: string, account: string | null | undefined) =>
-    evm ? shorten(address) : shorten(account ?? '')
+    evm || (verbatim && isEvmAddress(address.trim()))
+      ? shorten(address.trim())
+      : shorten(account ?? '')
   const known = accounts.find((entry) => entry.address === value || entry.address === resolved)
   // A list whose only entry is what is already there is not a choice
   const choices = useMemo(

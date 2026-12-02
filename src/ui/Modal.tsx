@@ -21,6 +21,8 @@ export interface ModalPageProps {
   /** Null for a dialog whose actions are in the body, so there is nothing to save. */
   submitLabel?: string | null
   cancelLabel?: string | null
+  /** Runs instead of closing the dialog when the cancel slot acts as a Back button. */
+  onCancel?: (() => void) | undefined
   danger?: boolean
   /** Whatever the caller is waiting on before the form may be submitted. */
   disabled?: boolean
@@ -72,6 +74,7 @@ export function ModalPage({
   onSubmit,
   submitLabel = 'Save',
   cancelLabel = 'Cancel',
+  onCancel,
   danger = false,
   disabled = false,
   busy = false,
@@ -106,13 +109,23 @@ export function ModalPage({
             {fee}
             {footNote && <p>{footNote}</p>}
           </div>
-          {cancelLabel && (
-            <DialogClose asChild>
-              <Button type="button" variant="outline" className="max-[560px]:flex-1">
+          {cancelLabel &&
+            (onCancel ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="max-[560px]:flex-1"
+                onClick={onCancel}
+              >
                 {cancelLabel}
               </Button>
-            </DialogClose>
-          )}
+            ) : (
+              <DialogClose asChild>
+                <Button type="button" variant="outline" className="max-[560px]:flex-1">
+                  {cancelLabel}
+                </Button>
+              </DialogClose>
+            ))}
           {submitLabel !== null && (
             <Button
               type="submit"

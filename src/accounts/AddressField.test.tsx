@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -207,5 +208,44 @@ describe('AddressField', () => {
     const reopenedInput = await screen.findByPlaceholderText('nu… or 0x…')
     fireEvent.change(reopenedInput, { target: { value: strangerH160 } })
     await waitFor(() => expect(evmAccountSpy).toHaveBeenCalledWith(strangerH160.toLowerCase()))
+  })
+
+  it('keeps an H160 verbatim and normalizes an SS58 address in verbatim mode', async () => {
+    const onChange = vi.fn()
+    const strangerH160 = '0x000000000000000000000000000000000000dEaD'
+    const genericAlice = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY'
+    const numenAlice = 'nu7SVAyQhPoGBJfFg7di66oYTV2KVBBeCw3Gt9qTRE2zpSUyb'
+
+    function Controlled() {
+      const [value, setValue] = useState('')
+      return (
+        <AddressField
+          label="To"
+          value={value}
+          onChange={(next) => {
+            setValue(next)
+            onChange(next)
+          }}
+          accounts={[]}
+          verbatim
+        />
+      )
+    }
+
+    renderField(<Controlled />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'To' }))
+    const input = await screen.findByPlaceholderText('nu… or 0x…')
+    fireEvent.change(input, { target: { value: ` ${strangerH160} ` } })
+    fireEvent.click(await screen.findByRole('option', { name: /Use this address/ }))
+    expect(onChange).toHaveBeenLastCalledWith(strangerH160)
+    expect(screen.getByRole('button', { name: 'To' })).toHaveTextContent('0x0000…dEaD')
+
+    fireEvent.click(screen.getByRole('button', { name: 'To' }))
+    const nextInput = await screen.findByPlaceholderText('nu… or 0x…')
+    fireEvent.change(nextInput, { target: { value: ` ${genericAlice} ` } })
+    fireEvent.click(await screen.findByRole('option', { name: /Use this address/ }))
+    expect(onChange).toHaveBeenLastCalledWith(numenAlice)
+    expect(screen.getByRole('button', { name: 'To' })).toHaveTextContent('nu7SVAy…SUyb')
   })
 })

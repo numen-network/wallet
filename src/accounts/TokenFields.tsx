@@ -1,6 +1,7 @@
 import logo from '@/assets/logo.svg'
-import type { Holding, Token } from '@/chain/types'
-import { isEvmAddress } from '@/lib/address'
+import { useChain } from '@/chain/provider'
+import type { EvmLayer, Holding, Token } from '@/chain/types'
+import { isEvmAddress, resolveAddress, reviveAddress } from '@/lib/address'
 import { Field, INSIDE } from '@/ui/Field'
 import { Select } from '@/ui/Select'
 import { AddressField } from './AddressField'
@@ -56,12 +57,35 @@ export function TokenField({
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
 
-/** Whether a token can go to this address from that one and still be spendable. */
-export function tokenReaches(source: string, token: string, target: string): boolean {
-  return isEvmAddress(target) && !same(target, source) && !same(target, token)
+/**
+ * The H160 a token call sends to. Under pallet-revive a Numen address resolves
+ * to its derived H160 so two Numen wallet users never have to exchange one.
+ */
+export function tokenTarget(input: string, evm: EvmLayer | null): string | null {
+  const trimmed = input.trim()
+  if (isEvmAddress(trimmed)) return trimmed
+  if (evm === 'revive') {
+    const numen = resolveAddress(trimmed)
+    if (numen) return reviveAddress(numen)
+  }
+  return null
 }
 
-/** Only an H160 can hold a token, so the box offers the wallet's accounts under theirs. */
+/** Whether a token can go to this address from that one and still be spendable. */
+export function tokenReaches(
+  source: string,
+  token: string,
+  target: string,
+  evm: EvmLayer | null,
+): boolean {
+  const resolved = tokenTarget(target, evm)
+  return resolved !== null && !same(resolved, source) && !same(resolved, token)
+}
+
+/**
+ * Only an H160 can hold a token. Under pallet-revive the box also takes a
+ * Numen address and resolves it internally, keeping derived 0x strings out of view.
+ */
 export function TokenRecipientField({
   source,
   token,
@@ -76,16 +100,25 @@ export function TokenRecipientField({
   value: string
   onChange: (value: string) => void
 }) {
-  const target = value.trim()
-  const others = useEvmRecipients(accounts).filter((entry) => !same(entry.address, source))
+  const { evm } = useChain()
+  const acceptsNumen = evm === 'revive'
+  const resolved = tokenTarget(value, evm)
+  const others = useEvmRecipients(accounts).filter((entry) => !same(entry.h160, source))
 
   return (
     <>
-      <AddressField label="To" value={value} onChange={onChange} accounts={others} evm />
-      {same(target, source) && (
+      <AddressField
+        label="To"
+        value={value}
+        onChange={onChange}
+        accounts={others}
+        evm={!acceptsNumen}
+        verbatim={acceptsNumen}
+      />
+      {resolved && same(resolved, source) && (
         <p className="mt-1.5 text-[12.5px] text-destructive">That is the address sending it</p>
       )}
-      {same(target, token) && (
+      {resolved && same(resolved, token) && (
         <p className="mt-1.5 text-[12.5px] text-destructive">
           That is the token's own contract. Anything sent there is gone for good
         </p>

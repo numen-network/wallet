@@ -364,14 +364,25 @@ export function useShownEvmAddress(account: Account | undefined): {
   return { address, mapped: true }
 }
 
-/** Every account here that a token can be sent to, under the H160 that reaches it. */
-export function useEvmRecipients(accounts: Account[]): { address: string; name: string }[] {
+/**
+ * Every account here that a token can be sent to. Under pallet-revive each
+ * Numen account appears under its own nu… address and resolves to its derived
+ * H160 when the call goes out, keeping derived 0x strings off the form.
+ */
+export function useEvmRecipients(
+  accounts: Account[],
+): { address: string; h160: string; name: string }[] {
   const { evm } = useChain()
   return useMemo(
     () =>
       accounts.flatMap((account) => {
-        const address = account.evmAddress ?? (evm === 'revive' ? reviveAddress(account.address) : null)
-        return address ? [{ address, name: account.name }] : []
+        if (account.evmAddress) {
+          return [{ address: account.evmAddress, h160: account.evmAddress, name: account.name }]
+        }
+        if (evm === 'revive') {
+          return [{ address: account.address, h160: reviveAddress(account.address), name: account.name }]
+        }
+        return []
       }),
     [accounts, evm],
   )

@@ -18,7 +18,7 @@ import { FieldError, NOTE } from '@/components/ui/field'
 import { toast, toastProblem } from '@/ui/Toast'
 import { AddressField } from './AddressField'
 import { AmountField } from './AmountField'
-import { COIN, TokenField, tokenReaches, TokenRecipientField } from './TokenFields'
+import { COIN, TokenField, tokenReaches, TokenRecipientField, tokenTarget } from './TokenFields'
 import { useHoldings } from './tokens'
 import type { Account } from './types'
 
@@ -46,7 +46,7 @@ export function EvmSendModal({
   initial?: Holding | undefined
   onClose: () => void
 }) {
-  const { network } = useChain()
+  const { evm, network } = useChain()
   const { data: facts } = useFacts()
   const wallets = useEvmWallets()
   const wallet = wallets.find((each) => each.info.rdns === walletRdns) ?? null
@@ -91,8 +91,8 @@ export function EvmSendModal({
   // An H160 added to the wallet is stored as the account it spends from, so the
   // two ends can name the same place. Sending there costs gas and moves nothing
   const itself = mirror === to
-  const target = recipient.trim()
-  const ready = token ? tokenReaches(source, token.token.address, target) : to !== '' && !itself
+  const resolvedRecipient = tokenTarget(recipient, evm)
+  const ready = token ? tokenReaches(source, token.token.address, recipient, evm) : to !== '' && !itself
   // The signature comes from the EVM wallet, so an address it has not been let
   // into is one nothing here can spend from
   const signable = held.some((entry) => entry.toLowerCase() === source.toLowerCase())
@@ -133,10 +133,11 @@ export function EvmSendModal({
       return false
     }
     if (!facts || !wallet) return false
+    if (token && !resolvedRecipient) return false
 
     setBusy(true)
     const sending = token
-      ? sendToken(wallet, network, facts, source, token.token.address, target, planck)
+      ? sendToken(wallet, network, facts, source, token.token.address, resolvedRecipient!, planck)
       : withdrawToSubstrate(wallet, network, facts, source, publicKeyOf(to), planck)
     sending.then(
       () => {

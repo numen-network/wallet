@@ -637,7 +637,7 @@ test('sends a token from a Numen account, signed like any other call', async ({ 
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByRole('heading', { name: 'Send mUSD' })).toBeVisible()
   await dialog.getByRole('button', { name: 'To', exact: true }).click()
-  await page.getByPlaceholder('0x…').fill(BARE)
+  await page.getByPlaceholder('nu… or 0x…').fill(BARE)
   await page.getByText('Use this address').click()
   await dialog.getByPlaceholder('0.0').fill('1')
   // The recipient has never held mUSD, so the contract starts a balance for it
@@ -663,7 +663,8 @@ test('opens token balances on a Numen account the chain maps an H160 to', async 
 
   const dialog = await tokenBalances(page, 'Vault')
   await expect(dialog.getByRole('heading', { name: 'Token balances' })).toBeVisible()
-  await expect(dialog.getByText('0x484d…f816')).toBeVisible()
+  await expect(dialog.getByText('nu32czL…JJ5U')).toBeVisible()
+  await expect(dialog.getByText('0x484d…f816')).toHaveCount(0)
 })
 
 test('offers what an EVM address holds in its Send dialog', async ({ page }) => {
@@ -708,7 +709,8 @@ test('asks the EVM wallet for a token transfer to the contract', async ({ page }
   )
 })
 
-test('refuses a Numen address as the place a token goes', async ({ page }) => {
+test('refuses a Numen address as the place a token goes under Frontier', async ({ page }) => {
+  test.skip(onRevive(), 'pallet-revive resolves a Numen address to its derived H160')
   await withEvmWallet(page)
   await watching(page, [], { evmWallets: ['io.metamask'] })
 
@@ -719,13 +721,40 @@ test('refuses a Numen address as the place a token goes', async ({ page }) => {
   await expect(page.getByText('Use this address')).toHaveCount(0)
 })
 
+test('resolves a Numen recipient to its derived H160 when sending a token under pallet-revive', async ({
+  page,
+}) => {
+  test.skip(!onRevive(), 'Frontier gives a Numen account no derived H160')
+  await withEvmWallet(page)
+  await watching(page, [], { evmWallets: ['io.metamask'] })
+
+  const dialog = await sendingToken(page, 'MetaMask', /mUSD/)
+  await dialog.getByRole('button', { name: 'To', exact: true }).click()
+  await page.getByPlaceholder('nu… or 0x…').fill(VAULT)
+  await page.getByText('Use this address').click()
+  await expect(dialog.getByRole('button', { name: 'To', exact: true })).toContainText('nu32czL…JJ5U')
+  await dialog.getByPlaceholder('0.0').fill('1.5')
+  await dialog.getByRole('button', { name: 'Ask MetaMask' }).click()
+  await expect(page.getByText('MetaMask is sending it')).toBeVisible()
+
+  const asked = (await calls(page)) as unknown as Array<{
+    method: string
+    params: Array<{ from: string; to: string; data: string }>
+  }>
+  const sent = asked.find((call) => call.method === 'eth_sendTransaction')
+  expect(sent!.params[0]!.to).toBe(MUSD)
+  expect(sent!.params[0]!.data).toBe(
+    `0xa9059cbb${'484de3fc9343f31600ae1f3e13d633cb48cbf816'.padStart(64, '0')}${(1_500_000).toString(16).padStart(64, '0')}`,
+  )
+})
+
 test('refuses to send a token into its own contract', async ({ page }) => {
   await withEvmWallet(page)
   await watching(page, [], { evmWallets: ['io.metamask'] })
 
   const dialog = await sendingToken(page, 'MetaMask', /mUSD/)
   await dialog.getByRole('button', { name: 'To', exact: true }).click()
-  await page.getByPlaceholder('0x…').fill(MUSD)
+  await page.getByPlaceholder(onRevive() ? 'nu… or 0x…' : '0x…').fill(MUSD)
   await page.getByText('Use this address').click()
   await dialog.getByPlaceholder('0.0').fill('1')
 

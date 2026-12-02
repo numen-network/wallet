@@ -553,8 +553,12 @@ export function App() {
           />
         )}
 
-        {modal?.kind === 'receive' && selected && (
-          <ReceiveModal account={selected} onClose={close} />
+        {(modal?.kind === 'receive' || modal?.kind === 'receiveEvm') && selected && (
+          <ReceiveModal
+            account={selected}
+            initialStep={modal.kind === 'receiveEvm' ? 'check' : 'numen'}
+            onClose={close}
+          />
         )}
 
         {modal?.kind === 'renameAccount' && selected && (

@@ -73,10 +73,10 @@ export function TokenBalancesModal({
           >
             <AddressField
               label="Account"
-              value={source}
+              value={account.evmAddress ?? account.address}
               onChange={() => {}}
-              accounts={[{ address: source, name: account.name }]}
-              evm
+              accounts={[{ address: account.evmAddress ?? account.address, name: account.name }]}
+              evm={account.evmAddress !== null}
               readOnly
             />
 
