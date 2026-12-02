@@ -133,6 +133,20 @@ describe('the chain the fee is priced on', () => {
     const order = asked.map((args) => args.method)
     expect(order.indexOf('wallet_addEthereumChain')).toBeLessThan(order.indexOf('eth_estimateGas'))
   })
+
+  it('adds 20% headroom to the withdraw gas quote', async () => {
+    const facts = await createMockRepository().facts()
+    const wallet = fakeWallet({}, async ({ method }) => {
+      if (method === 'eth_chainId') return `0x${facts.evmChainId.toString(16)}`
+      if (method === 'eth_estimateGas') return '0x7149' // 29,001
+      if (method === 'eth_gasPrice') return '0x53d1ac1000' // 360 gwei
+      return null
+    })
+
+    const fee = await withdrawFee(wallet, NETWORKS.local, facts, FROM, `0x${KEY}`)
+
+    expect(fee).toBe((29_001n * 360_000_000_000n * 12n) / 10n)
+  })
 })
 
 describe('refusal messages', () => {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useChain } from '@/chain/provider'
 import { useBalances, useEvmAccount, useFacts } from '@/chain/queries'
-import { totalOf, type Holding } from '@/chain/types'
+import { payableOf, totalOf, type Holding } from '@/chain/types'
 import {
   evmAccounts,
   sendToken,
@@ -86,8 +86,8 @@ export function EvmSendModal({
   const balances = useBalances(mirror ? [mirror] : [])
   const balance = mirror ? balances[mirror] : undefined
   const there = balance ? totalOf(balance) : 0n
-  // A reserve cannot leave the account, so only the transferable part can go
-  const movable = balance?.transferable ?? 0n
+  // Withdraw preserves the existential deposit, so only the payable part can leave
+  const movable = balance && facts ? payableOf(balance, facts.existentialDeposit) : 0n
   // An H160 added to the wallet is stored as the account it spends from, so the
   // two ends can name the same place. Sending there costs gas and moves nothing
   const itself = mirror === to

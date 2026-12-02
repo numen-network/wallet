@@ -181,7 +181,8 @@ export async function withdrawFee(
     provider.request({ method: 'eth_gasPrice' }),
   ])) as [string, string]
 
-  return BigInt(gas) * BigInt(price)
+  // 20% headroom so MAX does not fail when gas price ticks up between quote and send
+  return (BigInt(gas) * BigInt(price) * 12n) / 10n
 }
 
 /** Hands the wallet a withdrawal to sign. */
