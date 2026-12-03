@@ -1,7 +1,7 @@
 import logo from '@/assets/logo.svg'
 import { useChain } from '@/chain/provider'
 import type { EvmLayer, Holding, Token } from '@/chain/types'
-import { isEvmAddress, resolveAddress, reviveAddress } from '@/lib/address'
+import { evmTarget } from '@/lib/address'
 import { Field, INSIDE } from '@/ui/Field'
 import { Select } from '@/ui/Select'
 import { AddressField } from './AddressField'
@@ -62,13 +62,7 @@ const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
  * to its derived H160 so two Numen wallet users never have to exchange one.
  */
 export function tokenTarget(input: string, evm: EvmLayer | null): string | null {
-  const trimmed = input.trim()
-  if (isEvmAddress(trimmed)) return trimmed
-  if (evm === 'revive') {
-    const numen = resolveAddress(trimmed)
-    if (numen) return reviveAddress(numen)
-  }
-  return null
+  return evmTarget(input, evm)
 }
 
 /** Whether a token can go to this address from that one and still be spendable. */

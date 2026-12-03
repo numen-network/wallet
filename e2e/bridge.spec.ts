@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { expectAddress, fillAddress, pickAddress } from './address'
 
 const SENDER = '0x1234567890abcdef1234567890abcdef12345678'
 const SENDER_2 = '0x9e4c2b1f7a3d5e6f8091a2b3c4d5e6f708192a3b'
@@ -6,6 +7,7 @@ const RECIPIENT = '0xc72c05f9A8605F69a05c4F88C386454FC9522778'
 const NUMEN_BRIDGE = '0x0cd52bf83734f86bf3c1e74b702a816001299e96'
 const BASE_TOKEN = '0xc947c4c1aa52d1651cee45d63c7f08aaa140adf3'
 const ALICE = 'nu7SVAyQhPoGBJfFg7di66oYTV2KVBBeCw3Gt9qTRE2zpSUyb'
+const ALICE_DERIVED = '0x9621dde636de098b43efb0fa9b61facfe328f99d'
 const BOB_DERIVED = '0x41dccbd49b26c50d34355ed86ff0fa9e489d1e01'
 const UNSEEN = 'nu3oNksEGXV3Tsr4sBeRUpcfA5zYp4VvZ7t9uKVPMAe2UCo98'
 const UNSEEN_DERIVED = '0x2c53fc945bed8aab1e8da3f22ecca96cd45f8c57'
@@ -30,6 +32,7 @@ interface StubOptions {
   baseEthWei?: string
   switchNeedsAdd?: boolean
   mockChain?: string | null
+  mockEvm?: 'revive' | 'frontier'
   wallets?: WalletStubSpec[]
 }
 
@@ -41,6 +44,7 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
     baseEthWei = (5n * 10n ** 15n).toString(16),
     switchNeedsAdd = false,
     mockChain = '32026',
+    mockEvm = 'revive',
     wallets = [
       {
         uuid: '11111111-1111-1111-1111-111111111111',
@@ -55,10 +59,10 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
   } = options
 
   await page.addInitScript(
-    ({ baseTokenWei, baseEthWei, mockChain, wallets, txN2b, txB2n, icon }) => {
+    ({ baseTokenWei, baseEthWei, mockChain, mockEvm, wallets, txN2b, txB2n, icon }) => {
       if (mockChain !== null) {
         localStorage.setItem('numen-mock-chain', mockChain)
-        localStorage.setItem('numen-mock-evm', 'revive')
+        localStorage.setItem('numen-mock-evm', mockEvm)
       }
 
       const calls: Array<{ rdns: string; method: string; params?: unknown }> = []
@@ -157,6 +161,7 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
       baseTokenWei,
       baseEthWei,
       mockChain,
+      mockEvm,
       wallets,
       txN2b: TX_N2B,
       txB2n: TX_B2N,
@@ -333,8 +338,8 @@ test('opens Base in the wallet (adding on 4902) and bridges synthetic NUMN back 
   await page.getByRole('button', { name: 'Use Base' }).click()
   await expect(page.getByText('holds 350.0000 NUMN')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Self' }).click()
-  await expect(page.getByLabel('Recipient on Numen Local')).toHaveValue(SENDER)
+  await pickAddress(page, page.locator('main'), 'Recipient on Numen Local', /MetaMask/)
+  await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
 
   await page.getByPlaceholder('0.0').fill('120')
   await page.getByRole('button', { name: 'Bridge to Numen Local' }).click()
@@ -347,6 +352,81 @@ test('opens Base in the wallet (adding on 4902) and bridges synthetic NUMN back 
   expect(tx.to).toBe(BASE_TOKEN)
   expect(tx.value).toBeUndefined()
   expect(tx.data.startsWith('0x81b4e8b4')).toBe(true)
+  expect(tx.data).toContain(`${'0'.repeat(24)}${SENDER.slice(2).toLowerCase()}`)
+  await expect(page.getByRole('link', { name: 'Numen Local', exact: true })).toHaveAttribute(
+    'href',
+    `http://127.0.0.1:3000/address/${SENDER}`,
+  )
+})
+
+test('bridges back to a native Numen account via AddressField and warns when unactivated', async ({
+  page,
+}) => {
+  await setupBridge(page, { chainId: '0x2105' })
+
+  const addWatch = async (name: string, address: string) => {
+    await page.getByRole('button', { name: 'Account', exact: true }).click()
+    await page.getByLabel('Watch only').click()
+    await page.getByLabel('Name').fill(name)
+    await fillAddress(page, page.getByRole('dialog'), 'Address', address)
+    await page.getByRole('button', { name: 'Add', exact: true }).click()
+  }
+
+  await addWatch('Alice', ALICE)
+  await addWatch('Vault', UNSEEN)
+
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  await page.getByRole('button', { name: 'Swap direction' }).click()
+  await expect(page.getByText('holds 350.0000 NUMN')).toBeVisible()
+
+  const scope = page.locator('main')
+  const submit = page.getByRole('button', { name: 'Bridge to Numen Local' })
+
+  // Unactivated native account warns without blocking
+  await pickAddress(page, scope, 'Recipient on Numen Local', /Vault/)
+  await expect(page.getByText(/This account is not activated yet/)).toBeVisible()
+  await expect(submit).toBeEnabled()
+
+  // Bridge contract address is rejected live and disables submit
+  await fillAddress(page, scope, 'Recipient on Numen Local', NUMEN_BRIDGE)
+  await expect(page.getByText(/bridge contract itself/)).toBeVisible()
+  await expect(submit).toBeDisabled()
+
+  // Picking an activated native Numen account hides its derived 0x and encodes it in the background
+  await pickAddress(page, scope, 'Recipient on Numen Local', /Alice/)
+  const trigger = scope.getByRole('button', { name: 'Recipient on Numen Local', exact: true })
+  await expect(trigger).toContainText('Alice')
+  await expect(trigger).toContainText('nu7SVAy…SUyb')
+  await expect(trigger).not.toContainText('0x9621…f99d')
+  await expect(page.getByText(/This account is not activated yet/)).toHaveCount(0)
+
+  await page.getByPlaceholder('0.0').fill('120')
+  await submit.click()
+  await expect(page.getByText('MetaMask sent it')).toBeVisible()
+
+  const sent = (await bridgeCalls(page)).find((entry) => entry.method === 'eth_sendTransaction')
+  const [tx] = sent!.params as [{ from: string; to: string; data: string }]
+  expect(tx.from).toBe(SENDER)
+  expect(tx.to).toBe(BASE_TOKEN)
+  expect(tx.data).toContain(`${'0'.repeat(24)}${ALICE_DERIVED.slice(2)}`)
+
+  await expect(page.getByText(/To nu7SVAy…SUyb/)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Numen Local', exact: true })).toHaveAttribute(
+    'href',
+    `http://127.0.0.1:3000/account/${ALICE}`,
+  )
+})
+
+test('keeps Base to Numen recipient 0x-only on Frontier', async ({ page }) => {
+  await setupBridge(page, { mockEvm: 'frontier', chainId: '0x2105' })
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  await page.getByRole('button', { name: 'Swap direction' }).click()
+
+  await expect(page.getByText(/Do not enter a nu… or exchange address/)).toBeVisible()
+
+  await page.getByRole('button', { name: 'Recipient on Numen Local', exact: true }).click()
+  await page.getByPlaceholder('0x…').fill(ALICE)
+  await expect(page.getByText('Not an EVM address')).toBeVisible()
 })
 
 test('imports Base NUMN into the selected wallet using the on-chain symbol via wallet_watchAsset', async ({
@@ -380,24 +460,32 @@ test('renders cleanly with no horizontal or card overflow on mobile', async ({ b
   await page.getByRole('tab', { name: 'Bridge' }).click()
   await expect(page.getByRole('button', { name: 'Bridge to Base' })).toBeVisible()
 
-  const metrics = await page.evaluate(() => {
-    const innerWidth = window.innerWidth
-    const scrollWidth = document.documentElement.scrollWidth
-    const cardOverflows: string[] = []
-    for (const card of document.querySelectorAll('[data-slot="card"]')) {
-      const cr = card.getBoundingClientRect()
-      for (const el of card.querySelectorAll('*')) {
-        const r = el.getBoundingClientRect()
-        if (r.width > 0 && r.right > cr.right + 1.5) {
-          cardOverflows.push(`${el.tagName}:${Math.round(r.right)}>${Math.round(cr.right)}`)
+  const checkOverflow = async () => {
+    const metrics = await page.evaluate(() => {
+      const innerWidth = window.innerWidth
+      const scrollWidth = document.documentElement.scrollWidth
+      const cardOverflows: string[] = []
+      for (const card of document.querySelectorAll('[data-slot="card"]')) {
+        const cr = card.getBoundingClientRect()
+        for (const el of card.querySelectorAll('*')) {
+          const r = el.getBoundingClientRect()
+          if (r.width > 0 && r.right > cr.right + 1.5) {
+            cardOverflows.push(`${el.tagName}:${Math.round(r.right)}>${Math.round(cr.right)}`)
+          }
         }
       }
-    }
-    return { innerWidth, scrollWidth, cardOverflows }
-  })
+      return { innerWidth, scrollWidth, cardOverflows }
+    })
 
-  expect(metrics.innerWidth).toBe(390)
-  expect(metrics.scrollWidth).toBe(390)
-  expect(metrics.cardOverflows).toEqual([])
+    expect(metrics.innerWidth).toBe(390)
+    expect(metrics.scrollWidth).toBe(390)
+    expect(metrics.cardOverflows).toEqual([])
+  }
+
+  await checkOverflow()
+  await page.getByRole('button', { name: 'Swap direction' }).click()
+  await pickAddress(page, page.locator('main'), 'Recipient on Numen Local', /MetaMask/)
+  await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
+  await checkOverflow()
   await ctx.close()
 })

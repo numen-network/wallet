@@ -3,6 +3,7 @@ import { ArrowLeftRight, ExternalLink } from 'lucide-react'
 import NetworkBase from '@web3icons/react/icons/networks/NetworkBase'
 import NetworkBaseSepolia from '@web3icons/react/icons/networks/NetworkBaseSepolia'
 import logo from '@/assets/logo.svg'
+import { AddressField, type Pickable } from '@/accounts/AddressField'
 import { AmountField } from '@/accounts/AmountField'
 import type { Account } from '@/accounts/types'
 import {
@@ -10,13 +11,14 @@ import {
   baseTokenHolder,
   baseTx,
   DECIMALS,
+  explorerAccount,
   explorerAddress,
   explorerTx,
   type BridgeBase,
   type BridgeRoute,
 } from '@/chain/config'
 import { useChain } from '@/chain/provider'
-import { useBalances, useBridgeFee, useEvmAccount } from '@/chain/queries'
+import { useBalances, useBridgeFee, useEvmAccount, useEvmAddress } from '@/chain/queries'
 import type { ChainFacts } from '@/chain/types'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -48,6 +50,8 @@ import {
 import { Spinner } from '@/components/ui/spinner'
 import {
   addBaseNetwork,
+  bridgeNumenRecipientProblem,
+  bridgeNumenTarget,
   bridgeRecipientProblem,
   bridgeToBase,
   bridgeToNumen,
@@ -70,7 +74,13 @@ import {
   useEvmWallets,
   wasRejected,
 } from '@/evm/wallet'
-import { isEvmAddress, reviveAccount, shorten } from '@/lib/address'
+import {
+  isEvmAddress,
+  isSubstrateAddress,
+  paddedEvmAddress,
+  reviveAccount,
+  shorten,
+} from '@/lib/address'
 import { amountProblem, formatAmount, parseAmount } from '@/lib/balance'
 import { cn } from '@/lib/cn'
 import { CardMark } from '@/ui/CardMark'
@@ -212,7 +222,8 @@ export function BridgeView({
   const [walletAccounts, setWalletAccounts] = useState<string[]>([])
   const [pickedSender, setPickedSender] = useState('')
   const [walletChainId, setWalletChainId] = useState<number | null>(null)
-  const [recipient, setRecipient] = useState('')
+  const [baseRecipient, setBaseRecipient] = useState('')
+  const [numenRecipient, setNumenRecipient] = useState('')
   const [amount, setAmount] = useState('')
   const [recipientError, setRecipientError] = useState('')
   const [amountError, setAmountError] = useState('')
@@ -281,9 +292,55 @@ export function BridgeView({
 
   const { data: numenBridgeFee } = useBridgeFee(route.numenBridge, route.base.domain)
 
-  const trimmedRecipient = recipient.trim()
+  const acceptsNumen = evm === 'revive'
+
+  const b2nAccounts = useMemo<Pickable[]>(() => {
+    const seenH160 = new Set<string>()
+    const list: Pickable[] = []
+    if (acceptsNumen) {
+      for (const account of accounts) {
+        list.push(account)
+        if (account.evmAddress) seenH160.add(account.evmAddress.toLowerCase())
+        const padded = paddedEvmAddress(account.address)
+        if (padded) seenH160.add(padded.toLowerCase())
+      }
+      if (wallet) {
+        const valid = walletAccounts.filter(isEvmAddress)
+        valid.forEach((h160, index) => {
+          const lower = h160.toLowerCase()
+          if (seenH160.has(lower)) return
+          seenH160.add(lower)
+          const name = valid.length === 1 ? wallet.info.name : `${wallet.info.name} ${index + 1}`
+          list.push({ address: reviveAccount(h160), name, evmAddress: h160 })
+        })
+      }
+      return list
+    }
+    for (const account of accounts) {
+      if (!account.evmAddress) continue
+      const lower = account.evmAddress.toLowerCase()
+      if (seenH160.has(lower)) continue
+      seenH160.add(lower)
+      list.push({ address: account.evmAddress, name: account.name })
+    }
+    if (wallet) {
+      const valid = walletAccounts.filter(isEvmAddress)
+      valid.forEach((h160, index) => {
+        const lower = h160.toLowerCase()
+        if (seenH160.has(lower)) return
+        seenH160.add(lower)
+        const name = valid.length === 1 ? wallet.info.name : `${wallet.info.name} ${index + 1}`
+        list.push({ address: h160, name })
+      })
+    }
+    return list
+  }, [accounts, acceptsNumen, wallet, walletAccounts])
+
+  const trimmedBaseRecipient = baseRecipient.trim()
   const candidateH160 =
-    n2b && bridgeRecipientProblem(trimmedRecipient, route) === null ? trimmedRecipient : null
+    n2b && bridgeRecipientProblem(trimmedBaseRecipient, route) === null
+      ? trimmedBaseRecipient
+      : null
   const localDerivedOwner = useMemo(
     () =>
       candidateH160 && evm === 'revive' ? findLocalDerivedOwner(candidateH160, accounts) : null,
@@ -303,11 +360,28 @@ export function BridgeView({
   const verifyingRecipient =
     candidateH160 !== null &&
     (evm === null || (lookupH160 !== null && chainOwnerQuery.isPending))
-  const recipientAlert =
+  const n2bRecipientAlert =
     derivedProblem ??
     (lookupH160 && chainOwnerQuery.isError
       ? 'Could not verify whether this 0x belongs to a Numen account. Try again.'
       : recipientError)
+
+  const trimmedNumenRecipient = numenRecipient.trim()
+  const b2nLiveProblem =
+    !n2b && trimmedNumenRecipient !== ''
+      ? bridgeNumenRecipientProblem(trimmedNumenRecipient, route, evm)
+      : null
+  const nativeB2nRecipient =
+    !n2b &&
+    acceptsNumen &&
+    b2nLiveProblem === null &&
+    isSubstrateAddress(trimmedNumenRecipient) &&
+    paddedEvmAddress(trimmedNumenRecipient) === null
+      ? trimmedNumenRecipient
+      : null
+  const { data: b2nMappedEvm } = useEvmAddress(nativeB2nRecipient)
+  const unactivatedB2nRecipient = nativeB2nRecipient !== null && b2nMappedEvm === null
+  const b2nRecipientAlert = b2nLiveProblem ?? recipientError
 
   useEffect(() => {
     if (!wallet || !n2b || !sender || !onNumenChain || numenBridgeFee === undefined) {
@@ -319,7 +393,7 @@ export function BridgeView({
       return
     }
     let active = true
-    const probeRecipient = isEvmAddress(recipient.trim()) ? recipient.trim() : sender
+    const probeRecipient = isEvmAddress(trimmedBaseRecipient) ? trimmedBaseRecipient : sender
     estimateNumenBridgeGas(wallet, route, sender, probeRecipient, numenBridgeFee).then(
       (gas) => {
         if (active) setNumenGas(gas)
@@ -331,7 +405,7 @@ export function BridgeView({
     return () => {
       active = false
     }
-  }, [wallet, n2b, sender, onNumenChain, numenBridgeFee, numenTransferable, recipient, route])
+  }, [wallet, n2b, sender, onNumenChain, numenBridgeFee, numenTransferable, trimmedBaseRecipient, route])
 
   useEffect(() => {
     if (!wallet || n2b || !sender || !onBase) {
@@ -464,7 +538,9 @@ export function BridgeView({
       return
     }
 
-    const rProblem = bridgeRecipientProblem(recipient, route)
+    const rProblem = n2b
+      ? bridgeRecipientProblem(baseRecipient, route)
+      : bridgeNumenRecipientProblem(numenRecipient, route, evm)
     if (rProblem) setRecipientError(rProblem)
 
     const aProblem = amountProblem(amount, 1n, DECIMALS)
@@ -473,9 +549,9 @@ export function BridgeView({
     if (rProblem || aProblem) return
 
     const planck = parseAmount(amount, DECIMALS)
-    const target = recipient.trim()
 
     if (n2b) {
+      const target = trimmedBaseRecipient
       if (evm === null) {
         setRecipientError('Waiting for chain runtime to verify this address')
         return
@@ -564,6 +640,9 @@ export function BridgeView({
       return
     }
 
+    const h160Target = bridgeNumenTarget(trimmedNumenRecipient, evm)
+    if (!h160Target) return
+
     if (!baseState) {
       setAmountError(`Reading ${route.base.name} balance`)
       return
@@ -577,14 +656,21 @@ export function BridgeView({
       return
     }
 
+    const matchedEntry = b2nAccounts.find((entry) => entry.address === trimmedNumenRecipient)
+    const recordedRecipient =
+      matchedEntry?.evmAddress ??
+      (isEvmAddress(trimmedNumenRecipient)
+        ? trimmedNumenRecipient
+        : (paddedEvmAddress(trimmedNumenRecipient) ?? trimmedNumenRecipient))
+
     setBusy(true)
     try {
-      const hash = await bridgeToNumen(wallet, route, sender, target, planck, baseState.fee)
+      const hash = await bridgeToNumen(wallet, route, sender, h160Target, planck, baseState.fee)
       recordBridge({
         evmChainId: facts.evmChainId,
         direction: 'b2n',
         amount: planck,
-        recipient: target,
+        recipient: recordedRecipient,
         hash,
       })
       setAmount('')
@@ -796,47 +882,75 @@ export function BridgeView({
                 </Field>
                 {baseError && <FieldError>{baseError}</FieldError>}
 
-                <Field
-                  label={n2b ? `Recipient on ${route.base.name}` : `Recipient on ${network.name}`}
-                  aside={verifyingRecipient ? 'checking…' : undefined}
-                  invalid={Boolean(recipientAlert)}
-                >
-                  <InputGroup>
-                    <InputGroupInput
-                      className="font-mono"
-                      aria-label={
-                        n2b ? `Recipient on ${route.base.name}` : `Recipient on ${network.name}`
-                      }
-                      value={recipient}
-                      onChange={(event) => {
-                        setRecipient(event.target.value)
+                {n2b ? (
+                  <>
+                    <Field
+                      label={`Recipient on ${route.base.name}`}
+                      aside={verifyingRecipient ? 'checking…' : undefined}
+                      invalid={Boolean(n2bRecipientAlert)}
+                    >
+                      <InputGroup>
+                        <InputGroupInput
+                          className="font-mono"
+                          aria-label={`Recipient on ${route.base.name}`}
+                          value={baseRecipient}
+                          onChange={(event) => {
+                            setBaseRecipient(event.target.value)
+                            if (recipientError) setRecipientError('')
+                          }}
+                          placeholder="0x…"
+                          autoComplete="off"
+                        />
+                        {sender && (
+                          <InputGroupAddon>
+                            <InputGroupButton
+                              onClick={() => {
+                                setBaseRecipient(sender)
+                                setRecipientError('')
+                              }}
+                            >
+                              Self
+                            </InputGroupButton>
+                          </InputGroupAddon>
+                        )}
+                      </InputGroup>
+                    </Field>
+                    {n2bRecipientAlert ? (
+                      <FieldError>{n2bRecipientAlert}</FieldError>
+                    ) : (
+                      <p className="mt-1.5 text-[12.5px] text-destructive">
+                        Self-custody {route.base.name} 0x address only. Exchange deposit addresses
+                        will lose funds.
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <AddressField
+                      label={`Recipient on ${network.name}`}
+                      value={numenRecipient}
+                      onChange={(next) => {
+                        setNumenRecipient(next)
                         if (recipientError) setRecipientError('')
                       }}
-                      placeholder="0x…"
-                      autoComplete="off"
+                      accounts={b2nAccounts}
+                      evm={!acceptsNumen}
                     />
-                    {sender && (
-                      <InputGroupAddon>
-                        <InputGroupButton
-                          onClick={() => {
-                            setRecipient(sender)
-                            setRecipientError('')
-                          }}
-                        >
-                          Self
-                        </InputGroupButton>
-                      </InputGroupAddon>
+                    {b2nRecipientAlert ? (
+                      <FieldError>{b2nRecipientAlert}</FieldError>
+                    ) : unactivatedB2nRecipient ? (
+                      <p className="mt-1.5 text-[12.5px] text-destructive">
+                        This account is not activated yet. Bridged {facts.symbol} must be claimed
+                        once it holds {facts.symbol} for gas. Do not send to an exchange.
+                      </p>
+                    ) : (
+                      <p className="mt-1.5 text-[12.5px] text-destructive">
+                        {acceptsNumen
+                          ? `Self-custody ${network.name} address only. Exchange deposit addresses will lose funds.`
+                          : `${network.name} 0x address only. Do not enter a nu… or exchange address.`}
+                      </p>
                     )}
-                  </InputGroup>
-                </Field>
-                {recipientAlert ? (
-                  <FieldError>{recipientAlert}</FieldError>
-                ) : (
-                  <p className="mt-1.5 text-[12.5px] text-destructive">
-                    {n2b
-                      ? `Self-custody ${route.base.name} 0x address only. Exchange deposit addresses will lose funds.`
-                      : `${network.name} 0x address only. Do not enter a nu… or exchange address.`}
-                  </p>
+                  </>
                 )}
 
                 <AmountField
@@ -872,7 +986,8 @@ export function BridgeView({
                       sender !== '' &&
                       (numenBridgeFee === undefined ||
                         Boolean(derivedProblem) ||
-                        verifyingRecipient))
+                        verifyingRecipient)) ||
+                    (!n2b && sender !== '' && onBase && Boolean(b2nLiveProblem))
                   }
                   onClick={() => void submit()}
                 >
@@ -974,7 +1089,9 @@ export function BridgeView({
                         : baseTx(route.base, entry.hash)
                       const dstHref = toBase
                         ? baseTokenHolder(route.base, entry.recipient)
-                        : explorerAddress(network, entry.recipient)
+                        : isEvmAddress(entry.recipient)
+                          ? explorerAddress(network, entry.recipient)
+                          : explorerAccount(network, entry.recipient)
                       return (
                         <Fragment key={entry.id}>
                           {index > 0 && <ItemSeparator />}

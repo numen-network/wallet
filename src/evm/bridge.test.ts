@@ -4,6 +4,8 @@ import { createMockRepository } from '@/chain/mock'
 import { reviveAccount, reviveAddress } from '@/lib/address'
 import {
   baseChainParams,
+  bridgeNumenRecipientProblem,
+  bridgeNumenTarget,
   bridgeRecipientProblem,
   bridgeToBase,
   bridgeToNumen,
@@ -23,6 +25,8 @@ import type { EvmWallet } from './wallet'
 
 const MAINNET = BRIDGES[32026]!
 const ALICE = 'nu7SVAyQhPoGBJfFg7di66oYTV2KVBBeCw3Gt9qTRE2zpSUyb'
+const ALICE_GENERIC = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY'
+const ALICE_H160 = '0x9621dde636de098b43efb0fa9b61facfe328f99d'
 const SENDER = '0x769D423D869b70de443FfBa95ca21D7Dd00eA41F'
 const RECIPIENT = '0xc72c05f9A8605F69a05c4F88C386454FC9522778'
 
@@ -108,6 +112,44 @@ describe('recipient validation for bridging', () => {
     )
     expect(derivedBaseRecipientProblem(aliceH160, { address: ALICE }, 'Base', true)).toBe(
       'This 0x belongs to Numen account nu7SVAy…SUyb and has no key on Base. Use a Base wallet address.',
+    )
+  })
+
+  it('resolves Base to Numen recipients from nu, generic SS58, padded mirror, and 0x under pallet-revive', () => {
+    expect(bridgeNumenTarget(ALICE, 'revive')).toBe(ALICE_H160)
+    expect(bridgeNumenTarget(`  ${ALICE_GENERIC}  `, 'revive')).toBe(ALICE_H160)
+    expect(bridgeNumenTarget(reviveAccount(RECIPIENT), 'revive')).toBe(RECIPIENT.toLowerCase())
+    expect(bridgeNumenTarget(`  ${RECIPIENT}  `, 'revive')).toBe(RECIPIENT)
+
+    expect(bridgeNumenRecipientProblem(ALICE, MAINNET, 'revive')).toBeNull()
+    expect(bridgeNumenRecipientProblem(ALICE_GENERIC, MAINNET, 'revive')).toBeNull()
+    expect(bridgeNumenRecipientProblem(reviveAccount(RECIPIENT), MAINNET, 'revive')).toBeNull()
+    expect(bridgeNumenRecipientProblem(RECIPIENT, MAINNET, 'revive')).toBeNull()
+  })
+
+  it('rejects invalid, Frontier SS58, zero, and bridge contract addresses (0x or padded mirror) on Base to Numen', () => {
+    const zero = `0x${'00'.repeat(20)}`
+
+    expect(bridgeNumenRecipientProblem('', MAINNET, 'revive')).toMatch(/Choose or enter/)
+    expect(bridgeNumenRecipientProblem('', MAINNET, 'frontier')).toMatch(/Enter a 0x/)
+    expect(bridgeNumenRecipientProblem(ALICE, MAINNET, 'frontier')).toMatch(/nu…/)
+    expect(bridgeNumenRecipientProblem(ALICE, MAINNET, null)).toMatch(/Waiting for chain runtime/)
+    expect(bridgeNumenRecipientProblem('0x1234', MAINNET, 'revive')).toMatch(/Not a valid Numen or 0x/)
+    expect(bridgeNumenRecipientProblem('0x1234', MAINNET, 'frontier')).toMatch(/Not a valid 0x/)
+
+    expect(bridgeNumenRecipientProblem(zero, MAINNET, 'revive')).toMatch(/zero address/)
+    expect(bridgeNumenRecipientProblem(reviveAccount(zero), MAINNET, 'revive')).toMatch(/zero address/)
+    expect(bridgeNumenRecipientProblem(MAINNET.numenBridge, MAINNET, 'revive')).toMatch(
+      /bridge contract/,
+    )
+    expect(bridgeNumenRecipientProblem(reviveAccount(MAINNET.numenBridge), MAINNET, 'revive')).toMatch(
+      /bridge contract/,
+    )
+    expect(bridgeNumenRecipientProblem(MAINNET.base.token, MAINNET, 'revive')).toMatch(
+      /bridge contract/,
+    )
+    expect(bridgeNumenRecipientProblem(reviveAccount(MAINNET.base.token), MAINNET, 'revive')).toMatch(
+      /bridge contract/,
     )
   })
 })

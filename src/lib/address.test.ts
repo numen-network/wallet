@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { hexToU8a, stringToU8a, u8aConcat, u8aToHex } from '@polkadot/util'
 import { blake2AsU8a, cryptoWaitReady, decodeAddress, keccakAsU8a } from '@polkadot/util-crypto'
 import {
+  evmTarget,
   fallbackAccount,
   frontierAccount,
   isEvmAddress,
@@ -140,6 +141,27 @@ describe('resolveAddress', () => {
 
   it('refuses anything else', () => {
     expect(resolveAddress('nu7')).toBeNull()
+  })
+})
+
+describe('evmTarget', () => {
+  it('keeps a trimmed H160 under every EVM layer', () => {
+    expect(evmTarget(`  ${H160}  `, 'revive')).toBe(H160)
+    expect(evmTarget(`  ${H160}  `, 'frontier')).toBe(H160)
+    expect(evmTarget(`  ${H160}  `, null)).toBe(H160)
+  })
+
+  it('resolves native, generic SS58, and 0xEE-padded addresses under pallet-revive', () => {
+    expect(evmTarget(ALICE_NUMEN, 'revive')).toBe(ALICE_H160)
+    expect(evmTarget(`  ${ALICE_GENERIC}  `, 'revive')).toBe(ALICE_H160)
+    expect(evmTarget(H160_REVIVE, 'revive')).toBe(H160)
+  })
+
+  it('refuses Substrate addresses outside pallet-revive and malformed inputs', () => {
+    expect(evmTarget(ALICE_NUMEN, 'frontier')).toBeNull()
+    expect(evmTarget(ALICE_NUMEN, null)).toBeNull()
+    expect(evmTarget('', 'revive')).toBeNull()
+    expect(evmTarget('not-an-address', 'revive')).toBeNull()
   })
 })
 

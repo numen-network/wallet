@@ -125,3 +125,17 @@ export function resolveAddress(input: string): string | null {
   const trimmed = input.trim()
   return isSubstrateAddress(trimmed) ? toNumenAddress(trimmed) : null
 }
+
+/**
+ * The H160 an EVM call sends to. Under pallet-revive a Numen address resolves
+ * to its derived H160 so users never have to handle derived 0x strings.
+ */
+export function evmTarget(input: string, evm: EvmLayer | null): string | null {
+  const trimmed = input.trim()
+  if (isEvmAddress(trimmed)) return trimmed
+  if (evm === 'revive') {
+    const numen = resolveAddress(trimmed)
+    if (numen) return reviveAddress(numen)
+  }
+  return null
+}
