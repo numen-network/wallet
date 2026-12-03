@@ -222,8 +222,9 @@ export function BridgeView({
   const [walletAccounts, setWalletAccounts] = useState<string[]>([])
   const [pickedSender, setPickedSender] = useState('')
   const [walletChainId, setWalletChainId] = useState<number | null>(null)
-  const [baseRecipient, setBaseRecipient] = useState('')
-  const [numenRecipient, setNumenRecipient] = useState('')
+  // Null follows the active sender so switching wallets updates the recipient unless overridden
+  const [customBaseRecipient, setCustomBaseRecipient] = useState<string | null>(null)
+  const [customNumenRecipient, setCustomNumenRecipient] = useState<string | null>(null)
   const [amount, setAmount] = useState('')
   const [recipientError, setRecipientError] = useState('')
   const [amountError, setAmountError] = useState('')
@@ -293,6 +294,9 @@ export function BridgeView({
   const { data: numenBridgeFee } = useBridgeFee(route.numenBridge, route.base.domain)
 
   const acceptsNumen = evm === 'revive'
+  const selfNumenRecipient = sender ? (acceptsNumen ? reviveAccount(sender) : sender) : ''
+  const baseRecipient = customBaseRecipient ?? sender
+  const numenRecipient = customNumenRecipient ?? selfNumenRecipient
 
   const b2nAccounts = useMemo<Pickable[]>(() => {
     const seenH160 = new Set<string>()
@@ -337,8 +341,10 @@ export function BridgeView({
   }, [accounts, acceptsNumen, wallet, walletAccounts])
 
   const trimmedBaseRecipient = baseRecipient.trim()
+  const isSelfBaseRecipient =
+    sender !== '' && trimmedBaseRecipient.toLowerCase() === sender.toLowerCase()
   const candidateH160 =
-    n2b && bridgeRecipientProblem(trimmedBaseRecipient, route) === null
+    n2b && !isSelfBaseRecipient && bridgeRecipientProblem(trimmedBaseRecipient, route) === null
       ? trimmedBaseRecipient
       : null
   const localDerivedOwner = useMemo(
@@ -556,7 +562,7 @@ export function BridgeView({
         setRecipientError('Waiting for chain runtime to verify this address')
         return
       }
-      if (evm === 'revive') {
+      if (evm === 'revive' && !isSelfBaseRecipient) {
         const localOwner = findLocalDerivedOwner(target, accounts)
         const localProblem = derivedBaseRecipientProblem(
           target,
@@ -588,7 +594,7 @@ export function BridgeView({
 
       setBusy(true)
       try {
-        if (evm === 'revive') {
+        if (evm === 'revive' && !isSelfBaseRecipient) {
           let chainOwner: string
           try {
             chainOwner = await repository.evmAccount(target)
@@ -895,7 +901,12 @@ export function BridgeView({
                           aria-label={`Recipient on ${route.base.name}`}
                           value={baseRecipient}
                           onChange={(event) => {
-                            setBaseRecipient(event.target.value)
+                            const next = event.target.value
+                            setCustomBaseRecipient(
+                              sender !== '' && next.toLowerCase() === sender.toLowerCase()
+                                ? null
+                                : next,
+                            )
                             if (recipientError) setRecipientError('')
                           }}
                           placeholder="0x…"
@@ -905,7 +916,7 @@ export function BridgeView({
                           <InputGroupAddon>
                             <InputGroupButton
                               onClick={() => {
-                                setBaseRecipient(sender)
+                                setCustomBaseRecipient(null)
                                 setRecipientError('')
                               }}
                             >
@@ -930,7 +941,12 @@ export function BridgeView({
                       label={`Recipient on ${network.name}`}
                       value={numenRecipient}
                       onChange={(next) => {
-                        setNumenRecipient(next)
+                        setCustomNumenRecipient(
+                          selfNumenRecipient !== '' &&
+                            next.toLowerCase() === selfNumenRecipient.toLowerCase()
+                            ? null
+                            : next,
+                        )
                         if (recipientError) setRecipientError('')
                       }}
                       accounts={b2nAccounts}

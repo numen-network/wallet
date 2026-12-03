@@ -206,8 +206,9 @@ test('bridges NUMN from Numen to a Base address and records explorer links acros
   await expect(page.getByText('10.00')).toBeVisible()
   await expect(page.getByText(/Exchange deposit addresses will lose funds/)).toBeVisible()
 
-  // Rejects a Numen SS58 address and the bridge contract itself before sending
+  // Recipient defaults to the connected sender, then rejects invalid inputs before sending
   const recipient = page.getByLabel('Recipient on Base')
+  await expect(recipient).toHaveValue(SENDER)
   const amount = page.getByPlaceholder('0.0')
   await recipient.fill(ALICE)
   await amount.fill('50')
@@ -306,10 +307,12 @@ test('switches EVM wallet on Bridge, updates sender and routes the transaction t
   await page.getByRole('tab', { name: 'Bridge' }).click()
 
   await expect(page.getByText('0x1234…5678')).toBeVisible()
+  await expect(page.getByLabel('Recipient on Base')).toHaveValue(SENDER)
   await page.getByRole('combobox', { name: 'Signer' }).click()
   await page.getByRole('option', { name: 'Rabby Wallet' }).click()
 
   await expect(page.getByText('0x9e4c…2a3b')).toBeVisible()
+  await expect(page.getByLabel('Recipient on Base')).toHaveValue(SENDER_2)
   await expect(page.getByRole('combobox', { name: 'Signer' })).toContainText('Rabby Wallet')
   await expect(page.getByText('Rabby Wallet on Numen Local')).toBeVisible()
 
@@ -334,12 +337,11 @@ test('opens Base in the wallet (adding on 4902) and bridges synthetic NUMN back 
   await expect(page.getByText('Add Base to view balance')).toBeVisible()
   await expect(page.getByText('Needs Base')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Use Base' })).toBeVisible()
+  await expectAddress(page.locator('main'), 'Recipient on Numen Local', 'MetaMask')
+  await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
 
   await page.getByRole('button', { name: 'Use Base' }).click()
   await expect(page.getByText('holds 350.0000 NUMN')).toBeVisible()
-
-  await pickAddress(page, page.locator('main'), 'Recipient on Numen Local', /MetaMask/)
-  await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
 
   await page.getByPlaceholder('0.0').fill('120')
   await page.getByRole('button', { name: 'Bridge to Numen Local' }).click()
@@ -359,10 +361,15 @@ test('opens Base in the wallet (adding on 4902) and bridges synthetic NUMN back 
   )
 })
 
-test('bridges back to a native Numen account via AddressField and warns when unactivated', async ({
+test('bridges back to a native Numen account via AddressField, follows sender until overridden, and warns when unactivated', async ({
   page,
 }) => {
-  await setupBridge(page, { chainId: '0x2105' })
+  await setupBridge(page, {
+    wallets: [
+      { uuid: 'u-1', name: 'MetaMask', rdns: 'io.metamask', sender: SENDER, chainId: '0x2105' },
+      { uuid: 'u-2', name: 'Rabby Wallet', rdns: 'io.rabby', sender: SENDER_2, chainId: '0x2105' },
+    ],
+  })
 
   const addWatch = async (name: string, address: string) => {
     await page.getByRole('button', { name: 'Account', exact: true }).click()
@@ -382,6 +389,14 @@ test('bridges back to a native Numen account via AddressField and warns when una
   const scope = page.locator('main')
   const submit = page.getByRole('button', { name: 'Bridge to Numen Local' })
 
+  // Switching sender automatically updates recipient while tracking self
+  await expectAddress(scope, 'Recipient on Numen Local', 'MetaMask')
+  await expectAddress(scope, 'Recipient on Numen Local', '0x1234…5678')
+  await page.getByRole('combobox', { name: 'Signer' }).click()
+  await page.getByRole('option', { name: 'Rabby Wallet' }).click()
+  await expectAddress(scope, 'Recipient on Numen Local', 'Rabby Wallet')
+  await expectAddress(scope, 'Recipient on Numen Local', '0x9e4c…2a3b')
+
   // Unactivated native account warns without blocking
   await pickAddress(page, scope, 'Recipient on Numen Local', /Vault/)
   await expect(page.getByText(/This account is not activated yet/)).toBeVisible()
@@ -392,7 +407,7 @@ test('bridges back to a native Numen account via AddressField and warns when una
   await expect(page.getByText(/bridge contract itself/)).toBeVisible()
   await expect(submit).toBeDisabled()
 
-  // Picking an activated native Numen account hides its derived 0x and encodes it in the background
+  // Picking an activated native Numen account hides its derived 0x and survives sender switches
   await pickAddress(page, scope, 'Recipient on Numen Local', /Alice/)
   const trigger = scope.getByRole('button', { name: 'Recipient on Numen Local', exact: true })
   await expect(trigger).toContainText('Alice')
@@ -400,11 +415,17 @@ test('bridges back to a native Numen account via AddressField and warns when una
   await expect(trigger).not.toContainText('0x9621…f99d')
   await expect(page.getByText(/This account is not activated yet/)).toHaveCount(0)
 
+  await page.getByRole('combobox', { name: 'Signer' }).click()
+  await page.getByRole('option', { name: 'MetaMask' }).click()
+  await expect(trigger).toContainText('Alice')
+  await expect(trigger).toContainText('nu7SVAy…SUyb')
+
   await page.getByPlaceholder('0.0').fill('120')
   await submit.click()
   await expect(page.getByText('MetaMask sent it')).toBeVisible()
 
   const sent = (await bridgeCalls(page)).find((entry) => entry.method === 'eth_sendTransaction')
+  expect(sent?.rdns).toBe('io.metamask')
   const [tx] = sent!.params as [{ from: string; to: string; data: string }]
   expect(tx.from).toBe(SENDER)
   expect(tx.to).toBe(BASE_TOKEN)
@@ -415,6 +436,13 @@ test('bridges back to a native Numen account via AddressField and warns when una
     'href',
     `http://127.0.0.1:3000/account/${ALICE}`,
   )
+
+  // Picking current sender again resumes automatic sender tracking
+  await pickAddress(page, scope, 'Recipient on Numen Local', /MetaMask/)
+  await page.getByRole('combobox', { name: 'Signer' }).click()
+  await page.getByRole('option', { name: 'Rabby Wallet' }).click()
+  await expectAddress(scope, 'Recipient on Numen Local', 'Rabby Wallet')
+  await expectAddress(scope, 'Recipient on Numen Local', '0x9e4c…2a3b')
 })
 
 test('keeps Base to Numen recipient 0x-only on Frontier', async ({ page }) => {
@@ -422,6 +450,7 @@ test('keeps Base to Numen recipient 0x-only on Frontier', async ({ page }) => {
   await page.getByRole('tab', { name: 'Bridge' }).click()
   await page.getByRole('button', { name: 'Swap direction' }).click()
 
+  await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
   await expect(page.getByText(/Do not enter a nu… or exchange address/)).toBeVisible()
 
   await page.getByRole('button', { name: 'Recipient on Numen Local', exact: true }).click()
@@ -484,7 +513,6 @@ test('renders cleanly with no horizontal or card overflow on mobile', async ({ b
 
   await checkOverflow()
   await page.getByRole('button', { name: 'Swap direction' }).click()
-  await pickAddress(page, page.locator('main'), 'Recipient on Numen Local', /MetaMask/)
   await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
   await checkOverflow()
   await ctx.close()
