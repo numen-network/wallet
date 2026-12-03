@@ -360,4 +360,57 @@ describe('EVM wallet provider bridge interactions', () => {
       },
     ])
   })
+
+  it('recovers from a 4100 refusal after adding Numen or Base in both bridge directions', async () => {
+    const facts = await createMockRepository('revive', 32026).facts()
+    const txHash = `0x${'cc'.repeat(32)}`
+
+    let n2bAuthed = false
+    const n2b = stubWallet(({ method }) => {
+      if (method === 'eth_chainId') return '0x1'
+      if (method === 'wallet_requestPermissions') {
+        n2bAuthed = true
+        return [{ parentCapability: 'eth_accounts' }]
+      }
+      if (method === 'eth_sendTransaction') {
+        if (!n2bAuthed) throw { code: 4100, message: 'Unauthorized on newly added chain' }
+        return txHash
+      }
+      return null
+    })
+    expect(
+      await bridgeToBase(n2b.wallet, NETWORKS.mainnet, facts, MAINNET, SENDER, RECIPIENT, 5n * UNIT, 0n),
+    ).toBe(txHash)
+    expect(n2b.asked.map((entry) => entry.method)).toEqual([
+      'eth_chainId',
+      'wallet_addEthereumChain',
+      'eth_sendTransaction',
+      'wallet_requestPermissions',
+      'eth_sendTransaction',
+    ])
+
+    let b2nAuthed = false
+    const b2n = stubWallet(({ method }) => {
+      if (method === 'eth_chainId') return '0x7d1a'
+      if (method === 'wallet_switchEthereumChain') throw { code: 4902 }
+      if (method === 'wallet_requestPermissions') {
+        b2nAuthed = true
+        return [{ parentCapability: 'eth_accounts' }]
+      }
+      if (method === 'eth_sendTransaction') {
+        if (!b2nAuthed) throw { code: 4100, message: 'Unauthorized on newly added chain' }
+        return txHash
+      }
+      return null
+    })
+    expect(await bridgeToNumen(b2n.wallet, MAINNET, SENDER, RECIPIENT, 5n * UNIT, 0n)).toBe(txHash)
+    expect(b2n.asked.map((entry) => entry.method)).toEqual([
+      'eth_chainId',
+      'wallet_switchEthereumChain',
+      'wallet_addEthereumChain',
+      'eth_sendTransaction',
+      'wallet_requestPermissions',
+      'eth_sendTransaction',
+    ])
+  })
 })

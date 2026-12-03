@@ -8,6 +8,8 @@ import {
   dispatchCall,
   refusalMessage,
   sendDispatch,
+  sendTransaction,
+  wasRejected,
   withdrawCall,
   withdrawFee,
   type EthereumProvider,
@@ -146,6 +148,125 @@ describe('the chain the fee is priced on', () => {
     const fee = await withdrawFee(wallet, NETWORKS.local, facts, FROM, `0x${KEY}`)
 
     expect(fee).toBe((29_001n * 360_000_000_000n * 12n) / 10n)
+  })
+})
+
+describe('EIP-1193 transaction permission recovery', () => {
+  const TX = {
+    from: '0xf24FF3a9CF04c71Dbc94D0b566f7A27B94566cac',
+    to: '0x0000000000000000000000000000000008030000',
+    data: '0xdeadbeef',
+  }
+  const TX_HASH = `0x${'ef'.repeat(32)}`
+
+  it('refreshes permissions via EIP-2255 and retries once when eth_sendTransaction rejects with 4100', async () => {
+    const asked: { method: string; params?: unknown }[] = []
+    let authorized = false
+    const provider: EthereumProvider = {
+      async request(args) {
+        asked.push(args)
+        if (args.method === 'eth_sendTransaction') {
+          if (!authorized) {
+            throw { code: 4100, message: 'The requested account and/or method has not been authorized by the user.' }
+          }
+          return TX_HASH
+        }
+        if (args.method === 'wallet_requestPermissions') {
+          authorized = true
+          return [{ parentCapability: 'eth_accounts' }]
+        }
+        return null
+      },
+    }
+
+    expect(await sendTransaction(provider, TX)).toBe(TX_HASH)
+    expect(asked).toEqual([
+      { method: 'eth_sendTransaction', params: [TX] },
+      { method: 'wallet_requestPermissions', params: [{ eth_accounts: {} }] },
+      { method: 'eth_sendTransaction', params: [TX] },
+    ])
+  })
+
+  it('also recognizes wrapped 4100 errors under data.originalError.code', async () => {
+    let attempts = 0
+    const provider: EthereumProvider = {
+      async request({ method }) {
+        if (method === 'eth_sendTransaction') {
+          attempts += 1
+          if (attempts === 1) throw { code: -32603, data: { originalError: { code: 4100 } } }
+          return TX_HASH
+        }
+        return null
+      },
+    }
+
+    expect(await sendTransaction(provider, TX)).toBe(TX_HASH)
+    expect(attempts).toBe(2)
+  })
+
+  it('propagates 4001 without retrying when the user cancels the permission prompt', async () => {
+    const asked: string[] = []
+    const provider: EthereumProvider = {
+      async request({ method }) {
+        asked.push(method)
+        if (method === 'eth_sendTransaction') throw { code: 4100, message: 'Unauthorized' }
+        if (method === 'wallet_requestPermissions') throw { code: 4001, message: 'User rejected' }
+        return null
+      },
+    }
+
+    const thrown = await sendTransaction(provider, TX).catch((err: unknown) => err)
+    expect(wasRejected(thrown)).toBe(true)
+    expect(asked).toEqual(['eth_sendTransaction', 'wallet_requestPermissions'])
+  })
+
+  it('rethrows the original 4100 error when the wallet does not support wallet_requestPermissions', async () => {
+    const original = { code: 4100, message: 'Account not authorized on this chain' }
+    const asked: string[] = []
+    const provider: EthereumProvider = {
+      async request({ method }) {
+        asked.push(method)
+        if (method === 'eth_sendTransaction') throw original
+        if (method === 'wallet_requestPermissions') throw { code: -32601, message: 'Method not found' }
+        return null
+      },
+    }
+
+    await expect(sendTransaction(provider, TX)).rejects.toBe(original)
+    expect(asked).toEqual(['eth_sendTransaction', 'wallet_requestPermissions'])
+  })
+
+  it('stops after a single retry if the wallet still refuses with 4100', async () => {
+    const asked: string[] = []
+    const provider: EthereumProvider = {
+      async request({ method }) {
+        asked.push(method)
+        if (method === 'eth_sendTransaction') throw { code: 4100, message: 'Still unauthorized' }
+        return null
+      },
+    }
+
+    await expect(sendTransaction(provider, TX)).rejects.toMatchObject({ code: 4100 })
+    expect(asked).toEqual(['eth_sendTransaction', 'wallet_requestPermissions', 'eth_sendTransaction'])
+  })
+
+  it('does not request permissions for non-4100 transaction failures', async () => {
+    const asked: string[] = []
+    const provider: EthereumProvider = {
+      async request({ method }) {
+        asked.push(method)
+        throw { code: -32000, message: 'insufficient funds' }
+      },
+    }
+
+    await expect(sendTransaction(provider, TX)).rejects.toMatchObject({ code: -32000 })
+    expect(asked).toEqual(['eth_sendTransaction'])
+  })
+  it('detects 4001 rejections whether top-level or nested under originalError', () => {
+    expect(wasRejected({ code: 4001 })).toBe(true)
+    expect(wasRejected({ code: -32603, data: { originalError: { code: 4001 } } })).toBe(true)
+    expect(wasRejected({ code: 4100 })).toBe(false)
+    expect(wasRejected(null)).toBe(false)
   })
 })
 

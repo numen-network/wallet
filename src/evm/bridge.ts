@@ -13,7 +13,9 @@ import {
 } from '@/lib/address'
 import { balanceOfCall, readBalance } from './erc20'
 import {
+  hasProviderCode,
   onNumen,
+  sendTransaction,
   wasRejected,
   type EthereumProvider,
   type EvmChainParams,
@@ -199,12 +201,6 @@ export function baseChainParams(base: BridgeBase): EvmChainParams {
   }
 }
 
-function isUnknownChain(error: unknown): boolean {
-  if (typeof error !== 'object' || error === null) return false
-  const record = error as { code?: number; data?: { originalError?: { code?: number } } }
-  return record.code === UNRECOGNIZED_CHAIN || record.data?.originalError?.code === UNRECOGNIZED_CHAIN
-}
-
 export async function addBaseNetwork(wallet: EvmWallet, base: BridgeBase): Promise<void> {
   await wallet.provider.request({
     method: 'wallet_addEthereumChain',
@@ -226,7 +222,7 @@ export async function ensureBase(wallet: EvmWallet, base: BridgeBase): Promise<E
     })
   } catch (error) {
     if (wasRejected(error)) throw error
-    if (isUnknownChain(error)) {
+    if (hasProviderCode(error, UNRECOGNIZED_CHAIN)) {
       await addBaseNetwork(wallet, base)
     } else {
       throw error
@@ -348,18 +344,12 @@ export async function bridgeToBase(
   protocolFee: bigint,
 ): Promise<string> {
   const provider = await onNumen(wallet, network, facts)
-  const hash = (await provider.request({
-    method: 'eth_sendTransaction',
-    params: [
-      {
-        from,
-        to: route.numenBridge,
-        value: hexQuantity(amount + protocolFee),
-        data: transferRemoteCall(route.base.domain, recipient, amount),
-      },
-    ],
-  })) as string
-  return hash
+  return await sendTransaction(provider, {
+    from,
+    to: route.numenBridge,
+    value: hexQuantity(amount + protocolFee),
+    data: transferRemoteCall(route.base.domain, recipient, amount),
+  })
 }
 
 /** Sends synthetic NUMN from Base back to a Numen 0x address through the selected wallet. */
@@ -379,9 +369,5 @@ export async function bridgeToNumen(
   }
   if (protocolFee > 0n) tx.value = hexQuantity(protocolFee)
 
-  const hash = (await provider.request({
-    method: 'eth_sendTransaction',
-    params: [tx],
-  })) as string
-  return hash
+  return await sendTransaction(provider, tx)
 }

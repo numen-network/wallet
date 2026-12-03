@@ -23,6 +23,7 @@ interface WalletStubSpec {
   chainId?: string
   connected?: boolean
   switchNeedsAdd?: boolean
+  sendError?: { code: number; message: string; recoverOnPermissions?: boolean }
 }
 
 interface StubOptions {
@@ -31,6 +32,7 @@ interface StubOptions {
   baseTokenWei?: string
   baseEthWei?: string
   switchNeedsAdd?: boolean
+  sendError?: { code: number; message: string; recoverOnPermissions?: boolean }
   mockChain?: string | null
   mockEvm?: 'revive' | 'frontier'
   wallets?: WalletStubSpec[]
@@ -43,6 +45,7 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
     baseTokenWei = (350n * 10n ** 18n).toString(16),
     baseEthWei = (5n * 10n ** 15n).toString(16),
     switchNeedsAdd = false,
+    sendError,
     mockChain = '32026',
     mockEvm = 'revive',
     wallets = [
@@ -54,6 +57,7 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
         chainId,
         connected,
         switchNeedsAdd,
+        ...(sendError ? { sendError } : {}),
       },
     ],
   } = options
@@ -71,6 +75,7 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
         let currentChain = spec.chainId ?? '0x7d1a'
         let accounts = spec.connected === false ? [] : [spec.sender]
         let addedBase = !spec.switchNeedsAdd
+        let permissionsRefreshed = false
         const listeners = new Map<string, Set<(...args: unknown[]) => void>>()
 
         const emit = (event: string, payload: unknown) => {
@@ -136,7 +141,13 @@ async function setupBridge(page: Page, options: StubOptions = {}) {
                   }
                   return '0x'
                 }
+                case 'wallet_requestPermissions':
+                  permissionsRefreshed = true
+                  return [{ parentCapability: 'eth_accounts' }]
                 case 'eth_sendTransaction':
+                  if (spec.sendError && !(spec.sendError.recoverOnPermissions && permissionsRefreshed)) {
+                    throw { code: spec.sendError.code, message: spec.sendError.message }
+                  }
                   return currentChain === '0x2105' ? txB2n : txN2b
                 default:
                   return null
@@ -516,4 +527,26 @@ test('renders cleanly with no horizontal or card overflow on mobile', async ({ b
   await expectAddress(page.locator('main'), 'Recipient on Numen Local', '0x1234…5678')
   await checkOverflow()
   await ctx.close()
+})
+
+test('refreshes permissions on 4100 after adding a chain and completes the bridge transfer', async ({
+  page,
+}) => {
+  await setupBridge(page, {
+    chainId: '0x1',
+    sendError: {
+      code: 4100,
+      message: 'The requested account and/or method has not been authorized by the user.',
+      recoverOnPermissions: true,
+    },
+  })
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  await page.getByPlaceholder('0.0').fill('20')
+  await page.getByRole('button', { name: 'Bridge to Base' }).click()
+
+  await expect(page.getByText('MetaMask sent it')).toBeVisible()
+  await expect(page.getByText(/Numen Local → Base · 20 tNUMN/)).toBeVisible()
+  const methods = (await bridgeCalls(page)).map((entry) => entry.method)
+  expect(methods.filter((m) => m === 'wallet_requestPermissions')).toHaveLength(1)
+  expect(methods.filter((m) => m === 'eth_sendTransaction')).toHaveLength(2)
 })

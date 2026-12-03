@@ -88,8 +88,17 @@ export function useEvmWallet(): EvmWallet | undefined {
 /** EIP-1193's code for a user who clicked away the prompt. Not a failure. */
 export const USER_REJECTED = 4001
 
+/** EIP-1193's code when the account is not authorized on the active chain. */
+export const UNAUTHORIZED = 4100
+
+export function hasProviderCode(error: unknown, code: number): boolean {
+  if (typeof error !== 'object' || error === null) return false
+  const record = error as { code?: number; data?: { originalError?: { code?: number } } }
+  return record.code === code || record.data?.originalError?.code === code
+}
+
 export function wasRejected(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && (error as { code?: number }).code === USER_REJECTED
+  return hasProviderCode(error, USER_REJECTED)
 }
 
 /**
@@ -185,6 +194,34 @@ export async function withdrawFee(
   return (BigInt(gas) * BigInt(price) * 12n) / 10n
 }
 
+/**
+ * Submits a transaction through an EIP-1193 provider. MetaMask's multichain
+ * permission model can leave a newly added chain without account scope, so a
+ * 4100 refusal triggers one EIP-2255 permission refresh before retrying.
+ */
+export async function sendTransaction(
+  provider: EthereumProvider,
+  tx: Record<string, string>,
+): Promise<string> {
+  const send = () =>
+    provider.request({ method: 'eth_sendTransaction', params: [tx] }) as Promise<string>
+  try {
+    return await send()
+  } catch (error) {
+    if (!hasProviderCode(error, UNAUTHORIZED)) throw error
+    try {
+      await provider.request({
+        method: 'wallet_requestPermissions',
+        params: [{ eth_accounts: {} }],
+      })
+    } catch (permissionError) {
+      if (wasRejected(permissionError)) throw permissionError
+      throw error
+    }
+    return await send()
+  }
+}
+
 /** Hands the wallet a withdrawal to sign. */
 export async function withdrawToSubstrate(
   wallet: EvmWallet,
@@ -196,9 +233,10 @@ export async function withdrawToSubstrate(
 ): Promise<void> {
   const provider = await onNumen(wallet, network, facts)
 
-  await provider.request({
-    method: 'eth_sendTransaction',
-    params: [{ from, to: facts.balancesErc20, data: withdrawCall(publicKey, amount) }],
+  await sendTransaction(provider, {
+    from,
+    to: facts.balancesErc20,
+    data: withdrawCall(publicKey, amount),
   })
 }
 
@@ -214,9 +252,10 @@ export async function sendToken(
 ): Promise<void> {
   const provider = await onNumen(wallet, network, facts)
 
-  await provider.request({
-    method: 'eth_sendTransaction',
-    params: [{ from, to: token, data: transferCall(to, amount) }],
+  await sendTransaction(provider, {
+    from,
+    to: token,
+    data: transferCall(to, amount),
   })
 }
 
@@ -231,10 +270,11 @@ export async function sendDispatch(
 ): Promise<string> {
   const provider = await onNumen(wallet, network, facts)
 
-  return (await provider.request({
-    method: 'eth_sendTransaction',
-    params: [{ from, to, data: dispatchCall(scaleHex) }],
-  })) as string
+  return await sendTransaction(provider, {
+    from,
+    to,
+    data: dispatchCall(scaleHex),
+  })
 }
 
 export async function addNetwork(
