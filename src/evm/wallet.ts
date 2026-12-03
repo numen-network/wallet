@@ -102,15 +102,25 @@ export function wasRejected(error: unknown): boolean {
 }
 
 /**
+ * Reads the human message off an EIP-1193 provider error. Wallets often reject
+ * with plain `{ code, message }` objects rather than `Error` instances.
+ */
+export function evmErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message.trim() !== '') return error.message
+  if (typeof error === 'object' && error !== null) {
+    const message = (error as { message?: unknown }).message
+    if (typeof message === 'string' && message.trim() !== '') return message
+  }
+  return fallback
+}
+
+/**
  * A wallet checks the endpoint with `eth_chainId` before it will add anything,
  * so the usual failure is a node that is not answering. Its own wording says
  * which, and a generic message here would throw that away.
  */
 export function refusalMessage(error: unknown, wallet: EvmWallet, network: Network): string {
-  const detail =
-    typeof error === 'object' && error !== null && typeof (error as Error).message === 'string'
-      ? (error as Error).message
-      : ''
+  const detail = evmErrorMessage(error, '')
 
   return detail
     ? `${wallet.info.name} refused ${network.name}. ${detail}`

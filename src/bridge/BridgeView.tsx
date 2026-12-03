@@ -70,6 +70,7 @@ import {
   connectedAccounts,
   currentChainId,
   evmAccounts,
+  evmErrorMessage,
   useEvmWallet,
   useEvmWallets,
   wasRejected,
@@ -459,7 +460,7 @@ export function BridgeView({
       if (id !== null) setWalletChainId(id)
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(problem instanceof Error ? problem.message : `Could not connect ${wallet.info.name}`)
+        toastProblem(evmErrorMessage(problem, `Could not connect ${wallet.info.name}`))
       }
     } finally {
       setSwitching(false)
@@ -476,7 +477,7 @@ export function BridgeView({
     } catch (problem) {
       if (!wasRejected(problem)) {
         toastProblem(
-          problem instanceof Error ? problem.message : `Could not open ${route.base.name} in ${wallet.info.name}`,
+          evmErrorMessage(problem, `Could not open ${route.base.name} in ${wallet.info.name}`),
         )
       }
     } finally {
@@ -494,9 +495,7 @@ export function BridgeView({
       toast(`${route.base.name} added to ${wallet.info.name}`)
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(
-          problem instanceof Error ? problem.message : `${wallet.info.name} refused ${route.base.name}`,
-        )
+        toastProblem(evmErrorMessage(problem, `${wallet.info.name} refused ${route.base.name}`))
       }
     } finally {
       setSwitching(false)
@@ -513,9 +512,7 @@ export function BridgeView({
       if (symbol) toast(`${symbol} added to ${wallet.info.name} on ${route.base.name}`)
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(
-          problem instanceof Error ? problem.message : `Could not import token on ${route.base.name}`,
-        )
+        toastProblem(evmErrorMessage(problem, `Could not import token on ${route.base.name}`))
       }
     } finally {
       setSwitching(false)
@@ -638,7 +635,7 @@ export function BridgeView({
         if (id !== null) setWalletChainId(id)
       } catch (problem) {
         if (!wasRejected(problem)) {
-          toastProblem(problem instanceof Error ? problem.message : `${wallet.info.name} turned it down`)
+          toastProblem(evmErrorMessage(problem, `${wallet.info.name} turned it down`))
         }
       } finally {
         setBusy(false)
@@ -684,7 +681,7 @@ export function BridgeView({
       setRefreshTick((tick) => tick + 1)
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(problem instanceof Error ? problem.message : `${wallet.info.name} turned it down`)
+        toastProblem(evmErrorMessage(problem, `${wallet.info.name} turned it down`))
       }
     } finally {
       setBusy(false)

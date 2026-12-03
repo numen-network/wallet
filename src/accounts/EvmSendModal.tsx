@@ -4,6 +4,7 @@ import { useBalances, useEvmAccount, useFacts } from '@/chain/queries'
 import { payableOf, totalOf, type Holding } from '@/chain/types'
 import {
   evmAccounts,
+  evmErrorMessage,
   sendToken,
   useEvmWallets,
   wasRejected,
@@ -147,7 +148,7 @@ export function EvmSendModal({
       (problem: unknown) => {
         setBusy(false)
         if (wasRejected(problem)) return
-        toastProblem(problem instanceof Error ? problem.message : `${wallet.info.name} turned it down`)
+        toastProblem(evmErrorMessage(problem, `${wallet.info.name} turned it down`))
       },
     )
     return false

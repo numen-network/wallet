@@ -11,7 +11,7 @@ import {
   type Charge,
 } from '@/chain/queries'
 import { ChainError } from '@/chain/refusal'
-import { sendDispatch, USER_REJECTED, useEvmWallets, wasRejected } from '@/evm/wallet'
+import { evmErrorMessage, sendDispatch, USER_REJECTED, useEvmWallets, wasRejected } from '@/evm/wallet'
 import { payableOf, type Operation, type TxProgress } from '@/chain/types'
 import { cn } from '@/lib/cn'
 import { formatAmount } from '@/lib/balance'
@@ -212,7 +212,7 @@ export function useCall(onClose?: () => void) {
         .then(() => onClose?.())
         .catch((problem: unknown) => {
           if (!wasRejected(problem)) {
-            setError(problem instanceof Error ? problem.message : String(problem))
+            setError(evmErrorMessage(problem, String(problem)))
           }
         })
         .finally(() => setBusy(false))
@@ -556,7 +556,7 @@ function useTrack() {
             reject(Object.assign(new Unsent('Cancelled in wallet', part), { code: USER_REJECTED }))
             return
           }
-          const message = problem instanceof Error ? problem.message : 'The chain refused it'
+          const message = evmErrorMessage(problem, 'The chain refused it')
           fail(id, message, problem instanceof ChainError ? problem.detail : undefined)
           if (!signed) reject(new Unsent(message, part))
         })

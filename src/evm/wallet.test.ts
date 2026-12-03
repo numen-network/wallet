@@ -6,6 +6,7 @@ import { createMockRepository } from '@/chain/mock'
 import { publicKeyOf } from '@/lib/address'
 import {
   dispatchCall,
+  evmErrorMessage,
   refusalMessage,
   sendDispatch,
   sendTransaction,
@@ -262,20 +263,17 @@ describe('EIP-1193 transaction permission recovery', () => {
     await expect(sendTransaction(provider, TX)).rejects.toMatchObject({ code: -32000 })
     expect(asked).toEqual(['eth_sendTransaction'])
   })
-  it('detects 4001 rejections whether top-level or nested under originalError', () => {
-    expect(wasRejected({ code: 4001 })).toBe(true)
-    expect(wasRejected({ code: -32603, data: { originalError: { code: 4001 } } })).toBe(true)
-    expect(wasRejected({ code: 4100 })).toBe(false)
-    expect(wasRejected(null)).toBe(false)
-  })
 })
 
-describe('refusal messages', () => {
+describe('refusal and provider error messages', () => {
   const rabby = fakeWallet({ name: 'Rabby Wallet', rdns: 'io.rabby' })
 
   it('names the selected wallet alongside its own reason', () => {
     expect(refusalMessage(new Error('Chain mismatch'), rabby, NETWORKS.mainnet)).toBe(
       'Rabby Wallet refused Numen. Chain mismatch',
+    )
+    expect(refusalMessage({ code: 4100, message: 'Unauthorized' }, rabby, NETWORKS.mainnet)).toBe(
+      'Rabby Wallet refused Numen. Unauthorized',
     )
   })
 
@@ -283,6 +281,20 @@ describe('refusal messages', () => {
     expect(refusalMessage({}, rabby, NETWORKS.local)).toBe(
       'Rabby Wallet could not reach http://127.0.0.1:9944',
     )
+  })
+
+  it('reads messages from plain EIP-1193 error objects as well as Error instances', () => {
+    expect(evmErrorMessage({ code: 4100, message: 'Not authorized' }, 'fallback')).toBe('Not authorized')
+    expect(evmErrorMessage(new Error('Boom'), 'fallback')).toBe('Boom')
+    expect(evmErrorMessage({ code: 4100, message: '   ' }, 'fallback')).toBe('fallback')
+    expect(evmErrorMessage(null, 'fallback')).toBe('fallback')
+  })
+
+  it('detects 4001 rejections whether top-level or nested under originalError', () => {
+    expect(wasRejected({ code: 4001 })).toBe(true)
+    expect(wasRejected({ code: -32603, data: { originalError: { code: 4001 } } })).toBe(true)
+    expect(wasRejected({ code: 4100 })).toBe(false)
+    expect(wasRejected(null)).toBe(false)
   })
 })
 

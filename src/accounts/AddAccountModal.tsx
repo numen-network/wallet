@@ -3,7 +3,7 @@ import { useChain } from '@/chain/provider'
 import { useFacts } from '@/chain/queries'
 import type { EvmLayer } from '@/chain/types'
 import { WalletIcon } from '@/evm/WalletControls'
-import { useEvmWallets, wasRejected, type EvmWallet } from '@/evm/wallet'
+import { evmErrorMessage, useEvmWallets, wasRejected, type EvmWallet } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
 import {
   isEvmAddress,
@@ -243,9 +243,7 @@ export function AddAccountModal({
       if (selectedExtension?.kind === 'evm') {
         if (!wasRejected(problem)) {
           setError(
-            problem instanceof Error
-              ? problem.message
-              : `${selectedExtension.wallet.info.name} refused the connection`,
+            evmErrorMessage(problem, `${selectedExtension.wallet.info.name} refused the connection`),
           )
         }
         return

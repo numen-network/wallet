@@ -550,3 +550,17 @@ test('refreshes permissions on 4100 after adding a chain and completes the bridg
   expect(methods.filter((m) => m === 'wallet_requestPermissions')).toHaveLength(1)
   expect(methods.filter((m) => m === 'eth_sendTransaction')).toHaveLength(2)
 })
+
+test('surfaces plain EIP-1193 provider error messages in bridge failure toasts', async ({ page }) => {
+  await setupBridge(page, {
+    sendError: {
+      code: -32000,
+      message: 'Replacement transaction underpriced',
+    },
+  })
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  await page.getByPlaceholder('0.0').fill('20')
+  await page.getByRole('button', { name: 'Bridge to Base' }).click()
+
+  await expect(page.getByText('Replacement transaction underpriced')).toBeVisible()
+})
