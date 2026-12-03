@@ -7,7 +7,8 @@ import { SS58_PREFIX } from '@/chain/config'
 import { createMockRepository } from '@/chain/mock'
 import { ChainProvider } from '@/chain/provider'
 import type { ChainRepository } from '@/chain/types'
-import { reviveAddress } from '@/lib/address'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { reviveAccount, reviveAddress, shorten } from '@/lib/address'
 import { AddressField, filed } from './AddressField'
 import { emptyLayout } from './layout'
 import { useAccountsStore } from './store'
@@ -34,7 +35,9 @@ function renderField(ui: React.ReactElement) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={client}>
-      <ChainProvider>{ui}</ChainProvider>
+      <TooltipProvider>
+        <ChainProvider>{ui}</ChainProvider>
+      </TooltipProvider>
     </QueryClientProvider>,
   )
 }
@@ -199,7 +202,9 @@ describe('AddressField', () => {
     const input = await screen.findByPlaceholderText('nu… or 0x…')
 
     fireEvent.change(input, { target: { value: ownH160 } })
-    const useOwn = await screen.findByRole('option', { name: /Use this address/ })
+    const useOwn = await screen.findByRole('option', {
+      name: new RegExp(`Own.*${shorten(ownH160)}.*${shorten(own)}`),
+    })
     expect(evmAccountSpy).not.toHaveBeenCalled()
     fireEvent.click(useOwn)
     expect(onChange).toHaveBeenCalledWith(own)
@@ -208,6 +213,158 @@ describe('AddressField', () => {
     const reopenedInput = await screen.findByPlaceholderText('nu… or 0x…')
     fireEvent.change(reopenedInput, { target: { value: strangerH160 } })
     await waitFor(() => expect(evmAccountSpy).toHaveBeenCalledWith(strangerH160.toLowerCase()))
+    const useStranger = await screen.findByRole('option', { name: /Use this address/ })
+    await waitFor(() => expect(useStranger).toHaveTextContent(shorten(reviveAccount(strangerH160))))
+    expect(useStranger).toHaveTextContent(shorten(strangerH160))
+    expect(useStranger).toHaveTextContent('Numen account')
+  })
+
+  it('keeps a typed 0x primary with its mapped Numen account and avoids duplicating unknown nu addresses', async () => {
+    const strangerH160 = '0x1234567890abcdef1234567890abcdef12345678'
+    const strangerNu = reviveAccount(strangerH160)
+    const nativeNu = accountAddress(5)
+
+    function Controlled({ initial = '' }: { initial?: string }) {
+      const [value, setValue] = useState(initial)
+      return <AddressField label="Address" value={value} onChange={setValue} accounts={[]} />
+    }
+
+    const { unmount } = renderField(<Controlled />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Address' }))
+    fireEvent.change(await screen.findByPlaceholderText('nu… or 0x…'), {
+      target: { value: strangerH160 },
+    })
+    const useEvm = await screen.findByRole('option', { name: /Use this address/ })
+    await waitFor(() => expect(useEvm).not.toHaveAttribute('aria-disabled', 'true'))
+    fireEvent.click(useEvm)
+
+    const trigger = screen.getByRole('button', { name: 'Address' })
+    expect(trigger).toHaveTextContent(shorten(strangerH160))
+    expect(trigger).toHaveTextContent(`Numen account ${shorten(strangerNu)}`)
+
+    // Typing a padded nu address explicitly keeps nu primary instead of flipping it to 0x
+    fireEvent.click(trigger)
+    fireEvent.change(await screen.findByPlaceholderText('nu… or 0x…'), {
+      target: { value: strangerNu },
+    })
+    fireEvent.click(await screen.findByRole('option', { name: /Use this address/ }))
+    expect(trigger).toHaveTextContent(shorten(strangerNu))
+    expect(trigger).not.toHaveTextContent(shorten(strangerH160))
+    expect(trigger.textContent?.match(new RegExp(shorten(strangerNu), 'g'))).toHaveLength(1)
+
+    // Typing a native nu address renders it once without duplication
+    fireEvent.click(trigger)
+    fireEvent.change(await screen.findByPlaceholderText('nu… or 0x…'), {
+      target: { value: nativeNu },
+    })
+    fireEvent.click(await screen.findByRole('option', { name: /Use this address/ }))
+    expect(trigger.textContent?.match(new RegExp(shorten(nativeNu), 'g'))).toHaveLength(1)
+    expect(trigger).not.toHaveTextContent('Numen account')
+    unmount()
+
+    // A restored 0xEE-padded draft recovers the 0x display under pallet-revive
+    renderField(<Controlled initial={strangerNu} />)
+    const restored = screen.getByRole('button', { name: 'Address' })
+    await waitFor(() => expect(restored).toHaveTextContent(shorten(strangerH160)))
+    expect(restored).toHaveTextContent(`Numen account ${shorten(strangerNu)}`)
+  })
+
+  it('shows EVM address only when typed for a native account and never leaks derived 0x on normal pick', async () => {
+    const own = accountAddress(0)
+    const ownH160 = reviveAddress(own)
+    const accounts = [{ address: own, name: 'Vault', evmAddress: null }]
+
+    useAccountsStore.setState({
+      layout: {
+        ...emptyLayout(),
+        groups: [{ id: 'ungrouped', name: 'Ungrouped', accounts: [own], collapsed: false }],
+      },
+    })
+
+    function Controlled() {
+      const [value, setValue] = useState('')
+      return <AddressField label="Address" value={value} onChange={setValue} accounts={accounts} />
+    }
+
+    renderField(<Controlled />)
+
+    // Picking normally shows only Vault + nu…
+    fireEvent.click(screen.getByRole('button', { name: 'Address' }))
+    fireEvent.click(await screen.findByRole('option', { name: /Vault/ }))
+    const trigger = screen.getByRole('button', { name: 'Address' })
+    expect(trigger).toHaveTextContent('Vault')
+    expect(trigger).toHaveTextContent(shorten(own))
+    expect(trigger).not.toHaveTextContent(shorten(ownH160))
+
+    // Typing the native account's derived 0x explicitly shows the matched EVM address
+    fireEvent.click(trigger)
+    fireEvent.change(await screen.findByPlaceholderText('nu… or 0x…'), {
+      target: { value: ownH160 },
+    })
+    fireEvent.click(
+      await screen.findByRole('option', { name: new RegExp(`Vault.*${shorten(ownH160)}`) }),
+    )
+    expect(trigger).toHaveTextContent('Vault')
+    expect(trigger).toHaveTextContent(shorten(own))
+    expect(trigger).toHaveTextContent(`EVM address ${shorten(ownH160)}`)
+  })
+
+  it('renders local name, on-chain identity, 0x and nu together in the dropdown and keeps identity out of the closed box', async () => {
+    const h160 = '0x1234567890abcdef1234567890abcdef12345678'
+    const mirror = reviveAccount(h160)
+    const accounts = [{ address: mirror, name: 'MetaMask', evmAddress: h160 }]
+
+    vi.spyOn(repo, 'standingOf').mockResolvedValue({
+      own: null,
+      sub: {
+        parent: accountAddress(1),
+        name: 'Hot',
+        registration: {
+          info: {
+            display: 'Alice',
+            avatar: '',
+            bio: '',
+            web: '',
+            email: '',
+            github: '',
+            matrix: '',
+            x: '',
+            telegram: '',
+            discord: '',
+          },
+          judgements: [{ registrar: 0, judgement: 'Reasonable' }],
+          deposit: 0n,
+        },
+      },
+    })
+
+    useAccountsStore.setState({
+      layout: {
+        ...emptyLayout(),
+        groups: [{ id: 'ungrouped', name: 'Ungrouped', accounts: [mirror], collapsed: false }],
+      },
+    })
+
+    function Controlled() {
+      const [value, setValue] = useState('')
+      return <AddressField label="Address" value={value} onChange={setValue} accounts={accounts} />
+    }
+
+    renderField(<Controlled />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Address' }))
+    const option = await screen.findByRole('option', { name: /MetaMask/ })
+    await waitFor(() => expect(option).toHaveTextContent('Alice/Hot'))
+    expect(option).toHaveTextContent(shorten(h160))
+    expect(option).toHaveTextContent(shorten(mirror))
+
+    fireEvent.click(option)
+    const trigger = screen.getByRole('button', { name: 'Address' })
+    expect(trigger).toHaveTextContent('MetaMask')
+    expect(trigger).toHaveTextContent(shorten(h160))
+    expect(trigger).toHaveTextContent(`Numen account ${shorten(mirror)}`)
+    expect(trigger).not.toHaveTextContent('Alice/Hot')
   })
 
   it('keeps an H160 verbatim and normalizes an SS58 address in verbatim mode', async () => {

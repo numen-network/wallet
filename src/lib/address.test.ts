@@ -6,6 +6,7 @@ import {
   frontierAccount,
   isEvmAddress,
   isSubstrateAddress,
+  paddedEvmAddress,
   palletAccount,
   resolveAddress,
   reviveAccount,
@@ -94,6 +95,25 @@ describe('reviveAddress', () => {
 
   it('hands a padded account its own H160 back', () => {
     expect(reviveAddress(reviveAccount(H160))).toBe(H160)
+  })
+})
+
+describe('paddedEvmAddress', () => {
+  it('recovers the H160 from an 0xEE-padded account', () => {
+    expect(paddedEvmAddress(H160_REVIVE)).toBe(H160)
+  })
+
+  it('returns null for native Numen accounts and near-miss padding', () => {
+    expect(paddedEvmAddress(ALICE_NUMEN)).toBeNull()
+    expect(paddedEvmAddress(H160_FRONTIER)).toBeNull()
+    const almostPadded = u8aConcat(hexToU8a(H160), new Uint8Array(11).fill(0xee), new Uint8Array([0xef]))
+    expect(paddedEvmAddress(toNumenAddress(u8aToHex(almostPadded)))).toBeNull()
+  })
+
+  it('returns null for raw hex and invalid strings', () => {
+    for (const input of ['', 'nu7', H160, ALICE_PUBLIC_KEY]) {
+      expect(paddedEvmAddress(input)).toBeNull()
+    }
   })
 })
 

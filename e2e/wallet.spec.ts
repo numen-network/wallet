@@ -281,7 +281,12 @@ test('takes a typed H160 as the account the chain says it spends from', async ({
   const dialog = page.getByRole('dialog')
   await fillAddress(page, dialog, 'Signatory 1', ALICE_H160)
   // pallet-revive maps Alice's own H160 back to her, Frontier hashes it to an account nobody holds
-  await expectAddress(dialog, 'Signatory 1', onRevive() ? 'nu7SVAy…SUyb' : 'nu6AdUB…Mrt1')
+  await expectAddress(dialog, 'Signatory 1', '0x9621…f99d')
+  await expectAddress(
+    dialog,
+    'Signatory 1',
+    onRevive() ? 'Numen account nu7SVAy…SUyb' : 'Numen account nu6AdUB…Mrt1',
+  )
 })
 
 test('a dialog closes on escape and on a click outside it', async ({ page }) => {

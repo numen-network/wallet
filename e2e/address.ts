@@ -10,11 +10,13 @@ const open = async (scope: Locator, label: string) => {
   await scope.getByRole('button', { name: label, exact: true }).click()
 }
 
-/** Types an address nobody has saved and takes it. */
+/** Types an address and takes the confirm row at the top of the list. */
 export async function fillAddress(page: Page, scope: Locator, label: string, address: string) {
   await open(scope, label)
   await page.getByPlaceholder('nu… or 0x…').fill(address)
-  await page.getByText('Use this address').click()
+  const confirm = page.locator('[cmdk-list-sizer] > [cmdk-item]')
+  await expect(confirm).not.toHaveAttribute('aria-disabled', 'true')
+  await confirm.click()
 }
 
 /** Takes one of the accounts on offer, by the name the wallet calls it. */

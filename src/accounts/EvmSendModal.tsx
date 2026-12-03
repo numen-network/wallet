@@ -11,7 +11,7 @@ import {
   withdrawToSubstrate,
 } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
-import { publicKeyOf, shorten } from '@/lib/address'
+import { publicKeyOf } from '@/lib/address'
 import { amountProblem, formatAmount, parseAmount } from '@/lib/balance'
 import { LEDE, Modal } from '@/ui/Modal'
 import { FieldError, NOTE } from '@/components/ui/field'
@@ -173,13 +173,12 @@ export function EvmSendModal({
       onClose={onClose}
       onSubmit={send}
     >
-      {/* The EVM wallet holds this address, not Numen Wallet, so the box takes a
-          list of its own */}
+      {/* The EVM wallet holds this address, not Numen Wallet */}
       <AddressField
         label="From"
         value={source}
         onChange={() => {}}
-        accounts={[{ address: source, name: shorten(source) }]}
+        accounts={[]}
         aside={`holds ${formatAmount(there, { precision: 4 })} ${facts?.symbol ?? ''}`}
         readOnly
       />

@@ -5,9 +5,9 @@ import { useBalances, useEvmAccount, useStanding, useSymbol } from '@/chain/quer
 import { labelOf } from '@/chain/identity'
 import { cn } from '@/lib/cn'
 import {
-  fallbackAccount,
   isEvmAddress,
   isSubstrateAddress,
+  paddedEvmAddress,
   resolveAddress,
   reviveAddress,
   shorten,
@@ -30,6 +30,7 @@ import { useAccountsStore } from './store'
 export interface Pickable {
   address: string
   name: string
+  evmAddress?: string | null | undefined
 }
 
 const WIDE = 'w-full'
@@ -43,7 +44,7 @@ function ownH160s(groups: Group[]): ReadonlyMap<string, string> {
   const map = new Map<string, string>()
   for (const group of groups) {
     for (const address of group.accounts) {
-      if (isSubstrateAddress(address) && fallbackAccount(address) !== address) {
+      if (isSubstrateAddress(address) && paddedEvmAddress(address) === null) {
         map.set(reviveAddress(address), address)
       }
     }
@@ -77,44 +78,87 @@ function useAccountOf(input: string, owners: ReadonlyMap<string, string>): strin
 }
 
 /**
- * What the chain says about the address, over the address itself. The name the
- * wallet gave an account is the wallet's own and says nothing about who holds
- * it, so the registrar's verdict comes with the identity rather than after it.
- * A display name on its own is only a claim, and picking the wrong address is
- * the mistake this list exists to prevent.
+ * Names and chain identity on the left, machine addresses on the right, capped
+ * at two lines even when a local name, on-chain identity, 0x and nu all appear.
  */
-function Chain({ account, shown }: { account: string; shown: string }) {
+function AddressRow({
+  account,
+  title,
+  bold = false,
+  fallbackSubtitle,
+  primaryAddress,
+  secondaryAddress,
+}: {
+  account: string
+  title: string
+  bold?: boolean
+  fallbackSubtitle?: string | null
+  primaryAddress: string
+  secondaryAddress?: string | null
+}) {
   const { data: standing } = useStanding(account)
   const named = standing ? labelOf(standing) : ''
 
   return (
-    <span className="ml-auto pl-4 text-right">
-      {named && standing && (
-        <span className="flex items-center justify-end gap-1 text-[12.5px] font-semibold">
-          <IdentityVerdict standing={standing} />
-          <span className="max-w-[180px] truncate">{named}</span>
+    <>
+      <Identicon address={account} size={26} />
+      <span className="min-w-0 flex-1">
+        <span className={cn('block truncate text-[15px]', bold && 'font-semibold')}>{title}</span>
+        {named && standing ? (
+          <span className="mt-px flex min-w-0 items-center gap-1 text-[12.5px] font-semibold">
+            <IdentityVerdict standing={standing} />
+            <span className="truncate">{named}</span>
+          </span>
+        ) : (
+          fallbackSubtitle && (
+            <span className="mt-px block truncate text-[12px] text-dim">{fallbackSubtitle}</span>
+          )
+        )}
+      </span>
+      {primaryAddress && (
+        <span className="ml-auto shrink-0 pl-3 text-right">
+          <span
+            className={cn(
+              'block font-mono text-[13px] whitespace-nowrap',
+              secondaryAddress ? 'font-semibold text-foreground' : 'text-dim',
+            )}
+          >
+            {primaryAddress}
+          </span>
+          {secondaryAddress && (
+            <span className="block font-mono text-[11.5px] whitespace-nowrap text-dim">
+              {secondaryAddress}
+            </span>
+          )}
         </span>
       )}
-      <span className="block font-mono text-[13px] text-dim">{shorten(shown)}</span>
-    </span>
+    </>
   )
 }
 
 function OptionContent({
   entry,
   owners,
+  numenMode,
+  shown,
 }: {
   entry: Pickable
   owners: ReadonlyMap<string, string>
+  numenMode: boolean
+  shown: (address: string, account: string | null | undefined) => string
 }) {
   const account = useAccountOf(entry.address, owners) ?? ''
+  const entryEvm = numenMode ? (entry.evmAddress ?? null) : null
+  const primaryAddress = entryEvm ? shorten(entryEvm) : shown(entry.address, account)
+  const secondaryAddress = entryEvm && account ? shorten(account) : null
 
   return (
-    <>
-      <Identicon address={account} size={26} />
-      <span className="min-w-0 flex-1 truncate">{entry.name}</span>
-      <Chain account={account} shown={entry.address} />
-    </>
+    <AddressRow
+      account={account}
+      title={entry.name}
+      primaryAddress={primaryAddress}
+      secondaryAddress={secondaryAddress}
+    />
   )
 }
 
@@ -163,6 +207,7 @@ function rowsOf<T extends Pickable>(
 const INITIAL_LIST_RECT = { width: 320, height: 280 }
 
 function AddressMenu<T extends Pickable>({
+  accounts,
   choices,
   groups,
   owners,
@@ -177,6 +222,7 @@ function AddressMenu<T extends Pickable>({
   onTake,
   onPick,
 }: {
+  accounts: readonly T[]
   choices: readonly T[]
   groups: Group[]
   owners: ReadonlyMap<string, string>
@@ -188,18 +234,27 @@ function AddressMenu<T extends Pickable>({
   onTyped: (next: string) => void
   accepts: (input: string) => boolean
   shown: (address: string, account: string | null | undefined) => string
-  onTake: (address: string) => void
+  onTake: (address: string, raw: string) => void
   onPick: (entry: T) => void
 }) {
   const [listEl, setListEl] = useState<HTMLDivElement | null>(null)
   const typedAccount = useAccountOf(typed, owners)
   const trimmed = typed.trim()
+  const numenMode = !evm && !verbatim
+  const typedIsEvm = isEvmAddress(trimmed)
   // An H160 typed into a Numen box goes out as the account the chain says it spends from
-  const typedTakes = isEvmAddress(trimmed)
-    ? evm || verbatim
-      ? trimmed
-      : typedAccount
+  const typedTakes = typedIsEvm
+    ? numenMode
+      ? typedAccount
+      : trimmed
     : typedAccount
+  const mapsToNumen = typedIsEvm && numenMode
+  const matched = typedTakes
+    ? accounts.find(
+        (entry) =>
+          entry.address === typedTakes || (typedAccount ? entry.address === typedAccount : false),
+      )
+    : undefined
   const rows = useMemo(() => rowsOf(choices, groups), [choices, groups])
 
   const virtualizer = useVirtualizer({
@@ -236,13 +291,18 @@ function AddressMenu<T extends Pickable>({
           <CommandItem
             value={typed}
             disabled={!typedTakes}
-            onSelect={() => typedTakes && onTake(typedTakes)}
+            onSelect={() => typedTakes && onTake(typedTakes, trimmed)}
           >
-            <Identicon address={typedAccount ?? ''} size={26} />
-            Use this address
-            <span className="ml-auto pl-4 font-mono text-[13px] text-dim">
-              {shown(typed, typedAccount)}
-            </span>
+            <AddressRow
+              account={typedAccount ?? ''}
+              title={matched ? matched.name : 'Use this address'}
+              bold={Boolean(matched)}
+              fallbackSubtitle={
+                mapsToNumen ? (typedAccount ? (matched ? null : 'Numen account') : 'Resolving…') : null
+              }
+              primaryAddress={mapsToNumen ? shorten(trimmed) : shown(typed, typedAccount)}
+              secondaryAddress={mapsToNumen && typedAccount ? shorten(typedAccount) : null}
+            />
           </CommandItem>
         )}
 
@@ -277,7 +337,12 @@ function AddressMenu<T extends Pickable>({
                     className="absolute top-0 left-0 w-full"
                     style={{ transform: `translateY(${virtualRow.start}px)` }}
                   >
-                    <OptionContent entry={row.entry} owners={owners} />
+                    <OptionContent
+                      entry={row.entry}
+                      owners={owners}
+                      numenMode={numenMode}
+                      shown={shown}
+                    />
                   </CommandItem>
                 )
               })}
@@ -337,11 +402,13 @@ export function AddressField<T extends Pickable>({
   /** For the places only a listed entry will do, where the list is the answer. */
   readOnly?: boolean
 }) {
+  const { evm: evmLayer } = useChain()
   const symbol = useSymbol()
   const groups = useAccountsStore((state) => state.layout.groups)
   const owners = useOwnH160s()
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState('')
+  const [entered, setEntered] = useState<{ raw: string; account: string } | null>(null)
 
   const resolved = useAccountOf(value, owners) ?? null
   const accepts = (input: string) =>
@@ -363,7 +430,44 @@ export function AddressField<T extends Pickable>({
     landing &&
     `transferable ${formatAmount(landing.transferable, { precision: 4 })} ${symbol}`
 
-  const take = (address: string) => {
+  const raw = entered && entered.account === value ? entered.raw : null
+  const trimmedValue = value.trim()
+  const isValid = accepts(value)
+  const numenMode = !evm && !verbatim
+  const knownEvm = numenMode ? (known?.evmAddress ?? null) : null
+  const typedEvm =
+    numenMode && !known
+      ? isEvmAddress(trimmedValue)
+        ? trimmedValue
+        : raw !== null
+          ? isEvmAddress(raw)
+            ? raw
+            : null
+          : evmLayer === 'revive' && resolved
+            ? paddedEvmAddress(resolved)
+            : null
+      : null
+  const matchedTypedEvm =
+    numenMode && known && !known.evmAddress && raw !== null && isEvmAddress(raw) ? raw : null
+
+  const primaryShown = !isValid
+    ? value
+    : knownEvm
+      ? shorten(knownEvm)
+      : typedEvm
+        ? shorten(typedEvm)
+        : shown(value, resolved)
+  const left = known?.name || primaryShown || placeholder
+  const right = known && isValid && primaryShown && primaryShown !== known.name ? primaryShown : null
+  const subline =
+    (knownEvm || typedEvm) && resolved
+      ? `Numen account ${shorten(resolved)}`
+      : matchedTypedEvm
+        ? `EVM address ${shorten(matchedTypedEvm)}`
+        : null
+
+  const take = (address: string, input?: string) => {
+    setEntered(input ? { raw: input, account: address } : null)
     onChange(address)
     setTyped('')
     setOpen(false)
@@ -402,18 +506,21 @@ export function AddressField<T extends Pickable>({
             <span
               className={cn(
                 'min-w-0 flex-1 truncate text-[15px]',
-                known ? 'font-semibold' : 'font-mono',
+                known ? 'font-semibold' : 'font-mono whitespace-nowrap',
                 !value && 'text-hint',
               )}
             >
-              {known?.name || (accepts(value) ? shown(value, resolved) : value) || placeholder}
+              {left}
             </span>
-            {/* Its own column whoever the address belongs to, so a table of
-                these reads down the right as well as across */}
-            {accepts(value) && (
-              <span className={cn('shrink-0 font-mono', NOTE)}>{shown(value, resolved)}</span>
+            {right && (
+              <span className={cn('shrink-0 font-mono whitespace-nowrap', NOTE)}>{right}</span>
             )}
           </span>
+          {subline && (
+            <span className="mt-px block truncate font-mono text-[12px] whitespace-nowrap text-dim">
+              {subline}
+            </span>
+          )}
         </span>
 
         {/* Kept in place rather than dropped, so a column of these lines up */}
@@ -428,6 +535,7 @@ export function AddressField<T extends Pickable>({
       >
         {open && (
           <AddressMenu
+            accounts={accounts}
             choices={choices}
             groups={groups}
             owners={owners}
@@ -440,7 +548,15 @@ export function AddressField<T extends Pickable>({
             accepts={accepts}
             shown={shown}
             onTake={take}
-            onPick={(entry) => (onPick ? (onPick(entry), setOpen(false)) : take(entry.address))}
+            onPick={(entry) => {
+              setEntered(null)
+              if (onPick) {
+                onPick(entry)
+                setOpen(false)
+              } else {
+                take(entry.address)
+              }
+            }}
           />
         )}
       </PopoverContent>

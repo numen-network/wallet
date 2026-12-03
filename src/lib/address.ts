@@ -79,6 +79,16 @@ export function reviveAddress(address: string): string {
 }
 
 /**
+ * The H160 inside an 0xEE-padded pallet-revive account, or null for a native
+ * Numen account or anything else.
+ */
+export function paddedEvmAddress(address: string): string | null {
+  if (!isSubstrateAddress(address)) return null
+  const raw = decodeAddress(address)
+  return u8aEq(raw.subarray(20), REVIVE_PAD) ? u8aToHex(raw.subarray(0, 20)) : null
+}
+
+/**
  * The account a pallet owns, which frame derives by writing the type tag, the
  * pallet id and trailing zeros into the 32 bytes an address takes. Nobody holds
  * a key to one, so the runtime is the only thing that spends what lands there.
