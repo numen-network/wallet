@@ -414,7 +414,8 @@ const STALE: Partial<Record<Operation['kind'], Cache[]>> = {
   // one of these may have run anything at all
   multisigApproveData: [...CACHES],
   multisigCancel: ['pending'],
-  propose: ['referenda'],
+  propose: ['referenda', 'preimages'],
+  editMetadata: ['referenda', 'preimages'],
 }
 
 /**
