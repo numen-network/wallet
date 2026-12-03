@@ -216,6 +216,8 @@ const MAX_EXTRINSIC = 1300
 
 /** Base plus the per byte rate on a metadata dump of the length below. */
 const PREIMAGE_DEPOSIT = 5n * UNIT + 214n * UNIT / 100n
+const ONGOING_PREIMAGE_LEN = 2_534
+const ONGOING_PREIMAGE_DEPOSIT = 5n * UNIT + (BigInt(ONGOING_PREIMAGE_LEN) * UNIT) / 100n
 
 /**
  * What a real chain would answer for its constants. Invented like the rest of
@@ -1710,19 +1712,31 @@ export function createMockRepository(
     /**
      * A real one only turns up after this account has opened a referendum, and
      * nothing here can clear the identity gate that takes, so the first account
-     * asking is handed one to reclaim.
+     * asking is handed one free preimage to reclaim plus one still held by an
+     * ongoing referendum so the UI filter is exercised too.
      */
     async preimages(owners: string[]): Promise<NotedPreimage[]> {
+      const list: NotedPreimage[] = []
       const first = owners.find((owner) => !cleared.has(owner))
-      if (!first) return []
-      return [
-        {
+      if (first) {
+        list.push({
           hash: receipt(`preimage ${first}`),
           who: first,
           len: PREIMAGE_LEN,
           amount: PREIMAGE_DEPOSIT,
-        },
-      ]
+          heldBy: [],
+        })
+      }
+      if (owners[0]) {
+        list.push({
+          hash: receipt(`ongoing proposal ${owners[0]}`),
+          who: owners[0],
+          len: ONGOING_PREIMAGE_LEN,
+          amount: ONGOING_PREIMAGE_DEPOSIT,
+          heldBy: [{ poll: 3, kind: 'proposal' }],
+        })
+      }
+      return list
     },
 
     async pending(multisigs: string[]): Promise<Pending[]> {

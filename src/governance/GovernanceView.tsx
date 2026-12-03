@@ -127,8 +127,9 @@ export function GovernanceView({
   )
   // Only a spend the window has opened on is anybody's to claim
   const ready = booked.filter((spend) => spendState(spend, head?.number ?? 0) === 'ready')
+  const clearable = (preimages ?? []).filter((preimage) => preimage.heldBy.length === 0)
   // One tab over both, since a deposit is a deposit whatever is holding it
-  const owed = [...(settled ?? []), ...(preimages ?? [])]
+  const owed = [...(settled ?? []), ...clearable]
 
   const counts: Record<Tab, number> = {
     referenda: running.length,
@@ -309,7 +310,7 @@ export function GovernanceView({
                   }
                 />
               ))}
-              {(preimages ?? []).map((preimage) => (
+              {clearable.map((preimage) => (
                 <PreimageCard
                   key={preimage.hash}
                   preimage={preimage}
@@ -396,7 +397,7 @@ export function GovernanceView({
         {dispatchers && modal?.kind === 'returnAll' && (
           <ReturnAllModal
             settled={settled ?? []}
-            preimages={preimages ?? []}
+            preimages={clearable}
             accounts={(settled ?? []).length > 0 ? dispatchers : (signers ?? dispatchers)}
             onClose={close}
           />

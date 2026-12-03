@@ -59,6 +59,7 @@ import {
   type Metadata,
   type Motion,
   type NotedPreimage,
+  type PreimageUse,
   type Proposal,
   type ProposalSpend,
   type Referendum,
@@ -378,6 +379,55 @@ export function toState(
 ): ReferendumState {
   if (!status.deciding) return status.in_queue ? 'queued' : 'preparing'
   return status.deciding.confirming === undefined ? 'deciding' : 'confirming'
+}
+
+type PollEntry = {
+  keyArgs: readonly [number]
+  value:
+    | { type: 'Ongoing'; value: Pick<ReferendumStatus, 'proposal'> }
+    | { type: Exclude<ReferendumInfo['type'], 'Ongoing'> }
+}
+
+type MetadataEntry = {
+  keyArgs: readonly [number]
+  value: string
+}
+
+/**
+ * Ongoing referenda still pointing at a preimage, keyed by hash.
+ * pallet_referenda leaves Lookup calls and MetadataOf Unrequested while voting
+ * runs, so only hashes absent here are safe to clear.
+ */
+export function heldPreimages(
+  polls: readonly PollEntry[],
+  metadata: readonly MetadataEntry[],
+): Map<string, PreimageUse[]> {
+  const running = new Set<number>()
+  const held = new Map<string, PreimageUse[]>()
+  const note = (hash: string, use: PreimageUse) => {
+    const list = held.get(hash)
+    if (list) list.push(use)
+    else held.set(hash, [use])
+  }
+
+  for (const { keyArgs: [poll], value } of polls) {
+    if (value.type !== 'Ongoing') continue
+    running.add(poll)
+    switch (value.value.proposal.type) {
+      case 'Lookup':
+      case 'Legacy':
+        note(value.value.proposal.value.hash, { poll, kind: 'proposal' })
+        break
+      case 'Inline':
+        break
+    }
+  }
+
+  for (const { keyArgs: [poll], value: hash } of metadata) {
+    if (running.has(poll)) note(hash, { poll, kind: 'metadata' })
+  }
+
+  return held
 }
 
 function toBalance(info: AccountInfo, existentialDeposit: bigint): AccountBalance {
@@ -1687,19 +1737,30 @@ export function createPapiRepository(network: Network): ChainRepository {
 
     /**
      * Only the account that noted a preimage may clear it, so anything nobody
-     * here owns is somebody else's to deal with. A requested one is held by the
-     * chain rather than by its noter and cannot be cleared at all.
+     * here owns is somebody else's to deal with. A requested one is held by
+     * pallet_scheduler, while an unrequested one may still back an ongoing
+     * referendum's call or metadata, so all three maps are read at one block.
      */
     async preimages(owners: string[]): Promise<NotedPreimage[]> {
       if (owners.length === 0) return []
       const wanted = new Set(owners)
-      const entries = await api.query.Preimage.RequestStatusFor.getEntries(BEST)
+      const [best] = await client.getBestBlocks()
+      const at = best ? { at: best.hash } : BEST
+      const entries = await api.query.Preimage.RequestStatusFor.getEntries(at)
 
-      return entries.flatMap(({ keyArgs: [hash], value }) => {
+      const owned = entries.flatMap(({ keyArgs: [hash], value }) => {
         if (value.type !== 'Unrequested') return []
         const [who, amount] = value.value.ticket
         return wanted.has(who) ? [{ hash, who, len: value.value.len, amount }] : []
       })
+      if (owned.length === 0) return []
+
+      const [polls, metadata] = await Promise.all([
+        api.query.Referenda.ReferendumInfoFor.getEntries(at),
+        api.query.Referenda.MetadataOf.getEntries(at),
+      ])
+      const held = heldPreimages(polls, metadata)
+      return owned.map((entry) => ({ ...entry, heldBy: held.get(entry.hash) ?? [] }))
     },
 
     /**

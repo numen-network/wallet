@@ -1,5 +1,6 @@
 import { CallModal, SignerField, useCall } from '@/accounts/Authorize'
 import {
+  canClearMetadata,
   dumpBytes,
   metadataDump,
   remarkBytes,
@@ -514,10 +515,14 @@ export function EditTextModal({
 
   // set_metadata answers only to whoever opened it, so there is nobody to pick
   const voter = useVoter(accounts, referendum.submitter)
-  // The old bytes are only this signature's to clear when this account noted them
+  // The old bytes are only this signature's to clear when this account noted
+  // them and nothing else ongoing still points at them
   const clear =
     preimages.find(
-      (held) => held.hash === referendum.metadataHash && held.who === referendum.submitter,
+      (held) =>
+        held.hash === referendum.metadataHash &&
+        held.who === referendum.submitter &&
+        canClearMetadata(held, referendum.index),
     )?.hash ?? null
   const operation = {
     kind: 'editMetadata',
@@ -657,8 +662,8 @@ export function PreimageModal({
       </p>
 
       <p className={cn('mt-2.5', NOTE)}>
-        Anything still pointing at these bytes loses what they said. A referendum's title lives here
-        while it runs, so wait until it is over.
+        Anything still pointing at these bytes loses what they hold. Wait if you noted them for a
+        referendum you have not opened yet.
       </p>
 
       {/* No account to pick, the chain named one. Who signs for it is still open */}

@@ -578,6 +578,8 @@ test('a preimage nobody points at any more stops costing its noter', async ({ pa
 
   await tab(page, 'Deposits to return')
   const owed = page.getByRole('region', { name: 'Deposits to return' })
+  // An ongoing referendum's preimage stays out of Deposits to return
+  await expect(owed.getByText('2,534 bytes')).toHaveCount(0)
   const noted = owed.locator('article').filter({ hasText: 'bytes' })
   await expect(noted.getByText('214 bytes')).toBeVisible()
 

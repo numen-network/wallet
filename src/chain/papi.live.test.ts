@@ -492,11 +492,12 @@ describe('governance', () => {
       spends: [{ amount: 1_000n * UNIT, beneficiary: alice.address, validFrom: null }],
     })
 
-    // The title went up as a preimage the proposer is paying for
+    // The title went up as a preimage the proposer is paying for, held by the running poll
     const noted = await repository.preimages([alice.address])
-    expect(noted.length).toBeGreaterThan(0)
-    expect(noted[0]?.who).toBe(alice.address)
-    expect(noted[0]?.amount).toBeGreaterThan(0n)
+    const meta = noted.find((entry) => entry.hash === referendum!.metadataHash)
+    expect(meta?.who).toBe(alice.address)
+    expect(meta?.amount).toBeGreaterThan(0n)
+    expect(meta?.heldBy).toEqual([{ poll: referendum!.index, kind: 'metadata' }])
 
     const index = referendum!.index
     await send({ kind: 'decisionDeposit', poll: index })
@@ -638,11 +639,14 @@ describe('governance', () => {
 
       const call = await api.tx.System.remark({ remark: new TextEncoder().encode(text) }).getEncodedData()
       const length = remarkBytes(dumpBytes(text))
-      const copy = (await repository.preimages([alice.address])).find(
-        (held) => held.hash === blake2AsHex(call, 256),
-      )
+      const preimages = await repository.preimages([alice.address])
+      const copy = preimages.find((held) => held.hash === blake2AsHex(call, 256))
       expect(copy?.len).toBe(length)
       expect(copy?.amount).toBe(preimageBaseDeposit + BigInt(length) * preimageByteDeposit)
+      expect(copy?.heldBy).toEqual([{ poll: opened!.index, kind: 'proposal' }])
+      expect(preimages.find((held) => held.hash === opened!.metadataHash)?.heldBy).toEqual([
+        { poll: opened!.index, kind: 'metadata' },
+      ])
     }
   })
 

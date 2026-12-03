@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toState } from './papi'
+import { heldPreimages, toState } from './papi'
 
 /**
  * The mock stores a state outright, so this is the only cover the derivation
@@ -38,5 +38,89 @@ describe('where an Ongoing referendum has got to', () => {
   it('is confirming once that block is set, block zero included', () => {
     expect(toState(status({ deciding: { since: 400, confirming: 900 } }))).toBe('confirming')
     expect(toState(status({ deciding: { since: 0, confirming: 0 } }))).toBe('confirming')
+  })
+})
+
+describe('which preimages ongoing referenda still hold', () => {
+  const HASH_LOOKUP = `0x${'11'.repeat(32)}`
+  const HASH_LEGACY = `0x${'22'.repeat(32)}`
+  const HASH_META_RUNNING = `0x${'33'.repeat(32)}`
+  const HASH_META_ENDED = `0x${'44'.repeat(32)}`
+  const HASH_SHARED = `0x${'55'.repeat(32)}`
+
+  it('tracks Lookup and Legacy proposal hashes of ongoing referenda and ignores Inline', () => {
+    const held = heldPreimages(
+      [
+        {
+          keyArgs: [1],
+          value: { type: 'Ongoing', value: { proposal: { type: 'Lookup', value: { hash: HASH_LOOKUP, len: 2534 } } } },
+        },
+        {
+          keyArgs: [2],
+          value: { type: 'Ongoing', value: { proposal: { type: 'Legacy', value: { hash: HASH_LEGACY } } } },
+        },
+        {
+          keyArgs: [3],
+          value: { type: 'Ongoing', value: { proposal: { type: 'Inline', value: new Uint8Array([1, 2]) } } },
+        },
+      ],
+      [],
+    )
+
+    expect(held.get(HASH_LOOKUP)).toEqual([{ poll: 1, kind: 'proposal' }])
+    expect(held.get(HASH_LEGACY)).toEqual([{ poll: 2, kind: 'proposal' }])
+    expect(held.size).toBe(2)
+  })
+
+  it('tracks metadata only while its referendum is ongoing and frees settled ones', () => {
+    const held = heldPreimages(
+      [
+        {
+          keyArgs: [4],
+          value: { type: 'Ongoing', value: { proposal: { type: 'Inline', value: new Uint8Array() } } },
+        },
+        { keyArgs: [5], value: { type: 'Approved' } },
+        { keyArgs: [6], value: { type: 'Rejected' } },
+        { keyArgs: [7], value: { type: 'TimedOut' } },
+        { keyArgs: [8], value: { type: 'Cancelled' } },
+        { keyArgs: [9], value: { type: 'Killed' } },
+      ],
+      [
+        { keyArgs: [4], value: HASH_META_RUNNING },
+        { keyArgs: [5], value: HASH_META_ENDED },
+        { keyArgs: [6], value: HASH_META_ENDED },
+        { keyArgs: [7], value: HASH_META_ENDED },
+        { keyArgs: [8], value: HASH_META_ENDED },
+        { keyArgs: [9], value: HASH_META_ENDED },
+      ],
+    )
+
+    expect(held.get(HASH_META_RUNNING)).toEqual([{ poll: 4, kind: 'metadata' }])
+    expect(held.get(HASH_META_ENDED)).toBeUndefined()
+  })
+
+  it('keeps every ongoing reference when a hash is shared across referenda or roles', () => {
+    const held = heldPreimages(
+      [
+        {
+          keyArgs: [10],
+          value: { type: 'Ongoing', value: { proposal: { type: 'Lookup', value: { hash: HASH_SHARED, len: 200 } } } },
+        },
+        {
+          keyArgs: [11],
+          value: { type: 'Ongoing', value: { proposal: { type: 'Inline', value: new Uint8Array() } } },
+        },
+      ],
+      [
+        { keyArgs: [10], value: HASH_SHARED },
+        { keyArgs: [11], value: HASH_SHARED },
+      ],
+    )
+
+    expect(held.get(HASH_SHARED)).toEqual([
+      { poll: 10, kind: 'proposal' },
+      { poll: 10, kind: 'metadata' },
+      { poll: 11, kind: 'metadata' },
+    ])
   })
 })

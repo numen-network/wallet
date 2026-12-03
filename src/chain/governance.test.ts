@@ -3,6 +3,7 @@ import { UNIT } from './config'
 import type { Spender } from './types'
 import {
   approval,
+  canClearMetadata,
   countdown,
   dumpBytes,
   hasRefund,
@@ -458,5 +459,37 @@ describe('what a track still locks once its finished votes are taken back', () =
   it('lets go of everything once every vote is free and the prior span has run out', () => {
     const held = lock([cast({ conviction: 'None' })], { until: HEIGHT - 1, amount: 5n * UNIT })
     expect(lockAfter(held, LOCKING, HEIGHT)).toBe(0n)
+  })
+})
+
+describe('whether replacing metadata may clear the old preimage', () => {
+  it('allows clearing when only this referendum holds it as metadata', () => {
+    expect(canClearMetadata({ heldBy: [{ poll: 4, kind: 'metadata' }] }, 4)).toBe(true)
+    expect(canClearMetadata({ heldBy: [] }, 4)).toBe(true)
+  })
+
+  it('refuses clearing when another ongoing referendum or a proposal call holds it', () => {
+    expect(
+      canClearMetadata(
+        {
+          heldBy: [
+            { poll: 4, kind: 'metadata' },
+            { poll: 7, kind: 'metadata' },
+          ],
+        },
+        4,
+      ),
+    ).toBe(false)
+    expect(
+      canClearMetadata(
+        {
+          heldBy: [
+            { poll: 4, kind: 'metadata' },
+            { poll: 4, kind: 'proposal' },
+          ],
+        },
+        4,
+      ),
+    ).toBe(false)
   })
 })

@@ -252,16 +252,30 @@ export const OUTCOME_LABELS: Record<Outcome, string> = {
   cancelled: 'cancelled',
 }
 
+export interface PreimageUse {
+  poll: number
+  kind: 'proposal' | 'metadata'
+}
+
 /**
- * Bytes somebody paid to put on chain. A referendum's title and description go
- * up as one of these, and clearing the metadata when the referendum ends leaves
- * the preimage and its deposit behind for the account that noted it.
+ * Bytes somebody paid to put on chain. A referendum's call and text can both
+ * live here while it runs, and clearing either leaves the chain without them.
  */
 export interface NotedPreimage {
   hash: string
   who: string
   len: number
   amount: bigint
+  /** Ongoing referenda pointing at these bytes. Empty means free to clear. */
+  heldBy: PreimageUse[]
+}
+
+/**
+ * Whether replacing this referendum's metadata leaves the old preimage unused
+ * by every other ongoing referendum and by any proposal call.
+ */
+export function canClearMetadata(preimage: Pick<NotedPreimage, 'heldBy'>, poll: number): boolean {
+  return preimage.heldBy.every((ref) => ref.poll === poll && ref.kind === 'metadata')
 }
 
 /** The side a vote took, if it took one. Only a side holds a conviction. */
