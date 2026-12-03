@@ -101,6 +101,7 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
   return (
     <CallModal
       title={`Vote on referendum ${referendum.index}`}
+      doc="vote"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={maxVote === undefined}
@@ -184,6 +185,7 @@ export function RemoveVoteModal({
   return (
     <CallModal
       title={`Take back the vote on ${referendum.index}`}
+      doc="vote"
       submitLabel="Sign and send"
       busy={call.busy}
       from={voter.signer.address}
@@ -299,6 +301,7 @@ export function VoteManyModal({
   return (
     <CallModal
       title="Batch vote"
+      doc="batchVote"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={maxVote === undefined}

@@ -39,6 +39,7 @@ export function ClaimFallbackModal({
   return (
     <CallModal
       title="Claim"
+      doc="claimFallback"
       submitLabel="Sign and claim"
       busy={call.busy}
       from={signer.address}

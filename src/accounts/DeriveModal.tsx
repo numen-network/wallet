@@ -56,7 +56,7 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
   }
 
   return (
-    <Modal title="Derive an account" submitLabel="Derive" onClose={onClose} onSubmit={submit}>
+    <Modal title="Derive an account" doc="derive" submitLabel="Derive" onClose={onClose} onSubmit={submit}>
       <p className={LEDE}>
         The new account comes out of {account.name} and the path below. Both are needed to restore
         it, so keep the path with the seed.

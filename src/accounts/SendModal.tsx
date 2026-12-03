@@ -150,6 +150,7 @@ function SendOne({
   return (
     <CallPage
       title={`Send ${symbol}`}
+      doc="sendOne"
       submitLabel="Sign and send"
       busy={call.busy}
       aside={tabs}

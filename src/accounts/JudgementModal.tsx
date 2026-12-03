@@ -52,6 +52,7 @@ export function JudgementModal({
   return (
     <CallModal
       title={pending === null ? 'Ask a registrar' : 'Withdraw the request'}
+      doc="identityManual"
       submitLabel={pending === null ? 'Sign and send' : 'Withdraw it'}
       busy={call.busy}
       danger={pending !== null}

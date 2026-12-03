@@ -175,6 +175,7 @@ function EditIdentity({ account, signers, tabs, draft, patch, sent, onClose }: I
   return (
     <CallPage
       title="On chain identity"
+      doc={asking ? 'identityManual' : 'identityUnverified'}
       submitLabel="Sign and send"
       busy={call.busy}
       aside={tabs}
@@ -277,6 +278,7 @@ export function ClearIdentityModal({
   return (
     <CallModal
       title="Clear on chain identity"
+      doc="identityClear"
       submitLabel="Clear it"
       busy={call.busy}
       danger

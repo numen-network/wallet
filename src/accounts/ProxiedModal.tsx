@@ -55,7 +55,7 @@ export function ProxiedModal({ accounts, onClose }: { accounts: Account[]; onClo
   }
 
   return (
-    <Modal title="Add proxied account" submitLabel="Add" onClose={onClose} onSubmit={submit}>
+    <Modal title="Add proxied account" doc="proxiedAdd" submitLabel="Add" onClose={onClose} onSubmit={submit}>
       <Field label="Name">
         <Input
           value={name}

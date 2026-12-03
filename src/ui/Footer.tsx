@@ -1,7 +1,9 @@
 import type { IconType } from '@icons-pack/react-simple-icons'
 import { SiBitcoin, SiDiscord, SiGithub, SiTelegram, SiX, SiYoutube } from '@icons-pack/react-simple-icons'
+import { BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
+import { docUrl } from '@/lib/docs'
 import { SHELL } from './shell'
 
 const SOCIAL: [label: string, href: string, Mark: IconType][] = [
@@ -19,6 +21,15 @@ export function Footer() {
       <div className={cn(SHELL, 'flex flex-wrap items-center gap-x-8 gap-y-3 py-4 text-xs text-muted-foreground')}>
         <span>© 2026 Numen Network</span>
         <span>Build {__COMMIT__.slice(0, 7)}</span>
+        <a
+          href={docUrl('home')}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-foreground"
+        >
+          <BookOpen />
+          Docs
+        </a>
         <div className="ml-auto flex items-center">
           {SOCIAL.map(([label, href, Mark]) => (
             <Button key={label} asChild variant="ghost" size="icon">

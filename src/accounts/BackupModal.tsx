@@ -28,6 +28,7 @@ export function BackupModal({ account, onClose }: { account: Account; onClose: (
   return (
     <Modal
       title="Create a backup file"
+      doc="backup"
       submitLabel="Save file"
       footer={
         <>

@@ -34,15 +34,21 @@ export function ToolButton({ icon, label, narrow = false, className, ...props }:
 interface ToolLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   icon: ReactNode
   label: string
+  narrow?: boolean
 }
 
 /** The same pill for somewhere to go rather than something to do. */
-export function ToolLink({ icon, label, className, ...props }: ToolLinkProps) {
+export function ToolLink({ icon, label, narrow = false, className, ...props }: ToolLinkProps) {
   return (
-    <Button asChild variant="pill" size="pill" className={className}>
+    <Button
+      asChild
+      variant="pill"
+      size="pill"
+      className={cn(narrow && 'max-[560px]:pr-1', className)}
+    >
       <a {...props}>
         <Disc icon={icon} />
-        {label}
+        <span className={cn(narrow && 'max-[560px]:sr-only')}>{label}</span>
       </a>
     </Button>
   )

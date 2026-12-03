@@ -132,6 +132,7 @@ function Seat({
   return (
     <CallPage
       title="Validator seat"
+      doc={lock ? 'validatorLeave' : 'validatorJoin'}
       submitLabel={lock ? 'Leave the set' : 'Join the set'}
       danger={lock !== null}
       busy={call.busy}
@@ -302,6 +303,7 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
   return (
     <CallPage
       title="Session keys"
+      doc="validatorJoin"
       submitLabel="Sign and send"
       busy={call.busy}
       aside={tabs}

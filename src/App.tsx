@@ -8,6 +8,7 @@ import { quality, type Quality } from '@/chain/reach'
 import { lockedOf, totalOf } from '@/chain/types'
 import { isEvmAddress } from '@/lib/address'
 import { formatAmount } from '@/lib/balance'
+import { docUrl } from '@/lib/docs'
 import { LINK_PARAMS, readLink } from '@/lib/link'
 import { plural } from '@/lib/plural'
 import { cn } from '@/lib/cn'
@@ -15,8 +16,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
 import { CAPTION } from '@/components/ui/field'
+import { DocLink } from '@/ui/DocLink'
 import { Footer } from '@/ui/Footer'
 import {
+  BookOpen,
   History,
   type LucideIcon,
   Plus,
@@ -33,7 +36,7 @@ import { Select } from '@/ui/Select'
 import { SHELL } from '@/ui/shell'
 import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
 import { Tip } from '@/ui/Tip'
-import { ToolButton } from '@/ui/ToolButton'
+import { ToolButton, ToolLink } from '@/ui/ToolButton'
 import { ToastHost, toast, toastProblem } from '@/ui/Toast'
 import { AccountBoard } from '@/accounts/AccountBoard'
 import { AddAccountModal } from '@/accounts/AddAccountModal'
@@ -312,10 +315,20 @@ export function App() {
 
           <EndpointPicker onAdd={() => setModal({ kind: 'endpoint' })} />
 
-          <span className="flex-1" />
-
-          <TabBar options={views} />
-          <ActivityButton />
+          <div className="ml-auto flex items-center gap-2 max-[560px]:w-full max-[560px]:justify-between">
+            <TabBar options={views} />
+            <div className="flex shrink-0 items-center gap-2">
+              <ToolLink
+                href={docUrl('home')}
+                target="_blank"
+                rel="noopener"
+                icon={<BookOpen className="size-4" />}
+                label="Docs"
+                narrow
+              />
+              <ActivityButton />
+            </div>
+          </div>
         </div>
       </header>
 
@@ -397,11 +410,12 @@ export function App() {
                 just watch an address without holding its key.
               </EmptyDescription>
             </EmptyHeader>
-            <EmptyContent>
+            <EmptyContent className="flex-row flex-wrap justify-center gap-2">
               <Button type="button" onClick={() => setModal({ kind: 'add' })}>
                 <Plus />
                 Add account
               </Button>
+              <DocLink to="createAccount" size="default" />
             </EmptyContent>
           </Empty>
         ) : (

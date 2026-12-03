@@ -680,3 +680,57 @@ test('digits around x keep the letter glyph in an address', async ({ page }) => 
 
   expect(widths[0]).toBe(widths[1])
 })
+
+test('links header, footer, empty state, Activity and dialogs to matching docs sections', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.locator('header').getByRole('link', { name: 'Docs' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/',
+  )
+  await expect(page.locator('footer').getByRole('link', { name: 'Docs' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/',
+  )
+  await expect(page.locator('main').getByRole('link', { name: 'Guide' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/create-an-account/',
+  )
+
+  await page.getByRole('button', { name: 'Add account' }).click()
+  const dialog = page.getByRole('dialog')
+  const guide = dialog.getByRole('link', { name: 'Guide' })
+  await expect(guide).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/create-an-account/#import-an-account-from-a-browser-wallet-extension',
+  )
+  await dialog.getByRole('radio', { name: 'New account' }).click()
+  await expect(guide).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/create-an-account/#create-a-local-account',
+  )
+  await dialog.getByRole('radio', { name: 'From seed' }).click()
+  await expect(guide).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/create-an-account/#import-an-account-from-a-seed-phrase',
+  )
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+
+  await page.getByRole('button', { name: 'Sign/Verify' }).click()
+  await expect(dialog.getByRole('link', { name: 'Guide' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/sign-and-verify/#sign-a-message-with-your-account',
+  )
+  await dialog.getByRole('tab', { name: 'Verify' }).click()
+  await expect(dialog.getByRole('link', { name: 'Guide' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/sign-and-verify/#verify-a-message-signature-someone-sent-you',
+  )
+  await dialog.getByRole('button', { name: 'Close' }).click()
+
+  await page.getByRole('button', { name: 'Activity' }).click()
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Guide' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/activity/',
+  )
+})

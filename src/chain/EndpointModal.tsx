@@ -43,7 +43,7 @@ export function EndpointModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <Modal title="Add an endpoint" submitLabel="Add" onClose={onClose} onSubmit={submit}>
+    <Modal title="Add an endpoint" doc="endpoint" submitLabel="Add" onClose={onClose} onSubmit={submit}>
       <p className={LEDE}>
         A node of your own, for this chain. Point it somewhere else and the balances on screen will
         be that chain's, read with Numen's decimals.

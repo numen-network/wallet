@@ -58,6 +58,7 @@ export function PendingModal({
   return (
     <CallModal
       title="Multisig approvals"
+      doc="multisigApprovals"
       submitLabel={null}
       cancelLabel="Close"
       from={signer.address}

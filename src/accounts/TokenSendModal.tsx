@@ -111,6 +111,7 @@ export function TokenSendModal({
   return (
     <CallModal
       title={`Send ${holding?.token.symbol ?? initial.token.symbol}`}
+      doc="sendTokenNumen"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={notes.length > 0 && notes.join('. ')}

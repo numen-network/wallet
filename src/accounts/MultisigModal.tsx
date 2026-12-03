@@ -55,7 +55,7 @@ export function MultisigModal({ accounts, onClose }: { accounts: Account[]; onCl
   }
 
   return (
-    <Modal title="Add multisig" submitLabel="Add" onClose={onClose} onSubmit={submit}>
+    <Modal title="Add multisig" doc="multisigCreate" submitLabel="Add" onClose={onClose} onSubmit={submit}>
       <Field label="Name">
         <Input
           value={name}

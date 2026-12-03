@@ -9,12 +9,15 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
+import type { DocKey } from '@/lib/docs'
+import { DocLink } from './DocLink'
 
 /** The paragraph a dialog opens with, saying what the form under it is for. */
 export const LEDE = 'text-[13.5px] text-muted-foreground'
 
 export interface ModalPageProps {
   title: string
+  doc?: DocKey | undefined
   onClose: () => void
   /** Return false to keep the modal open, which is how validation reports back. */
   onSubmit?: () => boolean | void
@@ -70,6 +73,7 @@ export function ModalFrame({
 
 export function ModalPage({
   title,
+  doc,
   onClose,
   onSubmit,
   submitLabel = 'Save',
@@ -92,10 +96,13 @@ export function ModalPage({
 
   return (
     <form onSubmit={submit} className="flex min-h-0 flex-col">
-      <DialogHeader>
-        <DialogTitle className="text-[17px] leading-normal font-bold tracking-tight">
-          {title}
-        </DialogTitle>
+      <DialogHeader className="flex-wrap gap-x-3 gap-y-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <DialogTitle className="text-[17px] leading-normal font-bold tracking-tight">
+            {title}
+          </DialogTitle>
+          {doc && <DocLink to={doc} />}
+        </div>
         {aside && <span className="ml-auto">{aside}</span>}
       </DialogHeader>
 

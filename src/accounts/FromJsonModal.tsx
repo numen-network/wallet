@@ -46,6 +46,7 @@ export function FromJsonModal({ onClose }: { onClose: () => void }) {
   return (
     <Modal
       title="Import from JSON"
+      doc="restoreJson"
       submitLabel="Import"
       busy={busy}
       onClose={onClose}

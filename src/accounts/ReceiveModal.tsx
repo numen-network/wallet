@@ -137,6 +137,7 @@ export function ReceiveModal({
       <ModalFrame onClose={onClose}>
         <ModalPage
           title={token ? `Receive ${token.symbol}` : 'Receive'}
+          doc={token ? 'receiveToken' : 'receiveEvm'}
           submitLabel="Done"
           cancelLabel={null}
           onClose={onClose}
@@ -160,6 +161,7 @@ export function ReceiveModal({
       {step === 'numen' && (
         <ModalPage
           title={token ? `Receive ${token.symbol}` : 'Receive'}
+          doc={token ? 'receiveToken' : 'receiveNumen'}
           submitLabel="Done"
           cancelLabel={null}
           onClose={onClose}
@@ -186,6 +188,7 @@ export function ReceiveModal({
       {step === 'check' && (
         <ModalPage
           title="Check sender's network"
+          doc={token ? 'receiveToken' : 'receiveEvm'}
           submitLabel={null}
           cancelLabel={initialStep === 'numen' ? 'Back' : 'Cancel'}
           onCancel={initialStep === 'numen' ? () => setStep('numen') : undefined}
@@ -212,6 +215,7 @@ export function ReceiveModal({
       {step === 'evm' && (
         <ModalPage
           title="Numen-only 0x address"
+          doc={token ? 'receiveToken' : 'receiveEvm'}
           submitLabel="Done"
           cancelLabel="Back"
           onCancel={() => setStep('check')}
@@ -238,6 +242,7 @@ export function ReceiveModal({
       {step === 'blocked' && (
         <ModalPage
           title="Cannot receive from other networks"
+          doc={token ? 'receiveToken' : 'receiveEvm'}
           submitLabel="Done"
           cancelLabel="Back"
           onCancel={() => setStep('check')}

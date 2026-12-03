@@ -263,6 +263,7 @@ export function VerifyIdentity({
   return (
     <CallPage
       title="On chain identity"
+      doc="identityAuto"
       submitLabel={signable ? 'Sign and send' : null}
       busy={busy === 'signing'}
       cancelLabel="Close"

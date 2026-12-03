@@ -64,6 +64,7 @@ export function AddProxyModal({
   return (
     <CallModal
       title="Add proxy"
+      doc="proxyGrant"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={
@@ -133,6 +134,7 @@ export function RemoveProxyModal({
   return (
     <CallModal
       title="Remove proxy"
+      doc="proxyGrant"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={!selected}

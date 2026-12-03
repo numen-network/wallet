@@ -4,6 +4,7 @@ import { refundsSubmission, type NotedPreimage, type Settled, type Spend } from 
 import { useSymbol } from '@/chain/queries'
 import { batched, type Operation } from '@/chain/types'
 import { formatAmount } from '@/lib/balance'
+import type { DocKey } from '@/lib/docs'
 import { plural } from '@/lib/plural'
 import { LEDE } from '@/ui/Modal'
 import { useField } from '@/ui/reopen'
@@ -28,11 +29,13 @@ interface Plan {
  */
 function Sweep({
   title,
+  doc,
   plan,
   accounts,
   onClose,
 }: {
   title: string
+  doc: DocKey
   plan: (signer: Account) => Plan
   accounts: Voters
   onClose: () => void
@@ -51,6 +54,7 @@ function Sweep({
   return (
     <CallModal
       title={title}
+      doc={doc}
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={calls.length === 0}
@@ -84,6 +88,7 @@ export function ClaimAllModal({
   return (
     <Sweep
       title="Claim every ready spend"
+      doc="claimSpend"
       accounts={accounts}
       onClose={onClose}
       plan={() => ({
@@ -129,6 +134,7 @@ export function ReturnAllModal({
   return (
     <Sweep
       title="Return every deposit"
+      doc="reclaimDeposits"
       accounts={accounts}
       onClose={onClose}
       plan={(signer) => {

@@ -5,6 +5,7 @@ import type { EvmLayer } from '@/chain/types'
 import { WalletIcon } from '@/evm/WalletControls'
 import { evmErrorMessage, useEvmWallets, wasRejected, type EvmWallet } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
+import type { DocKey } from '@/lib/docs'
 import {
   isEvmAddress,
   isSubstrateAddress,
@@ -50,6 +51,13 @@ const KINDS: Array<{ id: Kind; label: string }> = [
   { id: 'phrase', label: 'From seed' },
   { id: 'watch', label: 'Watch only' },
 ]
+
+const KIND_DOCS: Record<Kind, DocKey> = {
+  extension: 'importExtension',
+  create: 'createLocal',
+  phrase: 'importSeed',
+  watch: 'createAccountSection',
+}
 
 interface AddAccountModalProps {
   connectExtension: (id?: string) => Promise<number>
@@ -97,6 +105,7 @@ function MnemonicNotice({
   return (
     <Modal
       title="Write this down"
+      doc="createLocal"
       submitLabel="Done"
       cancelLabel={null}
       disabled={!saved}
@@ -377,6 +386,7 @@ export function AddAccountModal({
   return (
     <Modal
       title="Add account"
+      doc={KIND_DOCS[kind]}
       submitLabel={kind === 'extension' ? 'Connect' : kind === 'create' ? 'Create' : 'Add'}
       busy={busy}
       onClose={onClose}

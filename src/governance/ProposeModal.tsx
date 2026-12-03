@@ -27,6 +27,7 @@ import {
   useUsernameAuthorities,
 } from '@/chain/queries'
 import { cn } from '@/lib/cn'
+import type { DocKey } from '@/lib/docs'
 import { resolveAddress, shorten } from '@/lib/address'
 import { amountOrZero, amountProblem, formatAmount } from '@/lib/balance'
 import { daySpan, waitFor } from '@/lib/blocks'
@@ -90,6 +91,28 @@ const LEDES: Record<Shape, string> = {
   cancel:
     'If this passes, the referendum picked below stops and both of its deposits can be claimed back.',
   kill: 'If this passes, the referendum picked below stops and both of its deposits are slashed.',
+}
+
+const IDENTITY_DOCS: Record<IdentityAct, DocKey> = {
+  addRegistrar: 'proposeAddRegistrar',
+  removeRegistrar: 'proposeRemoveRegistrar',
+  addUsernameAuthority: 'proposeAddAuthority',
+  removeUsernameAuthority: 'proposeRemoveAuthority',
+}
+
+function proposeDoc(shape: Shape, act: IdentityAct): DocKey {
+  switch (shape) {
+    case 'spend':
+      return 'proposeSpend'
+    case 'remark':
+      return 'proposeRemark'
+    case 'identity':
+      return IDENTITY_DOCS[act]
+    case 'cancel':
+      return 'proposeCancel'
+    case 'kill':
+      return 'proposeKill'
+  }
 }
 
 /**
@@ -285,6 +308,7 @@ export function ProposeModal({
   return (
     <CallModal
       title="Open a referendum"
+      doc={proposeDoc(chosen?.shape ?? 'spend', draft.act)}
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={!qualified || !head || !facts}
@@ -530,6 +554,7 @@ export function EditTextModal({
   return (
     <CallModal
       title={`Edit the text of referendum ${referendum.index}`}
+      doc="propose"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={!facts}
@@ -612,6 +637,7 @@ export function PreimageModal({
   return (
     <CallModal
       title="Clear the preimage"
+      doc="reclaimDeposits"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={`${formatAmount(preimage.amount, { precision: 2 })} ${symbol} back to ${shorten(preimage.who)}`}
@@ -677,6 +703,7 @@ export function RefundModal({
   return (
     <CallModal
       title={`Return the ${what} deposit`}
+      doc="reclaimDeposits"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={`${formatAmount(held.amount, { precision: 0 })} ${symbol} to ${shorten(held.who)}`}
@@ -724,6 +751,7 @@ export function PayoutModal({
   return (
     <CallModal
       title={`Pay out spend ${spend.index}`}
+      doc="claimSpend"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={`${formatAmount(spend.amount, { precision: 2 })} ${symbol} to ${shorten(spend.beneficiary)}`}
@@ -774,6 +802,7 @@ export function DepositModal({
   return (
     <CallModal
       title={`Start referendum ${referendum.index} deciding`}
+      doc="propose"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={

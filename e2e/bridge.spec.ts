@@ -564,3 +564,37 @@ test('surfaces plain EIP-1193 provider error messages in bridge failure toasts',
 
   await expect(page.getByText('Replacement transaction underpriced')).toBeVisible()
 })
+
+test('links Bridge empty state and card to direction-aware guide and video tutorial', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('numen-mock-chain', '32026')
+  })
+  await page.goto('/')
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  await expect(page.locator('main').getByRole('link', { name: 'Guide' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/bridge/#why-you-need-an-evm-wallet-as-a-relay',
+  )
+  await expect(page.locator('main').getByRole('link', { name: 'Video tutorial' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/bridge/',
+  )
+
+  await setupBridge(page)
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  const guide = page.locator('main').getByRole('link', { name: 'Guide' })
+  await expect(guide).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/bridge/#bridge-from-numen-to-base',
+  )
+  await expect(page.locator('main').getByRole('link', { name: 'Video tutorial' })).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/bridge/',
+  )
+
+  await page.getByRole('button', { name: 'Swap direction' }).click()
+  await expect(guide).toHaveAttribute(
+    'href',
+    'https://docs.numen-network.org/en/wallet/bridge/#bridge-back-from-base-to-numen',
+  )
+})

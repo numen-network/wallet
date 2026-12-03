@@ -61,6 +61,7 @@ export function TokenBalancesModal({
         ) : (
           <ModalPage
             title="Token balances"
+            doc="tokens"
             submitLabel="Done"
             cancelLabel={null}
             onClose={onClose}

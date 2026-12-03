@@ -65,6 +65,7 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
   return (
     <ModalPage
       title="Manage tokens"
+      doc="manageTokens"
       submitLabel="Done"
       cancelLabel={null}
       onClose={onClose}

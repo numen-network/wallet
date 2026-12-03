@@ -72,6 +72,7 @@ export function SendMany({
   return (
     <CallPage
       title="Batch send"
+      doc="sendBatch"
       submitLabel="Sign and send"
       busy={call.busy}
       aside={tabs}

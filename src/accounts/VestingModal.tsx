@@ -137,6 +137,7 @@ function Unlock({
   return (
     <CallPage
       title="Vesting"
+      doc="vestingUnlock"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={free === 0n}
@@ -292,6 +293,7 @@ function Grant({
   return (
     <CallPage
       title="Grant a vesting schedule"
+      doc="vestingGrant"
       submitLabel="Sign and send"
       busy={call.busy}
       aside={tabs}

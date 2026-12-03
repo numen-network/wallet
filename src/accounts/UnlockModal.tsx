@@ -146,6 +146,7 @@ export function UnlockModal({
   return (
     <CallModal
       title="Release vote locks"
+      doc="unlockVotes"
       submitLabel="Sign and send"
       busy={call.busy}
       from={signer.address}

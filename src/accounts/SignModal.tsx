@@ -104,6 +104,7 @@ function Sign({
   return (
     <ModalPage
       title="Sign a message"
+      doc="signMessage"
       submitLabel="Sign it"
       busy={busy}
       cancelLabel="Close"
@@ -193,6 +194,7 @@ function Verify({
   return (
     <ModalPage
       title="Verify a message"
+      doc="verifyMessage"
       submitLabel="Check it"
       cancelLabel="Close"
       aside={tabs}

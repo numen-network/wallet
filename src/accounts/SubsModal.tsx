@@ -94,6 +94,7 @@ export function SubsModal({
   return (
     <CallModal
       title="Sub accounts"
+      doc="identitySubs"
       submitLabel="Sign and send"
       busy={call.busy}
       footNote={
@@ -196,6 +197,7 @@ export function QuitSubModal({
   return (
     <CallModal
       title="Reject the parent identity"
+      doc="identityQuitSub"
       submitLabel="Reject it"
       busy={call.busy}
       danger

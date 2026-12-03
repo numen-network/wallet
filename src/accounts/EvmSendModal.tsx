@@ -156,7 +156,13 @@ export function EvmSendModal({
 
   if (!wallet) {
     return (
-      <Modal title="Send from EVM" submitLabel="Done" cancelLabel={null} onClose={onClose}>
+      <Modal
+        title="Send from EVM"
+        doc={initial ? 'sendTokenEvm' : 'sendEvm'}
+        submitLabel="Done"
+        cancelLabel={null}
+        onClose={onClose}
+      >
         <p className={LEDE}>
           No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here
           can move those funds without it.
@@ -168,6 +174,7 @@ export function EvmSendModal({
   return (
     <Modal
       title="Send from EVM"
+      doc={token ? 'sendTokenEvm' : 'sendEvm'}
       submitLabel={`Ask ${wallet.info.name}`}
       busy={busy}
       disabled={!signable || !ready || !facts}

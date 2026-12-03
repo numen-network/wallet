@@ -7,6 +7,7 @@ import { DECIMALS, UNIT } from '@/chain/config'
 import { createMockRepository } from '@/chain/mock'
 import { ChainProvider } from '@/chain/provider'
 import { transferableOf, type AccountBalance, type ChainRepository } from '@/chain/types'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { withdrawCall, type EvmWallet } from '@/evm/wallet'
 import { publicKeyOf, reviveAccount } from '@/lib/address'
 import { formatAmount } from '@/lib/balance'
@@ -97,14 +98,16 @@ function renderModal() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={client}>
-      <ChainProvider>
-        <EvmSendModal
-          source={FROM}
-          walletRdns="io.metamask"
-          accounts={[destAccount()]}
-          onClose={() => {}}
-        />
-      </ChainProvider>
+      <TooltipProvider>
+        <ChainProvider>
+          <EvmSendModal
+            source={FROM}
+            walletRdns="io.metamask"
+            accounts={[destAccount()]}
+            onClose={() => {}}
+          />
+        </ChainProvider>
+      </TooltipProvider>
     </QueryClientProvider>,
   )
 }

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
-import { ArrowLeftRight, ExternalLink } from 'lucide-react'
+import { ArrowLeftRight, ExternalLink, Play } from 'lucide-react'
 import NetworkBase from '@web3icons/react/icons/networks/NetworkBase'
 import NetworkBaseSepolia from '@web3icons/react/icons/networks/NetworkBaseSepolia'
 import logo from '@/assets/logo.svg'
@@ -30,7 +30,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
 import { CAPTION, FieldError } from '@/components/ui/field'
 import {
   InputGroup,
@@ -86,6 +86,7 @@ import { amountProblem, formatAmount, parseAmount } from '@/lib/balance'
 import { cn } from '@/lib/cn'
 import { CardMark } from '@/ui/CardMark'
 import { CopyButton } from '@/ui/CopyButton'
+import { DocLink } from '@/ui/DocLink'
 import { Facts } from '@/ui/Facts'
 import { Field, INSIDE } from '@/ui/Field'
 import { Select } from '@/ui/Select'
@@ -803,11 +804,30 @@ export function BridgeView({
                   relayer can index and deliver them.
                 </EmptyDescription>
               </EmptyHeader>
+              <EmptyContent className="flex-row flex-wrap justify-center gap-2">
+                <DocLink to="bridgeRelay" size="default" />
+                <DocLink
+                  to="bridge"
+                  size="default"
+                  label="Video tutorial"
+                  tip="Watch bridge video tutorial on docs.numen-network.org"
+                  icon={<Play className="size-3 fill-current text-primary" />}
+                />
+              </EmptyContent>
             </Empty>
           ) : (
             <Card className="p-4">
               <CardHeader className="pb-1">
                 <CardTitle className="text-[15px]">Bridge {facts.symbol}</CardTitle>
+                <div className="flex flex-wrap items-center gap-1.5 max-[560px]:order-3 max-[560px]:basis-full">
+                  <DocLink to={n2b ? 'bridgeToBase' : 'bridgeToNumen'} />
+                  <DocLink
+                    to="bridge"
+                    label="Video tutorial"
+                    tip="Watch bridge video tutorial on docs.numen-network.org"
+                    icon={<Play className="size-3 fill-current text-primary" />}
+                  />
+                </div>
                 <CardAction>
                   <CardMark>Hyperlane</CardMark>
                 </CardAction>

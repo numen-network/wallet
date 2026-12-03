@@ -337,6 +337,7 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
   return (
     <CallPage
       title="Delegate votes"
+      doc="delegate"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={terms.tracks.length > 0 && (!parts || lockable === undefined)}
@@ -430,6 +431,7 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
   return (
     <CallPage
       title="Delegate votes"
+      doc="delegate"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={terms.tracks.length > 0 && !ready}
@@ -503,6 +505,7 @@ export function UndelegateModal({
   return (
     <CallModal
       title="Take a delegation back"
+      doc="undelegate"
       submitLabel="Sign and send"
       busy={call.busy}
       disabled={!delegated || delegated.length === 0 || (ending.length > 0 && !parts)}

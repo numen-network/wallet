@@ -12,6 +12,7 @@ import { Empty } from '@/components/ui/empty'
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from '@/components/ui/item'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { CopyButton } from '@/ui/CopyButton'
+import { DocLink } from '@/ui/DocLink'
 import { Facts, type Fact } from '@/ui/Facts'
 import { Identicon } from '@/ui/Identicon'
 import { Tip } from '@/ui/Tip'
@@ -191,8 +192,9 @@ export function ActivitySheet({ accounts }: { accounts: Account[] }) {
   return (
     <Sheet open={open} onOpenChange={setSidebar}>
       <SheetContent className="gap-0">
-        <div className="flex items-baseline gap-3 border-b border-border bg-card py-4 pr-14 pl-5">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-border bg-card py-4 pr-14 pl-5">
           <SheetTitle>Activity</SheetTitle>
+          <DocLink to={failing.length > 0 ? 'activityRetry' : 'activity'} />
           <span className={NOTE}>Gone when the tab closes</span>
         </div>
 
