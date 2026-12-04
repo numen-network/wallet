@@ -1,5 +1,7 @@
 import { hexToU8a, isHex, u8aToHex, u8aWrapBytes } from '@polkadot/util'
 import { signatureVerify } from '@polkadot/util-crypto'
+import { eip191Signer } from 'micro-eth-signer'
+import { isEvmAddress } from '@/lib/address'
 import type { WalletAccount } from './types'
 
 /**
@@ -22,17 +24,39 @@ export interface Verdict {
   crypto: string
 }
 
+function normalizeEvmSignature(signature: string): string {
+  const lower = signature.toLowerCase()
+  const v = lower.slice(-2)
+  if (v === '00') return `${lower.slice(0, -2)}1b`
+  if (v === '01') return `${lower.slice(0, -2)}1c`
+  return lower
+}
+
 export function verifyMessage(address: string, message: string, signature: string): Verdict {
   if (!isHex(signature)) throw new Error('A signature is a 0x hex string')
 
+  const trimmed = address.trim()
   const bytes = hexToU8a(signature)
+
+  if (isEvmAddress(trimmed)) {
+    if (bytes.length !== 65) {
+      throw new Error(`A signature is 65 bytes, this one is ${bytes.length}`)
+    }
+    try {
+      const recovered = eip191Signer.recoverAddress(normalizeEvmSignature(signature), message)
+      return { valid: recovered.toLowerCase() === trimmed.toLowerCase(), crypto: 'EIP-191' }
+    } catch {
+      return { valid: false, crypto: 'EIP-191' }
+    }
+  }
+
   if (![64, 65, 66].includes(bytes.length)) {
     throw new Error(`A signature is 64 bytes, this one is ${bytes.length}`)
   }
 
   let verdict
   try {
-    verdict = signatureVerify(new TextEncoder().encode(message), bytes, address)
+    verdict = signatureVerify(new TextEncoder().encode(message), bytes, trimmed)
   } catch {
     throw new Error('That is not an address this chain can read')
   }

@@ -62,6 +62,21 @@ export function signsAlone(account: Account): boolean {
 }
 
 /**
+ * Connected from an EVM browser wallet currently announced to the page.
+ * Off-chain message signing works regardless of the active EVM layer.
+ */
+export function canEvmSignMessage(
+  account: Account,
+  evmWallets: readonly { info: { rdns: string } }[],
+): boolean {
+  return (
+    account.source === 'evm' &&
+    Boolean(account.evmAddress) &&
+    Boolean(account.evmWallet && evmWallets.some((wallet) => wallet.info.rdns === account.evmWallet))
+  )
+}
+
+/**
  * Connected from an EVM browser wallet on a chain that mounts the whitelisted
  * call dispatcher, with that wallet currently announced to the page.
  */
@@ -70,12 +85,7 @@ export function canEvmDispatch(
   dispatchPrecompile: string | null | undefined,
   evmWallets: readonly { info: { rdns: string } }[],
 ): boolean {
-  return (
-    account.source === 'evm' &&
-    Boolean(dispatchPrecompile) &&
-    Boolean(account.evmAddress) &&
-    Boolean(account.evmWallet && evmWallets.some((wallet) => wallet.info.rdns === account.evmWallet))
-  )
+  return Boolean(dispatchPrecompile) && canEvmSignMessage(account, evmWallets)
 }
 
 /**

@@ -10,6 +10,7 @@ import {
   refusalMessage,
   sendDispatch,
   sendTransaction,
+  signPersonalMessage,
   wasRejected,
   withdrawCall,
   withdrawFee,
@@ -102,6 +103,22 @@ describe('the call that dispatches a SCALE payload from an EVM wallet', () => {
         to: '0x0000000000000000000000000000000008030000',
         data: dispatchCall('0xdeadbeef'),
       },
+    ])
+  })
+
+  it('hex-encodes the UTF-8 message when calling personal_sign', async () => {
+    const asked: { method: string; params?: unknown }[] = []
+    const sig = `0x${'ab'.repeat(64)}1b`
+    const wallet = fakeWallet({}, async (args) => {
+      asked.push(args)
+      return sig
+    })
+
+    const returned = await signPersonalMessage(wallet, FROM, '0xhello')
+
+    expect(returned).toBe(sig)
+    expect(asked).toEqual([
+      { method: 'personal_sign', params: ['0x307868656c6c6f', FROM] },
     ])
   })
 })

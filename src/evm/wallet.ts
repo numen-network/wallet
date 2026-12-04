@@ -287,6 +287,19 @@ export async function sendDispatch(
   })
 }
 
+/** Signs an off-chain EIP-191 message with an EVM browser wallet. */
+export async function signPersonalMessage(
+  wallet: EvmWallet,
+  address: string,
+  message: string,
+): Promise<string> {
+  const hex = u8aToHex(new TextEncoder().encode(message))
+  return (await wallet.provider.request({
+    method: 'personal_sign',
+    params: [hex, address],
+  })) as string
+}
+
 export async function addNetwork(
   wallet: EvmWallet,
   network: Network,

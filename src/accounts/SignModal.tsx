@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { evmErrorMessage, signPersonalMessage, useEvmWallets, wasRejected } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
 import { shorten } from '@/lib/address'
 import { signMessage, verifyMessage, type Verdict } from '@/signing/message'
@@ -11,7 +12,7 @@ import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
 import { useDraft } from '@/ui/draft'
 import { AddressField } from './AddressField'
 import { AccountPassword, signerFor } from './Authorize'
-import { needsPassword, signsAlone, type Account } from './types'
+import { canEvmSignMessage, needsPassword, signsAlone, type Account } from './types'
 
 type Mode = 'sign' | 'verify'
 
@@ -66,8 +67,12 @@ function Sign({
   tabs: ReactNode
   onClose: () => void
 }) {
-  // Only an account holding its own key can put it to anything
-  const own = accounts.filter(signsAlone)
+  const evmWallets = useEvmWallets()
+  // Only an account holding its own key (or connected from an EVM extension) can sign a message
+  const own = useMemo(
+    () => accounts.filter((entry) => signsAlone(entry) || canEvmSignMessage(entry, evmWallets)),
+    [accounts, evmWallets],
+  )
   const [signing, setSigning] = useState(initial ?? own[0]?.address ?? '')
   const [message, setMessage] = useState('')
   const [password, setPassword] = useState('')
@@ -75,7 +80,7 @@ function Sign({
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const account = own.find((entry) => entry.address === signing)
+  const account = own.find((entry) => entry.address === signing) ?? own[0]
 
   const sign = () => {
     setError('')
@@ -91,9 +96,19 @@ function Sign({
     setBusy(true)
     void (async () => {
       try {
+        if (account.source === 'evm') {
+          const wallet = evmWallets.find((entry) => entry.info.rdns === account.evmWallet)
+          if (!wallet || !account.evmAddress) {
+            setError('Connect the EVM wallet for this account first')
+            return
+          }
+          setSignature(await signPersonalMessage(wallet, account.evmAddress, message))
+          return
+        }
         setSignature(await signMessage(signerFor(account, password), message))
       } catch (problem) {
-        setError(problem instanceof Error ? problem.message : 'That account would not sign it')
+        if (account.source === 'evm' && wasRejected(problem)) return
+        setError(evmErrorMessage(problem, 'That account would not sign it'))
       } finally {
         setBusy(false)
       }
@@ -126,7 +141,7 @@ function Sign({
     >
       <AddressField
         label="Signed by"
-        value={signing}
+        value={account?.address ?? ''}
         onChange={(next) => {
           setSigning(next)
           setSignature('')
@@ -156,8 +171,9 @@ function Sign({
             <p className="font-mono text-[12.5px] break-all">{signature}</p>
           </Field>
           <p className={cn('mt-1.5', NOTE)}>
-            Whoever you hand this to needs the message and {shorten(signing)} as well, since a
-            signature on its own says nothing.
+            Whoever you hand this to needs the message and{' '}
+            {shorten(account?.evmAddress ?? account?.address ?? signing)} as well, since a signature
+            on its own says nothing.
           </p>
         </>
       )}
@@ -179,6 +195,15 @@ function Verify({
   const [signature, setSignature] = useState('')
   const [verdict, setVerdict] = useState<Verdict | null>(null)
   const [error, setError] = useState('')
+
+  // An EVM account signs with its H160 under EIP-191, not its mirror SS58
+  const choices = useMemo(
+    () =>
+      accounts.map((entry) =>
+        entry.evmAddress ? { address: entry.evmAddress, name: entry.name } : entry,
+      ),
+    [accounts],
+  )
 
   const check = () => {
     setError('')
@@ -208,7 +233,8 @@ function Verify({
           setAddress(next)
           setVerdict(null)
         }}
-        accounts={accounts}
+        accounts={choices}
+        verbatim
       />
 
       <Field label="Message">

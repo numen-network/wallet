@@ -49,7 +49,14 @@ import { WalletIcon } from '@/evm/WalletControls'
 import { addNetwork, refusalMessage, useEvmWallets, wasRejected } from '@/evm/wallet'
 import { useClaim } from './Authorize'
 import { useSessionStore } from './session'
-import { CANNOT_SEND, canEvmDispatch, canSend, signsAlone, type Account } from './types'
+import {
+  CANNOT_SEND,
+  canEvmDispatch,
+  canEvmSignMessage,
+  canSend,
+  signsAlone,
+  type Account,
+} from './types'
 import { useShownEvmAddress } from './useAccounts'
 
 /**
@@ -391,7 +398,7 @@ function CardBody({
           : []),
         // A message signature comes from one key, so an account signing through
         // its signatories or its proxy has nothing to offer here
-        ...(signsAlone(account)
+        ...(signsAlone(account) || canEvmSignMessage(account, evmWallets)
           ? [{ label: 'Sign a message', icon: <Signature />, onSelect: ask('sign') }]
           : []),
         ...(canSend(account) || evmDispatches
