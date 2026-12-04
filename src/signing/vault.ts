@@ -118,6 +118,20 @@ export function seedOf(mnemonic: string): string {
   return u8aToHex(mnemonicToMiniSecret(mnemonic))
 }
 
+function parseSuri(suri: string): string | null {
+  const trimmed = suri.trim().replace(/\s+/g, ' ')
+  if (!trimmed) return null
+
+  try {
+    const { phrase } = keyExtractSuri(trimmed)
+    const isSeed = /^0x[0-9a-fA-F]{64}$/.test(phrase)
+    if (!isSeed && !mnemonicValidate(phrase)) return null
+    return trimmed
+  } catch {
+    return null
+  }
+}
+
 /** The address a seed leads to, for showing one before anything is stored. */
 export function addressOf(suri: string): string {
   const pair = keyring.createFromUri(suri, {}, 'sr25519')
@@ -126,23 +140,31 @@ export function addressOf(suri: string): string {
   return address
 }
 
+/** The Numen address a valid seed input leads to, or null while incomplete or invalid. */
+export function previewSuri(suri: string): string | null {
+  const parsed = parseSuri(suri)
+  if (!parsed) return null
+
+  try {
+    return addressOf(parsed)
+  } catch {
+    return null
+  }
+}
+
 /**
  * Twelve words or a raw seed, either one on its own or carrying a path. A
  * phrase whose checksum does not add up is a typo, and importing it silently
  * produces a different account than the one the user meant to restore.
  */
 export function importSuri(name: string, suri: string, password: string): string {
-  const trimmed = suri.trim().replace(/\s+/g, ' ')
-  if (!trimmed) throw new VaultError('Enter a seed')
+  if (!suri.trim()) throw new VaultError('Enter a seed')
 
-  const { phrase } = keyExtractSuri(trimmed)
-  const isSeed = /^0x[0-9a-fA-F]{64}$/.test(phrase)
-  if (!isSeed && !mnemonicValidate(phrase)) {
-    throw new VaultError('That is not a valid seed')
-  }
+  const parsed = parseSuri(suri)
+  if (!parsed) throw new VaultError('That is not a valid seed')
 
   try {
-    return store(keyring.createFromUri(trimmed, { name }, 'sr25519'), password)
+    return store(keyring.createFromUri(parsed, { name }, 'sr25519'), password)
   } catch (error) {
     if (error instanceof VaultError) throw error
     throw new VaultError('That seed could not be read')

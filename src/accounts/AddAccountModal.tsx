@@ -13,18 +13,27 @@ import {
   toNumenAddress,
 } from '@/lib/address'
 import { plural } from '@/lib/plural'
-import { addressOf, newMnemonic, seedOf } from '@/signing/vault'
+import { addressOf, newMnemonic, previewSuri, seedOf } from '@/signing/vault'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Item, ItemActions, ItemContent, ItemMedia } from '@/components/ui/item'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from '@/components/ui/item'
 import { RefreshCw } from 'lucide-react'
 import { Identicon } from '@/ui/Identicon'
 import { LEDE, Modal } from '@/ui/Modal'
 import { Field, INSIDE } from '@/ui/Field'
 import {
+  CAPTION,
   Field as Row,
   FieldError,
   FieldLabel,
@@ -185,6 +194,14 @@ export function AddAccountModal({
   // The phrase a new key would get, so its face can be seen before it exists
   const [draft, setDraft] = useState(newMnemonic)
   const draftAddress = useMemo(() => addressOf(draft), [draft])
+  const previewAddress = useMemo(() => previewSuri(phrase), [phrase])
+
+  const useExtension = () => {
+    setError('')
+    const evmChoice = extensionChoices.find((choice) => choice.kind === 'evm')
+    if (evmChoice) setPickedExt(evmChoice.id)
+    setKind('extension')
+  }
 
   const place = (created: string) => moveAccount(created, groupId, Number.MAX_SAFE_INTEGER)
 
@@ -370,48 +387,64 @@ export function AddAccountModal({
 
       {kind === 'extension' && (
         <>
-          {extensionChoices.length > 1 && selectedExtension && (
-            <Field label="Extension" aside={selectedExtension.kind === 'evm' ? 'EVM' : 'Substrate'}>
-              <Select
-                value={selectedExtension.id}
-                onValueChange={setPickedExt}
-                options={extensionChoices.map((choice) => ({
-                  value: choice.id,
-                  label: choice.label,
-                  group: hasBothKinds ? (choice.kind === 'evm' ? 'EVM' : 'Substrate') : undefined,
-                  icon: <ExtensionIcon choice={choice} className="size-3.5" />,
-                }))}
-                label="Extension"
-                className={INSIDE}
-              >
-                <ExtensionIcon choice={selectedExtension} className="size-3.5" />
-              </Select>
-            </Field>
-          )}
+          {extensionChoices.length === 0 ? (
+            <Empty className="mt-3 p-6">
+              <EmptyHeader>
+                <EmptyTitle className="font-semibold text-foreground">
+                  No wallet extension found
+                </EmptyTitle>
+                <EmptyDescription>
+                  Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this
+                  page inside MetaMask's browser.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          ) : (
+            <>
+              {extensionChoices.length > 1 && selectedExtension && (
+                <Field label="Extension" aside={selectedExtension.kind === 'evm' ? 'EVM' : 'Substrate'}>
+                  <Select
+                    value={selectedExtension.id}
+                    onValueChange={setPickedExt}
+                    options={extensionChoices.map((choice) => ({
+                      value: choice.id,
+                      label: choice.label,
+                      group: hasBothKinds ? (choice.kind === 'evm' ? 'EVM' : 'Substrate') : undefined,
+                      icon: <ExtensionIcon choice={choice} className="size-3.5" />,
+                    }))}
+                    label="Extension"
+                    className={INSIDE}
+                  >
+                    <ExtensionIcon choice={selectedExtension} className="size-3.5" />
+                  </Select>
+                </Field>
+              )}
 
-          {extensionChoices.length === 1 && selectedExtension && (
-            <Item variant="muted" className="mt-3 gap-2.5 rounded-lg p-2.5">
-              <ItemMedia>
-                <ExtensionIcon choice={selectedExtension} className="size-5" />
-              </ItemMedia>
-              <ItemContent className="text-[14px] font-semibold">
-                {selectedExtension.label}
-              </ItemContent>
-              <ItemActions>
-                <Badge variant="muted">
-                  {selectedExtension.kind === 'evm' ? 'EVM' : 'Substrate'}
-                </Badge>
-              </ItemActions>
-            </Item>
-          )}
+              {extensionChoices.length === 1 && selectedExtension && (
+                <Item variant="muted" className="mt-3 gap-2.5 rounded-lg p-2.5">
+                  <ItemMedia>
+                    <ExtensionIcon choice={selectedExtension} className="size-5" />
+                  </ItemMedia>
+                  <ItemContent className="text-[14px] font-semibold">
+                    {selectedExtension.label}
+                  </ItemContent>
+                  <ItemActions>
+                    <Badge variant="muted">
+                      {selectedExtension.kind === 'evm' ? 'EVM' : 'Substrate'}
+                    </Badge>
+                  </ItemActions>
+                </Item>
+              )}
 
-          <p className={cn('mt-3.5', LEDE)}>
-            {selectedExtension?.kind === 'evm'
-              ? facts?.dispatchPrecompile
-                ? 'Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account.'
-                : 'Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account.'
-              : 'Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over.'}
-          </p>
+              <p className={cn('mt-3.5', LEDE)}>
+                {selectedExtension?.kind === 'evm'
+                  ? facts?.dispatchPrecompile
+                    ? 'Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account.'
+                    : 'Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account.'
+                  : 'Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over.'}
+              </p>
+            </>
+          )}
         </>
       )}
 
@@ -441,7 +474,23 @@ export function AddAccountModal({
 
       {kind === 'phrase' && (
         <>
-          <Field label="Seed">
+          <Item
+            variant="muted"
+            className="mt-3 justify-between gap-2.5 rounded-lg p-2.5 max-[560px]:flex-col max-[560px]:items-start"
+          >
+            <ItemContent>
+              <ItemTitle className="whitespace-normal">Numen (nu…) seeds only</ItemTitle>
+              <ItemDescription className="mt-0.5 text-[12px] whitespace-normal">
+                MetaMask and EVM seeds do not work here. Connect your extension instead.
+              </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <Button type="button" variant="outline" size="sm" onClick={useExtension}>
+                Use extension
+              </Button>
+            </ItemActions>
+          </Item>
+          <Field label="Seed" className="mt-3">
             <Input
               className="font-mono"
               value={phrase}
@@ -451,6 +500,17 @@ export function AddAccountModal({
               onChange={(event) => setPhrase(event.target.value)}
             />
           </Field>
+          {previewAddress && (
+            <Item variant="muted" className="mt-2.5 gap-2.5 rounded-lg p-2.5">
+              <ItemMedia>
+                <Identicon address={previewAddress} />
+              </ItemMedia>
+              <ItemContent>
+                <span className={CAPTION}>Numen address</span>
+                <span className="mt-0.5 font-mono text-[12.5px] break-all">{previewAddress}</span>
+              </ItemContent>
+            </Item>
+          )}
           {nameField}
           {passwordFields}
           <GroupField value={groupId} onChange={setGroupId} />

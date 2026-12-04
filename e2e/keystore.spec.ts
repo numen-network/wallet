@@ -355,6 +355,79 @@ test('a phrase with a typo is refused rather than making a new account', async (
   await expect(dialog.getByText('That is not a valid seed')).toBeVisible()
 })
 
+test('From seed previews the Numen address only when the seed is valid', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Add account' }).first().click()
+
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('radio', { name: 'From seed' }).check()
+  await expect(dialog.getByText('Numen (nu…) seeds only')).toBeVisible()
+
+  const input = dialog.getByLabel('Seed', { exact: true })
+  await input.fill('bottom drive obey')
+  await expect(dialog.getByText('Numen address')).toHaveCount(0)
+
+  await input.fill('bottom drive obey lake curtain smoke basket hold race lonely fit walk//Alice')
+  await expect(dialog.getByText('Numen address')).toBeVisible()
+  await expect(dialog.getByText('nu7SVAyQhPoGBJfFg7di66oYTV2KVBBeCw3Gt9qTRE2zpSUyb')).toBeVisible()
+
+  await input.fill('bottle drive obey lake curtain smoke basket hold race lonely fit walk')
+  await expect(dialog.getByText('Numen address')).toHaveCount(0)
+})
+
+test('Use extension switches back to Browser extension and picks an EVM wallet', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.assign(window, {
+      injectedWeb3: {
+        'polkadot-js': {
+          version: '0.0.1',
+          enable: async () => ({
+            signer: { signPayload: async () => ({ id: 1, signature: '0x00' }) },
+            accounts: { get: async () => [], subscribe: () => () => {} },
+          }),
+        },
+      },
+    })
+    const icon = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"/>'
+    const detail = Object.freeze({
+      info: { uuid: 'mm-seed-switch', name: 'MetaMask', icon, rdns: 'io.metamask' },
+      provider: {
+        on() {},
+        removeListener() {},
+        async request({ method }: { method: string }) {
+          if (method === 'eth_accounts') return []
+          return null
+        },
+      },
+    })
+    const announce = () =>
+      window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail }))
+    window.addEventListener('eip6963:requestProvider', announce)
+    announce()
+  })
+
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Add account' }).first().click()
+
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('radio', { name: 'From seed' }).check()
+  await dialog.getByRole('button', { name: 'Use extension' }).click()
+
+  await expect(dialog.getByRole('radio', { name: 'Browser extension' })).toBeChecked()
+  await expect(dialog.getByRole('combobox', { name: 'Extension' })).toContainText('MetaMask')
+})
+
+test('Browser extension explains how to connect when no extension is detected', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Add account' }).first().click()
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('No wallet extension found')).toBeVisible()
+  await expect(dialog.getByText(/MetaMask's browser/)).toBeVisible()
+})
+
 test('a keystore file has its own way in', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'From JSON' }).click()

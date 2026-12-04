@@ -12,7 +12,9 @@ import {
   importSuri,
   listKeys,
   newMnemonic,
+  previewSuri,
   removeKey,
+  seedOf,
   unlockKey,
   VaultError,
   verifyPassword,
@@ -62,6 +64,21 @@ describe('previewing a phrase', () => {
 
   it('derives what polkadot-js derives, storing nothing', () => {
     expect(addressOf(`${DEV_PHRASE}//Alice`)).toBe(ALICE_NUMEN)
+    expect(listKeys()).toEqual([])
+  })
+
+  it('previews a valid phrase, derivation path, or 0x raw seed without storing anything', () => {
+    expect(previewSuri(`  ${DEV_PHRASE}//Alice  `)).toBe(ALICE_NUMEN)
+    expect(previewSuri(seedOf(DEV_PHRASE))).toBe(addressOf(DEV_PHRASE))
+    expect(listKeys()).toEqual([])
+  })
+
+  it('returns null instead of inventing an address for incomplete or invalid inputs', () => {
+    expect(previewSuri('')).toBeNull()
+    expect(previewSuri('   ')).toBeNull()
+    expect(previewSuri('bottom drive obey')).toBeNull()
+    expect(previewSuri(DEV_PHRASE.replace('bottom', 'bottle'))).toBeNull()
+    expect(previewSuri(seedOf(DEV_PHRASE).slice(2))).toBeNull()
     expect(listKeys()).toEqual([])
   })
 })
