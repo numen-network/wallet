@@ -3,10 +3,11 @@ import { announceProvider } from 'mipd'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cryptoWaitReady } from '@polkadot/util-crypto'
 import type { EvmLayer } from '@/chain/types'
-import type { EvmWallet } from '@/evm/wallet'
+import { announced, type EvmWallet } from '@/evm/wallet'
 import { frontierAccount, reviveAccount } from '@/lib/address'
 import type { SignerBackend, WalletAccount } from '@/signing/types'
 import { newMnemonic } from '@/signing/vault'
+import { useExtensionsStore } from './extensions'
 import { emptyLayout, UNGROUPED_ID } from './layout'
 import { useAccountsStore } from './store'
 import { canSend, signsAlone } from './types'
@@ -82,12 +83,14 @@ beforeAll(async () => {
 beforeEach(() => {
   localStorage.clear()
   useAccountsStore.setState({ layout: emptyLayout(), keys: [], beforeDrag: null })
+  useExtensionsStore.getState().reset()
   injected = [{ address: ALICE_GENERIC, label: 'Alice', source: 'extension', signer }]
   backends = [backend]
 })
 
 afterEach(() => {
   for (const stop of cleanups.splice(0)) stop()
+  announced.clear()
 })
 
 describe('useAccounts', () => {
@@ -342,5 +345,57 @@ describe('useAccounts', () => {
     await waitFor(() => expect(result.current.accounts[0]?.address).toBe(revive))
     expect(result.current.accounts[0]?.name).toBe('Trading')
     expect(store().layout.groups.find((g) => g.name === 'Hot')?.accounts).toEqual([revive])
+  })
+
+  it('exposes session-connected Substrate extensions in signingAccounts without mutating the board', async () => {
+    const { result } = renderHook(() => useAccounts('revive'))
+    await waitFor(() => expect(useExtensionsStore.getState().substrateBackends).toHaveLength(1))
+
+    await act(() => useExtensionsStore.getState().connectSubstrate('test-extension'))
+
+    await waitFor(() => expect(result.current.signingAccounts).toHaveLength(1))
+    expect(result.current.signingAccounts[0]?.address).toBe(ALICE_NUMEN)
+    expect(result.current.signingAccounts[0]?.source).toBe('extension')
+    expect(result.current.accounts).toHaveLength(0)
+    expect(store().layout.substrateExtensions).toEqual([])
+    expect(store().layout.groups[0]?.accounts).toEqual([])
+  })
+
+  it('exposes silently authorised EVM wallets in signingAccounts while keeping the board empty until imported', async () => {
+    const mm = fakeEvmWallet(
+      { uuid: 'evm-5', name: 'MetaMask', rdns: 'io.metamask.test5' },
+      [H160],
+    )
+
+    const { result } = renderHook(() => useAccounts('revive'))
+
+    await waitFor(() => expect(result.current.signingAccounts).toHaveLength(1))
+    expect(mm.asked).toEqual(['eth_accounts'])
+    expect(result.current.signingAccounts[0]?.source).toBe('evm')
+    expect(result.current.signingAccounts[0]?.evmAddress).toBe(H160)
+    expect(result.current.accounts).toHaveLength(0)
+    expect(store().layout.evmWallets).toEqual([])
+  })
+
+  it('lets a session extension override a watched or forgotten board entry in signingAccounts only', async () => {
+    const mirror = reviveAccount(H160)
+    store().addWatch({ address: mirror, evmAddress: H160, name: 'Watched' })
+    store().forgetAccount(ALICE_NUMEN)
+    fakeEvmWallet({ uuid: 'evm-6', name: 'MetaMask', rdns: 'io.metamask.test6' }, [H160])
+
+    const { result } = renderHook(() => useAccounts('revive'))
+    await act(() => useExtensionsStore.getState().connectSubstrate('test-extension'))
+
+    await waitFor(() => expect(result.current.signingAccounts).toHaveLength(2))
+    const evmEntry = result.current.signingAccounts.find((a) => a.address === mirror)
+    const aliceEntry = result.current.signingAccounts.find((a) => a.address === ALICE_NUMEN)
+    expect(evmEntry?.source).toBe('evm')
+    expect(evmEntry?.name).toBe('Watched')
+    expect(aliceEntry?.source).toBe('extension')
+
+    // Board keeps only the watch entry and still hides Alice
+    expect(result.current.accounts).toHaveLength(1)
+    expect(result.current.accounts[0]?.source).toBe('watch')
+    expect(store().layout.hidden).toContain(ALICE_NUMEN)
   })
 })

@@ -5,6 +5,7 @@ import NetworkBaseSepolia from '@web3icons/react/icons/networks/NetworkBaseSepol
 import logo from '@/assets/logo.svg'
 import { AddressField, type Pickable } from '@/accounts/AddressField'
 import { AmountField } from '@/accounts/AmountField'
+import { useExtensionsStore } from '@/accounts/extensions'
 import type { Account } from '@/accounts/types'
 import {
   baseToken,
@@ -67,9 +68,7 @@ import {
 } from '@/evm/bridge'
 import { EvmSignerField, WalletIcon } from '@/evm/WalletControls'
 import {
-  connectedAccounts,
   currentChainId,
-  evmAccounts,
   evmErrorMessage,
   useEvmWallet,
   useEvmWallets,
@@ -220,8 +219,10 @@ export function BridgeView({
   const { network, repository, evm } = useChain()
   const wallets = useEvmWallets()
   const wallet = useEvmWallet()
+  const evmByRdns = useExtensionsStore((s) => s.evmByRdns)
+  const connectEvm = useExtensionsStore((s) => s.connectEvm)
+  const walletAccounts = wallet ? (evmByRdns[wallet.info.rdns] ?? []) : []
   const [direction, setDirection] = useState<BridgeDirection>('n2b')
-  const [walletAccounts, setWalletAccounts] = useState<string[]>([])
   const [pickedSender, setPickedSender] = useState('')
   const [walletChainId, setWalletChainId] = useState<number | null>(null)
   // Null follows the active sender so switching wallets updates the recipient unless overridden
@@ -252,18 +253,11 @@ export function BridgeView({
   const onNumenChain = walletChainId === route.numenDomain
 
   useEffect(() => {
-    setWalletAccounts([])
     setPickedSender('')
     setWalletChainId(null)
     if (!wallet) return
     let active = true
 
-    connectedAccounts(wallet).then(
-      (list) => {
-        if (active) setWalletAccounts(list)
-      },
-      () => {},
-    )
     currentChainId(wallet).then(
       (id) => {
         if (active) setWalletChainId(id)
@@ -271,20 +265,15 @@ export function BridgeView({
       () => {},
     )
 
-    const onAccountsChanged = (next: unknown) => {
-      if (Array.isArray(next)) setWalletAccounts(next as string[])
-    }
     const onChainChanged = (hex: unknown) => {
       if (typeof hex !== 'string') return
       const parsed = Number.parseInt(hex, 16)
       if (!Number.isNaN(parsed)) setWalletChainId(parsed)
     }
 
-    wallet.provider.on?.('accountsChanged', onAccountsChanged)
     wallet.provider.on?.('chainChanged', onChainChanged)
     return () => {
       active = false
-      wallet.provider.removeListener?.('accountsChanged', onAccountsChanged)
       wallet.provider.removeListener?.('chainChanged', onChainChanged)
     }
   }, [wallet])
@@ -455,8 +444,7 @@ export function BridgeView({
     if (!wallet) return
     setSwitching(true)
     try {
-      const accounts = await evmAccounts(wallet)
-      setWalletAccounts(accounts)
+      await connectEvm(wallet)
       const id = await currentChainId(wallet)
       if (id !== null) setWalletChainId(id)
     } catch (problem) {

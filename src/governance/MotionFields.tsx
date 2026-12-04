@@ -7,7 +7,7 @@ import { resolveAddress, shorten } from '@/lib/address'
 import { Input } from '@/components/ui/input'
 import { Field, INSIDE } from '@/ui/Field'
 import { Select } from '@/ui/Select'
-import type { Voters } from './Voter'
+import type { Account } from '@/accounts/types'
 
 /** The call a form reads as, or what it still needs before it can be sent. */
 export type Reading = { motion: Motion; problem: null } | { motion: null; problem: string }
@@ -104,7 +104,7 @@ export function IdentityFields({
   onChange,
 }: {
   draft: IdentityDraft
-  accounts: Voters
+  accounts: readonly Account[]
   registrars: Registrar[]
   authorities: UsernameAuthority[]
   maxSuffixLength: number | undefined

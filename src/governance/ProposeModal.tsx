@@ -1,4 +1,5 @@
 import { CallModal, SignerField, useCall } from '@/accounts/Authorize'
+import type { Account } from '@/accounts/types'
 import {
   canClearMetadata,
   dumpBytes,
@@ -43,7 +44,7 @@ import { useField } from '@/ui/reopen'
 import { CAPTION, NOTE } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 import { MarkdownField } from '@/ui/MarkdownField'
-import { useVoter, VoterField, type Voters } from './Voter'
+import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
 import { Plus, Trash2 } from 'lucide-react'
 import { AddressField } from '@/accounts/AddressField'
 import { AmountField } from '@/accounts/AmountField'
@@ -125,7 +126,7 @@ export function ProposeModal({
   accounts,
   onClose,
 }: {
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
@@ -136,11 +137,11 @@ export function ProposeModal({
   const { data: authorities } = useUsernameAuthorities()
   const head = useHead()
   const [draft, patch, sent] = useDraft('propose', {
-    address: accounts[0].address,
+    address: accounts[0]?.address ?? '',
     title: '',
     description: '',
     // Most proposals pay whoever opens them, so the first row starts there
-    payouts: [{ ...BLANK, to: accounts[0].address }] as PayoutDraft[],
+    payouts: [{ ...BLANK, to: accounts[0]?.address ?? '' }] as PayoutDraft[],
     pick: SPEND,
     poll: '',
     act: 'addRegistrar' as IdentityAct,
@@ -153,7 +154,8 @@ export function ProposeModal({
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
-  const { data: standing } = useStanding(address)
+  const activeAddress = voter.account?.address ?? ''
+  const { data: standing } = useStanding(activeAddress)
   const qualified = isQualified(standing ?? null)
 
   const offered = (tracks ?? []).flatMap((entry) => {
@@ -260,6 +262,7 @@ export function ProposeModal({
     )
 
   const form = () => {
+    if (!voter.account) return call.refuse(CONNECT_TO_SIGN)
     // Without a head every date reads as no date at all, which would sign away
     // the schedule and pay the lot at once
     if (!head || !facts) return call.refuse('Still reading the chain, so give it a moment')
@@ -312,12 +315,13 @@ export function ProposeModal({
       doc={proposeDoc(chosen?.shape ?? 'spend', draft.act)}
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={!qualified || !head || !facts}
+      disabled={!voter.account || !qualified || !head || !facts}
+      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
       width={800}
-      from={voter.signer.address}
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
       operation={
-        track !== null && motion !== null
+        voter.account && track !== null && motion !== null
           ? voter.wrap({ kind: 'propose', track, motion, title, description })
           : null
       }
@@ -375,10 +379,18 @@ export function ProposeModal({
         <VoterField
           accounts={accounts}
           voter={voter}
-          onChange={(next: string) => patch({ address: next })}
+          allowEvm={false}
+          onChange={(next: string) =>
+            patch({
+              address: next,
+              ...(payouts.length === 1 && payouts[0]!.to === '' && payouts[0]!.amount === ''
+                ? { payouts: [{ ...BLANK, to: next }] }
+                : {}),
+            })
+          }
         />
 
-        {!qualified && (
+        {voter.account && !qualified && (
           <p className="mt-2.5 text-[12.5px] text-destructive">
             Only an account whose identity a registrar has checked may open one.{' '}
             {shortfall(standing ?? null)}.
@@ -504,7 +516,7 @@ export function EditTextModal({
 }: {
   referendum: Referendum
   preimages: NotedPreimage[]
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
@@ -562,10 +574,11 @@ export function EditTextModal({
       doc="propose"
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={!facts}
-      from={voter.signer.address}
+      disabled={!voter.account || !facts}
+      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -606,12 +619,14 @@ export function EditTextModal({
       </div>
 
       {/* No account to pick, the chain named one. Who signs for it is still open */}
-      <SignerField
-        account={voter.account}
-        signer={voter.signer}
-        bench={voter.bench}
-        onChange={voter.choose}
-      />
+      {voter.account && voter.signer && (
+        <SignerField
+          account={voter.account}
+          signer={voter.signer}
+          bench={voter.bench}
+          onChange={voter.choose}
+        />
+      )}
     </CallModal>
   )
 }
@@ -627,7 +642,7 @@ export function PreimageModal({
   onClose,
 }: {
   preimage: NotedPreimage
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
@@ -645,10 +660,15 @@ export function PreimageModal({
       doc="reclaimDeposits"
       submitLabel="Sign and send"
       busy={call.busy}
-      footNote={`${formatAmount(preimage.amount, { precision: 2 })} ${symbol} back to ${shorten(preimage.who)}`}
-      from={voter.signer.address}
+      disabled={!voter.account}
+      footNote={
+        !voter.account
+          ? CONNECT_TO_SIGN
+          : `${formatAmount(preimage.amount, { precision: 2 })} ${symbol} back to ${shorten(preimage.who)}`
+      }
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -667,12 +687,14 @@ export function PreimageModal({
       </p>
 
       {/* No account to pick, the chain named one. Who signs for it is still open */}
-      <SignerField
-        account={voter.account}
-        signer={voter.signer}
-        bench={voter.bench}
-        onChange={voter.choose}
-      />
+      {voter.account && voter.signer && (
+        <SignerField
+          account={voter.account}
+          signer={voter.signer}
+          bench={voter.bench}
+          onChange={voter.choose}
+        />
+      )}
     </CallModal>
   )
 }
@@ -692,11 +714,11 @@ export function RefundModal({
   poll: number
   held: Held
   kind: 'refundSubmission' | 'refundDecision'
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
@@ -711,10 +733,15 @@ export function RefundModal({
       doc="reclaimDeposits"
       submitLabel="Sign and send"
       busy={call.busy}
-      footNote={`${formatAmount(held.amount, { precision: 0 })} ${symbol} to ${shorten(held.who)}`}
-      from={voter.signer.address}
+      disabled={!voter.account}
+      footNote={
+        !voter.account
+          ? CONNECT_TO_SIGN
+          : `${formatAmount(held.amount, { precision: 0 })} ${symbol} to ${shorten(held.who)}`
+      }
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -741,11 +768,11 @@ export function PayoutModal({
   onClose,
 }: {
   spend: Spend
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
@@ -759,10 +786,15 @@ export function PayoutModal({
       doc="claimSpend"
       submitLabel="Sign and send"
       busy={call.busy}
-      footNote={`${formatAmount(spend.amount, { precision: 2 })} ${symbol} to ${shorten(spend.beneficiary)}`}
-      from={voter.signer.address}
+      disabled={!voter.account}
+      footNote={
+        !voter.account
+          ? CONNECT_TO_SIGN
+          : `${formatAmount(spend.amount, { precision: 2 })} ${symbol} to ${shorten(spend.beneficiary)}`
+      }
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -789,12 +821,12 @@ export function DepositModal({
   onClose,
 }: {
   referendum: Referendum
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
   const { data: tracks } = useTracks()
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
@@ -810,14 +842,17 @@ export function DepositModal({
       doc="propose"
       submitLabel="Sign and send"
       busy={call.busy}
+      disabled={!voter.account}
       footNote={
-        deposit === null
-          ? undefined
-          : `${trackLabel(tracks, referendum.track)}, decision deposit ${formatAmount(deposit, { precision: 0 })} ${symbol}`
+        !voter.account
+          ? CONNECT_TO_SIGN
+          : deposit === null
+            ? undefined
+            : `${trackLabel(tracks, referendum.track)}, decision deposit ${formatAmount(deposit, { precision: 0 })} ${symbol}`
       }
-      from={voter.signer.address}
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}

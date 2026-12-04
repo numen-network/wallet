@@ -1,27 +1,25 @@
-import type { ReactNode } from 'react'
-import { AddressField } from '@/accounts/AddressField'
-import { SignerField, useSigning } from '@/accounts/Authorize'
-import { canEvmDispatch, canSend, signersFor, type Account } from '@/accounts/types'
+import { useState, type ReactNode } from 'react'
+import { SignerField, through, Unsent, useSend } from '@/accounts/Authorize'
+import { SignerPicker } from '@/accounts/SignerPicker'
+import { canEvmDispatch, canSend, needsPassword, signersFor, type Account } from '@/accounts/types'
 import { useFacts } from '@/chain/queries'
+import type { Operation } from '@/chain/types'
 import { useEvmWallets } from '@/evm/wallet'
 
-/**
- * At least one account, which is what every dialog here needs before it can
- * offer to sign anything. The page checks that once rather than each dialog
- * guarding against a list it was never meant to be handed.
- */
+/** A non-empty list of accounts, used by multi-account checklists that always keep one ticked. */
 export type Voters = [Account, ...Account[]]
 
+export const CONNECT_TO_SIGN = 'Connect an extension to sign'
+
 export function voters(
-  accounts: Account[],
+  accounts: readonly Account[],
   allow: (account: Account) => boolean = canSend,
-): Voters | null {
-  const [first, ...rest] = accounts.filter(allow)
-  return first ? [first, ...rest] : null
+): Account[] {
+  return accounts.filter(allow)
 }
 
 /** Accounts that can act directly or through the EVM dispatch precompile. */
-export function useDispatchVoters(accounts: Account[]): Voters | null {
+export function useDispatchVoters(accounts: readonly Account[]): Account[] {
   const { data: facts } = useFacts()
   const evmWallets = useEvmWallets()
   return voters(
@@ -33,12 +31,32 @@ export function useDispatchVoters(accounts: Account[]): Voters | null {
 /**
  * The account a dialog acts as, and whoever signs for it. Governance is about a
  * referendum rather than about an account, so the account is picked inside the
- * dialog. Which address is picked stays with the caller, since one dialog keeps
- * it in a draft that outlives the dialog.
+ * dialog and may start unset until a browser extension is connected inline.
  */
-export function useVoter(accounts: Voters, address: string) {
+export function useVoter(accounts: readonly Account[], address: string) {
   const account = accounts.find((entry) => entry.address === address) ?? accounts[0]
-  return { account, ...useSigning(account, signersFor(account, accounts)) }
+  const signers = account ? signersFor(account, accounts) : []
+  const bench = account && (account.multisig || account.proxied) ? signers : []
+  const [signing, setSigning] = useState(bench[0]?.address ?? account?.address ?? '')
+  const signer = bench.find((entry) => entry.address === signing) ?? bench[0] ?? account
+  const send = useSend()
+
+  return {
+    account,
+    signer,
+    bench,
+    choose: setSigning,
+    /** The call as the signer makes it, which is what a fee is quoted on. */
+    wrap: (call: Operation) => (account && signer ? through(account, signer, call) : call),
+    submit: (call: Operation, password: string) => {
+      if (!account || !signer) {
+        return Promise.reject(new Unsent(CONNECT_TO_SIGN, { address: '', operation: call }))
+      }
+      return send(signer, through(account, signer, call), password)
+    },
+    /** The password belongs to whoever signs, which is rarely the account. */
+    needsPassword: signer ? needsPassword(signer) : false,
+  }
 }
 
 export type Voter = ReturnType<typeof useVoter>
@@ -50,29 +68,36 @@ export function VoterField({
   onChange,
   label = 'Voting as',
   aside,
+  allowEvm = true,
 }: {
-  accounts: Voters
+  accounts: readonly Account[]
   voter: Voter
   onChange: (address: string) => void
   label?: string
   aside?: ReactNode
+  allowEvm?: boolean
 }) {
+  const { data: facts } = useFacts()
+  const evmAllowed = allowEvm && Boolean(facts?.dispatchPrecompile)
+
   return (
     <>
-      <AddressField
+      <SignerPicker
         label={label}
-        value={voter.account.address}
+        value={voter.account?.address ?? ''}
         onChange={onChange}
         accounts={accounts}
         aside={aside}
-        readOnly
+        allowEvm={evmAllowed}
       />
-      <SignerField
-        account={voter.account}
-        signer={voter.signer}
-        bench={voter.bench}
-        onChange={voter.choose}
-      />
+      {voter.account && voter.signer && (
+        <SignerField
+          account={voter.account}
+          signer={voter.signer}
+          bench={voter.bench}
+          onChange={voter.choose}
+        />
+      )}
     </>
   )
 }

@@ -221,6 +221,7 @@ function AddressMenu<T extends Pickable>({
   shown,
   onTake,
   onPick,
+  footer,
 }: {
   accounts: readonly T[]
   choices: readonly T[]
@@ -236,6 +237,7 @@ function AddressMenu<T extends Pickable>({
   shown: (address: string, account: string | null | undefined) => string
   onTake: (address: string, raw: string) => void
   onPick: (entry: T) => void
+  footer?: ReactNode | undefined
 }) {
   const [listEl, setListEl] = useState<HTMLDivElement | null>(null)
   const typedAccount = useAccountOf(typed, owners)
@@ -349,6 +351,13 @@ function AddressMenu<T extends Pickable>({
             </div>
           </CommandGroup>
         )}
+
+        {footer && (
+          <>
+            {rows.length > 0 && <div className="my-1.5 border-t border-border" />}
+            {footer}
+          </>
+        )}
       </CommandList>
     </Command>
   )
@@ -375,6 +384,7 @@ export function AddressField<T extends Pickable>({
   placeholder = evm ? '0x…' : 'nu… or 0x…',
   labelled = true,
   readOnly = false,
+  footer,
 }: {
   label: string
   value: string
@@ -401,6 +411,8 @@ export function AddressField<T extends Pickable>({
   labelled?: boolean
   /** For the places only a listed entry will do, where the list is the answer. */
   readOnly?: boolean
+  /** Extra options appended inside the open dropdown, such as unconnected extensions. */
+  footer?: ((close: () => void) => ReactNode) | undefined
 }) {
   const { evm: evmLayer } = useChain()
   const symbol = useSymbol()
@@ -475,7 +487,7 @@ export function AddressField<T extends Pickable>({
 
   // Nothing to type and nothing to pick leaves nothing to open, so the box says
   // so rather than promising a choice it does not have
-  const offers = !readOnly || choices.length > 0
+  const offers = !readOnly || choices.length > 0 || Boolean(footer)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -557,6 +569,7 @@ export function AddressField<T extends Pickable>({
                 take(entry.address)
               }
             }}
+            footer={footer?.(() => setOpen(false))}
           />
         )}
       </PopoverContent>

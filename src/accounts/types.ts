@@ -93,7 +93,7 @@ export function canEvmDispatch(
  * its signatories and a proxied account the proxy it named. An account that
  * signs for itself wants nobody, so it gets nobody.
  */
-export function signersFor(account: Account, accounts: Account[]): Account[] {
+export function signersFor(account: Account, accounts: readonly Account[]): Account[] {
   return accounts.filter((entry) =>
     account.proxied
       ? entry.address === account.proxied.proxy

@@ -226,7 +226,8 @@ function Stat({ label, planck, lead = false }: { label: string; planck: bigint; 
 
 export function App() {
   const { repository, evm } = useChain()
-  const { accounts, byAddress, groups, connectExtension, connectEvmWallet } = useAccounts(evm)
+  const { accounts, signingAccounts, byAddress, groups, connectExtension, connectEvmWallet } =
+    useAccounts(evm)
   const store = useAccountsStore()
   const dialog = useDialog<Modal>()
   const { modal, close, open: setModal } = dialog
@@ -235,7 +236,10 @@ export function App() {
   const [view, setView] = useState<View>(link?.target.kind === 'vote' ? 'governance' : 'accounts')
   const [header, setHeader] = useState<HTMLElement | null>(null)
 
-  const addresses = useMemo(() => accounts.map((account) => account.address), [accounts])
+  const addresses = useMemo(
+    () => [...new Set([...accounts, ...signingAccounts].map((account) => account.address))],
+    [accounts, signingAccounts],
+  )
   const balances = useBalances(addresses)
   const facts = useFacts()
   const bridge = facts.data ? BRIDGES[facts.data.evmChainId] : undefined
@@ -262,7 +266,7 @@ export function App() {
   const targetGroup =
     modal && 'id' in modal ? store.layout.groups.find((group) => group.id === modal.id) : undefined
 
-  const delegators = useDispatchVoters(accounts)
+  const delegators = useDispatchVoters(signingAccounts)
 
   // Taken off the address bar once read, so a reload does not ask again
   useEffect(() => {
@@ -346,13 +350,13 @@ export function App() {
         <>
           {bridge && facts.data && (
             <TabPanel value="bridge">
-              <BridgeView route={bridge} facts={facts.data} accounts={accounts} />
+              <BridgeView route={bridge} facts={facts.data} accounts={signingAccounts} />
             </TabPanel>
           )}
 
           <TabPanel value="governance">
             <GovernanceView
-              accounts={accounts}
+              accounts={signingAccounts}
               balances={balances}
               vote={vote}
               onVoteTaken={() => setVote(null)}
@@ -494,7 +498,7 @@ export function App() {
 
         {modal?.kind === 'sign' && (
           <SignModal
-            accounts={accounts}
+            accounts={signingAccounts}
             initial={'address' in modal ? modal.address : undefined}
             onClose={close}
           />
@@ -626,12 +630,12 @@ export function App() {
           <DeriveModal account={selected} onClose={close} />
         )}
 
-        {modal?.kind === 'delegate' && delegators && (
+        {modal?.kind === 'delegate' && (
           <DelegateModal
             delegators={delegators}
-            accounts={accounts}
+            accounts={signingAccounts}
             balances={balances}
-            from={'address' in modal ? modal.address : delegators[0].address}
+            from={'address' in modal ? modal.address : (delegators[0]?.address ?? '')}
             to={'to' in modal ? modal.to : ''}
             onClose={close}
           />
@@ -721,7 +725,7 @@ export function App() {
       </FormScope>
 
       <JobsHost />
-      <ActivitySheet accounts={accounts} />
+      <ActivitySheet accounts={signingAccounts} />
       <ToastHost header={header} />
     </Tabs>
   )

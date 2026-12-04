@@ -49,6 +49,8 @@ interface SelectProps {
   className?: string
   /** Sits inside the trigger ahead of the value, for a status mark and the like. */
   children?: ReactNode
+  /** Sits after the value and before the chevron, for a compact type badge. */
+  trailing?: ReactNode
 }
 
 /**
@@ -65,6 +67,7 @@ export function Select({
   variant,
   className,
   children,
+  trailing,
 }: SelectProps) {
   // Told rather than inferred. Radix works the text out from the items it has
   // mounted, so a list that arrives after the first render leaves it blank
@@ -84,9 +87,12 @@ export function Select({
         <SelectTrigger variant={variant} className={className} aria-label={label}>
           {/* One item, so a mark ahead of the value travels with it instead of
               being pushed away from its own label */}
-          <span className="flex items-center gap-1.5">
+          <span className="flex min-w-0 items-center gap-1.5">
             {children}
-            <SelectValue>{current?.label}</SelectValue>
+            <span className="truncate">
+              <SelectValue>{current?.label}</SelectValue>
+            </span>
+            {trailing}
           </span>
         </SelectTrigger>
       </Tip>

@@ -1,5 +1,6 @@
 import { AmountField } from '@/accounts/AmountField'
 import { CallModal, useCall } from '@/accounts/Authorize'
+import type { Account } from '@/accounts/types'
 import type { Bounty, ChildBounty } from '@/chain/bounties'
 import { useSymbol } from '@/chain/queries'
 import type { Operation } from '@/chain/types'
@@ -9,7 +10,7 @@ import { LEDE } from '@/ui/Modal'
 import { Field } from '@/ui/Field'
 import { useField } from '@/ui/reopen'
 import { Input } from '@/components/ui/input'
-import { useVoter, VoterField, type Voters } from './Voter'
+import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
 import { AddressField } from '@/accounts/AddressField'
 import type { BountyAct, ChildAct } from './BountyCard'
 
@@ -81,7 +82,7 @@ export function BountyModal({
   onClose,
 }: {
   job: Job
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const symbol = useSymbol()
@@ -89,7 +90,7 @@ export function BountyModal({
   const target = 'child' in job ? job.child : job.bounty
   const bounty = 'child' in job ? job.child.parent : job.bounty.index
 
-  const [address, setAddress] = useField('address', target.curator ?? accounts[0].address)
+  const [address, setAddress] = useField('address', target.curator ?? accounts[0]?.address ?? '')
   const [beneficiary, setBeneficiary] = useField('beneficiary', '')
   const [amount, setAmount] = useField('amount', '')
   const [description, setDescription] = useField('description', '')
@@ -98,6 +99,7 @@ export function BountyModal({
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
+  const activeAddress = voter.account?.address ?? ''
 
   // A fee is quoted against a call the form may not have filled in yet, so the
   // probe carries the signer wherever an address is still to be typed
@@ -135,9 +137,10 @@ export function BountyModal({
     }
   }
 
-  const probe = build(address, amountOrZero(job.call === 'propose' ? fee : amount))
+  const probe = build(activeAddress, amountOrZero(job.call === 'propose' ? fee : amount))
 
   const form = () => {
+    if (!voter.account) return call.refuse(CONNECT_TO_SIGN)
     if (ask.wants === 'beneficiary') {
       const paid = resolveAddress(beneficiary)
       if (!paid) return call.refuse('Enter the Numen or EVM address it would go to')
@@ -150,7 +153,7 @@ export function BountyModal({
       }
       const problem = amountProblem(amount)
       if (problem) return call.refuse(problem)
-      return call.run(voter.submit(build(address, parseAmount(amount)), call.password))
+      return call.run(voter.submit(build(activeAddress, parseAmount(amount)), call.password))
     }
 
     if (ask.wants === 'curator') {
@@ -169,10 +172,15 @@ export function BountyModal({
       title={ask.title}
       submitLabel="Sign and send"
       busy={call.busy}
-      footNote={`${'child' in job ? `Bounty ${bounty}.${job.child.index}` : `Bounty ${bounty}`}, ${formatAmount(target.value, { precision: 0 })} ${symbol}`}
-      from={voter.signer.address}
+      disabled={!voter.account}
+      footNote={
+        !voter.account
+          ? CONNECT_TO_SIGN
+          : `${'child' in job ? `Bounty ${bounty}.${job.child.index}` : `Bounty ${bounty}`}, ${formatAmount(target.value, { precision: 0 })} ${symbol}`
+      }
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(probe)}
+      operation={voter.account ? voter.wrap(probe) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -181,7 +189,7 @@ export function BountyModal({
     >
       <p className={LEDE}>{ask.note}</p>
 
-      <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
+      <VoterField accounts={accounts} voter={voter} onChange={setAddress} allowEvm={false} />
 
       {ask.wants === 'beneficiary' && (
         <AddressField
@@ -226,10 +234,10 @@ export function ProposeBountyModal({
   accounts,
   onClose,
 }: {
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const [description, setDescription] = useField('description', '')
   const [amount, setAmount] = useField('amount', '')
   const call = useCall(onClose)
@@ -239,6 +247,7 @@ export function ProposeBountyModal({
   const operation = { kind: 'proposeBounty' as const, value: amountOrZero(amount), description }
 
   const form = () => {
+    if (!voter.account) return call.refuse(CONNECT_TO_SIGN)
     if (description.trim() === '') {
       return call.refuse('Say what the bounty is for, since that is all the list shows')
     }
@@ -254,9 +263,11 @@ export function ProposeBountyModal({
       title="Propose a bounty"
       submitLabel="Sign and send"
       busy={call.busy}
-      from={voter.signer.address}
+      disabled={!voter.account}
+      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -268,7 +279,7 @@ export function ProposeBountyModal({
         bond until governance funds it or throws it out, and governance puts the curator on it.
       </p>
 
-      <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
+      <VoterField accounts={accounts} voter={voter} onChange={setAddress} allowEvm={false} />
 
       <Field label="What it is for">
         <Input

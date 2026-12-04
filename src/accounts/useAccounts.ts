@@ -1,14 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useChain } from '@/chain/provider'
 import { useEvmAddress } from '@/chain/queries'
 import type { EvmLayer } from '@/chain/types'
-import {
-  connectedAccounts,
-  evmAccounts,
-  pickEvmWallet,
-  useEvmWallets,
-  type EvmWallet,
-} from '@/evm/wallet'
+import { useEvmWallets, type EvmWallet } from '@/evm/wallet'
 import {
   isEvmAddress,
   isSubstrateAddress,
@@ -19,6 +13,7 @@ import {
 import { availableBackends } from '@/signing'
 import type { WalletAccount } from '@/signing/types'
 import type { VaultKey } from '@/signing/vault'
+import { useExtensionDiscovery, useExtensionsStore } from './extensions'
 import { useAccountsStore } from './store'
 import type { Group, MultisigEntry, ProxiedEntry, WatchEntry } from './layout'
 import { signsAlone, type Account } from './types'
@@ -175,6 +170,7 @@ function merge(
 }
 
 export function useAccounts(evm: EvmLayer | null = 'frontier') {
+  useExtensionDiscovery()
   const layout = useAccountsStore((s) => s.layout)
   const keys = useAccountsStore((s) => s.keys)
   const reconcile = useAccountsStore((s) => s.reconcile)
@@ -185,8 +181,10 @@ export function useAccounts(evm: EvmLayer | null = 'frontier') {
   const addEvmWallet = useAccountsStore((s) => s.addEvmWallet)
   const unhideAccounts = useAccountsStore((s) => s.unhideAccounts)
   const evmWallets = useEvmWallets()
-  const [injectedById, setInjectedById] = useState<Record<string, WalletAccount[]>>({})
-  const [evmByRdns, setEvmByRdns] = useState<Record<string, string[]>>({})
+  const substrateById = useExtensionsStore((s) => s.substrateById)
+  const evmByRdns = useExtensionsStore((s) => s.evmByRdns)
+  const setSubstrateAccounts = useExtensionsStore((s) => s.setSubstrateAccounts)
+  const connectEvmSession = useExtensionsStore((s) => s.connectEvm)
 
   const connectExtension = useCallback(
     async (id?: string) => {
@@ -197,34 +195,28 @@ export function useAccounts(evm: EvmLayer | null = 'frontier') {
       const results = await Promise.all(
         targets.map(async (backend) => ({ id: backend.id, accounts: await backend.connect() })),
       )
-      setInjectedById((current) => {
-        const next = { ...current }
-        for (const { id: backendId, accounts } of results) next[backendId] = accounts
-        return next
-      })
       for (const { id: backendId, accounts } of results) {
+        setSubstrateAccounts(backendId, accounts)
         if (accounts.length > 0) addSubstrateExtension(backendId)
       }
       if (!id) setExtensionConnected(false)
       return results.reduce((sum, entry) => sum + entry.accounts.length, 0)
     },
-    [addSubstrateExtension, setExtensionConnected],
+    [addSubstrateExtension, setExtensionConnected, setSubstrateAccounts],
   )
 
   const connectEvmWallet = useCallback(
     async (wallet: EvmWallet) => {
-      const found = (await evmAccounts(wallet)).filter(isEvmAddress)
-      setEvmByRdns((current) => ({ ...current, [wallet.info.rdns]: found }))
+      const found = await connectEvmSession(wallet)
       if (found.length > 0) {
         addEvmWallet(wallet.info.rdns)
-        pickEvmWallet(wallet)
         unhideAccounts(
           found.flatMap((h160) => [mirrorOf(h160, 'frontier'), mirrorOf(h160, 'revive')]),
         )
       }
       return found.length
     },
-    [addEvmWallet, unhideAccounts],
+    [addEvmWallet, connectEvmSession, unhideAccounts],
   )
 
   // Authorisation survives a reload, so a returning user gets their accounts back
@@ -244,58 +236,49 @@ export function useAccounts(evm: EvmLayer | null = 'frontier') {
         const target = backends.find((backend) => backend.id === id)
         if (!target) continue
         void target.connect().then(
-          (accounts) => setInjectedById((current) => ({ ...current, [id]: accounts })),
+          (accounts) => setSubstrateAccounts(id, accounts),
           () => removeSubstrateExtension(id),
         )
       }
     })
-  }, [connectExtension, setExtensionConnected, removeSubstrateExtension])
+  }, [connectExtension, setExtensionConnected, removeSubstrateExtension, setSubstrateAccounts])
 
-  const injected = useMemo(() => Object.values(injectedById).flat(), [injectedById])
+  const boardInjected = useMemo(
+    () => layout.substrateExtensions.flatMap((id) => substrateById[id] ?? []),
+    [layout.substrateExtensions, substrateById],
+  )
 
-  // Silently reconnect authorised EVM wallets and follow account switches inside them
-  useEffect(() => {
-    if (layout.evmWallets.length === 0) return
-    let active = true
-    const cleanups: Array<() => void> = []
-
-    for (const wallet of evmWallets) {
-      const { rdns } = wallet.info
-      if (!layout.evmWallets.includes(rdns)) continue
-
-      connectedAccounts(wallet).then(
-        (list) => {
-          if (active) setEvmByRdns((current) => ({ ...current, [rdns]: list }))
-        },
-        () => {},
-      )
-
-      const onAccountsChanged = (next: unknown) => {
-        if (!active || !Array.isArray(next)) return
-        setEvmByRdns((current) => ({ ...current, [rdns]: next as string[] }))
-      }
-      wallet.provider.on?.('accountsChanged', onAccountsChanged)
-      cleanups.push(() => wallet.provider.removeListener?.('accountsChanged', onAccountsChanged))
-    }
-
-    return () => {
-      active = false
-      for (const stop of cleanups) stop()
-    }
-  }, [evmWallets, layout.evmWallets])
-
-  const evmConnected = useMemo<EvmConnected[]>(
+  const boardEvmConnected = useMemo<EvmConnected[]>(
     () =>
       evmWallets.flatMap((wallet) => {
+        if (!layout.evmWallets.includes(wallet.info.rdns)) return []
         const addresses = evmByRdns[wallet.info.rdns]
         return addresses?.length ? [{ wallet, addresses }] : []
       }),
-    [evmWallets, evmByRdns],
+    [evmWallets, layout.evmWallets, evmByRdns],
+  )
+
+  const sessionInjected = useMemo(
+    () =>
+      Object.entries(substrateById).flatMap(([id, list]) =>
+        layout.substrateExtensions.includes(id) ? [] : list,
+      ),
+    [layout.substrateExtensions, substrateById],
+  )
+
+  const sessionEvmConnected = useMemo<EvmConnected[]>(
+    () =>
+      evmWallets.flatMap((wallet) => {
+        if (layout.evmWallets.includes(wallet.info.rdns)) return []
+        const addresses = evmByRdns[wallet.info.rdns]
+        return addresses?.length ? [{ wallet, addresses }] : []
+      }),
+    [evmWallets, layout.evmWallets, evmByRdns],
   )
 
   const liveEvmH160s = useMemo(
-    () => evmConnected.flatMap((entry) => entry.addresses.filter(isEvmAddress)),
-    [evmConnected],
+    () => boardEvmConnected.flatMap((entry) => entry.addresses.filter(isEvmAddress)),
+    [boardEvmConnected],
   )
 
   const declared = useMemo(
@@ -304,9 +287,45 @@ export function useAccounts(evm: EvmLayer | null = 'frontier') {
   )
 
   const accounts = useMemo(
-    () => merge(injected, evmConnected, evm, keys, declared, layout.names, layout.hidden),
-    [injected, evmConnected, evm, keys, declared, layout.names, layout.hidden],
+    () => merge(boardInjected, boardEvmConnected, evm, keys, declared, layout.names, layout.hidden),
+    [boardInjected, boardEvmConnected, evm, keys, declared, layout.names, layout.hidden],
   )
+
+  const signingAccounts = useMemo(() => {
+    if (sessionInjected.length === 0 && sessionEvmConnected.length === 0) return accounts
+    const sessionAddresses = new Set<string>()
+    for (const account of sessionInjected) {
+      if (isSubstrateAddress(account.address)) sessionAddresses.add(toNumenAddress(account.address))
+    }
+    if (evm) {
+      for (const { addresses } of sessionEvmConnected) {
+        for (const h160 of addresses) {
+          if (isEvmAddress(h160)) sessionAddresses.add(mirrorOf(h160, evm))
+        }
+      }
+    }
+    const hidden = layout.hidden.filter((address) => !sessionAddresses.has(address))
+    return merge(
+      [...boardInjected, ...sessionInjected],
+      [...boardEvmConnected, ...sessionEvmConnected],
+      evm,
+      keys,
+      declared,
+      layout.names,
+      hidden,
+    )
+  }, [
+    accounts,
+    boardInjected,
+    sessionInjected,
+    boardEvmConnected,
+    sessionEvmConnected,
+    evm,
+    keys,
+    declared,
+    layout.names,
+    layout.hidden,
+  ])
 
   // Rekey before reconcile so an EVM layer upgrade moves existing cards in place
   useEffect(() => {
@@ -334,7 +353,7 @@ export function useAccounts(evm: EvmLayer | null = 'frontier') {
     [layout.groups, byAddress],
   )
 
-  return { accounts, byAddress, groups, connectExtension, connectEvmWallet }
+  return { accounts, signingAccounts, byAddress, groups, connectExtension, connectEvmWallet }
 }
 
 /**

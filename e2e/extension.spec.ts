@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { fillAddress } from './address'
+import { expectAddress, fillAddress } from './address'
 
 /**
  * Drives the paths that need a signer. The injected extension below is a stub,
@@ -10,6 +10,7 @@ const ALICE_GENERIC = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY'
 const ALICE_NUMEN = 'nu7SVAyQhPoGBJfFg7di66oYTV2KVBBeCw3Gt9qTRE2zpSUyb'
 const PASSWORD = 'correct horse battery'
 const DESTINATION = 'nu3oNksEGXV3Tsr4sBeRUpcfA5zYp4VvZ7t9uKVPMAe2UCo98'
+const GENESIS = `0x${'11'.repeat(32)}`
 
 async function withExtension(page: Page) {
   await page.addInitScript((address) => {
@@ -217,4 +218,134 @@ test('lists Substrate and EVM extensions individually in separate groups and rec
     () => (window as unknown as { __enabled: string[] }).__enabled,
   )
   expect(enabledAfterReload).toEqual(['subwallet-js'])
+})
+
+test('votes on governance directly from an unimported Substrate extension without adding a board card', async ({
+  page,
+}) => {
+  await withExtension(page)
+
+  await page.getByRole('tab', { name: 'Governance' }).click()
+  await expect(page.getByRole('button', { name: 'Referendum', exact: true })).toBeEnabled()
+
+  const pollOne = page
+    .getByRole('region', { name: 'Running referenda' })
+    .locator('article')
+    .filter({ hasText: '#1' })
+  await pollOne.getByRole('button', { name: 'Vote' }).click()
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('button', { name: 'Sign and send' })).toBeDisabled()
+  await dialog.getByRole('button', { name: 'Connect' }).click()
+
+  await expectAddress(dialog, 'Voting as', 'Alice')
+  await expect(dialog.getByText(/Estimated fee/)).toBeVisible()
+  await dialog.getByPlaceholder('0.0').fill('100')
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Vote counted')).toBeVisible()
+
+  await page.getByRole('tab', { name: 'Accounts' }).click()
+  await expect(page.getByText('No accounts yet.')).toBeVisible()
+})
+
+test('opens vote and delegate deep links without imported accounts and signs after connecting inline', async ({
+  page,
+}) => {
+  await page.addInitScript((address) => {
+    const signature = `0x${'00'.repeat(65)}`
+    Object.assign(window, {
+      injectedWeb3: {
+        'stub-extension': {
+          version: '0.0.1',
+          enable: async () => ({
+            signer: {
+              signPayload: async () => ({ id: 1, signature }),
+              signRaw: async () => ({ id: 1, signature }),
+            },
+            accounts: {
+              get: async () => [{ address, name: 'Alice', type: 'sr25519' }],
+              subscribe: () => () => {},
+            },
+          }),
+        },
+      },
+    })
+  }, ALICE_GENERIC)
+
+  await page.goto(`/?vote=2&genesis=${GENESIS}`)
+  let dialog = page.getByRole('dialog', { name: 'Vote on referendum 2' })
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: 'Connect' }).click()
+  await expectAddress(dialog, 'Voting as', 'Alice')
+  await dialog.getByPlaceholder('0.0').fill('100')
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Vote counted')).toBeVisible()
+
+  await page.goto(`/?delegate=${DESTINATION}&genesis=${GENESIS}`)
+  dialog = page.getByRole('dialog', { name: 'Delegate votes' })
+  await expect(dialog).toBeVisible()
+  await expectAddress(dialog, 'Delegate to', /nu3oNks.*Co98/)
+  await dialog.getByRole('button', { name: 'Connect' }).click()
+  await expectAddress(dialog, 'Delegating as', 'Alice')
+  await dialog.getByRole('checkbox', { name: 'Small spender' }).check()
+  await dialog.getByPlaceholder('0.0').fill('100')
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Votes delegated')).toBeVisible()
+  await expect(page.getByText('No accounts yet.')).toBeVisible()
+})
+
+test('shares an EVM extension session between Bridge and Governance without importing to Accounts', async ({
+  page,
+}) => {
+  test.skip(test.info().project.name !== 'revive', 'EVM governance dispatch requires pallet-revive')
+
+  await page.addInitScript(({ icon }) => {
+    localStorage.setItem('numen-mock-chain', '32026')
+    localStorage.setItem('numen-mock-evm', 'revive')
+    let accounts: string[] = []
+    const detail = Object.freeze({
+      info: { uuid: 'mm-shared', name: 'MetaMask', icon, rdns: 'io.metamask' },
+      provider: {
+        on() {},
+        removeListener() {},
+        request: async ({ method }: { method: string }) => {
+          if (method === 'eth_accounts') return accounts
+          if (method === 'eth_requestAccounts') {
+            accounts = ['0x1234567890abcdef1234567890abcdef12345678']
+            return accounts
+          }
+          if (method === 'eth_chainId') return '0x7d1a'
+          if (method === 'eth_sendTransaction') return `0x${'cc'.repeat(32)}`
+          return null
+        },
+      },
+    })
+    const announce = () =>
+      window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail }))
+    window.addEventListener('eip6963:requestProvider', announce)
+    announce()
+  }, { icon: ICON })
+
+  await page.goto('/')
+  await page.getByRole('tab', { name: 'Bridge' }).click()
+  await page.getByRole('button', { name: 'Connect', exact: true }).click()
+  await expect(page.getByText('0x1234…5678').first()).toBeVisible()
+
+  await page.getByRole('tab', { name: 'Governance' }).click()
+  const pollOne = page
+    .getByRole('region', { name: 'Running referenda' })
+    .locator('article')
+    .filter({ hasText: '#1' })
+  await pollOne.getByRole('button', { name: 'Vote' }).click()
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('button', { name: 'Connect' })).toHaveCount(0)
+  await expectAddress(dialog, 'Voting as', 'MetaMask')
+  await expect(dialog.getByText(/Estimated fee/)).toBeVisible()
+  await dialog.getByPlaceholder('0.0').fill('10')
+  await dialog.getByRole('button', { name: 'Sign and send' }).click()
+  await expect(page.getByText('Vote counted')).toBeVisible()
+
+  await page.getByRole('tab', { name: 'Accounts' }).click()
+  await expect(page.getByText('No accounts yet.')).toBeVisible()
 })

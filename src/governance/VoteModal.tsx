@@ -2,6 +2,7 @@ import { Fragment, useId } from 'react'
 import { AmountField } from '@/accounts/AmountField'
 import { CallModal, useCall } from '@/accounts/Authorize'
 import { ConvictionField } from '@/accounts/ConvictionField'
+import type { Account } from '@/accounts/types'
 import { useFacts, useFeeEstimate, useSymbol, useTracks } from '@/chain/queries'
 import { trackLabel, type Ballot, type Referendum } from '@/chain/governance'
 import {
@@ -21,7 +22,7 @@ import { Check, X, Minus } from 'lucide-react'
 import { LEDE } from '@/ui/Modal'
 import { Select } from '@/ui/Select'
 import { useField } from '@/ui/reopen'
-import { useVoter, VoterField, type Voters } from './Voter'
+import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
 
 
 const SIDES = [
@@ -49,7 +50,7 @@ export function evmVotable(
 
 interface VoteProps {
   referendum: Referendum
-  accounts: Voters
+  accounts: readonly Account[]
   balances: Record<string, AccountBalance>
   onClose: () => void
 }
@@ -64,7 +65,7 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
   const symbol = useSymbol()
   const { data: facts } = useFacts()
   const { data: tracks } = useTracks()
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const [side, setSide] = useField<Side>('side', 'aye')
   const sideId = useId()
   const [conviction, setConviction] = useField<Conviction>('conviction', 'Locked1x')
@@ -73,19 +74,28 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
 
   const voter = useVoter(accounts, address)
   const account = voter.account
-  const balance = balances[account.address]
+  const signerAddress = voter.signer?.address ?? ''
+  const balance = account ? balances[account.address] : undefined
   const votable = balance ? totalOf(balance) : 0n
   const payable = balance ? payableOf(balance, facts?.existentialDeposit ?? 0n) : 0n
 
   const ballotFor = (planck: bigint): Ballot =>
     side === 'abstain' ? { kind: 'abstain', amount: planck } : { kind: side, conviction, amount: planck }
 
-  const viaEvm = account.source === 'evm'
+  const viaEvm = account?.source === 'evm'
   const probe = voter.wrap({ kind: 'vote', poll: referendum.index, ballot: ballotFor(1n) })
-  const { data: evmFee } = useFeeEstimate(viaEvm ? voter.signer.address : undefined, viaEvm ? probe : null)
-  const maxVote = viaEvm ? evmVotable(votable, payable, facts ? evmFee : undefined) : votable
+  const { data: evmFee } = useFeeEstimate(
+    viaEvm && signerAddress ? signerAddress : undefined,
+    viaEvm && account ? probe : null,
+  )
+  const maxVote = !account
+    ? undefined
+    : viaEvm
+      ? evmVotable(votable, payable, facts ? evmFee : undefined)
+      : votable
 
   const form = () => {
+    if (!account) return call.refuse(CONNECT_TO_SIGN)
     const problem = amountProblem(amount)
     if (problem) return call.refuse(problem)
     const planck = parseAmount(amount)
@@ -104,14 +114,19 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
       doc="vote"
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={maxVote === undefined}
-      from={voter.signer.address}
+      disabled={!account || maxVote === undefined}
+      footNote={!account ? CONNECT_TO_SIGN : undefined}
+      from={signerAddress}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap({
-        kind: 'vote',
-        poll: referendum.index,
-        ballot: ballotFor(amountOrZero(amount) || 1n),
-      })}
+      operation={
+        account
+          ? voter.wrap({
+              kind: 'vote',
+              poll: referendum.index,
+              ballot: ballotFor(amountOrZero(amount) || 1n),
+            })
+          : null
+      }
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -128,9 +143,11 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
         voter={voter}
         onChange={setAddress}
         aside={
-          maxVote === undefined
-            ? 'Estimating…'
-            : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
+          !account
+            ? undefined
+            : maxVote === undefined
+              ? 'Estimating…'
+              : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
         }
       />
 
@@ -167,13 +184,14 @@ export function RemoveVoteModal({
   onClose,
 }: {
   referendum: Referendum
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const call = useCall(onClose)
 
   const voter = useVoter(accounts, address)
+  const signerAddress = voter.signer?.address ?? ''
   const operation = {
     kind: 'removeVote',
     track: referendum.track,
@@ -188,9 +206,11 @@ export function RemoveVoteModal({
       doc="vote"
       submitLabel="Sign and send"
       busy={call.busy}
-      from={voter.signer.address}
+      disabled={!voter.account}
+      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      from={signerAddress}
       needsPassword={voter.needsPassword}
-      operation={voter.wrap(operation)}
+      operation={voter.account ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -242,14 +262,14 @@ export function VoteManyModal({
   onClose,
 }: {
   referenda: Referendum[]
-  accounts: Voters
+  accounts: readonly Account[]
   balances: Record<string, AccountBalance>
   onClose: () => void
 }) {
   const symbol = useSymbol()
   const { data: facts } = useFacts()
   const { data: tracks } = useTracks()
-  const [address, setAddress] = useField('address', accounts[0].address)
+  const [address, setAddress] = useField('address', accounts[0]?.address ?? '')
   const [conviction, setConviction] = useField<Conviction>('conviction', 'Locked1x')
   const [amount, setAmount] = useField('amount', '')
   const [sides, setSides] = useField<Record<number, Side>>('sides', {})
@@ -257,7 +277,8 @@ export function VoteManyModal({
 
   const voter = useVoter(accounts, address)
   const account = voter.account
-  const balance = balances[account.address]
+  const signerAddress = voter.signer?.address ?? ''
+  const balance = account ? balances[account.address] : undefined
   const votable = balance ? totalOf(balance) : 0n
   const payable = balance ? payableOf(balance, facts?.existentialDeposit ?? 0n) : 0n
   const chosen = referenda.filter((referendum) => sides[referendum.index])
@@ -274,7 +295,7 @@ export function VoteManyModal({
       ballot: ballotFor(planck, sides[referendum.index] as Side),
     }))
 
-  const viaEvm = account.source === 'evm'
+  const viaEvm = account?.source === 'evm'
   const sampleCalls =
     chosen.length > 0
       ? callsFor(1n)
@@ -282,10 +303,18 @@ export function VoteManyModal({
         ? [{ kind: 'vote' as const, poll: referenda[0].index, ballot: ballotFor(1n, 'aye') }]
         : []
   const probe = sampleCalls.length > 0 ? voter.wrap(batched(sampleCalls)) : null
-  const { data: evmFee } = useFeeEstimate(viaEvm ? voter.signer.address : undefined, viaEvm ? probe : null)
-  const maxVote = viaEvm ? evmVotable(votable, payable, facts ? evmFee : undefined) : votable
+  const { data: evmFee } = useFeeEstimate(
+    viaEvm && signerAddress ? signerAddress : undefined,
+    viaEvm && account ? probe : null,
+  )
+  const maxVote = !account
+    ? undefined
+    : viaEvm
+      ? evmVotable(votable, payable, facts ? evmFee : undefined)
+      : votable
 
   const form = () => {
+    if (!account) return call.refuse(CONNECT_TO_SIGN)
     if (chosen.length === 0) return call.refuse('Say how at least one of these should go')
 
     const problem = amountProblem(amount)
@@ -304,11 +333,14 @@ export function VoteManyModal({
       doc="batchVote"
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={maxVote === undefined}
+      disabled={!account || maxVote === undefined}
+      footNote={!account ? CONNECT_TO_SIGN : undefined}
       width={640}
-      from={voter.signer.address}
+      from={signerAddress}
       needsPassword={voter.needsPassword}
-      operation={chosen.length > 0 ? voter.wrap(batched(callsFor(amountOrZero(amount) || 1n))) : null}
+      operation={
+        account && chosen.length > 0 ? voter.wrap(batched(callsFor(amountOrZero(amount) || 1n))) : null
+      }
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -326,9 +358,11 @@ export function VoteManyModal({
         voter={voter}
         onChange={setAddress}
         aside={
-          maxVote === undefined
-            ? 'Estimating…'
-            : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
+          !account
+            ? undefined
+            : maxVote === undefined
+              ? 'Estimating…'
+              : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
         }
       />
 

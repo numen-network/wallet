@@ -2,7 +2,6 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { useChain } from '@/chain/provider'
 import { useFacts } from '@/chain/queries'
 import type { EvmLayer } from '@/chain/types'
-import { WalletIcon } from '@/evm/WalletControls'
 import { evmErrorMessage, useEvmWallets, wasRejected, type EvmWallet } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
 import type { DocKey } from '@/lib/docs'
@@ -14,7 +13,6 @@ import {
   toNumenAddress,
 } from '@/lib/address'
 import { plural } from '@/lib/plural'
-import { availableBackends, type SignerBackend } from '@/signing'
 import { addressOf, newMnemonic, seedOf } from '@/signing/vault'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -22,7 +20,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Item, ItemActions, ItemContent, ItemMedia } from '@/components/ui/item'
-import { Puzzle, RefreshCw } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import { Identicon } from '@/ui/Identicon'
 import { LEDE, Modal } from '@/ui/Modal'
 import { Field, INSIDE } from '@/ui/Field'
@@ -37,8 +35,10 @@ import {
 import { Input } from '@/components/ui/input'
 import { Select } from '@/ui/Select'
 import { toast, toastProblem } from '@/ui/Toast'
+import { extensionChoicesOf, useExtensionsStore } from './extensions'
 import { GroupField } from './GroupField'
 import { UNGROUPED_ID, type WatchEntry } from './layout'
+import { ExtensionIcon } from './SignerPicker'
 import { useAccountsStore } from './store'
 import { NoExtensionError } from './useAccounts'
 import { AddressField } from './AddressField'
@@ -63,22 +63,6 @@ interface AddAccountModalProps {
   connectExtension: (id?: string) => Promise<number>
   connectEvmWallet: (wallet: EvmWallet) => Promise<number>
   onClose: () => void
-}
-
-type ExtensionChoice =
-  | {
-      id: string
-      kind: 'substrate'
-      label: string
-      backend: SignerBackend
-      iconWallet?: EvmWallet | undefined
-    }
-  | { id: string; kind: 'evm'; label: string; wallet: EvmWallet }
-
-function ChoiceIcon({ choice, className }: { choice: ExtensionChoice; className: string }) {
-  const wallet = choice.kind === 'evm' ? choice.wallet : choice.iconWallet
-  if (wallet) return <WalletIcon wallet={wallet} className={className} />
-  return <Puzzle className={cn(className, 'text-muted-foreground')} />
 }
 
 /**
@@ -171,7 +155,8 @@ export function AddAccountModal({
 
   const [kind, setKind] = useState<Kind>('extension')
   const kindId = useId()
-  const [substrateBackends, setSubstrateBackends] = useState<SignerBackend[]>([])
+  const substrateBackends = useExtensionsStore((s) => s.substrateBackends)
+  const refreshSubstrate = useExtensionsStore((s) => s.refreshSubstrate)
   const [pickedExt, setPickedExt] = useState('')
   const [name, setName] = useState('')
   const [address, setAddress] = useState('')
@@ -184,38 +169,13 @@ export function AddAccountModal({
   const [mnemonic, setMnemonic] = useState('')
 
   useEffect(() => {
-    let active = true
-    availableBackends().then(
-      (backends) => {
-        if (active) setSubstrateBackends(backends)
-      },
-      () => {},
-    )
-    return () => {
-      active = false
-    }
-  }, [])
+    void refreshSubstrate().catch(() => {})
+  }, [refreshSubstrate])
 
   const hasBothKinds = substrateBackends.length > 0 && evmWallets.length > 0
 
-  const extensionChoices = useMemo<ExtensionChoice[]>(
-    () => [
-      ...substrateBackends.map((backend) => ({
-        id: `substrate:${backend.id}`,
-        kind: 'substrate' as const,
-        label: backend.label,
-        backend,
-        iconWallet: evmWallets.find(
-          (wallet) => wallet.info.name.toLowerCase() === backend.label.toLowerCase(),
-        ),
-      })),
-      ...evmWallets.map((wallet) => ({
-        id: `evm:${wallet.info.rdns}`,
-        kind: 'evm' as const,
-        label: wallet.info.name,
-        wallet,
-      })),
-    ],
+  const extensionChoices = useMemo(
+    () => extensionChoicesOf(substrateBackends, evmWallets),
     [substrateBackends, evmWallets],
   )
 
@@ -419,12 +379,12 @@ export function AddAccountModal({
                   value: choice.id,
                   label: choice.label,
                   group: hasBothKinds ? (choice.kind === 'evm' ? 'EVM' : 'Substrate') : undefined,
-                  icon: <ChoiceIcon choice={choice} className="size-3.5" />,
+                  icon: <ExtensionIcon choice={choice} className="size-3.5" />,
                 }))}
                 label="Extension"
                 className={INSIDE}
               >
-                <ChoiceIcon choice={selectedExtension} className="size-3.5" />
+                <ExtensionIcon choice={selectedExtension} className="size-3.5" />
               </Select>
             </Field>
           )}
@@ -432,7 +392,7 @@ export function AddAccountModal({
           {extensionChoices.length === 1 && selectedExtension && (
             <Item variant="muted" className="mt-3 gap-2.5 rounded-lg p-2.5">
               <ItemMedia>
-                <ChoiceIcon choice={selectedExtension} className="size-5" />
+                <ExtensionIcon choice={selectedExtension} className="size-5" />
               </ItemMedia>
               <ItemContent className="text-[14px] font-semibold">
                 {selectedExtension.label}

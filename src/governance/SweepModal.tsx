@@ -8,7 +8,7 @@ import type { DocKey } from '@/lib/docs'
 import { plural } from '@/lib/plural'
 import { LEDE } from '@/ui/Modal'
 import { useField } from '@/ui/reopen'
-import { useVoter, VoterField, type Voters } from './Voter'
+import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
 
 /**
  * The whole of a list in one signature. Both of these stand next to a board
@@ -32,18 +32,20 @@ function Sweep({
   doc,
   plan,
   accounts,
+  allowEvm = true,
   onClose,
 }: {
   title: string
   doc: DocKey
-  plan: (signer: Account) => Plan
-  accounts: Voters
+  plan: (signer: Account | undefined) => Plan
+  accounts: readonly Account[]
+  allowEvm?: boolean
   onClose: () => void
 }) {
   const symbol = useSymbol()
   const [address, setAddress] = useField(
     'address',
-    (accounts.find((account) => plan(account).calls.length > 0) ?? accounts[0]).address,
+    (accounts.find((account) => plan(account).calls.length > 0) ?? accounts[0])?.address ?? '',
   )
   const call = useCall(onClose)
 
@@ -57,11 +59,15 @@ function Sweep({
       doc={doc}
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={calls.length === 0}
-      footNote={`${formatAmount(worth, { precision: 0 })} ${symbol} over ${plural(calls.length, 'call')}`}
-      from={voter.signer.address}
+      disabled={!voter.account || calls.length === 0}
+      footNote={
+        !voter.account
+          ? CONNECT_TO_SIGN
+          : `${formatAmount(worth, { precision: 0 })} ${symbol} over ${plural(calls.length, 'call')}`
+      }
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={calls.length > 0 ? voter.wrap(operation) : null}
+      operation={voter.account && calls.length > 0 ? voter.wrap(operation) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -70,7 +76,7 @@ function Sweep({
     >
       <p className={LEDE}>{says}</p>
 
-      <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
+      <VoterField accounts={accounts} voter={voter} onChange={setAddress} allowEvm={allowEvm} />
     </CallModal>
   )
 }
@@ -82,7 +88,7 @@ export function ClaimAllModal({
   onClose,
 }: {
   spends: Spend[]
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   return (
@@ -113,7 +119,7 @@ export function ReturnAllModal({
 }: {
   settled: Settled[]
   preimages: NotedPreimage[]
-  accounts: Voters
+  accounts: readonly Account[]
   onClose: () => void
 }) {
   const refunds: Operation[] = settled.flatMap((entry) => [
@@ -136,10 +142,13 @@ export function ReturnAllModal({
       title="Return every deposit"
       doc="reclaimDeposits"
       accounts={accounts}
+      allowEvm={settled.length > 0}
       onClose={onClose}
       plan={(signer) => {
         const mine =
-          signer.source === 'evm' ? [] : preimages.filter((preimage) => preimage.who === signer.address)
+          !signer || signer.source === 'evm'
+            ? []
+            : preimages.filter((preimage) => preimage.who === signer.address)
         return {
           calls: [
             ...refunds,

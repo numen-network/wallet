@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { useExtensionsStore } from '@/accounts/extensions'
 import type { Account } from '@/accounts/types'
 import {
   newestFirst,
@@ -14,6 +15,7 @@ import {
   useActiveIssuance,
   useBounties,
   useChildBounties,
+  useFacts,
   useHead,
   usePreimages,
   useReferenda,
@@ -22,6 +24,7 @@ import {
   useTracks,
 } from '@/chain/queries'
 import type { AccountBalance } from '@/chain/types'
+import { useEvmWallets } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
 import { Empty } from '@/components/ui/empty'
 import { ArrowUpRight, Coins, Plus, LockOpen, Vote } from 'lucide-react'
@@ -91,8 +94,11 @@ export function GovernanceView({
   onVoteTaken: () => void
 }) {
   const { network } = useChain()
+  const { data: facts } = useFacts()
+  const substrateBackends = useExtensionsStore((s) => s.substrateBackends)
+  const evmWallets = useEvmWallets()
   const signers = voters(accounts)
-  const mine = signers?.map((account) => account.address) ?? []
+  const mine = signers.map((account) => account.address)
   const { data: referenda, isPending } = useReferenda()
   const { data: tracks } = useTracks()
   const { data: spends } = useSpends()
@@ -116,8 +122,11 @@ export function GovernanceView({
   }, [vote, referenda])
 
   const dispatchers = useDispatchVoters(accounts)
-  const canSign = signers !== null
-  const canDispatch = dispatchers !== null
+  const canSign = signers.length > 0 || substrateBackends.length > 0
+  const canDispatch =
+    dispatchers.length > 0 ||
+    substrateBackends.length > 0 ||
+    (Boolean(facts?.dispatchPrecompile) && evmWallets.length > 0)
   const running = [...(referenda ?? [])].sort(newestFirst)
   const board = bounties ?? []
   // A spend already paid leaves a record behind that clears itself, and there
@@ -329,7 +338,7 @@ export function GovernanceView({
         retrying={dialog.scope.retrying}
         reopen={dialog.scope.reopen}
       >
-        {dispatchers && modal?.kind === 'vote' && (
+        {modal?.kind === 'vote' && (
           <VoteModal
             referendum={modal.referendum}
             accounts={dispatchers}
@@ -338,15 +347,15 @@ export function GovernanceView({
           />
         )}
 
-        {dispatchers && modal?.kind === 'removeVote' && (
+        {modal?.kind === 'removeVote' && (
           <RemoveVoteModal referendum={modal.referendum} accounts={dispatchers} onClose={close} />
         )}
 
-        {dispatchers && modal?.kind === 'deposit' && (
+        {modal?.kind === 'deposit' && (
           <DepositModal referendum={modal.referendum} accounts={dispatchers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'editText' && (
+        {modal?.kind === 'editText' && (
           <EditTextModal
             referendum={modal.referendum}
             preimages={preimages ?? []}
@@ -355,7 +364,7 @@ export function GovernanceView({
           />
         )}
 
-        {dispatchers && modal?.kind === 'refund' && (
+        {modal?.kind === 'refund' && (
           <RefundModal
             poll={modal.poll}
             held={modal.held}
@@ -365,23 +374,23 @@ export function GovernanceView({
           />
         )}
 
-        {signers && modal?.kind === 'bounty' && (
+        {modal?.kind === 'bounty' && (
           <BountyModal job={modal.job} accounts={signers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'proposeBounty' && (
+        {modal?.kind === 'proposeBounty' && (
           <ProposeBountyModal accounts={signers} onClose={close} />
         )}
 
-        {signers && modal?.kind === 'preimage' && (
+        {modal?.kind === 'preimage' && (
           <PreimageModal preimage={modal.preimage} accounts={signers} onClose={close} />
         )}
 
-        {dispatchers && modal?.kind === 'payout' && (
+        {modal?.kind === 'payout' && (
           <PayoutModal spend={modal.spend} accounts={dispatchers} onClose={close} />
         )}
 
-        {dispatchers && modal?.kind === 'voteAll' && (
+        {modal?.kind === 'voteAll' && (
           <VoteManyModal
             referenda={running}
             accounts={dispatchers}
@@ -390,20 +399,20 @@ export function GovernanceView({
           />
         )}
 
-        {dispatchers && modal?.kind === 'claimAll' && (
+        {modal?.kind === 'claimAll' && (
           <ClaimAllModal spends={ready} accounts={dispatchers} onClose={close} />
         )}
 
-        {dispatchers && modal?.kind === 'returnAll' && (
+        {modal?.kind === 'returnAll' && (
           <ReturnAllModal
             settled={settled ?? []}
             preimages={clearable}
-            accounts={(settled ?? []).length > 0 ? dispatchers : (signers ?? dispatchers)}
+            accounts={(settled ?? []).length > 0 ? dispatchers : signers}
             onClose={close}
           />
         )}
 
-        {signers && modal?.kind === 'propose' && <ProposeModal accounts={signers} onClose={close} />}
+        {modal?.kind === 'propose' && <ProposeModal accounts={signers} onClose={close} />}
       </FormScope>
     </Tabs>
   )

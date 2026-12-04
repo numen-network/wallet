@@ -26,18 +26,19 @@ import { Field as Row, FieldLabel, FieldSet } from '@/components/ui/field'
 import { LEDE, ModalFrame } from '@/ui/Modal'
 import { useField } from '@/ui/reopen'
 import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
-import { useVoter, VoterField, type Voter, type Voters } from '@/governance/Voter'
+import { CONNECT_TO_SIGN, useVoter, VoterField, type Voter, type Voters } from '@/governance/Voter'
 import { AccountsList, TICK_BOX, TickHead } from './AccountsList'
 import { AddressField } from './AddressField'
 import { AmountField } from './AmountField'
 import { CallModal, CallPage, SignerField, useCall, useSend, useSigning } from './Authorize'
 import { ConvictionField } from './ConvictionField'
 import { actorOf, innerOf, type Part } from './jobs'
+import { SignerPicker } from './SignerPicker'
 import { needsPassword, type Account } from './types'
 
 interface DelegateProps {
   /** The accounts that can sign, any of which may be the one delegating. */
-  delegators: Voters
+  delegators: readonly Account[]
   /** Everything the wallet holds, since a delegate can be one of them. */
   accounts: Account[]
   balances: Record<string, AccountBalance>
@@ -179,7 +180,7 @@ function chargesOf(accounts: Account[], plans: Operation[][], voter: Voter): Cha
   return plans.map((parts, at) => {
     const account = accounts[at]!
     return parts.map((part) =>
-      account === voter.account
+      account === voter.account && voter.signer
         ? { from: voter.signer.address, operation: voter.wrap(part) }
         : { from: account.address, operation: part },
     )
@@ -306,20 +307,23 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
   const symbol = useSymbol()
   const [address, setAddress] = useField('address', from)
   const voter = useVoter(delegators, address)
+  const account = voter.account
   const [amount, setAmount] = useField('amount', '')
   const call = useCall(onClose)
-  const held = heldBy(balances, voter.account)
-  const target = resolveAddress(terms.to) ?? probeTarget(voter.account.address)
+  const held = account ? heldBy(balances, account) : 0n
+  const target = resolveAddress(terms.to) ?? probeTarget(account?.address ?? '')
   const planck = amountProblem(amount) ? held : parseAmount(amount)
-  const parts = usePlans([voter.account], (_, has) => planOf(terms.tracks, terms, target, planck, has))?.[0]
+  const active = account ? [account] : []
+  const parts = usePlans(active, (_, has) => planOf(terms.tracks, terms, target, planck, has))?.[0]
   const lockable = useLockable(
-    [voter.account],
-    parts && chargesOf([voter.account], [parts], voter),
+    active,
+    account && parts ? chargesOf([account], [parts], voter) : undefined,
     balances,
   )?.[0]
 
   const form = () => {
-    const checked = checkTerms(terms, [voter.account])
+    if (!account) return call.refuse(CONNECT_TO_SIGN)
+    const checked = checkTerms(terms, [account])
     if ('problem' in checked) return call.refuse(checked.problem)
 
     const problem = amountProblem(amount)
@@ -340,11 +344,12 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
       doc="delegate"
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={terms.tracks.length > 0 && (!parts || lockable === undefined)}
+      disabled={!account || (terms.tracks.length > 0 && (!parts || lockable === undefined))}
+      footNote={!account ? CONNECT_TO_SIGN : undefined}
       aside={tabs}
-      from={voter.signer.address}
+      from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
-      operation={parts && parts.length > 0 ? parts.map(voter.wrap) : null}
+      operation={account && parts && parts.length > 0 ? parts.map(voter.wrap) : null}
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
@@ -357,15 +362,17 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
         voter={voter}
         onChange={setAddress}
         aside={
-          lockable === undefined
-            ? 'Estimating…'
-            : `${formatAmount(lockable, { precision: 4 })} ${symbol} to delegate`
+          !account
+            ? undefined
+            : lockable === undefined
+              ? 'Estimating…'
+              : `${formatAmount(lockable, { precision: 4 })} ${symbol} to delegate`
         }
       />
       <TermsFields
         terms={terms}
         setTerms={setTerms}
-        others={accounts.filter((entry) => entry !== voter.account)}
+        others={accounts.filter((entry) => entry !== account)}
       />
       <AmountField label="Amount" value={amount} onChange={setAmount} max={lockable} />
     </CallPage>
@@ -378,28 +385,36 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
  * turns down holds up none of the others.
  */
 function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, terms, setTerms }: PageProps) {
-  const [addresses, setAddresses] = useField('picked', () => [
-    (delegators.find((entry) => entry.address === from) ?? delegators[0]).address,
-  ])
+  const { data: facts } = useFacts()
+  const [addresses, setAddresses] = useField('picked', () => {
+    const initial = delegators.find((entry) => entry.address === from) ?? delegators[0]
+    return initial ? [initial.address] : []
+  })
   const chosenSet = new Set(addresses)
   const chosen = delegators.filter((entry) => chosenSet.has(entry.address))
-  const picked: Voters = chosen[0] ? [chosen[0], ...chosen.slice(1)] : [delegators[0]]
-  const pickedSet = new Set<Account>(picked)
-  const voter = useVoter(delegators, picked[0].address)
+  const firstDelegator = delegators[0]
+  const picked: Voters | null = chosen[0]
+    ? [chosen[0], ...chosen.slice(1)]
+    : firstDelegator
+      ? [firstDelegator]
+      : null
+  const pickedList: Account[] = picked ?? []
+  const pickedSet = new Set<Account>(pickedList)
+  const voter = useVoter(delegators, picked?.[0].address ?? '')
   const send = useSend()
   const call = useCall(onClose)
-  const many = picked.length > 1
-  const target = resolveAddress(terms.to) ?? probeTarget(voter.account.address)
+  const many = pickedList.length > 1
+  const target = resolveAddress(terms.to) ?? probeTarget(voter.account?.address ?? '')
   // Priced on all of it first, since what each can lock is what is left after its fees
-  const probe = usePlans(picked, (account, has) =>
+  const probe = usePlans(pickedList, (account, has) =>
     planOf(terms.tracks, terms, target, heldBy(balances, account), has),
   )
-  const lockable = useLockable(picked, probe && chargesOf(picked, probe, voter), balances)
-  const plans = usePlans(picked, (account, has) => {
-    const amount = lockable?.[picked.indexOf(account)] ?? 0n
+  const lockable = useLockable(pickedList, probe && chargesOf(pickedList, probe, voter), balances)
+  const plans = usePlans(pickedList, (account, has) => {
+    const amount = lockable?.[pickedList.indexOf(account)] ?? 0n
     return amount > 0n ? planOf(terms.tracks, terms, target, amount, has) : []
   })
-  const ready = lockable && plans
+  const ready = picked !== null && lockable && plans ? plans : undefined
 
   // The lone pick may be a multisig or a proxied account, which signs through somebody
   const submitAs = (account: Account, operation: Operation) =>
@@ -407,9 +422,10 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
       ? voter.submit(operation, call.password)
       : send(account, operation, call.password)
 
-  const charges = ready && chargesOf(picked, ready, voter).flat()
+  const charges = ready && chargesOf(pickedList, ready, voter).flat()
 
   const form = () => {
+    if (!picked) return call.refuse(CONNECT_TO_SIGN)
     const checked = checkTerms(terms, picked)
     if ('problem' in checked) return call.refuse(checked.problem)
     if (!ready) return false
@@ -428,16 +444,19 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
     )
   }
 
+  const allDelegators: Voters | null = firstDelegator ? [firstDelegator, ...delegators.slice(1)] : null
+
   return (
     <CallPage
       title="Delegate votes"
       doc="delegate"
       submitLabel="Sign and send"
       busy={call.busy}
-      disabled={terms.tracks.length > 0 && !ready}
+      disabled={!picked || (terms.tracks.length > 0 && !ready)}
+      footNote={!picked ? CONNECT_TO_SIGN : undefined}
       aside={tabs}
-      from={voter.signer.address}
-      needsPassword={many ? picked.some(needsPassword) : voter.needsPassword}
+      from={voter.signer?.address ?? ''}
+      needsPassword={many ? pickedList.some(needsPassword) : voter.needsPassword}
       {...(many && { note: 'Unlocks each account for its signatures' })}
       operation={null}
       {...(charges && charges.length > 0 && { charges })}
@@ -447,14 +466,24 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
       onClose={onClose}
       onSubmit={form}
     >
-      <AccountsList
-        label="Delegating as"
-        value={picked}
-        onChange={(next) => setAddresses(next.map((entry) => entry.address))}
-        accounts={delegators}
-        balances={balances}
-      />
-      {!many && (
+      {picked && allDelegators ? (
+        <AccountsList
+          label="Delegating as"
+          value={picked}
+          onChange={(next) => setAddresses(next.map((entry) => entry.address))}
+          accounts={allDelegators}
+          balances={balances}
+        />
+      ) : (
+        <SignerPicker
+          label="Delegating as"
+          value=""
+          onChange={(next) => setAddresses([next])}
+          accounts={[]}
+          allowEvm={Boolean(facts?.dispatchPrecompile)}
+        />
+      )}
+      {!many && voter.account && voter.signer && (
         <SignerField
           account={voter.account}
           signer={voter.signer}

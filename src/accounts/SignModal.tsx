@@ -12,6 +12,7 @@ import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
 import { useDraft } from '@/ui/draft'
 import { AddressField } from './AddressField'
 import { AccountPassword, signerFor } from './Authorize'
+import { SignerPicker } from './SignerPicker'
 import { canEvmSignMessage, needsPassword, signsAlone, type Account } from './types'
 
 type Mode = 'sign' | 'verify'
@@ -122,6 +123,8 @@ function Sign({
       doc="signMessage"
       submitLabel="Sign it"
       busy={busy}
+      disabled={!account}
+      footNote={!account ? 'Connect an extension to sign' : undefined}
       cancelLabel="Close"
       aside={tabs}
       footer={
@@ -139,7 +142,7 @@ function Sign({
       onClose={onClose}
       onSubmit={sign}
     >
-      <AddressField
+      <SignerPicker
         label="Signed by"
         value={account?.address ?? ''}
         onChange={(next) => {
@@ -147,7 +150,7 @@ function Sign({
           setSignature('')
         }}
         accounts={own}
-        readOnly
+        allowEvm
       />
 
       <Field label="Message">

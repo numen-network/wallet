@@ -51,7 +51,7 @@ export type EvmWallet = EIP6963ProviderDetail
 
 // Wallets announce themselves (EIP-6963), so two installed side by side both
 // show up, not just whichever grabbed `window.ethereum`
-const announced = createStore()
+export const announced = createStore()
 
 export function useEvmWallets(): readonly EvmWallet[] {
   return useSyncExternalStore(announced.subscribe, announced.getProviders)
