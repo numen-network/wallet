@@ -430,7 +430,7 @@ test('says so when an EVM address holds none of the tokens', async ({ page }) =>
 /** On the mock chain but off its list, so it only shows once imported. */
 const GOLD = '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
 
-test('turns on a token the wallet does not list and keeps it for every account', async ({ page }) => {
+test('adds a custom token by contract address and keeps it for every account', async ({ page }) => {
   await withEvmWallet(page)
   await watching(page, [
     { address: MIRROR, evmAddress: EVM, name: 'Mirror' },
@@ -440,8 +440,15 @@ test('turns on a token the wallet does not list and keeps it for every account',
   const dialog = await tokenBalances(page, 'Mirror')
   await expect(dialog.getByText('Mock Gold')).toHaveCount(0)
   await dialog.getByRole('button', { name: 'Manage tokens' }).click()
-  await dialog.getByRole('switch', { name: 'Show mGLD' }).click()
-  await expect(dialog.getByRole('switch', { name: 'Show mGLD' })).toBeChecked()
+  await expect(dialog.getByText('No custom tokens added.')).toBeVisible()
+
+  const box = dialog.getByRole('textbox', { name: 'Contract address' })
+  await box.fill(GOLD.toUpperCase().replace('0X', '0x'))
+  await expect(dialog.getByText('Mock Gold')).toBeVisible()
+  await expect(dialog.getByText(/18 decimals/)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click()
+  await expect(box).toHaveValue('')
+  await expect(dialog.getByRole('button', { name: 'Remove mGLD' })).toBeVisible()
   await dialog.getByRole('button', { name: 'Done' }).click()
 
   await expect(dialog.getByText('Mock Gold')).toBeVisible()
@@ -453,53 +460,60 @@ test('turns on a token the wallet does not list and keeps it for every account',
 
   const again = await tokenBalances(page, 'Mirror')
   await again.getByRole('button', { name: 'Manage tokens' }).click()
-  await again.getByRole('switch', { name: 'Show mGLD' }).click()
+  await again.getByRole('button', { name: 'Remove mGLD' }).click()
+  await expect(again.getByText('No custom tokens added.')).toBeVisible()
   await again.getByRole('button', { name: 'Done' }).click()
   await expect(again.getByText('Mock Dollar')).toBeVisible()
   await expect(again.getByText('Mock Gold')).toHaveCount(0)
 })
 
-test('lists every token on chain and narrows it by search and by what is on', async ({ page }) => {
+test('validates contract addresses and refuses listed, duplicate and non-token inputs', async ({ page }) => {
   await withEvmWallet(page)
   await watching(page, [{ address: BARE_MIRROR, evmAddress: BARE, name: 'Bare' }])
 
   const dialog = await tokenBalances(page, 'Bare')
   await dialog.getByRole('button', { name: 'Manage tokens' }).click()
-  const rows = dialog.getByRole('listitem')
-  const box = dialog.getByPlaceholder('Symbol, name or 0x address')
+  const box = dialog.getByRole('textbox', { name: 'Contract address' })
 
-  await expect(rows).toHaveCount(12)
-  await expect(rows.filter({ hasText: 'mUSD' }).getByText('Listed')).toBeVisible()
-  await expect(rows.filter({ hasText: 'mUSD' }).getByRole('switch')).toHaveCount(0)
+  await box.fill('not-an-address')
+  await expect(dialog.getByRole('alert')).toHaveText('Enter a 0x contract address')
 
-  await box.fill('gold')
-  await expect(rows).toHaveCount(1)
-  await box.fill(GOLD.toUpperCase().replace('0X', '0x'))
-  await expect(rows).toHaveText(/mGLD/)
+  await box.fill(MUSD)
+  await expect(dialog.getByRole('alert')).toHaveText(
+    'Already listed. It appears once an account holds a balance.',
+  )
+
   await box.fill(`0x${'ab'.repeat(20)}`)
-  await expect(dialog.getByText('No tokens match.')).toBeVisible()
-  await box.fill('')
+  await expect(dialog.getByRole('alert')).toHaveText('No ERC-20 token at this address')
 
-  await dialog.getByLabel('Turned on only').click()
-  await expect(rows).toHaveCount(2)
-  await expect(rows.filter({ hasText: 'mGLD' })).toHaveCount(0)
-  await dialog.getByLabel('Turned on only').click()
-
-  await dialog.getByRole('switch', { name: 'Show mGLD' }).click()
-  await dialog.getByLabel('Turned on only').click()
-  await expect(rows).toHaveCount(3)
-  await dialog.getByRole('switch', { name: 'Show mGLD' }).click()
-  await expect(rows).toHaveCount(2)
+  await box.fill(GOLD)
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click()
+  await box.fill(GOLD)
+  await expect(dialog.getByRole('alert')).toHaveText('Already added')
 })
 
-test('scrolls the token list inside the dialog and never sideways', async ({ page }) => {
+test('scrolls added tokens without sideways overflow and lets unavailable contracts be removed', async ({
+  page,
+}) => {
+  const dead = `0x${'ab'.repeat(20)}`
+  const many = [
+    GOLD,
+    ...Array.from({ length: 8 }, (_, index) => `0x0${index + 1}c0ffeec0ffeec0ffeec0ffeec0ffeec0ffee0${index + 1}`),
+    dead,
+  ]
   await withEvmWallet(page)
+  await page.evaluate((tokens) => {
+    localStorage.setItem('numen-wallet-tokens-v1', JSON.stringify({ local: tokens }))
+  }, many)
   await watching(page, [{ address: BARE_MIRROR, evmAddress: BARE, name: 'Bare' }])
 
   const dialog = await tokenBalances(page, 'Bare')
+  await expect(dialog.getByText('Mock Gold')).toBeVisible()
   await dialog.getByRole('button', { name: 'Manage tokens' }).click()
+
   const list = dialog.getByRole('list')
-  await expect(dialog.getByRole('listitem')).toHaveCount(12)
+  await expect(dialog.getByRole('listitem')).toHaveCount(many.length)
+  await expect(dialog.getByText('Unavailable contract')).toBeVisible()
 
   const size = await list.evaluate((el) => ({
     wide: el.scrollWidth - el.clientWidth,
@@ -509,8 +523,12 @@ test('scrolls the token list inside the dialog and never sideways', async ({ pag
   expect(size.tall).toBeGreaterThan(0)
 
   await dialog.getByRole('listitem').last().scrollIntoViewIfNeeded()
-  await expect(dialog.getByPlaceholder('Symbol, name or 0x address')).toBeInViewport()
-  await expect(dialog.getByText('Only turn on contracts you trust.')).toBeInViewport()
+  await expect(dialog.getByRole('textbox', { name: 'Contract address' })).toBeInViewport()
+  await expect(dialog.getByText('Only add contracts you trust.')).toBeInViewport()
+
+  await dialog.getByRole('button', { name: `Remove ${dead}` }).click()
+  await expect(dialog.getByRole('listitem')).toHaveCount(many.length - 1)
+  await expect(dialog.getByText('Unavailable contract')).toHaveCount(0)
 })
 
 test('treats a token the wallet lists as listed even after an import', async ({ page }) => {

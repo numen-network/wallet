@@ -279,9 +279,6 @@ const DEEP = 4
 /** How deep a proposal may nest batches before the walk gives up on it. */
 const PROPOSAL_DEPTH = 4
 
-/** Storage keys asked for at once, the most a node hands back in one page. */
-const PAGE = 1000
-
 /** Bytes, whether the codec handed them over raw or wrapped. */
 const asBytes = (value: unknown): Uint8Array | null => {
   if (value instanceof Uint8Array) return value
@@ -509,32 +506,6 @@ export function createPapiRepository(network: Network): ChainRepository {
     ])
     const token = readToken(address, { name, symbol, decimals })
     return { ...token, icon: icons[token.address.toLowerCase()] ?? null }
-  }
-
-  /**
-   * Every address with code. pallet-revive files contracts among all its
-   * accounts. Frontier keys code by address, so the keys are read without
-   * the code.
-   */
-  const allContracts = async (): Promise<string[]> => {
-    if ((await layer) === 'revive') {
-      const accounts = await revive.query.Revive.AccountInfoOf.getEntries()
-      return accounts.flatMap(({ keyArgs: [address], value }) =>
-        value.account_type.type === 'Contract' ? [address] : [],
-      )
-    }
-    const any = await frontier.query.EVM.AccountCodes.getKey(`0x${'00'.repeat(20)}`)
-    // The pallet and map hashes fill the first 32 bytes, the address part follows
-    const prefix = any.slice(0, 66)
-    const keys: string[] = []
-    for (;;) {
-      const page = await client._request<string[], [string, number, string | null]>(
-        'state_getKeysPaged',
-        [prefix, PAGE, keys.at(-1) ?? null],
-      )
-      keys.push(...page)
-      if (page.length < PAGE) return keys.map((key) => `0x${key.slice(-40)}`)
-    }
   }
 
   /**
@@ -1906,18 +1877,6 @@ export function createPapiRepository(network: Network): ChainRepository {
     },
 
     token: describe,
-
-    /**
-     * Asks every contract on chain to describe itself, so the cost grows with
-     * the contract count. Fine for tens, an indexer's job at thousands.
-     */
-    async allTokens(): Promise<Token[]> {
-      const contracts = await allContracts()
-      const tokens = await Promise.all(
-        contracts.map((address) => describe(address).catch(() => null)),
-      )
-      return tokens.filter((token) => token !== null)
-    },
 
     /**
      * Read at each finalized block, so the figure keeps pace with the native

@@ -104,18 +104,11 @@ describe('votes in the way of a delegation on the mock chain', () => {
 describe('tokens on the mock chain', () => {
   const GOLD = '0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0'
 
-  it('finds every contract, the listed ones and the rest', async () => {
+  it('describes an unlisted contract by its address and refuses one that is no token', async () => {
     const chain = createMockRepository()
     const listed = (await chain.tokens()).map((token) => token.address)
-    const all = (await chain.allTokens()).map((token) => token.address)
 
     expect(listed).not.toContain(GOLD)
-    expect(all).toEqual(expect.arrayContaining([...listed, GOLD]))
-  })
-
-  it('describes a contract by its address and refuses one that is no token', async () => {
-    const chain = createMockRepository()
-
     await expect(chain.token(GOLD)).resolves.toMatchObject({ symbol: 'mGLD', icon: null })
     await expect(chain.token(`0x${'ab'.repeat(20)}`)).rejects.toThrow()
   })

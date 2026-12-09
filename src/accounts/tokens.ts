@@ -90,11 +90,17 @@ export function useImported(): string[] {
   }, [stored, listed])
 }
 
-/** The listed tokens, then the imported ones. Undefined until both are read. */
+/** The listed tokens, then the imported ones that still answer as ERC20s. Undefined while loading. */
 export function useTokenList(): Token[] | undefined {
   const { data: listed } = useListedTokens()
-  const { data: imported } = useImportedTokens(useImported())
-  return useMemo(() => listed && imported && [...listed, ...imported], [listed, imported])
+  const imported = useImportedTokens(useImported())
+  return useMemo(() => {
+    if (!listed || imported.pending) return undefined
+    return [
+      ...listed,
+      ...imported.entries.flatMap((entry) => (entry.token ? [entry.token] : [])),
+    ]
+  }, [listed, imported])
 }
 
 /**

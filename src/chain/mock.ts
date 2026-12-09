@@ -1833,10 +1833,6 @@ export function createMockRepository(
       return { ...token, icon: null }
     },
 
-    async allTokens(): Promise<Token[]> {
-      return CONTRACTS.map((token) => ({ ...token, icon: null }))
-    },
-
     async quoteTokenTransfer(from, token, to, amount): Promise<CallQuote> {
       return quoteToken(from, token, to, amount)
     },

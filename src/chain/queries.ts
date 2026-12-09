@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useChain } from './provider'
 import { replaceBigInt } from '@/lib/json'
 import type { Registrar } from './identity'
-import type { AccountBalance, ChainHead, Operation, Reach, TrackVoting } from './types'
+import type { AccountBalance, ChainHead, Operation, Reach, Token, TrackVoting } from './types'
 
 /**
  * Chain state is server state. Balances arrive as live subscriptions, so they
@@ -63,14 +63,36 @@ export function useListedTokens() {
   })
 }
 
-/** Imported contracts as they describe themselves. Metadata never changes, so each is read once. */
-export function useImportedTokens(addresses: string[]) {
+export interface ImportedTokenEntry {
+  address: string
+  token: Token | null
+  pending: boolean
+  error: boolean
+}
+
+/** Imported contracts as they describe themselves. Each shares cache with `useToken`. */
+export function useImportedTokens(addresses: string[]): {
+  pending: boolean
+  entries: ImportedTokenEntry[]
+} {
   const { repository, network } = useChain()
 
-  return useQuery({
-    queryKey: ['importedTokens', network.id, addresses],
-    queryFn: () => Promise.all(addresses.map((address) => repository.token(address))),
-    staleTime: Infinity,
+  return useQueries({
+    queries: addresses.map((address) => ({
+      queryKey: ['token', network.id, address],
+      queryFn: () => repository.token(address),
+      staleTime: Infinity,
+      retry: false,
+    })),
+    combine: (results) => ({
+      pending: results.some((result) => result.isPending),
+      entries: addresses.map((address, index) => ({
+        address,
+        token: results[index]?.data ?? null,
+        pending: results[index]?.isPending ?? false,
+        error: results[index]?.isError ?? false,
+      })),
+    }),
   })
 }
 
@@ -84,17 +106,6 @@ export function useToken(address: string | null) {
     enabled: address !== null,
     staleTime: Infinity,
     retry: false,
-  })
-}
-
-/** Every ERC20 on chain. Read on demand and kept for the session. */
-export function useAllTokens() {
-  const { repository, network } = useChain()
-
-  return useQuery({
-    queryKey: ['allTokens', network.id],
-    queryFn: () => repository.allTokens(),
-    staleTime: Infinity,
   })
 }
 

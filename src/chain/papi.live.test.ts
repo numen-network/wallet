@@ -1235,10 +1235,13 @@ describe.runIf(REVIVE)('the EVM layer under pallet-revive', () => {
     expect(await repository.stranded(stranger.address)).toBe(0n)
   })
 
-  it('finds the coin facade among the contracts and reads it over eth_call', { timeout: 60_000 }, async () => {
-    const { balancesErc20 } = await repository.facts()
-    const all = await repository.allTokens()
-    expect(all.map((token) => token.address.toLowerCase())).toContain(balancesErc20)
+  it('reads the coin facade over eth_call', { timeout: 60_000 }, async () => {
+    const { balancesErc20, symbol } = await repository.facts()
+    await expect(repository.token(balancesErc20)).resolves.toMatchObject({
+      address: balancesErc20,
+      symbol,
+      decimals: 18,
+    })
   })
 
   it('sends a token from a Numen account through Revive.call', { timeout: 200_000 }, async () => {

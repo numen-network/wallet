@@ -1,12 +1,12 @@
-import { Fragment, useId, useState } from 'react'
+import { Fragment, useState } from 'react'
+import { ExternalLink, Trash2 } from 'lucide-react'
+import { explorerToken } from '@/chain/config'
 import { useChain } from '@/chain/provider'
-import { useAllTokens, useListedTokens } from '@/chain/queries'
-import type { Token } from '@/chain/types'
-import { shorten } from '@/lib/address'
-import { Badge } from '@/components/ui/badge'
-import { Checkbox } from '@/components/ui/checkbox'
+import { useImportedTokens, useListedTokens, useToken } from '@/chain/queries'
+import { isEvmAddress, shorten } from '@/lib/address'
+import { Button } from '@/components/ui/button'
 import { Empty } from '@/components/ui/empty'
-import { Field as Row, FieldLabel } from '@/components/ui/field'
+import { FieldError, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import {
   Item,
@@ -18,28 +18,16 @@ import {
   ItemSeparator,
   ItemTitle,
 } from '@/components/ui/item'
-import { Switch } from '@/components/ui/switch'
+import { CopyButton } from '@/ui/CopyButton'
 import { Field } from '@/ui/Field'
 import { LEDE, ModalPage } from '@/ui/Modal'
+import { Tip } from '@/ui/Tip'
 import { TokenMark } from './TokenMark'
 import { useImported, useImportedStore } from './tokens'
 
-/** The listed tokens, then every other ERC20 on chain by symbol. Undefined until both are read. */
-function useEveryToken(): Token[] | undefined {
-  const { data: listed } = useListedTokens()
-  const { data: all } = useAllTokens()
-  if (!listed || !all) return undefined
-
-  const known = new Set(listed.map((token) => token.address))
-  const others = all
-    .filter((token) => !known.has(token.address))
-    .sort((a, b) => a.symbol.localeCompare(b.symbol))
-  return [...listed, ...others]
-}
-
 /**
- * Every token on chain, with a switch for each one the wallet doesn't list.
- * A switch covers every account.
+ * Custom ERC-20 tokens added by contract address. Additions and removals apply
+ * across every account on the current network.
  */
 export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
   const { network } = useChain()
@@ -47,20 +35,35 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
   const remove = useImportedStore((state) => state.remove)
   const { data: listed } = useListedTokens()
   const imported = useImported()
-  const tokens = useEveryToken()
-  const [search, setSearch] = useState('')
-  const [onOnly, setOnOnly] = useState(false)
-  const onOnlyId = useId()
+  const { entries } = useImportedTokens(imported)
+  const [input, setInput] = useState('')
 
   const builtIn = new Set(listed?.map((token) => token.address))
-  const needle = search.trim().toLowerCase()
-  const shown = tokens?.filter(
-    (token) =>
-      (!onOnly || builtIn.has(token.address) || imported.includes(token.address)) &&
-      (token.symbol.toLowerCase().includes(needle) ||
-        token.name.toLowerCase().includes(needle) ||
-        token.address.includes(needle)),
-  )
+  const typed = input.trim().toLowerCase()
+  const address = isEvmAddress(typed) ? typed : null
+  const isListed = address !== null && builtIn.has(address)
+  const isImported = address !== null && imported.includes(address)
+  const lookup = address && !isListed && !isImported ? address : null
+  const { data: token, isError, isFetching } = useToken(lookup)
+
+  const problem =
+    typed && !address
+      ? 'Enter a 0x contract address'
+      : isListed
+        ? 'Already listed. It appears once an account holds a balance.'
+        : isImported
+          ? 'Already added'
+          : isError
+            ? 'No ERC-20 token at this address'
+            : ''
+
+  const addToken = () => {
+    if (!token) return
+    add(network.id, token.address)
+    setInput('')
+  }
+
+  const hasIcons = entries.some((entry) => entry.token?.icon)
 
   return (
     <ModalPage
@@ -73,69 +76,137 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
         onBack()
         return false
       }}
-      aside={
-        <Row orientation="horizontal" className="w-fit gap-1.5">
-          <Checkbox
-            id={onOnlyId}
-            checked={onOnly}
-            onCheckedChange={(checked) => setOnOnly(checked === true)}
-          />
-          <FieldLabel htmlFor={onOnlyId}>Turned on only</FieldLabel>
-        </Row>
-      }
     >
       <p className={LEDE}>
-        Every token on this chain. Tokens you turn on show on all your accounts.
+        Add any ERC-20 token by contract address. Tokens you add show on all your accounts.
       </p>
-      <Field label="Search" className="mt-2.5">
+
+      <Field
+        label="Contract address"
+        aside={isFetching ? 'Reading the chain…' : undefined}
+        invalid={Boolean(problem)}
+        className="mt-2.5"
+      >
         <Input
-          value={search}
+          value={input}
           spellCheck={false}
-          placeholder="Symbol, name or 0x address"
-          onChange={(event) => setSearch(event.target.value)}
+          autoComplete="off"
+          placeholder="0x…"
+          className="font-mono"
+          onChange={(event) => setInput(event.target.value)}
         />
       </Field>
+      <FieldError>{problem}</FieldError>
 
-      {!shown?.length ? (
-        <Empty className="mt-2.5 p-6">{shown ? 'No tokens match.' : 'Reading the chain…'}</Empty>
-      ) : (
-        <ItemGroup variant="outline" className="mt-2.5 max-h-80 overflow-auto bg-muted">
-          {shown.map((token, index) => (
-            <Fragment key={token.address}>
-              {index > 0 && <ItemSeparator />}
-              <Item className="flex-wrap">
-                <ItemMedia>
-                  <TokenMark token={token} />
-                </ItemMedia>
-                <ItemContent className="min-w-44">
-                  <ItemTitle>
-                    {token.symbol}
-                    <span className="ml-1.5 font-normal text-muted-foreground">{token.name}</span>
-                  </ItemTitle>
-                  <ItemDescription className="font-mono">{shorten(token.address)}</ItemDescription>
-                </ItemContent>
-                <ItemActions className="ml-auto">
-                  {builtIn.has(token.address) ? (
-                    <Badge variant="muted">Listed</Badge>
-                  ) : (
-                    <Switch
-                      aria-label={`Show ${token.symbol}`}
-                      checked={imported.includes(token.address)}
-                      onCheckedChange={(checked) =>
-                        (checked ? add : remove)(network.id, token.address)
-                      }
-                    />
-                  )}
-                </ItemActions>
-              </Item>
-            </Fragment>
-          ))}
+      {token && (
+        <ItemGroup variant="outline" className="mt-2.5 overflow-x-auto bg-muted">
+          <Item className="flex-wrap py-2">
+            {token.icon && (
+              <ItemMedia>
+                <TokenMark token={token} />
+              </ItemMedia>
+            )}
+            <ItemContent className="min-w-44">
+              <ItemTitle>
+                {token.symbol}
+                <span className="ml-1.5 font-normal text-muted-foreground">{token.name}</span>
+              </ItemTitle>
+              <ItemDescription className="flex items-center gap-1.5 font-mono">
+                {shorten(token.address)}, {token.decimals} decimals
+                <Tip text="View on the explorer">
+                  <Button asChild variant="plain" size="icon-xs">
+                    <a
+                      href={explorerToken(network, token.address)}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="View on the explorer"
+                    >
+                      <ExternalLink />
+                    </a>
+                  </Button>
+                </Tip>
+              </ItemDescription>
+            </ItemContent>
+            <ItemActions className="ml-auto">
+              <Button type="button" size="sm" onClick={addToken}>
+                Add
+              </Button>
+            </ItemActions>
+          </Item>
         </ItemGroup>
       )}
 
       <p className="mt-2.5 text-[12.5px] text-destructive">
-        Anyone can deploy a token under any name. Only turn on contracts you trust.
+        Anyone can deploy a token under any name. Only add contracts you trust.
       </p>
+
+      <FieldSet className="mt-4">
+        <FieldLegend>Added tokens</FieldLegend>
+        {!entries.length ? (
+          <Empty className="mt-0 p-6">No custom tokens added.</Empty>
+        ) : (
+          <ItemGroup variant="outline" className="max-h-60 overflow-auto bg-muted">
+            {entries.map((entry, index) => {
+              const label = entry.token ? entry.token.symbol : entry.address
+              return (
+                <Fragment key={entry.address}>
+                  {index > 0 && <ItemSeparator />}
+                  <Item className="flex-wrap">
+                    {hasIcons && (
+                      <ItemMedia>
+                        <TokenMark token={entry.token ?? { icon: null }} />
+                      </ItemMedia>
+                    )}
+                    <ItemContent className="min-w-44">
+                      {entry.token ? (
+                        <ItemTitle>
+                          {entry.token.symbol}
+                          <span className="ml-1.5 font-normal text-muted-foreground">
+                            {entry.token.name}
+                          </span>
+                        </ItemTitle>
+                      ) : (
+                        <ItemTitle className="text-muted-foreground">
+                          {entry.pending ? 'Reading the chain…' : 'Unavailable contract'}
+                        </ItemTitle>
+                      )}
+                      <ItemDescription className="flex items-center gap-1.5 font-mono">
+                        {shorten(entry.address)}
+                        <CopyButton text={entry.address} label="Copy contract address" />
+                        <Tip text="View on the explorer">
+                          <Button asChild variant="plain" size="icon-xs">
+                            <a
+                              href={explorerToken(network, entry.address)}
+                              target="_blank"
+                              rel="noopener"
+                              aria-label="View on the explorer"
+                            >
+                              <ExternalLink />
+                            </a>
+                          </Button>
+                        </Tip>
+                      </ItemDescription>
+                    </ItemContent>
+                    <ItemActions className="ml-auto">
+                      <Tip text={`Remove ${label}`}>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          aria-label={`Remove ${label}`}
+                          onClick={() => remove(network.id, entry.address)}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </Tip>
+                    </ItemActions>
+                  </Item>
+                </Fragment>
+              )
+            })}
+          </ItemGroup>
+        )}
+      </FieldSet>
     </ModalPage>
   )
 }
