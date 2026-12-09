@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isEvmAddress } from '@/lib/address'
 import {
+  ASSETS_URL,
   baseToken,
   baseTokenHolder,
   baseTx,
@@ -12,7 +13,6 @@ import {
   explorerTx,
   NETWORKS,
   siteOf,
-  TOKENS,
 } from './config'
 
 const ALICE = 'nu7SVAyQhPoGBJfFg7di66oYTV2KVBBeCw3Gt9qTRE2zpSUyb'
@@ -81,14 +81,10 @@ describe('the network behind an identity site', () => {
   })
 })
 
-describe('the tokens the wallet shows', () => {
-  const tokens = Object.values(TOKENS).flat()
-
-  it('names each contract in lowercase, since every lookup compares lowercase', () => {
-    for (const { address } of tokens) {
-      expect(isEvmAddress(address)).toBe(true)
-      expect(address).toBe(address.toLowerCase())
-    }
+describe('the token assets endpoint', () => {
+  it('uses clean https with no trailing slash', () => {
+    expect(ASSETS_URL).toMatch(/^https:\/\//)
+    expect(ASSETS_URL.endsWith('/')).toBe(false)
   })
 })
 

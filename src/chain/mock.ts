@@ -1,6 +1,5 @@
 import { stringToU8a } from '@polkadot/util'
 import { encodeMultiAddress } from '@polkadot/util-crypto'
-import wtmr from '@/assets/tokens/wtmr.svg'
 import {
   fallbackAccount,
   frontierAccount,
@@ -99,6 +98,9 @@ function seedBalance(address: string): AccountBalance {
   }
 }
 
+const MOCK_TOKEN_ICON =
+  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="%2364748b"/></svg>'
+
 /** Six decimals and one, so nothing gets to lean on the coin's eighteen. */
 const TOKENS: Token[] = [
   {
@@ -106,14 +108,14 @@ const TOKENS: Token[] = [
     name: 'Mock Dollar',
     symbol: 'mUSD',
     decimals: 6,
-    icon: wtmr,
+    icon: MOCK_TOKEN_ICON,
   },
   {
     address: '0xe7f1725e7734ce288f8367e1bb143e90bb3f0512',
     name: 'Wrapped Mock',
     symbol: 'wMOCK',
     decimals: 1,
-    icon: wtmr,
+    icon: MOCK_TOKEN_ICON,
   },
 ]
 

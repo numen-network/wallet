@@ -4,8 +4,6 @@
  * `ChainRepository.facts()` instead, so nothing here restates one.
  */
 
-import wtmr from '@/assets/tokens/wtmr.svg'
-
 export const SS58_PREFIX = 14240
 
 /** Balances carry 18 decimals to stay EVM native, so every amount is a bigint. */
@@ -21,18 +19,8 @@ export const UNIT = 10n ** BigInt(DECIMALS)
  */
 export const IDENTITY_CHECK_FEE = 10n * UNIT
 
-/**
- * ERC20 contracts the wallet lists, keyed by the EVM chain id they live on,
- * each with its logo where the wallet has one, since the chain keeps none.
- * Name, symbol and decimals come from each contract. Any other contract is the
- * user's to import.
- */
-export const TOKENS: Record<number, { address: string; icon?: string }[]> = {
-  32026: [
-    { address: '0xa1795b3c6f74866c7def1df390f9e2e403dca2e9', icon: wtmr },
-    { address: '0x2456f756084bc884f59bf1aa92845dee142cdb56' },
-  ],
-}
+/** Base URL of the static token manifest and SVG logo registry. */
+export const ASSETS_URL = 'https://assets.numen-network.org'
 
 export interface BridgeBase {
   chainId: number

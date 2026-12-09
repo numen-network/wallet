@@ -42,7 +42,8 @@ import {
   reviveAddress,
 } from '@/lib/address'
 import type { WalletAccount } from '@/signing/types'
-import { DECIMALS, SS58_PREFIX, TOKENS, type Network } from './config'
+import { EMPTY_TOKEN_ASSETS, loadTokenAssets, type TokenAssets } from './assets'
+import { DECIMALS, SS58_PREFIX, type Network } from './config'
 import { ChainError, refusalMessage, type Validity } from './refusal'
 import {
   hasRefund,
@@ -500,12 +501,14 @@ export function createPapiRepository(network: Network): ChainRepository {
     client._request<string, [{ to: string; data: string }, string]>('eth_call', [{ to, data }, at])
 
   const describe = async (address: string): Promise<Token> => {
-    const [name, symbol, decimals] = await Promise.all([
+    const [name, symbol, decimals, { icons }] = await Promise.all([
       ethCall(address, NAME_CALL, 'latest'),
       ethCall(address, SYMBOL_CALL, 'latest'),
       ethCall(address, DECIMALS_CALL, 'latest'),
+      tokenAssets(),
     ])
-    return { ...readToken(address, { name, symbol, decimals }), icon: null }
+    const token = readToken(address, { name, symbol, decimals })
+    return { ...token, icon: icons[token.address.toLowerCase()] ?? null }
   }
 
   /**
@@ -718,6 +721,14 @@ export function createPapiRepository(network: Network): ChainRepository {
   // Same story for the rest of the constants, so one read serves the session
   let constants: Promise<ChainFacts> | null = null
   const chainFacts = () => (constants ??= readFacts())
+
+  // Off-chain token manifest and logos for the connected EVM chain id
+  let assets: Promise<TokenAssets> | null = null
+  const tokenAssets = () =>
+    (assets ??= chainFacts().then(
+      ({ evmChainId }) => loadTokenAssets(evmChainId),
+      () => EMPTY_TOKEN_ASSETS,
+    ))
 
   const readDispatchPrecompile = async (): Promise<string | null> => {
     if ((await layer) !== 'revive') return null
@@ -1887,13 +1898,11 @@ export function createPapiRepository(network: Network): ChainRepository {
     },
 
     async tokens(): Promise<Token[]> {
-      const { evmChainId } = await chainFacts()
-      return Promise.all(
-        (TOKENS[evmChainId] ?? []).map(async ({ address, icon }) => ({
-          ...(await describe(address)),
-          icon: icon ?? null,
-        })),
+      const { erc20s } = await tokenAssets()
+      const tokens = await Promise.all(
+        erc20s.map((address) => describe(address).catch(() => null)),
       )
+      return tokens.filter((token) => token !== null)
     },
 
     token: describe,

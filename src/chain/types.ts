@@ -433,7 +433,7 @@ export interface Token {
   name: string
   symbol: string
   decimals: number
-  /** Null for a contract the wallet doesn't list, which comes with no logo. */
+  /** URL of the token's SVG logo when the registry carries one, or null. */
   icon: string | null
 }
 

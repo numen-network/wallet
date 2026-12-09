@@ -15,6 +15,7 @@
       use to anybody running their own node. That is a real widening, and what
       keeps it honest is that nothing here loads remote code to abuse it. Plain
       ws stays pinned to this machine, so nothing travels a network in the clear.
+      assets.numen-network.org serves the read-only static token manifest.
     -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -24,7 +25,7 @@
         style-src 'self' 'unsafe-inline';
         img-src 'self' data: https:;
         font-src 'self';
-        connect-src 'self' wss: ws://127.0.0.1:* ws://localhost:*;
+        connect-src 'self' https://assets.numen-network.org wss: ws://127.0.0.1:* ws://localhost:*;
         object-src 'none';
         base-uri 'none';
         frame-ancestors 'none';
