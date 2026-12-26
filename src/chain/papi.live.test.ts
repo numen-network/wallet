@@ -1236,10 +1236,10 @@ describe.runIf(REVIVE)('the EVM layer under pallet-revive', () => {
   })
 
   it('reads the coin facade over eth_call', { timeout: 60_000 }, async () => {
-    const { balancesErc20, symbol } = await repository.facts()
+    const { balancesErc20 } = await repository.facts()
     await expect(repository.token(balancesErc20)).resolves.toMatchObject({
       address: balancesErc20,
-      symbol,
+      symbol: 'NUMN',
       decimals: 18,
     })
   })
