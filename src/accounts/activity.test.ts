@@ -236,3 +236,16 @@ group('a call as the mock chain writes it out', () => {
     expect(edit.args).toContainEqual({ name: 'clear', value: 'none' })
   })
 })
+
+group('validator stake in activity', () => {
+  it('distinguishes joining from increasing an existing bond', () => {
+    const fields = [{ name: 'added', value: '5.0000 tNUMN' }]
+    expect(said({ kind: 'bondStake', amount: 5n * UNIT })).toEqual({
+      title: 'Join the validator set', fields,
+    })
+    expect(said({ kind: 'increaseBond', amount: 5n * UNIT })).toEqual({
+      title: 'Increase validator bond', fields,
+    })
+    expect(said({ kind: 'lockStake' }).fields).toEqual([])
+  })
+})

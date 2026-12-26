@@ -42,6 +42,6 @@ function mockChainId(): number | undefined {
  * another library is a change to this function plus one sibling file.
  */
 export function createRepository(network: Network): ChainRepository {
-  if (usingMock) return createMockRepository(mockLayer(), mockChainId())
+  if (usingMock) return createMockRepository(mockLayer(), mockChainId(), network.id)
   return createPapiRepository(network)
 }

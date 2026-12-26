@@ -18,7 +18,7 @@ import type {
   Subs,
   UsernameAuthority,
 } from './identity'
-import type { SessionKeys, ValidatorRecord, ValidatorSet } from './validator'
+import type { SessionKeys, ValidatorRecord, ValidatorRules, ValidatorSet } from './validator'
 import type { Vesting, VestingSchedule } from './vesting'
 
 /**
@@ -262,8 +262,12 @@ export type Operation =
    * signed over the account it was made for, so no other account can use it.
    */
   | { kind: 'setKeys'; keys: string; proof: string }
+  /** Legacy chains determine the lock amount themselves. */
   | { kind: 'lockStake' }
-  /** Stops the renewals. The stake stays locked until the lock runs out. */
+  /** Amount to transfer to escrow, excluding any bond already held there. */
+  | { kind: 'bondStake'; amount: bigint }
+  | { kind: 'increaseBond'; amount: bigint }
+  /** Leave the queue or finish outstanding validator duties. */
   | { kind: 'requestExit' }
   | { kind: 'vote'; poll: number; ballot: Ballot }
   | { kind: 'removeVote'; track: number; poll: number }
@@ -514,10 +518,7 @@ export interface ChainFacts {
   maxSuffixLength: number
   minVestedTransfer: bigint
   spenders: Spender[]
-  /** What joining the validator set locks from an account prime has not exempted. */
-  validatorStake: bigint
-  /** Blocks a validator lock runs for, counted again on every renewal. */
-  validatorLockPeriod: number
+  validator: ValidatorRules
   /** Seats in the validator set, the queue included. */
   maxValidators: number
   sessionPeriod: number

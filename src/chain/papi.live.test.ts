@@ -7,7 +7,7 @@
  *
  * A pallet-revive runtime answers eth_call only through eth-rpc, so a node on
  * one also takes `--eth-rpc <url>` with eth-rpc from the same release beside it.
- * The suite reads the runtime version and runs the half that matches it.
+ * The suite selects the EVM and validator tests from the runtime metadata.
  *
  * No account clears the identity standard until a registrar has judged it.
  * The --dev genesis seats Alice as registrar 0, and she signs everything here
@@ -29,7 +29,7 @@ import {
   encodeMultiAddress,
   randomAsU8a,
 } from '@polkadot/util-crypto'
-import { numen } from '@polkadot-api/descriptors'
+import { numen, numenLegacy } from '@polkadot-api/descriptors'
 import { Binary, createClient, Enum } from 'polkadot-api'
 import { getTxCreator } from 'polkadot-api/tx-creator'
 import { getWsProvider } from 'polkadot-api/ws'
@@ -70,6 +70,10 @@ let alice: WalletAccount
 
 /** The raw client, for the two calls the wallet itself never makes. */
 const api = raw.getTypedApi(numen)
+const legacy = raw.getTypedApi(numenLegacy)
+const { compat } = await api.getStaticApis()
+const BONDED = compat.query.Validator.ValidatorBonds.isCompatible()
+const REVIVE = compat.query.Revive.OriginalAccount.isCompatible()
 
 // One field a single byte, since PAPI's codec takes Raw1 as a bare number and
 // a hex string there is refused
@@ -96,13 +100,14 @@ const send = (operation: Operation) =>
   })
 
 /** Calls the wallet has no business making, which prime makes here instead. */
-const asPrime = (tx: ReturnType<typeof api.tx.Validator.set_stake_exempt>) =>
+const asPrime = (tx: ReturnType<typeof api.tx.Identity.provide_judgement>) =>
   new Promise<void>((resolve, reject) => {
     const sub = tx.createSubmitAndWatch(alice.signer).subscribe({
       next(event) {
         if (event.type === 'inBestBlock') {
           sub.unsubscribe()
-          resolve()
+          if (event.ok) resolve()
+          else reject(new Error('Setup call failed'))
         }
       },
       error: reject,
@@ -1000,11 +1005,7 @@ describe('delegation on every track', () => {
   })
 })
 
-/**
- * Bob takes a seat beside the one validator a dev chain starts with. He holds a
- * fraction of the stake, so prime waives it for him first. That is an
- * invitation, and none of the wallet's business.
- */
+// A legacy invitation waives the stake. A bonded chain funds the seat from Bob's balance.
 describe('validators', () => {
   const fresh = createPapiRepository({ ...NETWORKS.local, rpc: RPC })
   const put = sender(fresh)
@@ -1036,7 +1037,31 @@ describe('validators', () => {
     }
   }
 
-  it('reads the one validator a dev chain starts with, exempt and staking nothing', async () => {
+  it('selects the validator contract before the first fee or account query', async () => {
+    const cold = createPapiRepository({ ...NETWORKS.local, rpc: RPC })
+    const grandpa = `0x${'ab'.repeat(32)}`
+    const keys = BONDED ? grandpa : grandpa + 'cd'.repeat(32)
+    const amount = 2n * UNIT + 1n
+    const operation: Operation = BONDED ? { kind: 'bondStake', amount } : { kind: 'lockStake' }
+    try {
+      const [call, parsed, facts] = await Promise.all([
+        cold.callData(operation),
+        cold.readKeys(keys),
+        cold.facts(),
+      ])
+      expect(call.name).toBe('Validator.lock')
+      expect(call.hex.length).toBe(BONDED ? 38 : 6)
+      expect(parsed.grandpa).toBe(grandpa)
+      expect(facts.validator.kind).toBe(BONDED ? 'bond' : 'lock')
+      expect(facts.symbol).toBeTruthy()
+      const reference = BONDED ? api.tx.Validator.lock({ amount }) : legacy.tx.Validator.lock()
+      expect(call.hex).toBe(toHex(await reference.getEncodedData()))
+    } finally {
+      cold.disconnect()
+    }
+  })
+
+  it('reads the genesis seat using the connected validator contract', async () => {
     const [set, record, facts] = await Promise.all([
       fresh.validators(),
       fresh.validatorOf(alice.address),
@@ -1045,24 +1070,36 @@ describe('validators', () => {
 
     expect(set.sitting).toContain(alice.address)
     expect(set.elected).toContain(alice.address)
-    expect(record.lock?.status).toBe('Active')
-    expect(record.exempt).toBe(true)
     expect(record.cooldown).toBeNull()
-    expect(record.lock?.amount).toBe(0n)
-    // Renewals only ever push the expiry further out
-    expect(record.lock!.until - record.lock!.since).toBeGreaterThanOrEqual(facts.validatorLockPeriod)
-    // She sits, so there is a heartbeat to ask about either way
-    expect(typeof record.heartbeat).toBe('boolean')
-    expect(facts.validatorStake).toBeGreaterThan(0n)
+    expect(record.kind).toBe(BONDED ? 'bond' : 'lock')
+    expect(facts.validator.kind).toBe(record.kind)
+    if (record.kind === 'bond' && facts.validator.kind === 'bond') {
+      expect(record.bond).toMatchObject({ status: 'Active', unlockBlock: null })
+      expect(facts.validator.minBond).toBe(await api.constants.Validator.MinBond())
+      expect(facts.validator.weightUnit).toBe(await api.constants.Validator.WeightUnit())
+      expect(facts.validator.unbondingDuration).toBe(await api.constants.Validator.UnbondingDuration())
+      expect(record.keys?.imOnline).toBeUndefined()
+      expect(typeof record.duty?.voted).toBe('boolean')
+      expect(record.duty?.proofs).toHaveLength(2)
+    } else if (record.kind === 'lock' && facts.validator.kind === 'lock') {
+      expect(record.lock).toMatchObject({ status: 'Active', amount: 0n })
+      expect(record.exempt).toBe(true)
+      expect(record.lock!.until - record.lock!.since).toBeGreaterThanOrEqual(facts.validator.duration)
+      expect(typeof record.heartbeat).toBe('boolean')
+      expect(facts.validator.amount).toBeGreaterThan(0n)
+    }
     expect(facts.maxValidators).toBeGreaterThan(set.elected.length)
     expect(facts.sessionPeriod).toBeGreaterThan(0)
   })
 
   it('reads a blob of keys the way the chain stores them, and nothing else', async () => {
     const { keys } = await fresh.validatorOf(alice.address)
-    const blob = `${keys!.grandpa}${keys!.imOnline.slice(2)}`
+    const blob = `${keys!.grandpa}${keys!.imOnline?.slice(2) ?? ''}`
 
+    expect(blob.length).toBe(BONDED ? 66 : 130)
     expect(await fresh.readKeys(blob)).toEqual(keys)
+    const wrongLayout = BONDED ? blob + '00'.repeat(32) : blob.slice(0, 66)
+    await expect(fresh.readKeys(wrongLayout)).rejects.toThrow()
     await expect(fresh.readKeys(blob.slice(0, -2))).rejects.toThrow()
     await expect(fresh.readKeys(`${blob}00`)).rejects.toThrow()
     await expect(fresh.readKeys(blob.slice(2))).rejects.toThrow()
@@ -1084,7 +1121,7 @@ describe('validators', () => {
     expect((await fresh.validatorOf(bob.address)).keys).toEqual(await fresh.readKeys(keys))
   })
 
-  it('joins and leaves once prime has waived the stake', { timeout: 400_000 }, async () => {
+  it('joins and leaves under the connected staking rules', { timeout: 400_000 }, async () => {
     const bobInfo = { ...info, display: 'Bob' }
     await put({ kind: 'registerIdentity', info: bobInfo, registrar: null }, bob)
     await put({
@@ -1096,45 +1133,61 @@ describe('validators', () => {
     })
     expect(isQualified(await fresh.standingOf(bob.address))).toBe(true)
 
-    await asPrime(api.tx.Validator.set_stake_exempt({ who: bob.address, exempt: true }))
-    expect((await fresh.validatorOf(bob.address)).exempt).toBe(true)
-
+    const { validator } = await fresh.facts()
     await clearOfBoundary()
-    await put({ kind: 'lockStake' }, bob)
-    expect((await fresh.validators()).queued).toContain(bob.address)
-    const joined = await fresh.validatorOf(bob.address)
-    expect(joined.lock?.status).toBe('Active')
-    expect(joined.lock?.amount).toBe(0n)
-
-    await put({ kind: 'requestExit' }, bob)
+    if (validator.kind === 'bond') {
+      const { minBond, weightUnit } = validator
+      await put({ kind: 'bondStake', amount: minBond }, bob)
+      expect((await fresh.validators()).queued).toContain(bob.address)
+      await put({ kind: 'increaseBond', amount: weightUnit }, bob)
+      expect(await fresh.validatorOf(bob.address)).toMatchObject({
+        bond: { status: 'Active', amount: minBond + weightUnit, unlockBlock: null },
+      })
+      await put({ kind: 'requestExit' }, bob)
+      expect(await fresh.validatorOf(bob.address)).toMatchObject({
+        bond: { status: 'ExitRequested', amount: minBond + weightUnit, unlockBlock: expect.any(Number) },
+        cooldown: expect.any(Number),
+      })
+    } else {
+      const waive = (exempt: boolean) => legacy.tx.Validator.set_stake_exempt({ who: bob.address, exempt })
+      await asPrime(waive(true))
+      expect(await fresh.validatorOf(bob.address)).toMatchObject({ exempt: true })
+      await put({ kind: 'lockStake' }, bob)
+      expect((await fresh.validators()).queued).toContain(bob.address)
+      expect(await fresh.validatorOf(bob.address)).toMatchObject({ lock: { status: 'Active', amount: 0n } })
+      await put({ kind: 'requestExit' }, bob)
+      expect(await fresh.validatorOf(bob.address)).toMatchObject({ lock: { status: 'ExitRequested' } })
+      await asPrime(waive(false))
+      expect(await fresh.validatorOf(bob.address)).toMatchObject({ exempt: false })
+    }
     expect((await fresh.validators()).queued).not.toContain(bob.address)
-    expect((await fresh.validatorOf(bob.address)).lock?.status).toBe('ExitRequested')
-
-    await asPrime(api.tx.Validator.set_stake_exempt({ who: bob.address, exempt: false }))
-    expect((await fresh.validatorOf(bob.address)).exempt).toBe(false)
   })
 
   it('prices every validator call through the runtime', async () => {
     const { keys } = await fresh.validatorOf(alice.address)
+    const { validator } = await fresh.facts()
     const calls: Operation[] = [
       {
         kind: 'setKeys',
-        keys: `${keys!.grandpa}${keys!.imOnline.slice(2)}`,
-        proof: `0x${'00'.repeat(128)}`,
+        keys: `${keys!.grandpa}${keys!.imOnline?.slice(2) ?? ''}`,
+        proof: `0x${'00'.repeat(BONDED ? 64 : 128)}`,
       },
-      { kind: 'lockStake' },
       { kind: 'requestExit' },
     ]
+    if (validator.kind === 'bond') {
+      calls.push({ kind: 'bondStake', amount: validator.minBond })
+      calls.push({ kind: 'increaseBond', amount: validator.weightUnit })
+      await expect(fresh.estimateFee(bob.address, { kind: 'lockStake' })).rejects.toThrow()
+    } else {
+      calls.push({ kind: 'lockStake' })
+      await expect(fresh.estimateFee(bob.address, { kind: 'bondStake', amount: UNIT })).rejects.toThrow()
+    }
 
     for (const call of calls) {
       expect(await fresh.estimateFee(bob.address, call)).toBeGreaterThan(0n)
     }
   })
 })
-
-/** pallet-revive arrived with 10200 in the release builds the suite runs on. */
-const REVIVE =
-  (await raw._request<{ specVersion: number }, []>('state_getRuntimeVersion', [])).specVersion >= 10200
 
 const strangerH160 = () => toHex(randomAsU8a(20))
 
@@ -1165,7 +1218,6 @@ describe.skipIf(REVIVE)('the EVM layer under Frontier', () => {
 
 describe.runIf(REVIVE)('the EVM layer under pallet-revive', () => {
   it('reports the dispatcher address only when the runtime exposes it', async () => {
-    const { compat } = await api.getStaticApis()
     const expected = compat.constants.Precompiles.Dispatch.isCompatible()
       ? '0x0000000000000000000000000000000008030000'
       : null

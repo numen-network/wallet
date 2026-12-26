@@ -1,5 +1,34 @@
 import { describe, expect, it } from 'vitest'
+import { numen, numenFrontier, numenLegacy } from '@polkadot-api/descriptors'
+import { getOfflineApi, getTypedCodecs } from 'polkadot-api'
 import { heldPreimages, toState } from './papi'
+
+describe('validator calls against the bundled metadata', () => {
+  const grandpa = `0x${'ab'.repeat(32)}`
+  const proof = new Uint8Array()
+
+  it('encodes a transfer amount and a single GRANDPA key on bonded chains', async () => {
+    const api = await getOfflineApi(numen)
+    const { tx } = await getTypedCodecs(numen)
+    const amount = api.constants.Validator.MinBond + 1n
+    const lock = api.tx.Validator.lock({ amount })
+    expect(tx.Validator.lock.dec(lock.encodedData.slice(2))).toEqual({ amount })
+    const keys = api.tx.Session.set_keys({ keys: grandpa, proof })
+    expect(keys.encodedData).toHaveLength(2 + 32 + 1)
+    expect(tx.Session.set_keys.dec(keys.encodedData.slice(2)).keys).toBe(grandpa)
+  })
+
+  it.each([numenFrontier, numenLegacy])('keeps the legacy lock and both session keys (%#)', async (chain) => {
+    const api = await getOfflineApi(chain)
+    const { tx } = await getTypedCodecs(chain)
+    expect(api.constants.Validator.LockAmount).toBeGreaterThan(0n)
+    expect(api.tx.Validator.lock(undefined).encodedData).toHaveLength(2)
+    const keys = { grandpa, im_online: `0x${'cd'.repeat(32)}` }
+    const call = api.tx.Session.set_keys({ keys, proof })
+    expect(call.encodedData).toHaveLength(2 + 64 + 1)
+    expect(tx.Session.set_keys.dec(call.encodedData.slice(2)).keys).toEqual(keys)
+  })
+})
 
 /**
  * The mock stores a state outright, so this is the only cover the derivation

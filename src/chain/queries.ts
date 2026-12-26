@@ -507,15 +507,17 @@ export function useValidatorOf(address: string) {
     queryKey: ['validators', network.id, address],
     queryFn: () => repository.validatorOf(address),
     staleTime: 10_000,
+    refetchInterval: 10_000,
   })
 }
 
 /** What a pasted blob of session keys holds. A blob that is not one fails at once. */
 export function useReadKeys(hex: string) {
   const { repository, network } = useChain()
+  const { data: facts } = useFacts()
 
   return useQuery({
-    queryKey: ['readKeys', network.id, hex],
+    queryKey: ['readKeys', network.id, facts?.validator.kind, hex],
     queryFn: () => repository.readKeys(hex),
     enabled: hex !== '',
     retry: false,

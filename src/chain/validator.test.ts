@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { UNIT } from './config'
 import {
   gatesFor,
+  minimumAdded,
+  refundBlock,
   handoverAt,
   nextBoundary,
   stakeFor,
   type Candidate,
-  type ValidatorRecord,
+  type LockRecord,
   type ValidatorSet,
 } from './validator'
 
@@ -22,7 +24,8 @@ const set = (over: Partial<ValidatorSet> = {}): ValidatorSet => ({
   ...over,
 })
 
-const record = (over: Partial<ValidatorRecord> = {}): ValidatorRecord => ({
+const record = (over: Partial<LockRecord> = {}): LockRecord => ({
+  kind: 'lock',
   lock: null,
   exempt: false,
   cooldown: null,
@@ -135,5 +138,75 @@ describe('the checks lock runs before it takes an account', () => {
   it('bars a kicked account through the last block of its cooldown', () => {
     expect(failing({ record: record({ cooldown: 1_001 }) })).toEqual(['cooldown'])
     expect(failing({ record: record({ cooldown: 1_000 }) })).toEqual([])
+  })
+})
+
+describe('escrowed validator bonds', () => {
+  const rules = {
+    kind: 'bond' as const,
+    minBond: 200n * UNIT,
+    weightUnit: 3n * UNIT,
+    unbondingDuration: 120,
+    rejoinCooldown: 30,
+    offlineThreshold: 6,
+  }
+
+  it('counts an outstanding refund towards the minimum on rejoining', () => {
+    expect(minimumAdded(rules, null)).toBe(200n * UNIT)
+    const exiting = { amount: 180n * UNIT, status: 'ExitRequested' as const, unlockBlock: 900 }
+    expect(minimumAdded(rules, exiting)).toBe(20n * UNIT)
+    expect(minimumAdded(rules, { ...exiting, amount: 201n * UNIT })).toBe(0n)
+  })
+
+  it('requires a weight unit on top ups and the full minimum for a zero bond', () => {
+    const active = { amount: 0n, status: 'Active' as const, unlockBlock: null }
+    expect(minimumAdded(rules, active)).toBe(rules.minBond)
+    expect(minimumAdded(rules, { ...active, amount: rules.minBond })).toBe(rules.weightUnit)
+  })
+
+  it('aligns refunds to the first session at or after maturity', () => {
+    expect(refundBlock(65, 120, 60, 5)).toBe(185)
+    expect(refundBlock(66, 120, 60, 5)).toBe(245)
+  })
+})
+
+describe('duty and key checks on a bonded chain', () => {
+  const candidate = {
+    address: ME,
+    set: set(),
+    record: {
+      kind: 'bond',
+      bond: { amount: STAKE, status: 'ExitRequested', unlockBlock: null },
+      keys: { grandpa: '0x01' },
+      cooldown: null,
+      keyDisqualified: false,
+      offlineSessions: 0,
+      duty: null,
+    },
+    qualified: true,
+    free: 0n,
+    amount: 0n,
+    height: 1_000,
+    maxValidators: 1_000,
+  } satisfies Candidate
+
+  it('allows a fully funded rejoin once all duties have ended', () => {
+    expect(Object.values(gatesFor(candidate)).every(Boolean)).toBe(true)
+  })
+
+  it.each(['sitting', 'scheduled', 'grandpa'] as const)('waits for %s duty', (role) => {
+    const serving = set({ [role]: [ME] })
+    expect(gatesFor({ ...candidate, set: serving }).membership).toBe(false)
+    expect(gatesFor({ ...candidate, set: { ...serving, elected: [] } }).membership).toBe(true)
+  })
+
+  it('uses the actual session queue for the handover', () => {
+    expect(handoverAt(set({ elected: [], scheduled: [ME] }), ME, 120, 60)).toBe(180)
+    expect(handoverAt(set({ sitting: [ME], elected: [ME], scheduled: [] }), ME, 120, 60)).toBe(120)
+  })
+
+  it('requires replacement of a disqualified GRANDPA key', () => {
+    const record = { ...candidate.record, keyDisqualified: true }
+    expect(gatesFor({ ...candidate, record }).keys).toBe(false)
   })
 })

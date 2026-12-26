@@ -40,6 +40,8 @@ export const SETTLED: Record<Operation['kind'], string> = {
   setFee: 'Judgement fee set',
   setKeys: 'Session keys registered',
   lockStake: 'Queued for the validator set',
+  bondStake: 'Queued for the validator set',
+  increaseBond: 'Validator bond increased',
   requestExit: 'Leaving the validator set',
   vote: 'Vote counted',
   removeVote: 'Vote taken back',
@@ -298,6 +300,12 @@ export function describe(
       }
     case 'lockStake':
       return { title: 'Join the validator set', fields: [] }
+    case 'bondStake':
+    case 'increaseBond':
+      return {
+        title: operation.kind === 'bondStake' ? 'Join the validator set' : 'Increase validator bond',
+        fields: row({ added: amount(operation.amount) }),
+      }
     case 'requestExit':
       return { title: 'Leave the validator set', fields: [] }
     case 'vote':

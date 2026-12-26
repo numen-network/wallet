@@ -41,8 +41,13 @@ import {
 import type { WalletAccount } from '@/signing/types'
 import type { Bounty, ChildBounty } from './bounties'
 import {
+  minimumAdded,
+  nextBoundary,
+  refundBlock,
   stakeFor,
+  type BondRules,
   type SessionKeys,
+  type ValidatorBond,
   type ValidatorLock,
   type ValidatorRecord,
   type ValidatorSet,
@@ -50,6 +55,7 @@ import {
 import { lockedAt, stillLocked, type Vesting, type VestingSchedule } from './vesting'
 import {
   packed,
+  payableOf,
   transferableOf,
   type AccountBalance,
   type ChainFacts,
@@ -228,6 +234,16 @@ const ONGOING_PREIMAGE_DEPOSIT = 5n * UNIT + (BigInt(ONGOING_PREIMAGE_LEN) * UNI
  */
 const DISPATCH_PRECOMPILE = '0x0000000000000000000000000000000008030000'
 
+const LOCK = { kind: 'lock', amount: 100_000_000n * UNIT, duration: (180 * 24 * 3600) / 10 } as const
+const BOND: BondRules = {
+  kind: 'bond',
+  minBond: 200_000n * UNIT,
+  weightUnit: UNIT,
+  unbondingDuration: (28 * 24 * 3600) / 10,
+  rejoinCooldown: (24 * 3600) / 10,
+  offlineThreshold: 6,
+}
+
 const FACTS: ChainFacts = {
   ss58Prefix: SS58_PREFIX,
   decimals: DECIMALS,
@@ -258,8 +274,7 @@ const FACTS: ChainFacts = {
     { track: 31, cap: 1_000_000n * UNIT },
     { track: 32, cap: 10_000_000n * UNIT },
   ],
-  validatorStake: 100_000_000n * UNIT,
-  validatorLockPeriod: (180 * 24 * 3600) / 10,
+  validator: LOCK,
   maxValidators: 1_000,
   sessionPeriod: 600 / 10,
   sessionOffset: 0,
@@ -340,10 +355,10 @@ const ALICE_KEYS: SessionKeys = {
   imOnline: '0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d',
 }
 
-/** Two public keys back to back, which is all the mock checks a pasted blob for. */
-const splitKeys = (hex: string): SessionKeys => {
+const splitKeys = (hex: string, bonded: boolean): SessionKeys => {
   const blob = hex.trim()
-  if (!/^0x[0-9a-f]{128}$/i.test(blob)) throw new Error('Not the session keys this chain takes')
+  if (bonded && /^0x[0-9a-f]{64}$/i.test(blob)) return { grandpa: blob }
+  if (bonded || !/^0x[0-9a-f]{128}$/i.test(blob)) throw new Error('Not the session keys this chain takes')
   return { grandpa: `0x${blob.slice(2, 66)}`, imOnline: `0x${blob.slice(66)}` }
 }
 
@@ -816,8 +831,15 @@ const NOTHING_PRIOR = { until: 0, amount: 0n }
 export function createMockRepository(
   start: EvmLayer = 'frontier',
   evmChainId?: number,
+  networkId = 'local',
 ): ChainRepository {
-  const facts: ChainFacts = evmChainId === undefined ? FACTS : { ...FACTS, evmChainId }
+  const bonded = start === 'revive'
+  const facts: ChainFacts = {
+    ...FACTS,
+    symbol: networkId === 'mainnet' ? 'NUMN' : FACTS.symbol,
+    evmChainId: evmChainId ?? FACTS.evmChainId,
+    validator: bonded ? BOND : LOCK,
+  }
   let evm = start
   const runtimeListeners = new Set<(evm: EvmLayer) => void>()
   const leftBehind = new Map(LEFT_BEHIND)
@@ -889,25 +911,36 @@ export function createMockRepository(
   }
   seedLocks()
   // Nothing here rotates sessions, so whoever joins stays queued
-  const sitting = [ALICE]
-  const elected = [ALICE]
+  let sitting: string[] = []
+  let elected: string[] = []
   let queued: string[] = []
   const stakes = new Map<string, ValidatorLock>()
+  const bonds = new Map<string, ValidatorBond>()
+  const cooldowns = new Map<string, number>()
   const exempted = new Set<string>()
   const keysOf = new Map<string, SessionKeys>()
   const seedValidators = () => {
+    sitting = [ALICE]
+    elected = [ALICE]
     queued = []
     stakes.clear()
+    bonds.clear()
+    cooldowns.clear()
+    keysOf.clear()
+    if (bonded) {
+      bonds.set(ALICE, { amount: 0n, status: 'Active', unlockBlock: null })
+      keysOf.set(ALICE, { grandpa: ALICE_KEYS.grandpa })
+      return
+    }
     stakes.set(ALICE, {
       amount: 0n,
       since: NOW,
-      until: NOW + FACTS.validatorLockPeriod,
+      until: NOW + LOCK.duration,
       status: 'Active',
     })
     exempted.clear()
     exempted.add(ALICE)
     exempted.add(BOB)
-    keysOf.clear()
     keysOf.set(ALICE, ALICE_KEYS)
   }
   seedValidators()
@@ -921,8 +954,27 @@ export function createMockRepository(
   }
 
   const recordFor = (address: string): ValidatorRecord => {
+    if (bonded) {
+      return {
+        kind: 'bond',
+        bond: bonds.get(address) ?? null,
+        cooldown: cooldowns.get(address) ?? null,
+        keys: keysOf.get(address) ?? null,
+        keyDisqualified: false,
+        offlineSessions: 0,
+        duty: sitting.includes(address)
+          ? {
+              voted: true,
+              proofs: ['submitted', 'pending'],
+              paidWeight: 0n,
+              effectiveWeight: BOND.minBond / BOND.weightUnit,
+            }
+          : null,
+      }
+    }
     const lock = stakes.get(address)
     return {
+      kind: 'lock',
       lock: lock ? { ...lock } : null,
       exempt: exempted.has(address),
       // Nobody is ever kicked here
@@ -1044,6 +1096,40 @@ export function createMockRepository(
     if (amount > held) throw new Error('ERC20InsufficientBalance')
     const deposit = readTokenBalance(token, to) === 0n ? TOKEN_DEPOSIT : 0n
     return { limits: { refTime: 1_200_000_000n, proofSize: 90_000n, deposit }, deposit }
+  }
+
+  const scheduleRefund = (who: string, bond: ValidatorBond) => {
+    if (bond.amount === 0n) {
+      bonds.delete(who)
+      return
+    }
+    const unlockBlock = refundBlock(height, BOND.unbondingDuration, facts.sessionPeriod, facts.sessionOffset)
+    bonds.set(who, { ...bond, unlockBlock })
+  }
+
+  const settleBonds = () => {
+    for (const [who, bond] of bonds) {
+      if (bond.status === 'Active') continue
+      if (bond.unlockBlock === null) {
+        const exit = cooldowns.get(who)! - BOND.rejoinCooldown
+        const end = nextBoundary(exit, facts.sessionPeriod, facts.sessionOffset) + facts.sessionPeriod
+        if (height < end) continue
+        sitting = sitting.filter((address) => address !== who)
+        elected = elected.filter((address) => address !== who)
+        scheduleRefund(who, bond)
+      } else if (bond.unlockBlock <= height) {
+        bonds.delete(who)
+        write(who, read(who).free + bond.amount)
+      }
+    }
+  }
+
+  const checkJoin = (who: string) => {
+    if (elected.includes(who) || queued.includes(who)) throw new Error('Validator: AlreadyValidator')
+    if (elected.length + queued.length >= facts.maxValidators) throw new Error('Validator: TooManyValidators')
+    if (!keysOf.has(who)) throw new Error('Validator: SessionKeysNotRegistered')
+    if (!isQualified(standingFor(who))) throw new Error('Validator: IdentityNotQualified')
+    if ((cooldowns.get(who) ?? 0) > height) throw new Error('Validator: InCooldown')
   }
 
   /**
@@ -1188,32 +1274,50 @@ export function createMockRepository(
         return
       }
       case 'setKeys': {
-        keysOf.set(account.address, splitKeys(operation.keys))
+        keysOf.set(account.address, splitKeys(operation.keys, bonded))
+        return
+      }
+      case 'increaseBond':
+      case 'bondStake': {
+        if (!bonded) throw new Error('This chain sets the stake amount')
+        const who = account.address
+        const bond = bonds.get(who) ?? null
+        const active = bond?.status === 'Active'
+        if (!active) checkJoin(who)
+        if (operation.amount < minimumAdded(BOND, bond)) throw new Error('Validator: AmountBelowMinimum')
+        const debit = operation.amount + FEE
+        if (payableOf(from, facts.existentialDeposit) < debit) throw new Error('Validator: InsufficientBalance')
+        write(who, from.free - debit)
+        if (!active) queued.push(who)
+        cooldowns.delete(who)
+        const amount = (bond?.amount ?? 0n) + operation.amount
+        bonds.set(who, { amount, status: 'Active', unlockBlock: null })
         return
       }
       case 'lockStake': {
         const who = account.address
-        if (elected.includes(who) || queued.includes(who)) {
-          throw new Error('Validator: AlreadyValidator')
-        }
-        if (elected.length + queued.length >= FACTS.maxValidators) {
-          throw new Error('Validator: TooManyValidators')
-        }
-        if (!keysOf.has(who)) throw new Error('Validator: SessionKeysNotRegistered')
-        if (!isQualified(standingFor(who))) throw new Error('Validator: IdentityNotQualified')
-
-        const { amount, until } = stakeFor(
-          recordFor(who),
-          FACTS.validatorStake,
-          height,
-          FACTS.validatorLockPeriod,
-        )
+        const record = recordFor(who)
+        if (record.kind !== 'lock') throw new Error('Enter the amount to bond')
+        checkJoin(who)
+        const { amount, until } = stakeFor(record, LOCK.amount, height, LOCK.duration)
         if (from.free < amount) throw new Error('Validator: InsufficientBalance')
         queued.push(who)
         stakes.set(who, { amount, since: height, until, status: 'Active' })
         return
       }
       case 'requestExit': {
+        if (bonded) {
+          const who = account.address
+          const bond = bonds.get(who)
+          if (!bond) throw new Error('Validator: NotValidator')
+          if (bond.status !== 'Active') throw new Error('Validator: InvalidStatus')
+          queued = queued.filter((address) => address !== who)
+          cooldowns.set(who, height + BOND.rejoinCooldown)
+          const exiting = { ...bond, status: 'ExitRequested' as const }
+          if (sitting.includes(who)) bonds.set(who, exiting)
+          else scheduleRefund(who, exiting)
+          return
+        }
         const lock = stakes.get(account.address)
         if (!lock) throw new Error('Validator: NotValidator')
         if (lock.status !== 'Active') throw new Error('Validator: InvalidStatus')
@@ -1602,6 +1706,7 @@ export function createMockRepository(
       emit()
       const tick = setInterval(() => {
         height += 1
+        if (bonded) settleBonds()
         emit()
       }, 9_000)
       return () => clearInterval(tick)
@@ -1820,7 +1925,7 @@ export function createMockRepository(
     },
 
     async readKeys(hex: string): Promise<SessionKeys> {
-      return splitKeys(hex)
+      return splitKeys(hex, bonded)
     },
 
     async tokens(): Promise<Token[]> {

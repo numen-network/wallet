@@ -236,3 +236,58 @@ describe('the EVM layer on the mock chain', () => {
     chain.disconnect()
   })
 })
+
+describe('validator bonds on the mock chain', () => {
+  it('keeps the two session key layouts separate', async () => {
+    const grandpa = `0x${'11'.repeat(32)}`
+    const imOnline = `0x${'22'.repeat(32)}`
+    const both = grandpa + imOnline.slice(2)
+    const legacy = createMockRepository()
+    const current = createMockRepository('revive')
+    expect(await legacy.readKeys(both)).toEqual({ grandpa, imOnline })
+    expect(await current.readKeys(grandpa)).toEqual({ grandpa })
+    await expect(legacy.readKeys(grandpa)).rejects.toThrow('session keys')
+    await expect(current.readKeys(both)).rejects.toThrow('session keys')
+  })
+
+  it('funds a zero bond, adds only the increment and waits for duty to end on exit', async () => {
+    const chain = createMockRepository('revive')
+    const { validator } = await chain.facts()
+    if (validator.kind !== 'bond') throw new Error('Expected a bond')
+    let free = 0n
+    const stop = chain.subscribeBalance(A, (balance) => (free = balance.free))
+    const send = async (operation: Operation) => {
+      const sent = chain.submit(granter, operation)
+      await vi.advanceTimersByTimeAsync(750)
+      await sent
+    }
+    const tooSmall = expect(chain.submit(granter, {
+      kind: 'increaseBond', amount: validator.minBond - 1n,
+    })).rejects.toThrow('AmountBelowMinimum')
+    await vi.advanceTimersByTimeAsync(750)
+    await tooSmall
+    await send({ kind: 'increaseBond', amount: validator.minBond })
+    const before = free
+    const extra = { kind: 'increaseBond', amount: validator.weightUnit + 1n } as const
+    await send(extra)
+    expect(before - free).toBe(extra.amount + await chain.estimateFee(A, extra))
+    expect((await chain.validators()).queued).toEqual([])
+    await send({ kind: 'requestExit' })
+    expect(await chain.validatorOf(A)).toMatchObject({
+      bond: { status: 'ExitRequested', amount: validator.minBond + extra.amount, unlockBlock: null },
+      cooldown: expect.any(Number),
+      duty: { voted: true, proofs: ['submitted', 'pending'] },
+    })
+    const stopHead = chain.subscribeHead(() => {})
+    await vi.advanceTimersByTimeAsync(120 * 9_000)
+    expect(await chain.validatorOf(A)).toMatchObject({
+      bond: { status: 'ExitRequested', unlockBlock: expect.any(Number) }, duty: null,
+    })
+    const pending = free
+    await vi.advanceTimersByTimeAsync(validator.unbondingDuration * 9_000)
+    expect(await chain.validatorOf(A)).toMatchObject({ bond: null })
+    expect(free - pending).toBe(validator.minBond + extra.amount)
+    stopHead()
+    stop()
+  })
+})

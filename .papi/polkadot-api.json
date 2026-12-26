@@ -5,13 +5,18 @@
     "numen": {
       "wsUrl": "ws://127.0.0.1:9944",
       "metadata": ".papi/metadata/numen.scale",
-      "genesis": "0xc3ef542845f16c33832b2387f0537badbd6a4bdb5a444711b5496067dfd5aa1c",
-      "codeHash": "0xc44854afc3c61e2d376a459d6cd98b9af7b542c41326eac199a157b4d9d077fc"
+      "genesis": "0x67aab52c6856481d58fb0bc045d60c89f3a59e0a7cc506445878191ef3e667c4",
+      "codeHash": "0x14df934c7e915799fbbc7f635edf0e151908cb2caceeaa476c92cca585dbf8a3"
     },
     "numenFrontier": {
       "metadata": ".papi/metadata/numenFrontier.scale",
       "genesis": "0x7b7c7b93a0454cf907b400703e67691394db8558bb07d470af3d0ac510d91904",
       "codeHash": "0x0a10d2622aa53febb86117a98bb274bfb2073179404b428e85edb7c3fe01f9ab"
+    },
+    "numenLegacy": {
+      "metadata": ".papi/metadata/numenLegacy.scale",
+      "genesis": "0xc3ef542845f16c33832b2387f0537badbd6a4bdb5a444711b5496067dfd5aa1c",
+      "codeHash": "0xc44854afc3c61e2d376a459d6cd98b9af7b542c41326eac199a157b4d9d077fc"
     }
   }
 }

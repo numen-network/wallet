@@ -3,19 +3,27 @@ import { isHex } from '@polkadot/util'
 import { isQualified, shortfall, type Standing } from '@/chain/identity'
 import {
   useFacts,
+  useFeeEstimate,
   useHead,
   useReadKeys,
   useStanding,
-  useSymbol,
   useValidatorOf,
   useValidators,
 } from '@/chain/queries'
+import { payableOf } from '@/chain/types'
 import type { AccountBalance, ChainFacts, Operation } from '@/chain/types'
 import {
   GATES,
   gatesFor,
   handoverAt,
+  minimumAdded,
   nextBoundary,
+  refundBlock,
+  type BondRecord,
+  type BondRules,
+  type LockRecord,
+  type SessionKeys,
+  type ValidatorRules,
   stakeFor,
   type Gate,
   type ValidatorLock,
@@ -30,11 +38,14 @@ import { Empty } from '@/components/ui/empty'
 import { FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { CopyButton } from '@/ui/CopyButton'
-import { Facts } from '@/ui/Facts'
+import { Facts, type Fact } from '@/ui/Facts'
 import { Field } from '@/ui/Field'
-import { ModalFrame } from '@/ui/Modal'
+import { ModalFrame, ModalPage } from '@/ui/Modal'
 import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
 import { useDraft } from '@/ui/draft'
+import { useField } from '@/ui/reopen'
+import { AmountField } from './AmountField'
+import { bondAmounts, type BondInput } from './bond'
 import { CallPage, SignerField, useCall, useSigning } from './Authorize'
 import type { Account } from './types'
 
@@ -104,37 +115,49 @@ export function ValidatorModal(props: ValidatorModalProps) {
   )
 }
 
-/** Joins while the account holds no running seat, and leaves once it does. */
-function Seat({
-  account,
-  balance,
-  signers,
-  tabs,
-  onClose,
-}: ValidatorModalProps & { tabs: ReactNode }) {
+type SeatProps = ValidatorModalProps & { tabs: ReactNode }
+
+function Seat(props: SeatProps) {
+  const { address } = props.account
   const { data: facts } = useFacts()
   const { data: set } = useValidators()
-  const { data: record } = useValidatorOf(account.address)
-  const { data: standing } = useStanding(account.address)
+  const { data: record } = useValidatorOf(address)
   const head = useHead()
+
+  if (facts && set && record && head) {
+    const chain = { facts, set, record, height: head.number }
+    if (facts.validator.kind === 'bond' && record.kind === 'bond') {
+      return <BondSeat {...props} chain={chain} rules={facts.validator} record={record} />
+    }
+    if (facts.validator.kind === 'lock' && record.kind === 'lock') {
+      return <LockSeat {...props} chain={chain} record={record} rules={facts.validator} />
+    }
+  }
+  return (
+    <ModalPage title="Validator seat" aside={props.tabs} onClose={props.onClose} submitLabel={null}>
+      <Empty className="mt-0 p-6">Reading the chain…</Empty>
+    </ModalPage>
+  )
+}
+
+function SeatForm({
+  account, tabs, onClose, signing, operation, label, blocked, children,
+}: SeatProps & {
+  signing: ReturnType<typeof useSigning>
+  operation: Operation
+  label: string
+  blocked: boolean
+  children: ReactNode
+}) {
   const call = useCall(onClose)
-  const { signer, bench, choose, wrap, submit, needsPassword } = useSigning(account, signers)
-
-  const chain = facts && set && record && head ? { facts, set, record, height: head.number } : null
-  const lock = record?.lock?.status === 'Active' ? record.lock : null
-  const join =
-    chain && !lock && standing && balance
-      ? joinOf(chain, account.address, standing, balance.free)
-      : null
-  const blocked = lock ? !chain : !join || GATES.some((gate) => !join.passes[gate])
-  const operation: Operation = lock ? { kind: 'requestExit' } : { kind: 'lockStake' }
-
+  const { signer, bench, choose, wrap, submit, needsPassword } = signing
+  const leaving = operation.kind === 'requestExit'
   return (
     <CallPage
       title="Validator seat"
-      doc={lock ? 'validatorLeave' : 'validatorJoin'}
-      submitLabel={lock ? 'Leave the set' : 'Join the set'}
-      danger={lock !== null}
+      doc={leaving ? 'validatorLeave' : 'validatorJoin'}
+      submitLabel={label}
+      danger={leaving}
       busy={call.busy}
       disabled={blocked}
       aside={tabs}
@@ -145,128 +168,281 @@ function Seat({
       onPassword={call.setPassword}
       error={call.error}
       onClose={onClose}
-      onSubmit={() => call.run(submit(operation, call.password))}
+      onSubmit={() => blocked ? false : call.run(submit(operation, call.password))}
     >
-      {lock && chain ? (
-        <Leaving chain={chain} address={account.address} lock={lock} />
-      ) : join && chain ? (
-        <Joining chain={chain} address={account.address} {...join} />
-      ) : (
-        <Empty className="mt-0 p-6">Reading the chain…</Empty>
-      )}
+      {children}
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />
     </CallPage>
   )
 }
 
-function joinOf(chain: Chain, address: string, standing: Standing, free: bigint) {
+function joinOf(chain: Chain, address: string, standing: Standing, free: bigint, amount: bigint) {
   const { facts, set, record, height } = chain
-  const stake = stakeFor(record, facts.validatorStake, height, facts.validatorLockPeriod)
   const passes = gatesFor({
-    address,
-    set,
-    record,
-    qualified: isQualified(standing),
-    free,
-    amount: stake.amount,
-    height,
+    address, set, record, qualified: isQualified(standing), free, amount, height,
     maxValidators: facts.maxValidators,
   })
-  return { standing, free, stake, passes }
+  return { standing, free, amount, passes, blocked: GATES.some((gate) => !passes[gate]) }
 }
 
-function Leaving({ chain, address, lock }: { chain: Chain; address: string; lock: ValidatorLock }) {
-  const symbol = useSymbol()
-  const { facts, record, height } = chain
+function JoinChecks({
+  chain, address, standing, free, amount, passes,
+}: { chain: Chain; address: string } & ReturnType<typeof joinOf>) {
+  const { facts, set, record, height } = chain
+  const taken = set.elected.length + set.queued.length
+  const balance = coins(free, facts.symbol) + (record.kind === 'lock' ? ' free' : ' available')
+  const says: Record<Gate, string> = {
+    membership: passes.membership
+      ? 'not in the set'
+      : set.queued.includes(address) ? 'already queued' : 'already in the set',
+    seats: `${taken.toLocaleString('en-US')} of ${facts.maxValidators.toLocaleString('en-US')} taken`,
+    keys: passes.keys ? 'registered' : record.keys ? 'replace under Session keys' : 'none, set them under Session keys',
+    identity: passes.identity
+      ? 'clears the standard'
+      : (shortfall(standing) ?? 'does not clear the standard'),
+    cooldown: record.cooldown === null || passes.cooldown
+      ? 'none'
+      : `through ${blockAt(record.cooldown, height, facts.blockSeconds)}`,
+    balance: passes.balance ? balance : `${balance}, ${coins(amount, facts.symbol)} needed`,
+  }
+
+  return (
+    <Card variant="muted" size="sm" className="mt-2.5">
+      <Facts rows={GATES.map((gate) => ({ name: GATE_NAMES[gate], value: says[gate], bad: !passes[gate] }))} />
+    </Card>
+  )
+}
+
+function LockSeat(props: SeatProps & {
+  chain: Chain
+  record: LockRecord
+  rules: Extract<ValidatorRules, { kind: 'lock' }>
+}) {
+  const { chain, record, rules, account, signers, balance } = props
+  const { facts, height } = chain
+  const signing = useSigning(account, signers)
+  const { data: standing } = useStanding(account.address)
+  const lock = record.lock?.status === 'Active' ? record.lock : null
+  const stake = stakeFor(record, rules.amount, height, rules.duration)
+  const join = !lock && standing && balance
+    ? joinOf(chain, account.address, standing, balance.free, stake.amount)
+    : null
+  const at = (block: number) => blockAt(block, height, facts.blockSeconds)
+  const votesFrom = nextBoundary(height, facts.sessionPeriod, facts.sessionOffset) + facts.sessionPeriod
+
+  return (
+    <SeatForm
+      {...props}
+      signing={signing}
+      operation={lock ? { kind: 'requestExit' } : { kind: 'lockStake' }}
+      label={lock ? 'Leave the set' : 'Join the set'}
+      blocked={!lock && (!join || join.blocked)}
+    >
+      {lock ? (
+        <Leaving chain={chain} address={account.address} lock={lock} heartbeat={record.heartbeat} duration={rules.duration} />
+      ) : join ? (
+        <>
+          <Card variant="muted" size="sm">
+            <Facts rows={[
+              { name: 'stake', value: record.exempt ? 'exempt' : 'non-exempt' },
+              { name: 'locked until', value: at(stake.until) },
+              { name: 'votes from', value: at(votesFrom) },
+            ]} />
+          </Card>
+          <JoinChecks chain={chain} address={account.address} {...join} />
+          <p className={WARNING}>
+            Have the node online with its session keys by {at(votesFrom)}. Missing one session's
+            heartbeat gets this account kicked.
+          </p>
+        </>
+      ) : <Empty className="mt-0 p-6">Reading the chain…</Empty>}
+    </SeatForm>
+  )
+}
+
+function Leaving({ chain, address, lock, heartbeat, duration }: {
+  chain: Chain
+  address: string
+  lock: ValidatorLock
+  heartbeat: boolean | null
+  duration: number
+}) {
+  const { facts, height } = chain
   const at = (block: number) => blockAt(block, height, facts.blockSeconds)
   const ends = nextHandover(chain, address)
   const staked = lock.amount > 0n
-  const heartbeat =
-    record.heartbeat === null
-      ? []
-      : [
-          {
-            name: 'heartbeat',
-            value: record.heartbeat ? 'received this session' : 'none yet this session',
-            bad: !record.heartbeat,
-          },
-        ]
-
   return (
     <>
       <Card variant="muted" size="sm">
-        <Facts
-          rows={[
-            { name: 'stake', value: staked ? `${coins(lock.amount, symbol)} locked` : 'none locked' },
-            ...heartbeat,
-            { name: 'leaving takes effect', value: ends === null ? 'at once' : at(ends) },
-            ...(staked ? [{ name: 'unlocks', value: at(lock.until) }] : []),
-          ]}
-        />
+        <Facts rows={[
+          { name: 'stake', value: staked ? `${coins(lock.amount, facts.symbol)} locked` : 'none locked' },
+          ...(heartbeat === null ? [] : [{
+            name: 'heartbeat',
+            value: heartbeat ? 'received this session' : 'none yet this session',
+            bad: !heartbeat,
+          }]),
+          { name: 'leaving takes effect', value: ends === null ? 'at once' : at(ends) },
+          ...(staked ? [{ name: 'unlocks', value: at(lock.until) }] : []),
+        ]} />
       </Card>
       {staked && (
         <p className={WARNING}>
           Nothing unlocks the stake before {at(lock.until)}. Joining again before then locks it for{' '}
-          {waitFor(facts.validatorLockPeriod, facts.blockSeconds)} from that day.
+          {waitFor(duration, facts.blockSeconds)} from that day.
         </p>
       )}
     </>
   )
 }
 
-function Joining({
-  chain,
-  address,
-  standing,
-  free,
-  stake,
-  passes,
-}: { chain: Chain; address: string } & ReturnType<typeof joinOf>) {
-  const symbol = useSymbol()
-  const { facts, set, record, height } = chain
-  const at = (block: number) => blockAt(block, height, facts.blockSeconds)
-  const votesFrom = nextBoundary(height, facts.sessionPeriod, facts.sessionOffset) + facts.sessionPeriod
-  const taken = set.elected.length + set.queued.length
+interface BondInfo {
+  chain: Chain
+  record: BondRecord
+  rules: BondRules
+}
 
-  const says: Record<Gate, string> = {
-    membership: passes.membership
-      ? 'not in the set'
-      : set.queued.includes(address)
-        ? 'already queued'
-        : 'already in the set',
-    seats: `${taken.toLocaleString('en-US')} of ${facts.maxValidators.toLocaleString('en-US')} taken`,
-    keys: passes.keys ? 'registered' : 'none, set them under Session keys',
-    identity: passes.identity
-      ? 'clears the standard'
-      : (shortfall(standing) ?? 'does not clear the standard'),
-    cooldown: record.cooldown === null || passes.cooldown ? 'none' : `through ${at(record.cooldown)}`,
-    balance: passes.balance
-      ? `${coins(free, symbol)} free`
-      : `${coins(free, symbol)} free, ${coins(stake.amount, symbol)} needed`,
-  }
+const ACTIONS = [
+  { id: 'increase', label: 'Add stake' },
+  { id: 'exit', label: 'Exit' },
+] as const
+
+function BondSeat(props: SeatProps & BondInfo) {
+  const { account, balance, signers, chain, record, rules } = props
+  const { facts } = chain
+  const { address } = account
+  const { data: standing } = useStanding(address)
+  const signing = useSigning(account, signers)
+  const [action, select] = useField<'increase' | 'exit'>('bondAction', 'increase')
+  const [input, setInput] = useField<BondInput>('bondAmount', { field: 'added', value: '' })
+  const active = record.bond?.status === 'Active'
+  const leaving = active && action === 'exit'
+  const minimum = minimumAdded(rules, record.bond)
+  const plan = bondAmounts(record.bond?.amount ?? 0n, input)
+  const { amount } = plan
+  const operation: Operation = leaving
+    ? { kind: 'requestExit' }
+    : { kind: active ? 'increaseBond' : 'bondStake', amount }
+  const fee = useFeeEstimate(signing.signer.address, signing.wrap(operation))
+  const ownFee = account.multisig || account.proxied ? 0n : fee.data
+  const funds = balance ? payableOf(balance, facts.existentialDeposit) : 0n
+  const available = ownFee !== undefined && funds > ownFee ? funds - ownFee : 0n
+  const join = !active && standing && balance
+    ? joinOf(chain, address, standing, available, amount < minimum ? minimum : amount)
+    : null
+  const problem = plan.problem
+    ?? (amount < minimum ? `Add at least ${coins(minimum, facts.symbol)}` : null)
+    ?? (amount > available ? 'Leave enough for the fee and account deposit' : null)
+  const blocked = !leaving && (
+    !!problem || !balance || ownFee === undefined || (!active && (!join || join.blocked))
+  )
 
   return (
+    <SeatForm
+      {...props}
+      signing={signing}
+      operation={operation}
+      label={leaving ? 'Leave the set' : active ? 'Add stake' : 'Join the set'}
+      blocked={blocked}
+    >
+      <BondStatus {...props} address={address} />
+      {active && (
+        <Tabs value={action} onChange={select}>
+          <TabBar options={ACTIONS} className="mt-3 w-fit" />
+        </Tabs>
+      )}
+      {leaving ? (
+        <ExitTerms {...props} address={address} />
+      ) : (
+        <>
+          {record.bond && (
+            <AmountField
+              label="Target stake"
+              value={plan.target}
+              onChange={(value) => setInput({ field: 'target', value })}
+            />
+          )}
+          <AmountField
+            label={record.bond ? 'Amount to add' : 'Stake amount'}
+            value={plan.added}
+            onChange={(value) => setInput({ field: 'added', value })}
+          />
+          <FieldError>{fee.isError ? 'Could not estimate the fee' : input.value && problem}</FieldError>
+          <Card variant="muted" size="sm" className="mt-2.5">
+            <Facts rows={[
+              { name: record.bond ? 'minimum addition' : 'minimum stake', value: coins(minimum, facts.symbol) },
+              { name: 'per weight unit', value: coins(rules.weightUnit, facts.symbol) },
+              ...(active ? [{ name: 'available', value: coins(available, facts.symbol) }] : []),
+            ]} />
+          </Card>
+          {join && <JoinChecks chain={chain} address={address} {...join} />}
+          <p className={WARNING}>
+            {record.bond && !active && record.bond.amount > 0n && 'Rejoining cancels the pending refund. '}
+            Your stake goes into escrow. Refunds become eligible {waitToTheMinute(rules.unbondingDuration, facts.blockSeconds)} after duties end.
+          </p>
+        </>
+      )}
+    </SeatForm>
+  )
+}
+
+function BondStatus({ chain, record, rules, address }: BondInfo & { address: string }) {
+  const { facts, height, set } = chain
+  const { bond, duty } = record
+  const at = (block: number) => blockAt(block, height, facts.blockSeconds)
+  const votesFrom = nextBoundary(height, facts.sessionPeriod, facts.sessionOffset) + facts.sessionPeriod
+  const rows: Fact[] = []
+  if (!bond) {
+    rows.push({ name: 'earliest session', value: at(votesFrom) })
+  } else {
+    const status = bond.status === 'Kicked' ? 'kicked'
+      : bond.status === 'ExitRequested' ? 'exit requested'
+      : set.queued.includes(address) ? 'queued' : duty ? 'serving' : 'elected'
+    rows.push({ name: 'seat', value: status }, { name: 'in escrow', value: coins(bond.amount, facts.symbol) })
+    if (bond.status !== 'Active' && bond.amount > 0n) {
+      rows.push({ name: 'refund', value: bond.unlockBlock === null ? 'waiting for duties to end'
+        : bond.unlockBlock <= height ? 'awaiting automatic payout' : `eligible from ${at(bond.unlockBlock)}` })
+    }
+  }
+  if (duty) {
+    const submitted = duty.proofs.filter((proof) => proof === 'submitted').length
+    const challenged = duty.proofs.includes('challenged')
+    rows.push(
+      { name: 'GRANDPA vote', value: duty.voted ? 'recorded this session' : 'none recorded yet' },
+      { name: 'state proofs', value: `${submitted} of ${duty.proofs.length}${challenged ? ', challenged' : ''}`, bad: challenged },
+      { name: 'voting weight', value: duty.effectiveWeight.toLocaleString('en-US') },
+      { name: 'reward weight', value: duty.paidWeight.toLocaleString('en-US') },
+      { name: 'missed sessions', value: `${record.offlineSessions} of ${rules.offlineThreshold}` },
+    )
+  }
+  return <Card variant="muted" size="sm"><Facts rows={rows} /></Card>
+}
+
+function ExitTerms({ chain, record, rules, address }: BondInfo & { address: string }) {
+  const { facts, height } = chain
+  const at = (block: number) => blockAt(block, height, facts.blockSeconds)
+  const ends = nextHandover(chain, address)
+  const refund = refundBlock(ends ?? height + 1, rules.unbondingDuration, facts.sessionPeriod, facts.sessionOffset)
+  return (
     <>
-      <Card variant="muted" size="sm">
-        <Facts
-          rows={[
-            { name: 'stake', value: record.exempt ? 'exempt' : 'non-exempt' },
-            { name: 'locked until', value: at(stake.until) },
-            { name: 'votes from', value: at(votesFrom) },
-          ]}
-        />
-      </Card>
       <Card variant="muted" size="sm" className="mt-2.5">
-        <Facts
-          rows={GATES.map((gate) => ({ name: GATE_NAMES[gate], value: says[gate], bad: !passes[gate] }))}
-        />
+        <Facts rows={[
+          { name: 'estimated end', value: ends === null ? 'on exit' : at(ends) },
+          { name: 'rejoin cooldown', value: waitToTheMinute(rules.rejoinCooldown, facts.blockSeconds) },
+          { name: 'earliest refund', value: record.bond?.amount ? at(refund) : 'nothing to refund' },
+        ]} />
       </Card>
       <p className={WARNING}>
-        Have the node online with its session keys by {at(votesFrom)}. Missing one session's
-        heartbeat gets this account kicked.
+        {ends !== null && 'Keep your node online until all duties end. '}
+        {!!record.bond?.amount && 'Refunds are automatic. Finality and the payout queue can delay payment.'}
       </p>
     </>
   )
+}
+
+function keyRows(keys: SessionKeys): Fact[] {
+  const rows = [{ name: 'grandpa', value: keys.grandpa }]
+  if (keys.imOnline) rows.push({ name: 'im_online', value: keys.imOnline })
+  return rows
 }
 
 /**
@@ -323,10 +499,7 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
             !record
               ? [{ name: 'keys', value: 'reading the chain…' }]
               : record.keys
-                ? [
-                    { name: 'grandpa', value: record.keys.grandpa },
-                    { name: 'im_online', value: record.keys.imOnline },
-                  ]
+                ? keyRows(record.keys)
                 : [{ name: 'keys', value: 'none' }]
           }
         />
@@ -369,12 +542,7 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
       {pasted && (
         <Card variant="muted" size="sm" className="mt-2.5">
           <CardDescription>Pasted</CardDescription>
-          <Facts
-            rows={[
-              { name: 'grandpa', value: pasted.grandpa },
-              { name: 'im_online', value: pasted.imOnline },
-            ]}
-          />
+          <Facts rows={keyRows(pasted)} />
         </Card>
       )}
 

@@ -4,6 +4,7 @@ import {
   IdentityData,
   numen,
   numenFrontier,
+  numenLegacy,
   type ChildBountyStatus,
   type NumenCallData,
   type ReferendaTypesCurve,
@@ -83,7 +84,7 @@ import {
   type UsernameAuthority,
 } from './identity'
 import type { Bounty, BountyState, ChildBounty, ChildState } from './bounties'
-import type { SessionKeys, ValidatorRecord, ValidatorSet } from './validator'
+import type { SessionDuty, SessionKeys, ValidatorRecord, ValidatorRules, ValidatorSet } from './validator'
 import type { Vesting } from './vesting'
 import {
   batched,
@@ -462,30 +463,24 @@ function refused(problem: unknown): Error {
 
 export function createPapiRepository(network: Network): ChainRepository {
   const client: PolkadotClient = createClient(getWsProvider(network.rpc))
-  const revive = client.getTypedApi(numen)
+  const current = client.getTypedApi(numen)
+  const previous = client.getTypedApi(numenLegacy)
   const frontier = client.getTypedApi(numenFrontier)
+  let api = current
+  let revive = current
+  let legacy: typeof previous | typeof frontier | null = null
 
-  /**
-   * Shared code is typed against pallet-revive's descriptor and runs on the
-   * one the runtime matches. The two agree on every entry it touches, and
-   * PAPI checks each call against the descriptor it came from.
-   */
-  const apiOf = (evm: EvmLayer): Api => (evm === 'revive' ? revive : (frontier as unknown as Api))
-
-  // Frontier's until the runtime says otherwise, so a Frontier chain meets
-  // the descriptor it always has
-  let api = apiOf('frontier')
-
-  /** pallet-revive decides how an H160 and an account name each other, so its presence names the layer. */
-  const layerAt = async (at: string): Promise<EvmLayer> => {
-    const { compat } = await revive.getStaticApis({ at })
-    return compat.query.Revive.OriginalAccount.isCompatible() ? 'revive' : 'frontier'
+  // Staking and the EVM changed in separate upgrades. Shared calls must use the
+  // selected descriptor too, since they can wrap an arbitrary runtime call.
+  const adopt = async (at: string): Promise<EvmLayer> => {
+    const { compat } = await current.getStaticApis({ at })
+    const evm = compat.query.Revive.OriginalAccount.isCompatible() ? 'revive' : 'frontier'
+    const bonded = compat.query.Validator.ValidatorBonds.isCompatible()
+    legacy = bonded ? null : evm === 'revive' ? previous : frontier
+    revive = bonded ? current : previous as unknown as Api
+    api = evm === 'revive' ? revive : frontier as unknown as Api
+    return evm
   }
-  const adopt = (at: string) =>
-    layerAt(at).then((evm) => {
-      api = apiOf(evm)
-      return evm
-    })
   let layer = adopt('finalized')
   layer.catch(() => {})
   const runtimeListeners = new Set<(evm: EvmLayer) => void>()
@@ -708,7 +703,26 @@ export function createPapiRepository(network: Network): ChainRepository {
     return (await revive.constants.Precompiles.Dispatch()).toLowerCase()
   }
 
+  const readValidatorRules = async (): Promise<ValidatorRules> => {
+    if (legacy) {
+      const { LockAmount, LockDuration } = legacy.constants.Validator
+      const [amount, duration] = await Promise.all([LockAmount(), LockDuration()])
+      return { kind: 'lock', amount, duration }
+    }
+    const rules = current.constants.Validator
+    const [minBond, weightUnit, unbondingDuration, rejoinCooldown, offlineThreshold] =
+      await Promise.all([
+        rules.MinBond(),
+        rules.WeightUnit(),
+        rules.UnbondingDuration(),
+        rules.RejoinCooldownPeriod(),
+        rules.OfflineThreshold(),
+      ])
+    return { kind: 'bond', minBond, weightUnit, unbondingDuration, rejoinCooldown, offlineThreshold }
+  }
+
   const readFacts = async (): Promise<ChainFacts> => {
+    await layer
     const [
       ss58Prefix,
       existentialDeposit,
@@ -732,8 +746,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       dispatchPrecompile,
       evmChainId,
       treasuryPalletId,
-      validatorStake,
-      validatorLockPeriod,
+      validator,
       maxValidators,
       sessionPeriod,
       sessionOffset,
@@ -760,8 +773,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       readDispatchPrecompile(),
       api.query.EVMChainId.ChainId.getValue(),
       api.constants.Treasury.PalletId(),
-      api.constants.Validator.LockAmount(),
-      api.constants.Validator.LockDuration(),
+      readValidatorRules(),
       api.constants.Validator.MaxValidators(),
       api.constants.Validator.SessionPeriod(),
       api.constants.Validator.SessionOffset(),
@@ -812,30 +824,33 @@ export function createPapiRepository(network: Network): ChainRepository {
       maxSuffixLength,
       minVestedTransfer,
       spenders: caps.map(([track, , cap]) => ({ track, cap })),
-      validatorStake,
-      validatorLockPeriod,
+      validator,
       maxValidators,
       sessionPeriod,
       sessionOffset,
     }
   }
 
-  const readKeysLayout = () =>
-    getTypedCodecs(numen).then(({ query }) => {
-      const codec = query.Session.NextKeys.value
-      // A short blob decodes without complaint, so the length is checked
-      // against what a full set of these fixed size keys encodes to
-      return { codec, size: codec.enc(codec.dec(new Uint8Array(1024))).length }
-    })
+  const keyLayout = <K>(codec: { enc: (keys: K) => Uint8Array; dec: (bytes: Uint8Array) => K }) => {
+    // A short blob still decodes. Measure a full encoding before accepting input.
+    const size = codec.enc(codec.dec(new Uint8Array(1024))).length
+    return { size, decode: codec.dec }
+  }
+  const readKeysLayout = async () => {
+    if (!legacy) return keyLayout((await getTypedCodecs(numen)).query.Session.NextKeys.value)
+    const descriptor = legacy === frontier ? numenFrontier : numenLegacy
+    return keyLayout((await getTypedCodecs(descriptor)).query.Session.NextKeys.value)
+  }
   let keysLayout: ReturnType<typeof readKeysLayout> | null = null
 
   const decodeKeys = async (hex: string) => {
-    const { codec, size } = await (keysLayout ??= readKeysLayout())
+    await layer
+    const { size, decode } = await (keysLayout ??= readKeysLayout())
     const blob = hex.trim()
     if (!isHex(blob) || (blob.length - 2) / 2 !== size) {
       throw new Error('Not the session keys this chain takes')
     }
-    return codec.dec(hexToU8a(blob))
+    return decode(hexToU8a(blob))
   }
 
   /**
@@ -888,6 +903,7 @@ export function createPapiRepository(network: Network): ChainRepository {
   }
 
   const build = async (operation: Operation): Promise<Tx> => {
+    await layer
     if (operation.kind === 'propose') {
       const track = (await trackTable()).find((entry) => entry.id === operation.track)
       if (!track) throw new Error(`Track ${operation.track} takes no proposals`)
@@ -1002,10 +1018,11 @@ export function createPapiRepository(network: Network): ChainRepository {
     }
 
     if (operation.kind === 'setKeys') {
-      return api.tx.Session.set_keys({
-        keys: await decodeKeys(operation.keys),
-        proof: hexToU8a(operation.proof),
-      })
+      const keys = await decodeKeys(operation.keys)
+      const proof = hexToU8a(operation.proof)
+      if (typeof keys === 'string') return current.tx.Session.set_keys({ keys, proof })
+      if (!legacy) throw new Error('Session keys changed. Register the new keys.')
+      return legacy.tx.Session.set_keys({ keys, proof })
     }
 
     if (operation.kind === 'provideJudgement') {
@@ -1214,7 +1231,12 @@ export function createPapiRepository(network: Network): ChainRepository {
       case 'setFee':
         return api.tx.Identity.set_fee({ index: operation.registrar, fee: operation.fee })
       case 'lockStake':
-        return api.tx.Validator.lock()
+        if (!legacy) throw new Error('Enter the amount to bond')
+        return legacy.tx.Validator.lock()
+      case 'bondStake':
+      case 'increaseBond':
+        if (legacy) throw new Error('This chain sets the stake amount')
+        return current.tx.Validator.lock({ amount: operation.amount })
       case 'requestExit':
         return api.tx.Validator.request_exit()
       case 'vote':
@@ -1267,10 +1289,73 @@ export function createPapiRepository(network: Network): ChainRepository {
     if (!block.hasNewRuntime) return
     constants = null
     tracks = null
+    assets = null
     keysLayout = null
     layer = adopt(block.hash)
     layer.then((evm) => runtimeListeners.forEach((listener) => listener(evm)), () => {})
   })
+
+  const bestBlock = async () => {
+    const [best] = await client.getBestBlocks()
+    if (!best) throw new Error('No block available for validator data')
+    return { at: best.hash }
+  }
+
+  const scheduledDuties = async (at: { at: string }) => {
+    const { Session, Grandpa, Validator } = current.query
+    const [queued, id, pending] = await Promise.all([
+      Session.QueuedKeys.getValue(at),
+      Grandpa.CurrentSetId.getValue(at),
+      Grandpa.PendingChange.getValue(at),
+    ])
+    const sets = pending && id > 0n ? [id, id - 1n] : [id]
+    const records = await Promise.all(sets.map((key) => Validator.GrandpaAuthoritySets.getValue(key, at)))
+    return {
+      scheduled: queued.map(([address]) => address),
+      grandpa: records.flatMap((set) => set?.members.flatMap(({ owner }) => owner ?? []) ?? []),
+    }
+  }
+
+  const sessionDuty = async (address: string, at: { at: string }): Promise<SessionDuty | null> => {
+    const { Session, Validator } = current.query
+    const info = await Validator.SessionValidators.getValue(address, at)
+    if (!info) return null
+    const session = await Session.CurrentIndex.getValue(at)
+    // The protocol defines two proof slots per session. A stored vote is SCALE unit.
+    const [vote, proofs] = await Promise.all([
+      Validator.VotedThisSession.getValue(address, at),
+      Promise.all([0, 1].map((slot) => Validator.StateProofs.getValue(session, [slot, address], at))),
+    ])
+    return {
+      voted: vote !== undefined,
+      proofs: proofs.map((proof) => !proof ? 'pending' : proof.challenged ? 'challenged' : 'submitted'),
+      paidWeight: info.paid_weight,
+      effectiveWeight: info.effective_weight,
+    }
+  }
+
+  const bondRecord = async (address: string, at: { at: string }): Promise<ValidatorRecord> => {
+    const { Session, Validator } = current.query
+    const [bond, cooldown, grandpa, offlineSessions, duty] = await Promise.all([
+      Validator.ValidatorBonds.getValue(address, at),
+      Validator.RejoinCooldown.getValue(address, at),
+      Session.NextKeys.getValue(address, at),
+      Validator.OfflineSessionCount.getValue(address, at),
+      sessionDuty(address, at),
+    ])
+    return {
+      kind: 'bond',
+      bond: bond
+        ? { amount: bond.amount, status: bond.status.type, unlockBlock: bond.unlock_block ?? null }
+        : null,
+      cooldown: cooldown ?? null,
+      keys: grandpa ? { grandpa } : null,
+      keyDisqualified: grandpa !== undefined &&
+        (await Validator.EquivocatedAuthorities.getValue(grandpa, at)) !== undefined,
+      offlineSessions,
+      duty,
+    }
+  }
 
   /** The account an H160 spends from under pallet-revive. */
   const reviveOwner = async (h160: string): Promise<string> =>
@@ -1707,6 +1792,7 @@ export function createPapiRepository(network: Network): ChainRepository {
         throw new Error('Call data is a 0x hex string')
       }
 
+      await layer
       const read = await api.txFromCallData(hexToU8a(hex.trim()))
       const args = read.decodedCall.value.value ?? {}
       return {
@@ -1822,31 +1908,33 @@ export function createPapiRepository(network: Network): ChainRepository {
     },
 
     async validators(): Promise<ValidatorSet> {
-      const [sitting, elected, queued] = await Promise.all([
-        api.query.Session.Validators.getValue(BEST),
-        api.query.Validator.DesiredValidators.getValue(BEST),
-        api.query.Validator.PendingValidators.getValue(BEST),
+      await layer
+      const at = await bestBlock()
+      const [sitting, elected, queued, duties] = await Promise.all([
+        api.query.Session.Validators.getValue(at),
+        api.query.Validator.DesiredValidators.getValue(at),
+        api.query.Validator.PendingValidators.getValue(at),
+        legacy ? null : scheduledDuties(at),
       ])
-      return { sitting, elected, queued }
+      return { sitting, elected, queued, ...duties }
     },
 
     async validatorOf(address: string): Promise<ValidatorRecord> {
+      await layer
+      const at = await bestBlock()
+      if (!legacy) return bondRecord(address, at)
+      const { Validator, Session, ImOnline } = legacy.query
       const [lock, exempt, cooldown, keys, sitting, session] = await Promise.all([
-        api.query.Validator.ValidatorLocks.getValue(address, BEST),
-        api.query.Validator.StakeExemptAccounts.getValue(address, BEST),
-        api.query.Validator.RejoinCooldown.getValue(address, BEST),
-        api.query.Session.NextKeys.getValue(address, BEST),
-        api.query.Session.Validators.getValue(BEST),
-        api.query.Session.CurrentIndex.getValue(BEST),
+        Validator.ValidatorLocks.getValue(address, at),
+        Validator.StakeExemptAccounts.getValue(address, at),
+        Validator.RejoinCooldown.getValue(address, at),
+        Session.NextKeys.getValue(address, at),
+        Session.Validators.getValue(at),
+        Session.CurrentIndex.getValue(at),
       ])
-      // im_online numbers heartbeats by the voter's place in this session's set
       const seat = sitting.indexOf(address)
-      const heartbeat =
-        seat < 0
-          ? null
-          : (await api.query.ImOnline.ReceivedHeartbeats.getValue(session, seat, BEST)) === true
-
       return {
+        kind: 'lock',
         lock: lock
           ? {
               amount: lock.amount,
@@ -1855,17 +1943,16 @@ export function createPapiRepository(network: Network): ChainRepository {
               status: lock.status.type,
             }
           : null,
-        // The entry holds a unit, which reads back as null, and a missing one as undefined
         exempt: exempt !== undefined,
         cooldown: cooldown ?? null,
         keys: keys ? { grandpa: keys.grandpa, imOnline: keys.im_online } : null,
-        heartbeat,
+        heartbeat: seat < 0 ? null : (await ImOnline.ReceivedHeartbeats.getValue(session, seat, at)) === true,
       }
     },
 
     async readKeys(hex: string): Promise<SessionKeys> {
       const keys = await decodeKeys(hex)
-      return { grandpa: keys.grandpa, imOnline: keys.im_online }
+      return typeof keys === 'string' ? { grandpa: keys } : { grandpa: keys.grandpa, imOnline: keys.im_online }
     },
 
     async tokens(): Promise<Token[]> {

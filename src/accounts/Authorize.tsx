@@ -399,6 +399,8 @@ const STALE: Partial<Record<Operation['kind'], Cache[]>> = {
   setFee: ['registrars'],
   setKeys: ['validators'],
   lockStake: ['validators'],
+  bondStake: ['validators'],
+  increaseBond: ['validators'],
   requestExit: ['validators'],
   vote: ['referenda', 'locks', 'voting'],
   removeVote: ['referenda', 'locks', 'voting'],

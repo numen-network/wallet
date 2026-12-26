@@ -79,6 +79,10 @@ export function ChainProvider({ children }: { children: ReactNode }) {
       } catch {
         // Losing the preference costs a click, not a key
       }
+      // The runtime may have changed while this network was disconnected.
+      if (id !== network.id) {
+        queryClient.removeQueries({ predicate: ({ queryKey }) => queryKey[1] === id })
+      }
       setNetworkId(id)
     }
 
@@ -101,7 +105,7 @@ export function ChainProvider({ children }: { children: ReactNode }) {
         if (id === networkId) select(defaultNetwork())
       },
     }
-  }, [network, networks, networkId, repository, evm])
+  }, [network, networks, networkId, repository, evm, queryClient])
 
   return <ChainContext value={value}>{children}</ChainContext>
 }
