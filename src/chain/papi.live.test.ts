@@ -1164,10 +1164,12 @@ describe.skipIf(REVIVE)('the EVM layer under Frontier', () => {
 })
 
 describe.runIf(REVIVE)('the EVM layer under pallet-revive', () => {
-  it('publishes the whitelisted call dispatcher address', async () => {
-    expect((await repository.facts()).dispatchPrecompile).toBe(
-      '0x0000000000000000000000000000000008030000',
-    )
+  it('reports the dispatcher address only when the runtime exposes it', async () => {
+    const { compat } = await api.getStaticApis()
+    const expected = compat.constants.Precompiles.Dispatch.isCompatible()
+      ? '0x0000000000000000000000000000000008030000'
+      : null
+    expect((await repository.facts()).dispatchPrecompile).toBe(expected)
   })
   it('maps an H160 and an account the way ReviveApi does', async () => {
     const h160 = await api.apis.ReviveApi.address(alice.address)
