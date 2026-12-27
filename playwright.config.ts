@@ -25,7 +25,7 @@ export default defineConfig({
     {
       // The same mock on pallet-revive, for the suites that read the EVM layer
       name: 'revive',
-      testMatch: /(evm|wallet)\.spec\.ts/,
+      testMatch: /(evm|extension|wallet)\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         storageState: {

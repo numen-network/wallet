@@ -301,7 +301,6 @@ test('shares an EVM extension session between Bridge and Governance without impo
 
   await page.addInitScript(({ icon }) => {
     localStorage.setItem('numen-mock-chain', '32026')
-    localStorage.setItem('numen-mock-evm', 'revive')
     let accounts: string[] = []
     const detail = Object.freeze({
       info: { uuid: 'mm-shared', name: 'MetaMask', icon, rdns: 'io.metamask' },
@@ -328,7 +327,7 @@ test('shares an EVM extension session between Bridge and Governance without impo
 
   await page.goto('/')
   await page.getByRole('tab', { name: 'Bridge' }).click()
-  await page.getByRole('button', { name: 'Connect', exact: true }).click()
+  await page.getByRole('button', { name: 'Sender Not connected', exact: true }).click()
   await expect(page.getByText('0x1234…5678').first()).toBeVisible()
 
   await page.getByRole('tab', { name: 'Governance' }).click()
