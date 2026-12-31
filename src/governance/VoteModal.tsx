@@ -56,10 +56,8 @@ interface VoteProps {
 }
 
 /**
- * A vote locks the balance behind it for as long as the conviction says, and the
- * conviction is what multiplies its weight. Abstain counts for support and for
- * neither side, which is how a holder says the question should be settled
- * without saying how.
+ * Conviction scales vote weight and sets the lock period for winning votes.
+ * Abstentions count toward support only.
  */
 export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps) {
   const symbol = useSymbol()
@@ -134,8 +132,8 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
       onSubmit={form}
     >
       <p className={LEDE}>
-        {trackLabel(tracks, referendum.track)}. The balance behind the vote stays locked for as long
-        as the conviction says, counted from the day the referendum ends.
+        {trackLabel(tracks, referendum.track)}. Your vote locks the amount you enter. Only winning
+        votes at 1x or higher add a lock period after the referendum ends.
       </p>
 
       <VoterField
@@ -177,7 +175,7 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
   )
 }
 
-/** Takes a vote back. The lock outlives it by whatever conviction it carried. */
+/** Withdraws a vote from a running referendum without starting a conviction period. */
 export function RemoveVoteModal({
   referendum,
   accounts,
@@ -218,8 +216,8 @@ export function RemoveVoteModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        The vote stops counting. What it locked stays locked until the conviction runs out, and
-        then has to be released on its own.
+        Your vote stops counting without starting a new lock period. After signing, choose
+        Release vote locks on your account card. Other locks may still apply.
       </p>
 
       <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
@@ -348,9 +346,8 @@ export function VoteManyModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        The chain takes the largest vote across every track as the lock rather than the sum, so
-        voting the same amount on all of these locks it once. It stays locked for as long as the
-        conviction says, counted from the day each referendum ends.
+        The same amount is locked once across all these votes. Only winning votes at 1x or higher
+        add a lock period, starting when each referendum ends.
       </p>
 
       <VoterField
