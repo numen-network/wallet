@@ -1,10 +1,11 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { useLingui } from '@lingui/react'
-import { Check, ChevronDown, Globe, Search, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Globe, Info, Search, UsersRound, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { activateLanguage } from '@/i18n'
+import { contributors } from '@/i18n/contributors'
 import { preferredLanguages, supported, type Language } from '@/i18n/languages'
 import languages from '@/i18n/languages.json'
 import { languageOrder } from '@/i18n/order'
@@ -31,6 +32,7 @@ export function LanguageMenu() {
   const field = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const active = i18n.locale as Language
+  const names = contributors[active] ?? []
   const display = new Intl.DisplayNames(active, { type: 'language' })
   const order = [...new Set([...preferredLanguages(), ...languageOrder[active]!.filter(supported)])]
   const search = i18n._('Search languages')
@@ -71,6 +73,7 @@ export function LanguageMenu() {
       }
       return
     }
+    if (target instanceof HTMLAnchorElement) return
     if (key.length === 1 && key !== ' ') {
       event.preventDefault()
       field.current?.focus()
@@ -125,6 +128,7 @@ export function LanguageMenu() {
         sideOffset={17}
         collisionPadding={{ left: 10, right: 10, bottom: 12 }}
         aria-labelledby="lang-title"
+        aria-describedby={names.length ? 'translation-notice translation-credits' : 'translation-notice'}
         className={cn(
           'max-h-(--radix-popover-content-available-height) w-[min(37.5rem,100vw-1.25rem)] gap-0 overflow-hidden p-0',
           'min-[50rem]:mt-0.5 min-[38.75rem]:max-[50rem]:-me-3.5',
@@ -189,8 +193,8 @@ export function LanguageMenu() {
         <div
           ref={list}
           className={cn(
-            'lang-list grid auto-rows-max grid-cols-3 gap-x-1.5 gap-y-0.5 overflow-y-auto overscroll-contain scroll-py-3 p-3 [scrollbar-width:thin]',
-            'max-[38rem]:grid-cols-2 max-[38rem]:auto-rows-[minmax(min-content,3.13rem)] max-[38rem]:gap-x-1 max-[38rem]:gap-y-px max-[38rem]:p-2',
+            'lang-list grid min-h-0 auto-rows-max grid-cols-3 gap-x-1.5 gap-y-0.5 overflow-y-auto overscroll-contain scroll-py-3 p-3 [scrollbar-width:thin]',
+            'max-[38rem]:grid-cols-2 max-[38rem]:gap-x-1 max-[38rem]:gap-y-px max-[38rem]:p-2',
             'max-[23.5rem]:gap-x-px max-[23.5rem]:p-1.5',
           )}
         >
@@ -202,7 +206,7 @@ export function LanguageMenu() {
               className={cn(
                 'lang-item min-h-[3.375rem] justify-between gap-1 rounded-lg border-0 py-2 ps-[0.6875rem] pe-2.5',
                 'text-start text-[0.94rem] leading-[1.3] font-medium whitespace-normal [overflow-wrap:anywhere] focus-visible:ring-inset',
-                'max-[38rem]:min-h-[2.875rem] max-[38rem]:px-2 max-[38rem]:py-1.25 max-[38rem]:text-[0.89rem]',
+                'max-[38rem]:min-h-[3.13rem] max-[38rem]:px-2 max-[38rem]:py-[0.42rem] max-[38rem]:text-[0.89rem]',
                 'max-[23.5rem]:relative max-[23.5rem]:px-1.5 max-[23.5rem]:py-2 max-[23.5rem]:text-[0.855rem]',
                 code === active ? 'font-semibold' : 'text-foreground',
               )}
@@ -234,7 +238,56 @@ export function LanguageMenu() {
             {i18n._('No languages found')}
           </p>
         )}
+        <TranslationNotice names={names} />
       </PopoverContent>
     </Popover>
+  )
+}
+
+function TranslationNotice({ names }: { names: readonly string[] }) {
+  const { i18n } = useLingui()
+  return (
+    <div
+      className={cn(
+        'grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 border-t border-border px-5.5 py-3.5 text-[13px] leading-5 text-muted-foreground',
+        'max-[38rem]:gap-x-2 max-[38rem]:px-4 max-[38rem]:py-3 max-[38rem]:text-xs max-[38rem]:leading-5',
+      )}
+    >
+      <p id="translation-notice" className="flex items-start gap-2 max-[38rem]:gap-1.5">
+        <Info className="mt-[2.5px] size-[15px] shrink-0" aria-hidden="true" />
+        <span>{i18n._('AI translations may contain errors.')}</span>
+      </p>
+      <a
+        href="https://github.com/numen-network/wallet/issues/new"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="-my-1 inline-flex min-h-7 items-center gap-1 rounded-sm font-medium text-primary-hover hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+      >
+        {i18n._('Report an issue')}
+        <ArrowUpRight aria-hidden="true" className="rtl:-scale-x-100" />
+      </a>
+      {names.length > 0 && (
+        <div id="translation-credits" className="col-span-2 flex min-w-0 items-start gap-2 leading-6 max-[38rem]:gap-1.5">
+          <span id="contributors-label" className="inline-flex shrink-0 items-center gap-2 max-[38rem]:gap-1.5">
+            <UsersRound className="size-[15px] shrink-0" aria-hidden="true" />
+            {i18n._('Contributors')}
+          </span>
+          <ul
+            aria-labelledby="contributors-label"
+            className={cn(
+              '[--inset:6px] max-[38rem]:[--inset:5px] mt-(--inset) flex max-h-[calc(3lh-var(--inset))] min-w-0 flex-1 flex-wrap items-start gap-x-4 gap-y-(--inset)',
+              'snap-y snap-mandatory overflow-x-hidden overflow-y-auto overscroll-contain font-medium text-foreground [overflow-wrap:anywhere] [scrollbar-width:thin]',
+            )}
+          >
+            {names.map((name) => (
+              <li key={name} className="relative -mt-(--inset) max-w-full -scroll-mt-(--inset) snap-start">
+                <span aria-hidden="true" className="absolute -start-4 top-0 w-4 text-center text-dim">·</span>
+                <bdi translate="no">{name}</bdi>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   )
 }

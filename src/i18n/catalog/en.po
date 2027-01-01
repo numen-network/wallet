@@ -8,6 +8,21 @@ msgstr ""
 "Language: en\n"
 
 #. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:258
+msgid "AI translations may contain errors."
+msgstr "AI translations may contain errors."
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:266
+msgid "Report an issue"
+msgstr "Report an issue"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:273
+msgid "Contributors"
+msgstr "Contributors"
+
+#. js-lingui-explicit-id
 #: src/App.tsx:96
 msgid "good link"
 msgstr "good link"
@@ -242,7 +257,7 @@ msgstr "{count, plural, =1 {1 account} other {{count} accounts}} will move to {n
 
 #. js-lingui-explicit-id
 #: src/main.tsx:38
-#: src/ui/LanguageMenu.tsx:52
+#: src/ui/LanguageMenu.tsx:54
 msgid "Could not load this language"
 msgstr "Could not load this language"
 
@@ -284,12 +299,12 @@ msgid "Build "
 msgstr "Build "
 
 #. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:36
+#: src/ui/LanguageMenu.tsx:38
 msgid "Search languages"
 msgstr "Search languages"
 
 #. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:37
+#: src/ui/LanguageMenu.tsx:39
 msgid "Select language"
 msgstr "Select language"
 
@@ -300,17 +315,17 @@ msgstr "Select language"
 #: src/accounts/VerifyIdentity.tsx:271
 #: src/components/ui/dialog.tsx:70
 #: src/components/ui/sheet.tsx:62
-#: src/ui/LanguageMenu.tsx:183
+#: src/ui/LanguageMenu.tsx:187
 msgid "Close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:223
+#: src/ui/LanguageMenu.tsx:227
 msgid "Current language"
 msgstr "Current language"
 
 #. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:234
+#: src/ui/LanguageMenu.tsx:238
 msgid "No languages found"
 msgstr "No languages found"
 
