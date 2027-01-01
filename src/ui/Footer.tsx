@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { IconType } from '@icons-pack/react-simple-icons'
 import { SiBitcoin, SiDiscord, SiGithub, SiTelegram, SiX, SiYoutube } from '@icons-pack/react-simple-icons'
 import { BookOpen } from 'lucide-react'
@@ -19,8 +20,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
       <div className={cn(SHELL, 'flex flex-wrap items-center gap-x-8 gap-y-3 py-4 text-xs text-muted-foreground')}>
-        <span>© 2026 Numen Network</span>
-        <span>Build {__COMMIT__.slice(0, 7)}</span>
+        <span>{i18n._('© 2026 Numen Network')}</span>
+        <span>{i18n._('Build ')}<bdi>{__COMMIT__.slice(0, 7)}</bdi></span>
         <a
           href={docUrl('home')}
           target="_blank"
@@ -28,9 +29,9 @@ export function Footer() {
           className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-foreground"
         >
           <BookOpen />
-          Docs
+          {i18n._('Docs')}
         </a>
-        <div className="ml-auto flex items-center">
+        <div className="ms-auto flex items-center">
           {SOCIAL.map(([label, href, Mark]) => (
             <Button key={label} asChild variant="ghost" size="icon">
               <a href={href} target="_blank" rel="noopener" aria-label={label}>

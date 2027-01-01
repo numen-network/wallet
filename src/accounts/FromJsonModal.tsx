@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { Modal } from '@/ui/Modal'
 import { Field } from '@/ui/Field'
@@ -20,24 +21,24 @@ export function FromJsonModal({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false)
 
   const add = async () => {
-    if (!file) return setError('Choose a keystore file')
-    if (!password) return setError('Enter the password for this file')
+    if (!file) return setError(i18n._('Choose a keystore file'))
+    if (!password) return setError(i18n._('Enter the password for this file'))
 
     let parsed: unknown
     try {
       parsed = JSON.parse(await file.text())
     } catch {
-      return setError(`${file.name} is not a JSON file`)
+      return setError(i18n._('{name} is not a JSON file', { name: file.name }))
     }
 
     setBusy(true)
     try {
       const address = importJson(parsed, password)
       moveAccount(address, groupId, Number.MAX_SAFE_INTEGER)
-      toast('Account imported')
+      toast(i18n._('Account imported'))
       onClose()
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'That account could not be read')
+      setError(problem instanceof Error ? problem.message : i18n._('That account could not be read'))
     } finally {
       setBusy(false)
     }
@@ -45,9 +46,9 @@ export function FromJsonModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal
-      title="Import from JSON"
+      title={i18n._('Import from JSON')}
       doc="restoreJson"
-      submitLabel="Import"
+      submitLabel={i18n._('Import')}
       busy={busy}
       onClose={onClose}
       onSubmit={() => {
@@ -56,7 +57,7 @@ export function FromJsonModal({ onClose }: { onClose: () => void }) {
         return false
       }}
     >
-      <Field label="Keystore file">
+      <Field label={i18n._('Keystore file')}>
         <Input
           type="file"
           accept="application/json,.json"
@@ -66,7 +67,7 @@ export function FromJsonModal({ onClose }: { onClose: () => void }) {
       </Field>
 
       <FieldSet className="mt-5">
-        <Field label="File password">
+        <Field label={i18n._('File password')}>
           <Input
             type="password"
             value={password}

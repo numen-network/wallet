@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { hexToU8a, u8aToHex } from '@polkadot/util'
 import { createContract, decodeError, ERC20 } from 'micro-eth-signer/abi.js'
 import type { Token } from '@/chain/types'
@@ -58,5 +59,5 @@ export function readTransferred(answer: Uint8Array): boolean {
 }
 
 export function revertReason(data: Uint8Array): string {
-  return decodeError(data, TRANSFER_ERRORS)?.message ?? 'The token contract refused the transfer'
+  return decodeError(data, TRANSFER_ERRORS)?.message ?? i18n._('The token contract refused the transfer')
 }

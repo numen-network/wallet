@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { NETWORKS, type Network } from './config'
 
 /**
@@ -25,10 +26,10 @@ export function checkEndpoint(url: string): string {
   }
 
   if (parsed.protocol === 'ws:' && !LOOPBACK.includes(parsed.hostname)) {
-    throw new EndpointError('Plain ws is only allowed to this machine. Use wss for anything else')
+    throw new EndpointError(i18n._('Plain ws is only allowed to this machine. Use wss for anything else'))
   }
   if (parsed.protocol !== 'ws:' && parsed.protocol !== 'wss:') {
-    throw new EndpointError('An RPC endpoint is a websocket, so ws or wss')
+    throw new EndpointError(i18n._('An RPC endpoint is a websocket, so ws or wss'))
   }
 
   return parsed.toString().replace(/\/$/, '')
@@ -64,7 +65,7 @@ export function addEndpoint(name: string, url: string): Network {
   const held = read()
 
   if (allNetworks().some((network) => network.rpc === rpc)) {
-    throw new EndpointError('That endpoint is already in the list')
+    throw new EndpointError(i18n._('That endpoint is already in the list'))
   }
 
   const network: Network = {

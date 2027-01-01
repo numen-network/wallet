@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment, useState } from 'react'
 import { ExternalLink, Trash2 } from 'lucide-react'
 import { explorerToken } from '@/chain/config'
@@ -48,13 +49,13 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
 
   const problem =
     typed && !address
-      ? 'Enter a 0x contract address'
+      ? i18n._('Enter a 0x contract address')
       : isListed
-        ? 'Already listed. It appears once an account holds a balance.'
+        ? i18n._('Already listed. It appears once an account holds a balance.')
         : isImported
-          ? 'Already added'
+          ? i18n._('Already added')
           : isError
-            ? 'No ERC-20 token at this address'
+            ? i18n._('No ERC-20 token at this address')
             : ''
 
   const addToken = () => {
@@ -67,9 +68,9 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
 
   return (
     <ModalPage
-      title="Manage tokens"
+      title={i18n._('Manage tokens')}
       doc="manageTokens"
-      submitLabel="Done"
+      submitLabel={i18n._('Done')}
       cancelLabel={null}
       onClose={onClose}
       onSubmit={() => {
@@ -78,12 +79,12 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
       }}
     >
       <p className={LEDE}>
-        Add any ERC-20 token by contract address. Tokens you add show on all your accounts.
+        {i18n._('Add any ERC-20 token by contract address. Tokens you add show on all your accounts.')}
       </p>
 
       <Field
-        label="Contract address"
-        aside={isFetching ? 'Reading the chain…' : undefined}
+        label={i18n._('Contract address')}
+        aside={isFetching ? i18n._('Reading the chain…') : undefined}
         invalid={Boolean(problem)}
         className="mt-2.5"
       >
@@ -112,14 +113,14 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
                 <span className="ml-1.5 font-normal text-muted-foreground">{token.name}</span>
               </ItemTitle>
               <ItemDescription className="flex items-center gap-1.5 font-mono">
-                {shorten(token.address)}, {token.decimals} decimals
-                <Tip text="View on the explorer">
+                {shorten(token.address)}, {i18n._('{count} decimals', { count: token.decimals })}
+                <Tip text={i18n._('View on the explorer')}>
                   <Button asChild variant="plain" size="icon-xs">
                     <a
                       href={explorerToken(network, token.address)}
                       target="_blank"
                       rel="noopener"
-                      aria-label="View on the explorer"
+                      aria-label={i18n._('View on the explorer')}
                     >
                       <ExternalLink />
                     </a>
@@ -129,7 +130,7 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
             </ItemContent>
             <ItemActions className="ml-auto">
               <Button type="button" size="sm" onClick={addToken}>
-                Add
+                {i18n._('Add')}
               </Button>
             </ItemActions>
           </Item>
@@ -137,13 +138,13 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
       )}
 
       <p className="mt-2.5 text-[12.5px] text-destructive">
-        Anyone can deploy a token under any name. Only add contracts you trust.
+        {i18n._('Anyone can deploy a token under any name. Only add contracts you trust.')}
       </p>
 
       <FieldSet className="mt-4">
-        <FieldLegend>Added tokens</FieldLegend>
+        <FieldLegend>{i18n._('Added tokens')}</FieldLegend>
         {!entries.length ? (
-          <Empty className="mt-0 p-6">No custom tokens added.</Empty>
+          <Empty className="mt-0 p-6">{i18n._('No custom tokens added.')}</Empty>
         ) : (
           <ItemGroup variant="outline" className="max-h-60 overflow-auto bg-muted">
             {entries.map((entry, index) => {
@@ -167,19 +168,19 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
                         </ItemTitle>
                       ) : (
                         <ItemTitle className="text-muted-foreground">
-                          {entry.pending ? 'Reading the chain…' : 'Unavailable contract'}
+                          {entry.pending ? i18n._('Reading the chain…') : i18n._('Unavailable contract')}
                         </ItemTitle>
                       )}
                       <ItemDescription className="flex items-center gap-1.5 font-mono">
                         {shorten(entry.address)}
-                        <CopyButton text={entry.address} label="Copy contract address" />
-                        <Tip text="View on the explorer">
+                        <CopyButton text={entry.address} label={i18n._('Copy contract address')} />
+                        <Tip text={i18n._('View on the explorer')}>
                           <Button asChild variant="plain" size="icon-xs">
                             <a
                               href={explorerToken(network, entry.address)}
                               target="_blank"
                               rel="noopener"
-                              aria-label="View on the explorer"
+                              aria-label={i18n._('View on the explorer')}
                             >
                               <ExternalLink />
                             </a>
@@ -188,12 +189,12 @@ export function ManageTokensPage({ onBack, onClose }: { onBack: () => void; onCl
                       </ItemDescription>
                     </ItemContent>
                     <ItemActions className="ml-auto">
-                      <Tip text={`Remove ${label}`}>
+                      <Tip text={i18n._('Remove {label}', { label })}>
                         <Button
                           type="button"
                           variant="ghost"
                           size="icon"
-                          aria-label={`Remove ${label}`}
+                          aria-label={i18n._('Remove {label}', { label })}
                           onClick={() => remove(network.id, entry.address)}
                         >
                           <Trash2 />

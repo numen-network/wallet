@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { NotedPreimage } from '@/chain/governance'
 import { useSymbol } from '@/chain/queries'
 import { shorten } from '@/lib/address'
@@ -27,19 +28,19 @@ export function PreimageCard({
     <Card>
       <CardHeader>
         <CardMark>{shorten(preimage.hash)}</CardMark>
-        <CardTitle>{preimage.len.toLocaleString('en-US')} bytes</CardTitle>
+        <CardTitle>{i18n._('{value} bytes', { value: preimage.len.toLocaleString('en-US') })}</CardTitle>
       </CardHeader>
 
       <CardContent className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="text-muted-foreground">Preimage deposit</span>
+        <span className="text-muted-foreground">{i18n._('Preimage deposit')}</span>
         <span className="font-mono font-semibold">
           {formatAmount(preimage.amount, { precision: 2 })} {symbol}
         </span>
-        <span className="text-muted-foreground">from</span>
+        <span className="text-muted-foreground">{i18n._('from')}</span>
         <Beneficiary address={preimage.who} />
         {canSign && (
           <Button type="button" variant="outline" onClick={() => onClear(preimage)}>
-            Clear it
+            {i18n._('Clear it')}
           </Button>
         )}
       </CardContent>

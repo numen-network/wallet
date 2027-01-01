@@ -26,7 +26,7 @@ const buttonVariants = cva(
         xs: 'px-2 py-[3px] text-[11px] font-bold',
         icon: 'size-7 rounded-lg',
         'icon-xs': 'size-5',
-        pill: `${CONTROL} gap-2 rounded-full pr-3.5 pl-1 text-[13px]`,
+        pill: `${CONTROL} gap-2 rounded-full pe-3.5 ps-1 text-[13px]`,
       },
     },
     defaultVariants: {

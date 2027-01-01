@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useId, type ReactNode } from 'react'
 import {
   useFacts,
@@ -26,7 +27,7 @@ import { Field as Row, FieldLabel, FieldSet } from '@/components/ui/field'
 import { LEDE, ModalFrame } from '@/ui/Modal'
 import { useField } from '@/ui/reopen'
 import { TabBar, TabPanel, Tabs, type TabOption } from '@/ui/Tabs'
-import { CONNECT_TO_SIGN, useVoter, VoterField, type Voter, type Voters } from '@/governance/Voter'
+import { connectToSign, useVoter, VoterField, type Voter, type Voters } from '@/governance/Voter'
 import { AccountsList, TICK_BOX, TickHead } from './AccountsList'
 import { AddressField } from './AddressField'
 import { AmountField } from './AmountField'
@@ -72,7 +73,7 @@ export function TrackField({
   return (
     <FieldSet className="mt-3.5 gap-0">
       <TickHead
-        label="Tracks"
+        label={i18n._('Tracks')}
         all={all}
         onAll={every.length === 0 ? null : () => onChange(all ? [] : every)}
       />
@@ -107,8 +108,8 @@ export function TrackField({
 type Mode = 'single' | 'multiple'
 
 const MODES: TabOption<Mode>[] = [
-  { id: 'single', label: 'Single' },
-  { id: 'multiple', label: 'Multiple' },
+  { id: 'single', get label() { return i18n._('Single') } },
+  { id: 'multiple', get label() { return i18n._('Multiple') } },
 ]
 
 /** What a delegation says whichever accounts make it. */
@@ -249,12 +250,12 @@ function tracksOf(failed: Part[]): number[] {
 /** The delegate, or what is wrong with the terms. */
 function checkTerms(terms: Terms, delegating: Account[]): { target: string } | { problem: string } {
   const target = resolveAddress(terms.to)
-  if (!target) return { problem: 'Enter the Numen or EVM address to delegate to' }
+  if (!target) return { problem: i18n._('Enter the Numen or EVM address to delegate to') }
   // Delegating to yourself is a call that does nothing
   if (delegating.some((account) => account.address === target)) {
-    return { problem: 'Enter an address other than the delegating accounts' }
+    return { problem: i18n._('Enter an address other than the delegating accounts') }
   }
-  if (terms.tracks.length === 0) return { problem: 'Pick at least one track' }
+  if (terms.tracks.length === 0) return { problem: i18n._('Pick at least one track') }
   return { target }
 }
 
@@ -293,7 +294,7 @@ function TermsFields({
     <>
       <TrackField chosen={terms.tracks} onChange={(tracks) => setTerms({ tracks })} />
       <AddressField
-        label="Delegate to"
+        label={i18n._('Delegate to')}
         value={terms.to}
         onChange={(to) => setTerms({ to })}
         accounts={others}
@@ -322,15 +323,15 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
   )?.[0]
 
   const form = () => {
-    if (!account) return call.refuse(CONNECT_TO_SIGN)
+    if (!account) return call.refuse(connectToSign())
     const checked = checkTerms(terms, [account])
     if ('problem' in checked) return call.refuse(checked.problem)
 
     const problem = amountProblem(amount)
     if (problem) return call.refuse(problem)
     if (!parts || lockable === undefined) return false
-    if (planck > lockable) return call.refuse('Enter an amount that leaves room for the fees')
-    if (parts.length === 0) return call.refuse('Nothing to send for the tracks picked')
+    if (planck > lockable) return call.refuse(i18n._('Enter an amount that leaves room for the fees'))
+    if (parts.length === 0) return call.refuse(i18n._('Nothing to send for the tracks picked'))
 
     return call.run(
       parts.map((part) => voter.submit(part, call.password)),
@@ -340,12 +341,12 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
 
   return (
     <CallPage
-      title="Delegate votes"
+      title={i18n._('Delegate votes')}
       doc="delegate"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!account || (terms.tracks.length > 0 && (!parts || lockable === undefined))}
-      footNote={!account ? CONNECT_TO_SIGN : undefined}
+      footNote={!account ? connectToSign() : undefined}
       aside={tabs}
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -357,7 +358,7 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
       onSubmit={form}
     >
       <VoterField
-        label="Delegating as"
+        label={i18n._('Delegating as')}
         accounts={delegators}
         voter={voter}
         onChange={setAddress}
@@ -365,8 +366,8 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
           !account
             ? undefined
             : lockable === undefined
-              ? 'Estimating…'
-              : `${formatAmount(lockable, { precision: 4 })} ${symbol} to delegate`
+              ? i18n._('Estimating…')
+              : i18n._('{lockable} {symbol} to delegate', { lockable: formatAmount(lockable, { precision: 4 }), symbol })
         }
       />
       <TermsFields
@@ -374,7 +375,7 @@ function DelegateOne({ delegators, accounts, balances, from, onClose, tabs, term
         setTerms={setTerms}
         others={accounts.filter((entry) => entry !== account)}
       />
-      <AmountField label="Amount" value={amount} onChange={setAmount} max={lockable} />
+      <AmountField label={i18n._('Amount')} value={amount} onChange={setAmount} max={lockable} />
     </CallPage>
   )
 }
@@ -425,12 +426,12 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
   const charges = ready && chargesOf(pickedList, ready, voter).flat()
 
   const form = () => {
-    if (!picked) return call.refuse(CONNECT_TO_SIGN)
+    if (!picked) return call.refuse(connectToSign())
     const checked = checkTerms(terms, picked)
     if ('problem' in checked) return call.refuse(checked.problem)
     if (!ready) return false
     if (ready.every((parts) => parts.length === 0)) {
-      return call.refuse('Nothing to send for the tracks picked')
+      return call.refuse(i18n._('Nothing to send for the tracks picked'))
     }
 
     return call.run(
@@ -448,16 +449,16 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
 
   return (
     <CallPage
-      title="Delegate votes"
+      title={i18n._('Delegate votes')}
       doc="delegate"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!picked || (terms.tracks.length > 0 && !ready)}
-      footNote={!picked ? CONNECT_TO_SIGN : undefined}
+      footNote={!picked ? connectToSign() : undefined}
       aside={tabs}
       from={voter.signer?.address ?? ''}
       needsPassword={many ? pickedList.some(needsPassword) : voter.needsPassword}
-      {...(many && { note: 'Unlocks each account for its signatures' })}
+      {...(many && { note: i18n._('Unlocks each account for its signatures') })}
       operation={null}
       {...(charges && charges.length > 0 && { charges })}
       password={call.password}
@@ -468,7 +469,7 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
     >
       {picked && allDelegators ? (
         <AccountsList
-          label="Delegating as"
+          label={i18n._('Delegating as')}
           value={picked}
           onChange={(next) => setAddresses(next.map((entry) => entry.address))}
           accounts={allDelegators}
@@ -476,7 +477,7 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
         />
       ) : (
         <SignerPicker
-          label="Delegating as"
+          label={i18n._('Delegating as')}
           value=""
           onChange={(next) => setAddresses([next])}
           accounts={[]}
@@ -496,7 +497,7 @@ function DelegateMany({ delegators, accounts, balances, from, onClose, tabs, ter
         setTerms={setTerms}
         others={accounts.filter((entry) => !pickedSet.has(entry))}
       />
-      <AmountField label="Amount" value="All each account holds, less fees" onChange={() => {}} readOnly />
+      <AmountField label={i18n._('Amount')} value={i18n._('All each account holds, less fees')} onChange={() => {}} readOnly />
     </CallPage>
   )
 }
@@ -522,7 +523,7 @@ export function UndelegateModal({
   const parts = useSplits([ending.map((call) => [call])])?.[0]?.map(batched)
 
   const form = () => {
-    if (ending.length === 0) return call.refuse('Pick at least one track')
+    if (ending.length === 0) return call.refuse(i18n._('Pick at least one track'))
     if (!parts) return false
 
     return call.run(
@@ -533,9 +534,9 @@ export function UndelegateModal({
 
   return (
     <CallModal
-      title="Take a delegation back"
+      title={i18n._('Take a delegation back')}
       doc="undelegate"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!delegated || delegated.length === 0 || (ending.length > 0 && !parts)}
       from={signer.address}
@@ -548,8 +549,7 @@ export function UndelegateModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        The votes come back to {account.name}. The balance behind them stays locked for as long as
-        the conviction it was delegated under.
+        {i18n._('The votes come back to {name}. The balance behind them stays locked for as long as the conviction it was delegated under.', { name: account.name })}
       </p>
 
       <TrackField chosen={chosen} onChange={setChosen} enabled={delegated ?? []} />

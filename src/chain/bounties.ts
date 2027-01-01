@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 /**
  * pallet_bounties as Numen runs it. The treasury funds a bounty, a curator is
  * put on it by governance, and the curator awards it to whoever did the work.
@@ -35,12 +36,12 @@ export interface Bounty {
 }
 
 export const BOUNTY_LABELS: Record<BountyState, string> = {
-  proposed: 'proposed',
-  approved: 'approved',
-  funded: 'looking for a curator',
-  curatorProposed: 'curator asked',
-  active: 'active',
-  pendingPayout: 'awarded',
+  get proposed() { return i18n._('proposed') },
+  get approved() { return i18n._('approved') },
+  get funded() { return i18n._('looking for a curator') },
+  get curatorProposed() { return i18n._('curator asked') },
+  get active() { return i18n._('active') },
+  get pendingPayout() { return i18n._('awarded') },
 }
 
 /**
@@ -64,10 +65,10 @@ export interface ChildBounty {
 }
 
 export const CHILD_LABELS: Record<ChildState, string> = {
-  added: 'looking for a curator',
-  curatorProposed: 'curator asked',
-  active: 'active',
-  pendingPayout: 'awarded',
+  get added() { return i18n._('looking for a curator') },
+  get curatorProposed() { return i18n._('curator asked') },
+  get active() { return i18n._('active') },
+  get pendingPayout() { return i18n._('awarded') },
 }
 
 /** Only the curator does these, and only while the bounty is theirs to run. */

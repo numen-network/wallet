@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { hexToU8a, isHex, u8aToHex, u8aWrapBytes } from '@polkadot/util'
 import { signatureVerify } from '@polkadot/util-crypto'
 import { eip191Signer } from 'micro-eth-signer'
@@ -33,14 +34,14 @@ function normalizeEvmSignature(signature: string): string {
 }
 
 export function verifyMessage(address: string, message: string, signature: string): Verdict {
-  if (!isHex(signature)) throw new Error('A signature is a 0x hex string')
+  if (!isHex(signature)) throw new Error(i18n._('A signature is a 0x hex string'))
 
   const trimmed = address.trim()
   const bytes = hexToU8a(signature)
 
   if (isEvmAddress(trimmed)) {
     if (bytes.length !== 65) {
-      throw new Error(`A signature is 65 bytes, this one is ${bytes.length}`)
+      throw new Error(i18n._('A signature is 65 bytes, this one is {length}', { length: bytes.length }))
     }
     try {
       const recovered = eip191Signer.recoverAddress(normalizeEvmSignature(signature), message)
@@ -51,14 +52,14 @@ export function verifyMessage(address: string, message: string, signature: strin
   }
 
   if (![64, 65, 66].includes(bytes.length)) {
-    throw new Error(`A signature is 64 bytes, this one is ${bytes.length}`)
+    throw new Error(i18n._('A signature is 64 bytes, this one is {length}', { length: bytes.length }))
   }
 
   let verdict
   try {
     verdict = signatureVerify(new TextEncoder().encode(message), bytes, trimmed)
   } catch {
-    throw new Error('That is not an address this chain can read')
+    throw new Error(i18n._('That is not an address this chain can read'))
   }
 
   return { valid: verdict.isValid, crypto: verdict.crypto }

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { Operation } from '@/chain/types'
 import { resolveAddress } from '@/lib/address'
 import { amountOrZero, amountProblem, parseAmount } from '@/lib/balance'
@@ -17,7 +18,7 @@ export const BLANK: Row = { to: '', amount: '' }
 
 /** Null for a row the chain would take, otherwise what is wrong with it. */
 export function rowProblem(row: Row): string | null {
-  if (resolveAddress(row.to) === null) return 'Enter a Numen or EVM address'
+  if (resolveAddress(row.to) === null) return i18n._('Enter a Numen or EVM address')
   return amountProblem(row.amount)
 }
 

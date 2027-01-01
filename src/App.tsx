@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n'
+import { LanguageMenu } from '@/ui/LanguageMenu'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import logo from '@/assets/logo.svg'
 import { BRIDGES, usingMock } from '@/chain'
@@ -10,7 +12,6 @@ import { isEvmAddress } from '@/lib/address'
 import { formatAmount } from '@/lib/balance'
 import { docUrl } from '@/lib/docs'
 import { LINK_PARAMS, readLink } from '@/lib/link'
-import { plural } from '@/lib/plural'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -92,9 +93,9 @@ type Modal =
 
 /** How much of the signal is lit, in what colour, and what to call it. */
 const GRADE: Record<Quality, { lit: LucideIcon; tint: string; word: string }> = {
-  good: { lit: SignalHigh, tint: 'text-good', word: 'good link' },
-  fair: { lit: SignalMedium, tint: 'text-warn', word: 'a slow link' },
-  poor: { lit: SignalLow, tint: 'text-destructive', word: 'a bad link' },
+  good: { lit: SignalHigh, tint: 'text-good', get word() { return i18n._('good link') } },
+  fair: { lit: SignalMedium, tint: 'text-warn', get word() { return i18n._('a slow link') } },
+  poor: { lit: SignalLow, tint: 'text-destructive', get word() { return i18n._('a bad link') } },
 }
 
 const SIGNAL_BOX = '-2.5 2 24 24'
@@ -126,8 +127,8 @@ function EndpointPicker({ onAdd }: { onAdd: () => void }) {
   const grade = connected && reach ? quality(reach) : null
   // The pill has room for the bars and a number, the rest of it goes on hover
   const health = reach
-    ? `, ${GRADE[grade ?? 'poor'].word}, ${plural(reach.peers, 'peer')}${
-        reach.syncing ? ', still catching up' : ''
+    ? `, ${GRADE[grade ?? 'poor'].word}, ${i18n._('{peers, plural, =1 {1 peer} other {{peers} peers}}', { peers: reach.peers })}${
+        reach.syncing ? i18n._(', still catching up') : ''
       }`
     : ''
 
@@ -137,27 +138,27 @@ function EndpointPicker({ onAdd }: { onAdd: () => void }) {
         value={network.id}
         onValueChange={setNetwork}
         options={networks.map((option) => ({ value: option.id, label: option.name }))}
-        label="RPC endpoint"
-        hint={usingMock ? 'Nothing is connected, balances are invented' : `${network.rpc}${health}`}
+        label={i18n._('RPC endpoint')}
+        hint={usingMock ? i18n._('Nothing is connected, balances are invented') : `${network.rpc}${health}`}
         variant="pill"
       >
         <SignalBars
           lit={grade ? GRADE[grade].lit : SignalZero}
           className={cn('size-3.5 shrink-0', grade ? GRADE[grade].tint : 'text-dim')}
         />
-        {reach && <span className="text-dim tabular-nums">{Math.round(reach.ms)} ms</span>}
+        {reach && <span dir="ltr" className="text-dim tabular-nums">{i18n._('{latency} ms', { latency: Math.round(reach.ms) })}</span>}
       </Select>
 
-      <Tip text="Add an endpoint">
-        <Button type="button" variant="ghost" size="icon" aria-label="Add an endpoint" onClick={onAdd}>
+      <Tip text={i18n._('Add an endpoint')}>
+        <Button type="button" variant="ghost" size="icon" aria-label={i18n._('Add an endpoint')} onClick={onAdd}>
           <Plus />
         </Button>
       </Tip>
 
       {usingMock && (
-        <Tip text="No node is attached. Every balance on this page is made up">
+        <Tip text={i18n._('No node is attached. Every balance on this page is made up')}>
           <Badge variant="destructive">
-            mock data
+            {i18n._('mock data')}
           </Badge>
         </Tip>
       )}
@@ -176,7 +177,7 @@ function ActivityButton() {
     <span className="relative">
       <ToolButton
         icon={<History className="size-4" />}
-        label="Activity"
+        label={i18n._('Activity')}
         narrow
         onClick={() => setSidebar(true)}
       />
@@ -199,8 +200,8 @@ type View = 'accounts' | 'governance' | 'bridge'
  * address in the URL is a wallet that leaks which account somebody holds.
  */
 const VIEWS: TabOption<View>[] = [
-  { id: 'accounts', label: 'Accounts' },
-  { id: 'governance', label: 'Governance' },
+  { id: 'accounts', get label() { return i18n._('Accounts') } },
+  { id: 'governance', get label() { return i18n._('Governance') } },
 ]
 
 function Stat({ label, planck, lead = false }: { label: string; planck: bigint; lead?: boolean }) {
@@ -210,6 +211,7 @@ function Stat({ label, planck, lead = false }: { label: string; planck: bigint; 
     <div>
       <div className={CAPTION}>{label}</div>
       <div
+        dir="ltr"
         className={cn(
           'mt-1 font-mono font-semibold tracking-tight',
           lead ? 'text-3xl max-[560px]:text-2xl' : 'text-xl text-muted-foreground',
@@ -243,7 +245,7 @@ export function App() {
   const balances = useBalances(addresses)
   const facts = useFacts()
   const bridge = facts.data ? BRIDGES[facts.data.evmChainId] : undefined
-  const views: TabOption<View>[] = bridge ? [...VIEWS, { id: 'bridge', label: 'Bridge' }] : VIEWS
+  const views: TabOption<View>[] = bridge ? [...VIEWS, { id: 'bridge', label: i18n._('Bridge') }] : VIEWS
   const activeView: View = view === 'bridge' && !bridge ? 'accounts' : view
 
   const summary = accounts.reduce(
@@ -282,7 +284,7 @@ export function App() {
     if (!opened || !facts.data) return
     pending.current = null
     if (opened.genesis !== facts.data.genesis) {
-      toastProblem("That link doesn't name this chain")
+      toastProblem(i18n._("That link doesn't name this chain"))
       return
     }
     const { target } = opened
@@ -297,7 +299,7 @@ export function App() {
 
   const deleteGroup = (id: string) => {
     store.removeGroup(id)
-    toast('Group deleted')
+    toast(i18n._('Group deleted'))
     close()
   }
 
@@ -311,7 +313,7 @@ export function App() {
   return (
     <Tabs value={activeView} onChange={setView}>
       <header ref={setHeader} className="sticky top-0 z-40 border-b border-border bg-card">
-        <div className={cn(SHELL, 'flex flex-wrap items-center gap-3 py-2.5')}>
+        <div className={cn(SHELL, 'flex flex-wrap items-center gap-3 py-2.5 max-[1050px]:gap-2')}>
           <div className="flex items-center gap-2.5 text-[15px] font-bold tracking-tight">
             <img src={logo} width={22} height={22} alt="" />
             Numen Wallet
@@ -319,18 +321,22 @@ export function App() {
 
           <EndpointPicker onAdd={() => setModal({ kind: 'endpoint' })} />
 
-          <div className="ml-auto flex items-center gap-2 max-[560px]:w-full max-[560px]:justify-between">
-            <TabBar options={views} />
-            <div className="flex shrink-0 items-center gap-2">
+          <div className="ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2 max-[700px]:w-full max-[700px]:justify-between max-[700px]:gap-1.5">
+            <TabBar
+              options={views}
+              className="max-[1050px]:gap-0.5 max-[1050px]:[&>button]:px-2 max-[700px]:[&>button]:px-1.5"
+            />
+            <div className="ms-auto flex shrink-0 items-center gap-2 max-[700px]:gap-1.5">
               <ToolLink
                 href={docUrl('home')}
                 target="_blank"
                 rel="noopener"
                 icon={<BookOpen className="size-4" />}
-                label="Docs"
+                label={i18n._('Docs')}
                 narrow
               />
               <ActivityButton />
+              <LanguageMenu />
             </div>
           </div>
         </div>
@@ -340,9 +346,9 @@ export function App() {
         <main className={cn(SHELL, 'grow pt-20')}>
           <Empty className="mx-auto mt-0 max-w-md border-solid">
             <EmptyHeader>
-              <EmptyTitle className="font-bold">This endpoint answers for a different chain.</EmptyTitle>
+              <EmptyTitle className="font-bold">{i18n._('This endpoint answers for a different chain.')}</EmptyTitle>
               <EmptyDescription>{(facts.error as Error).message}</EmptyDescription>
-              <EmptyDescription>Pick another endpoint from the header.</EmptyDescription>
+              <EmptyDescription>{i18n._('Pick another endpoint from the header.')}</EmptyDescription>
             </EmptyHeader>
           </Empty>
         </main>
@@ -365,39 +371,39 @@ export function App() {
 
           <TabPanel value="accounts">
       <section className={cn(SHELL, 'flex flex-wrap items-end gap-10 pt-6 pb-1.5 max-[560px]:gap-6')}>
-        <Stat label="Total balance" planck={summary.total} lead />
-        <Stat label="Transferable" planck={summary.transferable} />
-        <Stat label="Locked" planck={summary.locked} />
+        <Stat label={i18n._('Total balance')} planck={summary.total} lead />
+        <Stat label={i18n._('Transferable')} planck={summary.transferable} />
+        <Stat label={i18n._('Locked')} planck={summary.locked} />
 
-        <div className="ml-auto flex flex-wrap gap-2 max-[560px]:ml-0">
+        <div className="ms-auto flex flex-wrap gap-2 max-[560px]:ms-0">
           <ToolButton
             icon={<Plus />}
-            label="Account"
+            label={i18n._('Account')}
             onClick={() => setModal({ kind: 'add' })}
           />
           <ToolButton
             icon={<RefreshCw />}
-            label="From JSON"
+            label={i18n._('From JSON')}
             onClick={() => setModal({ kind: 'fromJson' })}
           />
           <ToolButton
             icon={<Plus />}
-            label="Multisig"
+            label={i18n._('Multisig')}
             onClick={() => setModal({ kind: 'multisig' })}
           />
           <ToolButton
             icon={<Plus />}
-            label="Proxied"
+            label={i18n._('Proxied')}
             onClick={() => setModal({ kind: 'proxied' })}
           />
           <ToolButton
             icon={<Signature />}
-            label="Sign/Verify"
+            label={i18n._('Sign/Verify')}
             onClick={() => setModal({ kind: 'sign' })}
           />
           <ToolButton
             icon={<Plus />}
-            label="Group"
+            label={i18n._('Group')}
             onClick={() => setModal({ kind: 'newGroup' })}
           />
         </div>
@@ -408,16 +414,15 @@ export function App() {
         {accounts.length === 0 && store.layout.groups.length === 1 ? (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>No accounts yet.</EmptyTitle>
+              <EmptyTitle>{i18n._('No accounts yet.')}</EmptyTitle>
               <EmptyDescription>
-                Create a key here, import one you already have, connect a browser extension, or
-                just watch an address without holding its key.
+                {i18n._('Create a key here, import one you already have, connect a browser extension, or just watch an address without holding its key.')}
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="flex-row flex-wrap justify-center gap-2">
               <Button type="button" onClick={() => setModal({ kind: 'add' })}>
                 <Plus />
-                Add account
+                {i18n._('Add account')}
               </Button>
               <DocLink to="createAccount" size="default" />
             </EmptyContent>
@@ -581,10 +586,10 @@ export function App() {
 
         {modal?.kind === 'renameAccount' && selected && (
           <PromptModal
-            title="Rename this account"
-            label="Name"
+            title={i18n._('Rename this account')}
+            label={i18n._('Name')}
             initial={selected.name}
-            submitLabel="Save"
+            submitLabel={i18n._('Save')}
             onClose={close}
             onSubmit={(name) => store.renameAccount(selected.address, name)}
           />
@@ -692,9 +697,9 @@ export function App() {
 
         {modal?.kind === 'newGroup' && (
           <PromptModal
-            title="New group"
-            label="Name"
-            submitLabel="Create"
+            title={i18n._('New group')}
+            label={i18n._('Name')}
+            submitLabel={i18n._('Create')}
             onClose={close}
             onSubmit={(name) => store.addGroup(name)}
           />
@@ -702,10 +707,10 @@ export function App() {
 
         {modal?.kind === 'renameGroup' && targetGroup && (
           <PromptModal
-            title="Rename group"
-            label="Name"
+            title={i18n._('Rename group')}
+            label={i18n._('Name')}
             initial={targetGroup.name}
-            submitLabel="Save"
+            submitLabel={i18n._('Save')}
             onClose={close}
             onSubmit={(name) => store.renameGroup(targetGroup.id, name)}
           />
@@ -713,13 +718,12 @@ export function App() {
 
         {modal?.kind === 'deleteGroup' && targetGroup && !isSystemGroup(targetGroup) && (
           <ConfirmModal
-            title="Delete group"
-            submitLabel="Delete"
+            title={i18n._('Delete group')}
+            submitLabel={i18n._('Delete')}
             onClose={close}
             onConfirm={() => deleteGroup(targetGroup.id)}
           >
-            {plural(targetGroup.accounts.length, 'account')} will move to{' '}
-            {store.layout.groups.find((group) => group.id === UNGROUPED_ID)?.name}.
+            {i18n._('{count, plural, =1 {1 account} other {{count} accounts}} will move to {name}.', { count: targetGroup.accounts.length, name: store.layout.groups.find((group) => group.id === UNGROUPED_ID)?.name })}
           </ConfirmModal>
         )}
       </FormScope>

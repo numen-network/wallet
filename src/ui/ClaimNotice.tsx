@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Button } from '@/components/ui/button'
 import { Tip } from '@/ui/Tip'
 
@@ -28,7 +29,7 @@ export function ClaimNotice({
       <Tip text={disabled ? reason : undefined}>
         <span className="flex has-[:disabled]:cursor-not-allowed">
           <Button type="button" variant="soft" size="xs" disabled={disabled} onClick={onClaim}>
-            Claim
+            {i18n._('Claim')}
           </Button>
         </span>
       </Tip>

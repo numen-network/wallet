@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { addYears, format, parseISO } from 'date-fns'
 import { CalendarDays } from 'lucide-react'
@@ -25,7 +26,7 @@ export function DateField({
   value,
   onChange,
   min,
-  placeholder = 'Pick a date',
+  placeholder = i18n._('Pick a date'),
   className,
 }: {
   /** Accessible name, since the box shows a day rather than a label. */

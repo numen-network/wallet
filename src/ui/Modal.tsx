@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { FormEvent, ReactNode } from 'react'
 import {
   Dialog,
@@ -76,8 +77,8 @@ export function ModalPage({
   doc,
   onClose,
   onSubmit,
-  submitLabel = 'Save',
-  cancelLabel = 'Cancel',
+  submitLabel = i18n._('Save'),
+  cancelLabel = i18n._('Cancel'),
   onCancel,
   danger = false,
   disabled = false,

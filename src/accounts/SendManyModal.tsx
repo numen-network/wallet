@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { useFacts, useFeeEstimate, useSymbol } from '@/chain/queries'
 import { batched, type Operation } from '@/chain/types'
@@ -63,7 +64,7 @@ export function SendMany({
     if (!calls) return false
 
     if (total > spendable) {
-      return call.refuse('The rows come to more than this account can send, fee included')
+      return call.refuse(i18n._('The rows come to more than this account can send, fee included'))
     }
 
     return call.run(submit(batched(calls), call.password), { sent })
@@ -71,14 +72,14 @@ export function SendMany({
 
   return (
     <CallPage
-      title="Batch send"
+      title={i18n._('Batch send')}
       doc="sendBatch"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       aside={tabs}
       footNote={
         account.multisig &&
-        `Needs any ${account.multisig.threshold} of ${account.multisig.signatories.length} signatures`
+        i18n._('Needs any {threshold} of {value2} signatures', { threshold: account.multisig.threshold, value2: account.multisig.signatories.length })
       }
       from={signer.address}
       needsPassword={needsPassword}
@@ -92,11 +93,11 @@ export function SendMany({
       {/* The account being spent from is an address like any other, so it wears
           the same box rather than a card of its own */}
       <AddressField
-        label="From"
+        label={i18n._('From')}
         value={account.address}
         onChange={() => {}}
         accounts={[account]}
-        aside={`transferable ${formatAmount(transferable, { precision: 4 })} ${symbol}`}
+        aside={i18n._('transferable {transferable} {symbol}', { transferable: formatAmount(transferable, { precision: 4 }), symbol })}
         readOnly
       />
 
@@ -105,8 +106,8 @@ export function SendMany({
       {/* Payments take one line while the address column gets at least 350px, and two lines below that */}
       <div className="@container">
         <div className="mt-4 grid grid-cols-[1fr_200px_28px] gap-x-2 @max-[594px]:hidden">
-          <span className={CAPTION}>Address</span>
-          <span className={CAPTION}>Amount</span>
+          <span className={CAPTION}>{i18n._('Address')}</span>
+          <span className={CAPTION}>{i18n._('Amount')}</span>
           <span />
         </div>
 
@@ -120,7 +121,7 @@ export function SendMany({
             >
               <span>
                 <AddressField
-                  label={`Address ${index + 1}`}
+                  label={i18n._('Address {value}', { value: index + 1 })}
                   value={row.to}
                   onChange={(to) => setRow(index, { to })}
                   accounts={others}
@@ -131,7 +132,7 @@ export function SendMany({
               </span>
 
               <AmountField
-                label={`Amount ${index + 1}`}
+                label={i18n._('Amount {value}', { value: index + 1 })}
                 value={row.amount}
                 onChange={(amount) => setRow(index, { amount })}
                 labelled={false}
@@ -141,7 +142,7 @@ export function SendMany({
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label={`Remove row ${index + 1}`}
+                aria-label={i18n._('Remove row {value}', { value: index + 1 })}
                 className="@max-[594px]:col-start-2 @max-[594px]:row-start-1"
                 onClick={() => {
                   // Removing the only row leaves a blank one, so the form never
@@ -160,10 +161,10 @@ export function SendMany({
       <div className="mt-3 flex items-center gap-3">
         <Button type="button" variant="outline" onClick={() => patch({ rows: [...rows, BLANK] })}>
           <Plus />
-          Add
+          {i18n._('Add')}
         </Button>
         <span className={cn('ml-auto', NOTE)}>
-          {rows.length === 1 ? '1 payment' : `${rows.length} payments`}, adding up to{' '}
+          {i18n._('{count, plural, =1 {1 payment} other {{count} payments}}, adding up to', { count: rows.length })}{' '}
           <b className="font-mono font-semibold text-foreground">
             {formatAmount(total)} {symbol}
           </b>

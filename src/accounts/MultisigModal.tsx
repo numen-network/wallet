@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import { useMemo, useState } from 'react'
 import { shorten } from '@/lib/address'
 import { cn } from '@/lib/cn'
@@ -36,31 +38,31 @@ export function MultisigModal({ accounts, onClose }: { accounts: Account[]; onCl
 
   const submit = () => {
     if (!derived) {
-      setError('Enter at least two different signatory addresses and a threshold within their count')
+      setError(i18n._('Enter at least two different signatory addresses and a threshold within their count'))
       return false
     }
     if (layout.multisig.some((entry) => entry.address === derived.address)) {
-      setError('That multisig is already in the wallet')
+      setError(i18n._('That multisig is already in the wallet'))
       return false
     }
 
     addMultisig({
       address: derived.address,
-      name: name.trim() || 'Multisig',
+      name: name.trim() || i18n._('Multisig'),
       threshold: Number(threshold),
       signatories: derived.signatories,
     })
     moveAccount(derived.address, groupId, Number.MAX_SAFE_INTEGER)
-    toast('Multisig added')
+    toast(i18n._('Multisig added'))
   }
 
   return (
-    <Modal title="Add multisig" doc="multisigCreate" submitLabel="Add" onClose={onClose} onSubmit={submit}>
-      <Field label="Name">
+    <Modal title={i18n._('Add multisig')} doc="multisigCreate" submitLabel={i18n._('Add')} onClose={onClose} onSubmit={submit}>
+      <Field label={i18n._('Name')}>
         <Input
           value={name}
           maxLength={40}
-          placeholder="Multisig"
+          placeholder={i18n._('Multisig')}
           onChange={(event) => setName(event.target.value)}
         />
       </Field>
@@ -68,12 +70,12 @@ export function MultisigModal({ accounts, onClose }: { accounts: Account[]; onCl
       {/* One box per signatory, since a set of addresses is a list rather than a
           paragraph, and each one is worth an identicon and a name */}
       <FieldSet className="mt-4">
-        <FieldLegend>Signatories</FieldLegend>
+        <FieldLegend>{i18n._('Signatories')}</FieldLegend>
 
         {rows.map((row, index) => (
           <div key={index} className="mt-1.5 grid grid-cols-[1fr_28px] items-start gap-x-2">
             <AddressField
-              label={`Signatory ${index + 1}`}
+              label={i18n._('Signatory {value}', { value: index + 1 })}
               value={row}
               onChange={(next) => setRow(index, next)}
               accounts={accounts}
@@ -84,7 +86,7 @@ export function MultisigModal({ accounts, onClose }: { accounts: Account[]; onCl
               type="button"
               variant="ghost"
               size="icon"
-              aria-label={`Remove signatory ${index + 1}`}
+              aria-label={i18n._('Remove signatory {value}', { value: index + 1 })}
               disabled={rows.length <= LEAST}
               onClick={() => setRows(rows.filter((_, at) => at !== index))}
             >
@@ -96,12 +98,12 @@ export function MultisigModal({ accounts, onClose }: { accounts: Account[]; onCl
         <div className="mt-3">
           <Button type="button" variant="outline" onClick={() => setRows([...rows, ''])}>
             <Plus />
-            Add signatory
+            {i18n._('Add signatory')}
           </Button>
         </div>
       </FieldSet>
 
-      <Field label="Threshold">
+      <Field label={i18n._('Threshold')}>
         <Input
           value={threshold}
           inputMode="numeric"
@@ -114,16 +116,15 @@ export function MultisigModal({ accounts, onClose }: { accounts: Account[]; onCl
       <p className="mt-3 text-[12.5px] text-muted-foreground">
         {derived ? (
           <>
-            Address <span className="font-mono">{shorten(derived.address)}</span>, spendable by any{' '}
-            {threshold} of {derived.signatories.length}
+            <Trans>Address <span className="font-mono">{shorten(derived.address)}</span>, spendable by any{' '}
+            {threshold} of {derived.signatories.length}</Trans>
           </>
         ) : (
-          'The address appears once the signatories and threshold add up'
+          i18n._('The address appears once the signatories and threshold add up')
         )}
       </p>
       <p className={cn('mt-1', NOTE)}>
-        Sending starts with one signatory here and runs once enough of the others have signed.
-        A multisig with no signatory here only holds and receives.
+        {i18n._('Sending starts with one signatory here and runs once enough of the others have signed. A multisig with no signatory here only holds and receives.')}
       </p>
 
       <FieldError>{error}</FieldError>

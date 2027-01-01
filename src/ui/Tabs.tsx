@@ -43,7 +43,7 @@ export function TabBar<T extends string>({
       {options.map((option) => (
         <TabsTrigger key={option.id} value={option.id}>
           {option.label}
-          {option.count ? <span className="pl-1.5 opacity-55">{option.count}</span> : null}
+          {option.count ? <span className="ps-1.5 opacity-55">{option.count}</span> : null}
         </TabsTrigger>
       ))}
     </TabsList>

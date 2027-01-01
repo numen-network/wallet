@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { ReactNode } from 'react'
 import { isHex } from '@polkadot/util'
 import { isQualified, shortfall, type Standing } from '@/chain/identity'
@@ -67,17 +68,17 @@ interface Chain {
 type Page = 'seat' | 'keys'
 
 const PAGES: TabOption<Page>[] = [
-  { id: 'seat', label: 'Seat' },
-  { id: 'keys', label: 'Session keys' },
+  { id: 'seat', get label() { return i18n._('Seat') } },
+  { id: 'keys', get label() { return i18n._('Session keys') } },
 ]
 
 const GATE_NAMES: Record<Gate, string> = {
-  membership: 'membership',
-  seats: 'seats',
-  keys: 'session keys',
-  identity: 'identity',
-  cooldown: 'cooldown',
-  balance: 'balance',
+  get membership() { return i18n._('membership') },
+  get seats() { return i18n._('seats') },
+  get keys() { return i18n._('session keys') },
+  get identity() { return i18n._('identity') },
+  get cooldown() { return i18n._('cooldown') },
+  get balance() { return i18n._('balance') },
 }
 
 const WARNING = 'mt-2.5 text-[12.5px] text-destructive'
@@ -85,9 +86,7 @@ const WARNING = 'mt-2.5 text-[12.5px] text-destructive'
 const coins = (planck: bigint, symbol: string) => `${formatAmount(planck, { precision: 4 })} ${symbol}`
 
 const blockAt = (block: number, height: number, blockSeconds: number | undefined) =>
-  `block ${block.toLocaleString('en-US')}${
-    blockSeconds && block > height ? `, ${waitToTheMinute(block - height, blockSeconds)}` : ''
-  }`
+  i18n._('block {value1}{value2}', { value1: block.toLocaleString('en-US'), value2: blockSeconds && block > height ? `, ${waitToTheMinute(block - height, blockSeconds)}` : '' })
 
 const nextHandover = (chain: Chain, address: string) =>
   handoverAt(
@@ -134,8 +133,8 @@ function Seat(props: SeatProps) {
     }
   }
   return (
-    <ModalPage title="Validator seat" aside={props.tabs} onClose={props.onClose} submitLabel={null}>
-      <Empty className="mt-0 p-6">Reading the chain…</Empty>
+    <ModalPage title={i18n._('Validator seat')} aside={props.tabs} onClose={props.onClose} submitLabel={null}>
+      <Empty className="mt-0 p-6">{i18n._('Reading the chain…')}</Empty>
     </ModalPage>
   )
 }
@@ -154,7 +153,7 @@ function SeatForm({
   const leaving = operation.kind === 'requestExit'
   return (
     <CallPage
-      title="Validator seat"
+      title={i18n._('Validator seat')}
       doc={leaving ? 'validatorLeave' : 'validatorJoin'}
       submitLabel={label}
       danger={leaving}
@@ -193,17 +192,17 @@ function JoinChecks({
   const balance = coins(free, facts.symbol) + (record.kind === 'lock' ? ' free' : ' available')
   const says: Record<Gate, string> = {
     membership: passes.membership
-      ? 'not in the set'
-      : set.queued.includes(address) ? 'already queued' : 'already in the set',
-    seats: `${taken.toLocaleString('en-US')} of ${facts.maxValidators.toLocaleString('en-US')} taken`,
-    keys: passes.keys ? 'registered' : record.keys ? 'replace under Session keys' : 'none, set them under Session keys',
+      ? i18n._('not in the set')
+      : set.queued.includes(address) ? i18n._('already queued') : i18n._('already in the set'),
+    seats: i18n._('{value1} of {value2} taken', { value1: taken.toLocaleString('en-US'), value2: facts.maxValidators.toLocaleString('en-US') }),
+    keys: passes.keys ? 'registered' : record.keys ? i18n._('replace under Session keys') : i18n._('none, set them under Session keys'),
     identity: passes.identity
-      ? 'clears the standard'
-      : (shortfall(standing) ?? 'does not clear the standard'),
+      ? i18n._('clears the standard')
+      : (shortfall(standing) ?? i18n._('does not clear the standard')),
     cooldown: record.cooldown === null || passes.cooldown
       ? 'none'
-      : `through ${blockAt(record.cooldown, height, facts.blockSeconds)}`,
-    balance: passes.balance ? balance : `${balance}, ${coins(amount, facts.symbol)} needed`,
+      : i18n._('through {blockAt}', { blockAt: blockAt(record.cooldown, height, facts.blockSeconds) }),
+    balance: passes.balance ? balance : i18n._('{balance}, {coins} needed', { balance, coins: coins(amount, facts.symbol) }),
   }
 
   return (
@@ -235,7 +234,7 @@ function LockSeat(props: SeatProps & {
       {...props}
       signing={signing}
       operation={lock ? { kind: 'requestExit' } : { kind: 'lockStake' }}
-      label={lock ? 'Leave the set' : 'Join the set'}
+      label={lock ? i18n._('Leave the set') : i18n._('Join the set')}
       blocked={!lock && (!join || join.blocked)}
     >
       {lock ? (
@@ -244,18 +243,17 @@ function LockSeat(props: SeatProps & {
         <>
           <Card variant="muted" size="sm">
             <Facts rows={[
-              { name: 'stake', value: record.exempt ? 'exempt' : 'non-exempt' },
-              { name: 'locked until', value: at(stake.until) },
-              { name: 'votes from', value: at(votesFrom) },
+              { name: i18n._('stake'), value: record.exempt ? i18n._('exempt') : i18n._('non-exempt') },
+              { name: i18n._('locked until'), value: at(stake.until) },
+              { name: i18n._('votes from'), value: at(votesFrom) },
             ]} />
           </Card>
           <JoinChecks chain={chain} address={account.address} {...join} />
           <p className={WARNING}>
-            Have the node online with its session keys by {at(votesFrom)}. Missing one session's
-            heartbeat gets this account kicked.
+            {i18n._('Have the node online with its session keys by ')}{at(votesFrom)}{i18n._(". Missing one session's heartbeat gets this account kicked.")}
           </p>
         </>
-      ) : <Empty className="mt-0 p-6">Reading the chain…</Empty>}
+      ) : <Empty className="mt-0 p-6">{i18n._('Reading the chain…')}</Empty>}
     </SeatForm>
   )
 }
@@ -275,20 +273,19 @@ function Leaving({ chain, address, lock, heartbeat, duration }: {
     <>
       <Card variant="muted" size="sm">
         <Facts rows={[
-          { name: 'stake', value: staked ? `${coins(lock.amount, facts.symbol)} locked` : 'none locked' },
+          { name: i18n._('stake'), value: staked ? i18n._('{coins} locked', { coins: coins(lock.amount, facts.symbol) }) : i18n._('none locked') },
           ...(heartbeat === null ? [] : [{
-            name: 'heartbeat',
-            value: heartbeat ? 'received this session' : 'none yet this session',
+            name: i18n._('heartbeat'),
+            value: heartbeat ? i18n._('received this session') : i18n._('none yet this session'),
             bad: !heartbeat,
           }]),
-          { name: 'leaving takes effect', value: ends === null ? 'at once' : at(ends) },
-          ...(staked ? [{ name: 'unlocks', value: at(lock.until) }] : []),
+          { name: i18n._('leaving takes effect'), value: ends === null ? i18n._('at once') : at(ends) },
+          ...(staked ? [{ name: i18n._('unlocks'), value: at(lock.until) }] : []),
         ]} />
       </Card>
       {staked && (
         <p className={WARNING}>
-          Nothing unlocks the stake before {at(lock.until)}. Joining again before then locks it for{' '}
-          {waitFor(duration, facts.blockSeconds)} from that day.
+          {i18n._('Nothing unlocks the stake before {until}. Joining again before then locks it for {duration} from that day.', { until: at(lock.until), duration: waitFor(duration, facts.blockSeconds) })}
         </p>
       )}
     </>
@@ -302,8 +299,8 @@ interface BondInfo {
 }
 
 const ACTIONS = [
-  { id: 'increase', label: 'Add stake' },
-  { id: 'exit', label: 'Exit' },
+  { id: 'increase', get label() { return i18n._('Add stake') } },
+  { id: 'exit', get label() { return i18n._('Exit') } },
 ] as const
 
 function BondSeat(props: SeatProps & BondInfo) {
@@ -330,8 +327,8 @@ function BondSeat(props: SeatProps & BondInfo) {
     ? joinOf(chain, address, standing, available, amount < minimum ? minimum : amount)
     : null
   const problem = plan.problem
-    ?? (amount < minimum ? `Add at least ${coins(minimum, facts.symbol)}` : null)
-    ?? (amount > available ? 'Leave enough for the fee and account deposit' : null)
+    ?? (amount < minimum ? i18n._('Add at least {coins}', { coins: coins(minimum, facts.symbol) }) : null)
+    ?? (amount > available ? i18n._('Leave enough for the fee and account deposit') : null)
   const blocked = !leaving && (
     !!problem || !balance || ownFee === undefined || (!active && (!join || join.blocked))
   )
@@ -341,7 +338,7 @@ function BondSeat(props: SeatProps & BondInfo) {
       {...props}
       signing={signing}
       operation={operation}
-      label={leaving ? 'Leave the set' : active ? 'Add stake' : 'Join the set'}
+      label={leaving ? i18n._('Leave the set') : active ? i18n._('Add stake') : i18n._('Join the set')}
       blocked={blocked}
     >
       <BondStatus {...props} address={address} />
@@ -356,28 +353,28 @@ function BondSeat(props: SeatProps & BondInfo) {
         <>
           {record.bond && (
             <AmountField
-              label="Target stake"
+              label={i18n._('Target stake')}
               value={plan.target}
               onChange={(value) => setInput({ field: 'target', value })}
             />
           )}
           <AmountField
-            label={record.bond ? 'Amount to add' : 'Stake amount'}
+            label={record.bond ? i18n._('Amount to add') : i18n._('Stake amount')}
             value={plan.added}
             onChange={(value) => setInput({ field: 'added', value })}
           />
-          <FieldError>{fee.isError ? 'Could not estimate the fee' : input.value && problem}</FieldError>
+          <FieldError>{fee.isError ? i18n._('Could not estimate the fee') : input.value && problem}</FieldError>
           <Card variant="muted" size="sm" className="mt-2.5">
             <Facts rows={[
-              { name: record.bond ? 'minimum addition' : 'minimum stake', value: coins(minimum, facts.symbol) },
-              { name: 'per weight unit', value: coins(rules.weightUnit, facts.symbol) },
-              ...(active ? [{ name: 'available', value: coins(available, facts.symbol) }] : []),
+              { name: record.bond ? i18n._('minimum addition') : i18n._('minimum stake'), value: coins(minimum, facts.symbol) },
+              { name: i18n._('per weight unit'), value: coins(rules.weightUnit, facts.symbol) },
+              ...(active ? [{ name: i18n._('available'), value: coins(available, facts.symbol) }] : []),
             ]} />
           </Card>
           {join && <JoinChecks chain={chain} address={address} {...join} />}
           <p className={WARNING}>
-            {record.bond && !active && record.bond.amount > 0n && 'Rejoining cancels the pending refund. '}
-            Your stake goes into escrow. Refunds become eligible {waitToTheMinute(rules.unbondingDuration, facts.blockSeconds)} after duties end.
+            {record.bond && !active && record.bond.amount > 0n && i18n._('Rejoining cancels the pending refund. ')}
+            {i18n._('Your stake goes into escrow. Refunds become eligible {delay} after duties end.', { delay: waitToTheMinute(rules.unbondingDuration, facts.blockSeconds) })}
           </p>
         </>
       )}
@@ -392,26 +389,26 @@ function BondStatus({ chain, record, rules, address }: BondInfo & { address: str
   const votesFrom = nextBoundary(height, facts.sessionPeriod, facts.sessionOffset) + facts.sessionPeriod
   const rows: Fact[] = []
   if (!bond) {
-    rows.push({ name: 'earliest session', value: at(votesFrom) })
+    rows.push({ name: i18n._('earliest session'), value: at(votesFrom) })
   } else {
     const status = bond.status === 'Kicked' ? 'kicked'
-      : bond.status === 'ExitRequested' ? 'exit requested'
+      : bond.status === 'ExitRequested' ? i18n._('exit requested')
       : set.queued.includes(address) ? 'queued' : duty ? 'serving' : 'elected'
-    rows.push({ name: 'seat', value: status }, { name: 'in escrow', value: coins(bond.amount, facts.symbol) })
+    rows.push({ name: i18n._('seat'), value: status }, { name: i18n._('in escrow'), value: coins(bond.amount, facts.symbol) })
     if (bond.status !== 'Active' && bond.amount > 0n) {
-      rows.push({ name: 'refund', value: bond.unlockBlock === null ? 'waiting for duties to end'
-        : bond.unlockBlock <= height ? 'awaiting automatic payout' : `eligible from ${at(bond.unlockBlock)}` })
+      rows.push({ name: i18n._('refund'), value: bond.unlockBlock === null ? i18n._('waiting for duties to end')
+        : bond.unlockBlock <= height ? i18n._('awaiting automatic payout') : i18n._('eligible from {at}', { at: at(bond.unlockBlock) }) })
     }
   }
   if (duty) {
     const submitted = duty.proofs.filter((proof) => proof === 'submitted').length
     const challenged = duty.proofs.includes('challenged')
     rows.push(
-      { name: 'GRANDPA vote', value: duty.voted ? 'recorded this session' : 'none recorded yet' },
-      { name: 'state proofs', value: `${submitted} of ${duty.proofs.length}${challenged ? ', challenged' : ''}`, bad: challenged },
-      { name: 'voting weight', value: duty.effectiveWeight.toLocaleString('en-US') },
-      { name: 'reward weight', value: duty.paidWeight.toLocaleString('en-US') },
-      { name: 'missed sessions', value: `${record.offlineSessions} of ${rules.offlineThreshold}` },
+      { name: i18n._('GRANDPA vote'), value: duty.voted ? i18n._('recorded this session') : i18n._('none recorded yet') },
+      { name: i18n._('state proofs'), value: challenged ? i18n._('{submitted} of {total}, challenged', { submitted, total: duty.proofs.length }) : i18n._('{submitted} of {total}', { submitted, total: duty.proofs.length }), bad: challenged },
+      { name: i18n._('voting weight'), value: duty.effectiveWeight.toLocaleString('en-US') },
+      { name: i18n._('reward weight'), value: duty.paidWeight.toLocaleString('en-US') },
+      { name: i18n._('missed sessions'), value: i18n._('{offlineSessions} of {offlineThreshold}', { offlineSessions: record.offlineSessions, offlineThreshold: rules.offlineThreshold }) },
     )
   }
   return <Card variant="muted" size="sm"><Facts rows={rows} /></Card>
@@ -426,14 +423,14 @@ function ExitTerms({ chain, record, rules, address }: BondInfo & { address: stri
     <>
       <Card variant="muted" size="sm" className="mt-2.5">
         <Facts rows={[
-          { name: 'estimated end', value: ends === null ? 'on exit' : at(ends) },
-          { name: 'rejoin cooldown', value: waitToTheMinute(rules.rejoinCooldown, facts.blockSeconds) },
-          { name: 'earliest refund', value: record.bond?.amount ? at(refund) : 'nothing to refund' },
+          { name: i18n._('estimated end'), value: ends === null ? i18n._('on exit') : at(ends) },
+          { name: i18n._('rejoin cooldown'), value: waitToTheMinute(rules.rejoinCooldown, facts.blockSeconds) },
+          { name: i18n._('earliest refund'), value: record.bond?.amount ? at(refund) : i18n._('nothing to refund') },
         ]} />
       </Card>
       <p className={WARNING}>
-        {ends !== null && 'Keep your node online until all duties end. '}
-        {!!record.bond?.amount && 'Refunds are automatic. Finality and the payout queue can delay payment.'}
+        {ends !== null && i18n._('Keep your node online until all duties end. ')}
+        {!!record.bond?.amount && i18n._('Refunds are automatic. Finality and the payout queue can delay payment.')}
       </p>
     </>
   )
@@ -470,17 +467,17 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
   const command = `curl -H "Content-Type: application/json" -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["${publicKeyOf(account.address)}"]}' http://localhost:9944`
 
   const form = () => {
-    if (!pasted) return call.refuse('Paste the keys the node answered with')
-    if (!proven) return call.refuse('Paste the proof the node answered with')
+    if (!pasted) return call.refuse(i18n._('Paste the keys the node answered with'))
+    if (!proven) return call.refuse(i18n._('Paste the proof the node answered with'))
 
     return call.run(submit({ kind: 'setKeys', keys, proof }, call.password), { sent: drop })
   }
 
   return (
     <CallPage
-      title="Session keys"
+      title={i18n._('Session keys')}
       doc="validatorJoin"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       aside={tabs}
       from={signer.address}
@@ -493,29 +490,29 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
       onSubmit={form}
     >
       <Card variant="muted" size="sm">
-        <CardDescription>Registered now</CardDescription>
+        <CardDescription>{i18n._('Registered now')}</CardDescription>
         <Facts
           rows={
             !record
-              ? [{ name: 'keys', value: 'reading the chain…' }]
+              ? [{ name: i18n._('keys'), value: i18n._('reading the chain…') }]
               : record.keys
                 ? keyRows(record.keys)
-                : [{ name: 'keys', value: 'none' }]
+                : [{ name: i18n._('keys'), value: 'none' }]
           }
         />
       </Card>
 
       <Card variant="muted" size="sm" className="mt-2.5">
-        <CardDescription>Run on the validator node</CardDescription>
+        <CardDescription>{i18n._('Run on the validator node')}</CardDescription>
         <div className="flex items-start gap-1.5">
           <code className="min-w-0 flex-1 font-mono text-[12px] break-all text-muted-foreground">
             {command}
           </code>
-          <CopyButton text={command} label="Copy the command" />
+          <CopyButton text={command} label={i18n._('Copy the command')} />
         </div>
       </Card>
 
-      <Field label="Keys" className="mt-3.5">
+      <Field label={i18n._('Keys')} className="mt-3.5">
         <Input
           className="font-mono"
           value={draft.keys}
@@ -525,9 +522,9 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
           onChange={(event) => patch({ keys: event.target.value })}
         />
       </Field>
-      <FieldError>{unreadable && 'Not the session keys this chain takes'}</FieldError>
+      <FieldError>{unreadable && i18n._('Not the session keys this chain takes')}</FieldError>
 
-      <Field label="Proof">
+      <Field label={i18n._('Proof')}>
         <Input
           className="font-mono"
           value={draft.proof}
@@ -537,19 +534,18 @@ function Keys({ account, signers, tabs, onClose }: ValidatorModalProps & { tabs:
           onChange={(event) => patch({ proof: event.target.value })}
         />
       </Field>
-      <FieldError>{proof !== '' && !proven && 'Not a 0x hex string'}</FieldError>
+      <FieldError>{proof !== '' && !proven && i18n._('Not a 0x hex string')}</FieldError>
 
       {pasted && (
         <Card variant="muted" size="sm" className="mt-2.5">
-          <CardDescription>Pasted</CardDescription>
+          <CardDescription>{i18n._('Pasted')}</CardDescription>
           <Facts rows={keyRows(pasted)} />
         </Card>
       )}
 
       {handover !== null && (
         <p className={WARNING}>
-          The keys in use keep voting until {blockAt(handover, height, facts?.blockSeconds)}. Keep
-          the node holding them running until then.
+          {i18n._('The keys in use keep voting until ')}{blockAt(handover, height, facts?.blockSeconds)}{i18n._('. Keep the node holding them running until then.')}
         </p>
       )}
 

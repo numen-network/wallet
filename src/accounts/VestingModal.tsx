@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment, type ReactNode } from 'react'
 import { useFacts, useHead, useSymbol, useVesting } from '@/chain/queries'
 import type { AccountBalance, Operation } from '@/chain/types'
@@ -43,14 +44,14 @@ interface VestingModalProps {
 type Mode = 'unlock' | 'grant'
 
 const MODES: TabOption<Mode>[] = [
-  { id: 'unlock', label: 'Unlock' },
-  { id: 'grant', label: 'Grant' },
+  { id: 'unlock', get label() { return i18n._('Unlock') } },
+  { id: 'grant', get label() { return i18n._('Grant') } },
 ]
 
 const PARTS: { key: keyof ScheduleSplit; label: string; tone: string }[] = [
-  { key: 'unlocked', label: 'unlocked', tone: 'bg-primary/40' },
-  { key: 'unlockable', label: 'unlockable', tone: 'bg-primary' },
-  { key: 'stillVesting', label: 'still vesting', tone: 'bg-hint' },
+  { key: 'unlocked', get label() { return i18n._('unlocked') }, tone: 'bg-primary/40' },
+  { key: 'unlockable', get label() { return i18n._('unlockable') }, tone: 'bg-primary' },
+  { key: 'stillVesting', get label() { return i18n._('still vesting') }, tone: 'bg-hint' },
 ]
 
 const UNVESTED: Vesting = { schedules: [], lock: 0n }
@@ -126,23 +127,23 @@ function Unlock({
   const form = () => call.run(submit(operation, call.password))
 
   const amount = (planck: bigint) => `${formatAmount(planck, { precision: 4 })} ${symbol}`
-  const block = (at: number) => `block ${at.toLocaleString('en-US')}`
+  const block = (at: number) => i18n._('block {value}', { value: at.toLocaleString('en-US') })
 
   const ends = (schedule: VestingSchedule) => {
     const last = endsAt(schedule)
-    if (last <= height) return `${block(last)}, fully vested`
+    if (last <= height) return i18n._('{block}, fully vested', { block: block(last) })
     return facts ? `${block(last)}, ${waitFor(last - height, facts.blockSeconds)}` : block(last)
   }
 
   return (
     <CallPage
-      title="Vesting"
+      title={i18n._('Vesting')}
       doc="vestingUnlock"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={free === 0n}
       aside={tabs}
-      footNote={held.length > 0 && free === 0n && 'Nothing new to unlock'}
+      footNote={held.length > 0 && free === 0n && i18n._('Nothing new to unlock')}
       from={signer.address}
       needsPassword={needsPassword && free > 0n}
       operation={free > 0n ? wrap(operation) : null}
@@ -153,21 +154,21 @@ function Unlock({
       onSubmit={form}
     >
       <AddressField
-        label="For"
+        label={i18n._('For')}
         value={target}
         onChange={(address) => setTarget(resolveAddress(address)!)}
         accounts={accounts}
       />
 
       {held.length === 0 ? (
-        <Empty className="mt-2.5 p-6">Nothing is vesting on this account.</Empty>
+        <Empty className="mt-2.5 p-6">{i18n._('Nothing is vesting on this account.')}</Empty>
       ) : (
         <>
           {/* The two figures the lock splits into, since what is worth
               signing for is the first of them */}
           <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-            <Figure label="Unlockable" value={amount(free)} lit={free > 0n} />
-            <Figure label="Still vesting" value={amount(stillLocked(held, height))} />
+            <Figure label={i18n._('Unlockable')} value={amount(free)} lit={free > 0n} />
+            <Figure label={i18n._('Still vesting')} value={amount(stillLocked(held, height))} />
           </div>
 
           <div className="mt-2.5 grid gap-1.5">
@@ -181,7 +182,7 @@ function Unlock({
                       {amount(schedule.locked)}
                     </span>
                     <span className="text-[11.5px] text-dim tabular-nums">
-                      {formatPercent(done, schedule.locked)} vested
+                      {i18n._('{done} vested', { done: formatPercent(done, schedule.locked) })}
                     </span>
                   </div>
                   <VestingBar split={split} whole={schedule.locked} />
@@ -207,12 +208,12 @@ function Unlock({
                         ...(facts
                           ? [
                               {
-                                name: 'unlocks',
-                                value: `${amount(perDay(schedule, facts.blockSeconds))} a day`,
+                                name: i18n._('unlocks'),
+                                value: i18n._('{amount} a day', { amount: amount(perDay(schedule, facts.blockSeconds)) }),
                               },
                             ]
                           : []),
-                        { name: 'ends', value: ends(schedule) },
+                        { name: i18n._('ends'), value: ends(schedule) },
                       ]}
                     />
                   </div>
@@ -272,18 +273,16 @@ function Grant({
   // How far off it is, where there is any distance to say. A start the chain
   // has already passed is now, and saying so twice adds nothing
   const at = (mark: number) =>
-    `block ${mark.toLocaleString('en-US')}${
-      mark > height && facts ? `, ${waitFor(mark - height, facts.blockSeconds)}` : ''
-    }`
+    i18n._('block {value1}{value2}', { value1: mark.toLocaleString('en-US'), value2: mark > height && facts ? `, ${waitFor(mark - height, facts.blockSeconds)}` : '' })
 
   const form = () => {
-    if (!target) return call.refuse('Enter a Numen or EVM address')
+    if (!target) return call.refuse(i18n._('Enter a Numen or EVM address'))
     // An empty box parses as nothing, so this is the only amount error there is
     if (facts && locked < facts.minVestedTransfer) {
-      return call.refuse(`A grant has to be at least ${shown(facts.minVestedTransfer)}`)
+      return call.refuse(i18n._('A grant has to be at least {shown}', { shown: shown(facts.minVestedTransfer) }))
     }
-    if (locked > transferable) return call.refuse('More than this account can send')
-    if (!(over > 0)) return call.refuse('Say how many days it unlocks over')
+    if (locked > transferable) return call.refuse(i18n._('More than this account can send'))
+    if (!(over > 0)) return call.refuse(i18n._('Say how many days it unlocks over'))
 
     if (!operation) return false
 
@@ -292,9 +291,9 @@ function Grant({
 
   return (
     <CallPage
-      title="Grant a vesting schedule"
+      title={i18n._('Grant a vesting schedule')}
       doc="vestingGrant"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       aside={tabs}
       from={signer.address}
@@ -307,36 +306,36 @@ function Grant({
       onSubmit={form}
     >
       <AddressField
-        label="To"
+        label={i18n._('To')}
         value={to}
         onChange={setTo}
         accounts={accounts}
-        aside={target === account.address ? 'this account, locking its own balance' : undefined}
+        aside={target === account.address ? i18n._('this account, locking its own balance') : undefined}
       />
 
       <AmountField
-        label="Amount"
+        label={i18n._('Amount')}
         value={amount}
         onChange={setAmount}
-        aside={`${shown(transferable)} to send`}
+        aside={i18n._('{shown} to send', { shown: shown(transferable) })}
       />
 
       {/* Where the days land, since a schedule runs until the last planck is
           out rather than for a round number of blocks */}
       <Field
-        label="Unlocks over"
-        aside={schedule && `ends at block ${endsAt(schedule).toLocaleString('en-US')}`}
+        label={i18n._('Unlocks over')}
+        aside={schedule && i18n._('ends at block {value}', { value: endsAt(schedule).toLocaleString('en-US') })}
       >
         <Input
           value={days}
           inputMode="numeric"
-          placeholder="days"
+          placeholder={i18n._('days')}
           autoComplete="off"
           onChange={(event) => setDays(event.target.value.replace(/\D/g, ''))}
         />
       </Field>
 
-      <Field label="Starts at block" aside={`now is ${height.toLocaleString('en-US')}`}>
+      <Field label={i18n._('Starts at block')} aside={i18n._('now is {value}', { value: height.toLocaleString('en-US') })}>
         <Input
           className="font-mono"
           value={start}
@@ -353,11 +352,11 @@ function Grant({
         <Card variant="muted" size="sm" className="mt-2.5">
           <Facts
             rows={[
-              { name: 'starts', value: at(from) },
+              { name: i18n._('starts'), value: at(from) },
               ...(facts
-                ? [{ name: 'unlocks', value: `${shown(perDay(schedule, facts.blockSeconds))} a day` }]
+                ? [{ name: i18n._('unlocks'), value: i18n._('{shown} a day', { shown: shown(perDay(schedule, facts.blockSeconds)) }) }]
                 : []),
-              { name: 'ends', value: at(endsAt(schedule)) },
+              { name: i18n._('ends'), value: at(endsAt(schedule)) },
             ]}
           />
         </Card>

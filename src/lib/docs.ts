@@ -1,4 +1,4 @@
-const DOCS_ORIGIN = 'https://docs.numen-network.org/en/'
+import { docAnchor, i18n } from '@/i18n'
 
 export const DOCS = {
   home: '',
@@ -65,5 +65,7 @@ export const DOCS = {
 export type DocKey = keyof typeof DOCS
 
 export function docUrl(key: DocKey): string {
-  return `${DOCS_ORIGIN}${DOCS[key]}`
+  const [page, fragment] = DOCS[key].split('#')
+  const hash = fragment ? `#${docAnchor(key, fragment)}` : ''
+  return `https://docs.numen-network.org/${i18n.locale}/${page}${hash}`
 }

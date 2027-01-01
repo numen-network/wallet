@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useId, useState, type ReactNode } from 'react'
 import { DECIMALS } from '@/chain/config'
 import { useBalances, useFacts, useFeeEstimate, useSymbol } from '@/chain/queries'
@@ -30,8 +31,8 @@ interface SendModalProps {
 type Mode = 'one' | 'many'
 
 const MODES: TabOption<Mode>[] = [
-  { id: 'one', label: 'Single' },
-  { id: 'many', label: 'Batch' },
+  { id: 'one', get label() { return i18n._('Single') } },
+  { id: 'many', get label() { return i18n._('Batch') } },
 ]
 
 /** Which rows the second tab has, and which tab the dialog was left on. */
@@ -115,7 +116,7 @@ function SendOne({
 
   const form = () => {
     const destination = resolveAddress(to)
-    setToError(destination ? '' : 'Enter a Numen or EVM address')
+    setToError(destination ? '' : i18n._('Enter a Numen or EVM address'))
 
     let operation: Operation | null = null
     if (everything) {
@@ -129,12 +130,12 @@ function SendOne({
       }
       const planck = parseAmount(amount)
       if (planck > spendable) {
-        setAmountError('Enter an amount within the transferable balance, fee included')
+        setAmountError(i18n._('Enter an amount within the transferable balance, fee included'))
         return false
       }
       if (facts && fresh && planck < facts.existentialDeposit) {
         setAmountError(
-          `A new account needs ${formatAmount(facts.existentialDeposit, { precision: 6 })} ${symbol} to exist`,
+          i18n._('A new account needs {amount} {symbol} to exist', { amount: formatAmount(facts.existentialDeposit, { precision: 6 }), symbol }),
         )
         return false
       }
@@ -149,14 +150,14 @@ function SendOne({
 
   return (
     <CallPage
-      title={`Send ${symbol}`}
+      title={i18n._('Send {symbol}', { symbol })}
       doc="sendOne"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       aside={tabs}
       footNote={
         account.multisig &&
-        `Needs any ${account.multisig.threshold} of ${account.multisig.signatories.length} signatures`
+        i18n._('Needs any {threshold} of {value2} signatures', { threshold: account.multisig.threshold, value2: account.multisig.signatories.length })
       }
       from={signer.address}
       needsPassword={needsPassword}
@@ -164,36 +165,36 @@ function SendOne({
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
-      note="Unlocks this account for one transfer"
+      note={i18n._('Unlocks this account for one transfer')}
       onClose={onClose}
       onSubmit={form}
     >
       {/* The account being spent from is an address like any other, so it wears
           the same box rather than a card of its own */}
       <AddressField
-        label="From"
+        label={i18n._('From')}
         value={account.address}
         onChange={() => {}}
         accounts={[account]}
-        aside={`transferable ${formatAmount(transferable, { precision: 4 })} ${symbol}`}
+        aside={i18n._('transferable {transferable} {symbol}', { transferable: formatAmount(transferable, { precision: 4 }), symbol })}
         readOnly
       />
 
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />
 
       <AddressField
-        label="Address"
+        label={i18n._('Address')}
         value={to}
         onChange={setTo}
         accounts={others}
         aside={
-          fresh && facts && `needs ${formatAmount(facts.existentialDeposit, { precision: 6 })} to start`
+          fresh && facts && i18n._('needs {amount} to start', { amount: formatAmount(facts.existentialDeposit, { precision: 6 }) })
         }
       />
       <FieldError>{toError}</FieldError>
 
       <AmountField
-        label="Amount"
+        label={i18n._('Amount')}
         value={everything ? formatAmount(transferable, { precision: DECIMALS, grouped: false, pad: false }) : amount}
         onChange={setAmount}
         max={spendable}
@@ -207,7 +208,7 @@ function SendOne({
           checked={everything}
           onCheckedChange={(checked) => setEverything(checked === true)}
         />
-        <FieldLabel htmlFor={everythingId}>Send the full balance, closing this account</FieldLabel>
+        <FieldLabel htmlFor={everythingId}>{i18n._('Send the full balance, closing this account')}</FieldLabel>
       </Choice>
     </CallPage>
   )

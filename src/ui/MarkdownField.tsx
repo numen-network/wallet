@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useId, useState, type ReactNode } from 'react'
 import { Maximize2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -12,8 +13,8 @@ import { TabBar, TabPanel, Tabs } from './Tabs'
 type Mode = 'write' | 'preview'
 
 const MODES = [
-  { id: 'write', label: 'Write' },
-  { id: 'preview', label: 'Preview' },
+  { id: 'write', get label() { return i18n._('Write') } },
+  { id: 'preview', get label() { return i18n._('Preview') } },
 ] as const
 
 const PILLS = 'h-6 [&>button]:px-2 [&>button]:text-[11px]'
@@ -28,7 +29,7 @@ interface Props {
 }
 
 function Rendered({ value }: { value: string }) {
-  if (!value.trim()) return <p className="text-[15px] text-hint">Nothing to preview</p>
+  if (!value.trim()) return <p className="text-[15px] text-hint">{i18n._('Nothing to preview')}</p>
   return <Markdown text={value} />
 }
 
@@ -43,7 +44,7 @@ function Editor({ label, aside, value, placeholder, onChange, onClose }: Props &
         title={label}
         width={1200}
         submitLabel={null}
-        cancelLabel="Done"
+        cancelLabel={i18n._('Done')}
         onClose={onClose}
         fee={aside}
         aside={<TabBar options={MODES} className={cn(PILLS, 'min-[900px]:hidden')} />}
@@ -102,7 +103,7 @@ export function MarkdownField({
                 type="button"
                 variant="ghost"
                 size="icon-xs"
-                aria-label="Expand editor"
+                aria-label={i18n._('Expand editor')}
                 onClick={() => setEditing(true)}
               >
                 <Maximize2 />

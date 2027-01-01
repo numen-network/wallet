@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { Operation } from '@/chain/types'
 import { useAskableRegistrars, useStanding } from '@/chain/queries'
 import { CHANNELS, isChecked, LABELS, pendingWith } from '@/chain/identity'
@@ -43,17 +44,17 @@ export function JudgementModal({
         : null
 
   const form = () => {
-    if (!registration) return call.refuse('Set an identity first, there is nothing to check yet')
-    if (!operation) return call.refuse('This chain has no registrar to ask')
+    if (!registration) return call.refuse(i18n._('Set an identity first, there is nothing to check yet'))
+    if (!operation) return call.refuse(i18n._('This chain has no registrar to ask'))
 
     return call.run(submit(operation, call.password))
   }
 
   return (
     <CallModal
-      title={pending === null ? 'Ask a registrar' : 'Withdraw the request'}
+      title={pending === null ? i18n._('Ask a registrar') : i18n._('Withdraw the request')}
       doc="identityManual"
-      submitLabel={pending === null ? 'Sign and send' : 'Withdraw it'}
+      submitLabel={pending === null ? i18n._('Sign and send') : i18n._('Withdraw it')}
       busy={call.busy}
       danger={pending !== null}
       from={signer.address}
@@ -67,30 +68,27 @@ export function JudgementModal({
     >
       {pending !== null ? (
         <p className={LEDE}>
-          Registrar {pending} is being paid to check this identity. Withdrawing takes the fee back
-          and leaves the identity as it is.
+          {i18n._('Registrar {pending} is being paid to check this identity. Withdrawing takes the fee back and leaves the identity as it is.', { pending })}
         </p>
       ) : (
         <>
           <p className={LEDE}>
-            The registrar checks that the handles on this identity are yours, then records that on
-            chain. The fee is reserved with this signature and only handed over when the judgement
-            lands.
+            {i18n._('The registrar checks that the handles on this identity are yours, then records that on chain. The fee is reserved with this signature and only handed over when the judgement lands.')}
           </p>
 
           {claimed.length === 0 ? (
             <p className="mt-2.5 text-[12.5px] text-destructive">
-              This identity claims no X, Telegram or Discord handle, so there is nothing to check.
+              {i18n._('This identity claims no X, Telegram or Discord handle, so there is nothing to check.')}
             </p>
           ) : (
             <p className={cn('mt-2.5', NOTE)}>
-              Claiming {claimed.map((channel) => LABELS[channel]).join(', ')}.
+              {i18n._('Claiming {channels}.', { channels: claimed.map((channel) => LABELS[channel]).join(', ') })}
             </p>
           )}
 
           {checked && (
             <p className={cn('mt-2.5', NOTE)}>
-              Registrar {checked.registrar} has already checked this one.
+              {i18n._('Registrar {registrar} has already checked this one.', { registrar: checked.registrar })}
             </p>
           )}
 
@@ -98,7 +96,7 @@ export function JudgementModal({
             <RegistrarField registrars={askable} value={registrar.index} onChange={setChosen} />
           ) : (
             <p className="mt-2.5 text-[12.5px] text-destructive">
-              No registrar takes a manual request on this chain, so there is nobody to ask here.
+              {i18n._('No registrar takes a manual request on this chain, so there is nobody to ask here.')}
             </p>
           )}
         </>

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { DECIMALS } from '@/chain/config'
 import { amountProblem, formatAmount, parseAmount } from '@/lib/balance'
 
@@ -19,7 +20,7 @@ export function bondAmounts(current: bigint, { field, value }: BondInput) {
 
   const amount = parseAmount(value) - (field === 'target' ? current : 0n)
   if (amount < 0n) {
-    return { target, added, amount: 0n, problem: 'Target stake is below the current stake' }
+    return { target, added, amount: 0n, problem: i18n._('Target stake is below the current stake') }
   }
   return {
     target: target || exact(current + amount),

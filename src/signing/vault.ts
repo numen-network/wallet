@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Keyring } from '@polkadot/keyring'
 import type { KeyringPair, KeyringPair$Json } from '@polkadot/keyring/types'
 import {
@@ -75,13 +76,13 @@ export function hasKey(address: string): boolean {
 
 function find(address: string): KeyringPair$Json {
   const json = read().find((entry) => toNumenAddress(entry.address) === address)
-  if (!json) throw new VaultError('No such account')
+  if (!json) throw new VaultError(i18n._('No such account'))
   return json
 }
 
 /** The one place a key is decrypted. The pair is the caller's to lock. */
 function open(json: KeyringPair$Json, password: string, wrong = 'Wrong password'): KeyringPair {
-  if (password === '') throw new VaultError('Enter the password for this account')
+  if (password === '') throw new VaultError(i18n._('Enter the password for this account'))
   try {
     const pair = keyring.createFromJson(json)
     pair.decodePkcs8(password)
@@ -92,13 +93,13 @@ function open(json: KeyringPair$Json, password: string, wrong = 'Wrong password'
 }
 
 function store(pair: KeyringPair, password: string): string {
-  if (!password) throw new VaultError('A password is required')
+  if (!password) throw new VaultError(i18n._('A password is required'))
 
   const json = pair.toJson(password)
   pair.lock()
 
   const address = toNumenAddress(json.address)
-  if (hasKey(address)) throw new VaultError('That account is already in the wallet')
+  if (hasKey(address)) throw new VaultError(i18n._('That account is already in the wallet'))
 
   write([...read(), json])
   return address
@@ -158,16 +159,16 @@ export function previewSuri(suri: string): string | null {
  * produces a different account than the one the user meant to restore.
  */
 export function importSuri(name: string, suri: string, password: string): string {
-  if (!suri.trim()) throw new VaultError('Enter a seed')
+  if (!suri.trim()) throw new VaultError(i18n._('Enter a seed'))
 
   const parsed = parseSuri(suri)
-  if (!parsed) throw new VaultError('That is not a valid seed')
+  if (!parsed) throw new VaultError(i18n._('That is not a valid seed'))
 
   try {
     return store(keyring.createFromUri(parsed, { name }, 'sr25519'), password)
   } catch (error) {
     if (error instanceof VaultError) throw error
-    throw new VaultError('That seed could not be read')
+    throw new VaultError(i18n._('That seed could not be read'))
   }
 }
 
@@ -194,7 +195,7 @@ export function deriveKey(
 ): string {
   const suri = path.trim()
   if (!junctions(suri)) {
-    throw new VaultError('Enter a derivation path, such as //0 or //stash')
+    throw new VaultError(i18n._('Enter a derivation path, such as //0 or //stash'))
   }
 
   const pair = open(find(parent), parentPassword)
@@ -211,9 +212,9 @@ export function deriveKey(
  */
 export function importJson(json: unknown, password: string): string {
   if (isBatchBackup(json)) {
-    throw new VaultError('That file backs up a whole keyring. Export the one account and try again')
+    throw new VaultError(i18n._('That file backs up a whole keyring. Export the one account and try again'))
   }
-  if (!isKeystore(json)) throw new VaultError('That file is not a keystore')
+  if (!isKeystore(json)) throw new VaultError(i18n._('That file is not a keystore'))
 
   const pair = open(json, password, 'Wrong password for this file')
 
@@ -223,12 +224,12 @@ export function importJson(json: unknown, password: string): string {
     address = toNumenAddress(json.address)
   } catch {
     pair.lock()
-    throw new VaultError(`That file names an address this chain cannot use, ${json.address}`)
+    throw new VaultError(i18n._('That file names an address this chain cannot use, {address}', { address: json.address }))
   }
 
   if (address !== pair.address) {
     pair.lock()
-    throw new VaultError('That file has been altered. Its address does not match the key inside')
+    throw new VaultError(i18n._('That file has been altered. Its address does not match the key inside'))
   }
 
   return store(pair, password)
@@ -251,7 +252,7 @@ export function exportKey(address: string, password: string): KeyringPair$Json {
 
 /** Re-encrypts one key, so a password can change without the account changing. */
 export function changePassword(address: string, from: string, to: string): void {
-  if (!to) throw new VaultError('A password is required')
+  if (!to) throw new VaultError(i18n._('A password is required'))
 
   const pair = open(find(address), from)
   const next = pair.toJson(to)

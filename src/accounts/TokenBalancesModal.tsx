@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment, useState, type ReactNode } from 'react'
 import { explorerToken } from '@/chain/config'
 import { useChain } from '@/chain/provider'
@@ -60,20 +61,20 @@ export function TokenBalancesModal({
           <ManageTokensPage onBack={() => setManaging(false)} onClose={onClose} />
         ) : (
           <ModalPage
-            title="Token balances"
+            title={i18n._('Token balances')}
             doc="tokens"
-            submitLabel="Done"
+            submitLabel={i18n._('Done')}
             cancelLabel={null}
             onClose={onClose}
             aside={
               <Button type="button" variant="outline" size="sm" onClick={() => setManaging(true)}>
                 <Settings2 />
-                Manage tokens
+                {i18n._('Manage tokens')}
               </Button>
             }
           >
             <AddressField
-              label="Account"
+              label={i18n._('Account')}
               value={account.evmAddress ?? account.address}
               onChange={() => {}}
               accounts={[{ address: account.evmAddress ?? account.address, name: account.name }]}
@@ -84,8 +85,8 @@ export function TokenBalancesModal({
             {!holdings?.length ? (
               <Empty className="mt-2.5 p-6">
                 {holdings
-                  ? `${account.name} holds none of the tokens the wallet shows.`
-                  : 'Reading the chain…'}
+                  ? i18n._('{name} holds none of the tokens the wallet shows.', { name: account.name })
+                  : i18n._('Reading the chain…')}
               </Empty>
             ) : (
               <ItemGroup variant="outline" className="mt-2.5 overflow-x-auto bg-muted">
@@ -108,20 +109,20 @@ export function TokenBalancesModal({
                           </ItemTitle>
                           <ItemDescription className="flex items-center gap-1.5 font-mono">
                             {shorten(token.address)}
-                            <CopyButton text={token.address} label="Copy contract address" />
-                            <Tip text="View on the explorer">
+                            <CopyButton text={token.address} label={i18n._('Copy contract address')} />
+                            <Tip text={i18n._('View on the explorer')}>
                               <Button asChild variant="plain" size="icon-xs">
                                 <a
                                   href={explorerToken(network, token.address)}
                                   target="_blank"
                                   rel="noopener"
-                                  aria-label="View on the explorer"
+                                  aria-label={i18n._('View on the explorer')}
                                 >
                                   <ExternalLink />
                                 </a>
                               </Button>
                             </Tip>
-                            {added && <Badge variant="muted">Imported</Badge>}
+                            {added && <Badge variant="muted">{i18n._('Imported')}</Badge>}
                           </ItemDescription>
                         </ItemContent>
                         <ItemActions className="ml-auto whitespace-nowrap">
@@ -131,8 +132,8 @@ export function TokenBalancesModal({
                           <Tip
                             text={
                               movable
-                                ? `Send ${token.symbol}`
-                                : (CANNOT_SEND[account.source] ?? 'Watch only account')
+                                ? i18n._('Send {symbol}', { symbol: token.symbol })
+                                : (CANNOT_SEND[account.source] ?? i18n._('Watch only account'))
                             }
                           >
                             <span className="inline-flex has-[:disabled]:cursor-not-allowed">
@@ -140,7 +141,7 @@ export function TokenBalancesModal({
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                aria-label={`Send ${token.symbol}`}
+                                aria-label={i18n._('Send {symbol}', { symbol: token.symbol })}
                                 disabled={!movable}
                                 onClick={() => setOpened({ kind: 'send', holding })}
                               >
@@ -148,12 +149,12 @@ export function TokenBalancesModal({
                               </Button>
                             </span>
                           </Tip>
-                          <Tip text={`Receive ${token.symbol}`}>
+                          <Tip text={i18n._('Receive {symbol}', { symbol: token.symbol })}>
                             <Button
                               type="button"
                               variant="ghost"
                               size="icon"
-                              aria-label={`Receive ${token.symbol}`}
+                              aria-label={i18n._('Receive {symbol}', { symbol: token.symbol })}
                               onClick={() => setOpened({ kind: 'receive', token })}
                             >
                               <QrCode />

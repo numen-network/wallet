@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { compactSize } from './identity'
 import { CONVICTIONS, type Conviction, type Spender } from './types'
 
@@ -203,10 +204,10 @@ export function spendState(spend: Spend, height: number): SpendState {
 }
 
 export const SPEND_LABELS: Record<SpendState, string> = {
-  waiting: 'not yet',
-  ready: 'ready',
-  paid: 'paid',
-  expired: 'expired',
+  get waiting() { return i18n._('not yet') },
+  get ready() { return i18n._('ready') },
+  get paid() { return i18n._('paid') },
+  get expired() { return i18n._('expired') },
 }
 
 /** Whose money a deposit is, which is who it goes back to. */
@@ -246,10 +247,10 @@ export function hasRefund(settled: Settled): boolean {
 }
 
 export const OUTCOME_LABELS: Record<Outcome, string> = {
-  approved: 'approved',
-  rejected: 'rejected',
-  timedOut: 'timed out',
-  cancelled: 'cancelled',
+  get approved() { return i18n._('approved') },
+  get rejected() { return i18n._('rejected') },
+  get timedOut() { return i18n._('timed out') },
+  get cancelled() { return i18n._('cancelled') },
 }
 
 export interface PreimageUse {
@@ -431,15 +432,15 @@ export function countdown(
 ): Countdown | null {
   const { deciding } = referendum
   if (!deciding) {
-    return { label: 'Called off in', blocks: referendum.submitted + undecidingTimeout - height }
+    return { label: i18n._('Called off in'), blocks: referendum.submitted + undecidingTimeout - height }
   }
   if (deciding.confirming !== null) {
-    return { label: 'Passes in', blocks: deciding.confirming - height }
+    return { label: i18n._('Passes in'), blocks: deciding.confirming - height }
   }
 
   const track = tracks?.find((entry) => entry.id === referendum.track)
   if (!track) return null
-  return { label: 'Decision ends in', blocks: deciding.since + track.decisionPeriod - height }
+  return { label: i18n._('Decision ends in'), blocks: deciding.since + track.decisionPeriod - height }
 }
 
 export const newestFirst = (one: Referendum, other: Referendum) => other.index - one.index
@@ -463,7 +464,7 @@ export function originOf(name: string): string {
 }
 
 export function trackLabel(tracks: Track[] | undefined, id: number): string {
-  return tracks?.find((track) => track.id === id)?.name ?? `Track ${id}`
+  return tracks?.find((track) => track.id === id)?.name ?? i18n._('Track {id}', { id })
 }
 
 /** The cheapest track that can release this much, since a bigger one only costs more. */
@@ -488,7 +489,7 @@ export function voteByte(ballot: Ballot): number {
 /** The other way round, for a vote read back off the chain. */
 export function readVoteByte(byte: number): { side: Side; conviction: Conviction } {
   const entry = CONVICTIONS[byte & 0x7f]
-  if (!entry) throw new Error(`Vote byte ${byte} names no conviction`)
+  if (!entry) throw new Error(i18n._('Vote byte {byte} names no conviction', { byte }))
   return { side: (byte & 0x80) === 0 ? 'nay' : 'aye', conviction: entry.value }
 }
 

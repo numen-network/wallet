@@ -1,11 +1,12 @@
+import { i18n } from '@/i18n'
 import type { WalletAccount } from '@/signing/types'
 
 export type AccountSource = 'extension' | 'evm' | 'keystore' | 'multisig' | 'proxied' | 'watch'
 
 export const CANNOT_SEND: Partial<Record<AccountSource, string>> = {
-  multisig: 'No signatory of this multisig is in this wallet',
-  proxied: 'The account it acts through is not in this wallet',
-  watch: 'Watch only account',
+  get multisig() { return i18n._('No signatory of this multisig is in this wallet') },
+  get proxied() { return i18n._('The account it acts through is not in this wallet') },
+  get watch() { return i18n._('Watch only account') },
 }
 
 /**

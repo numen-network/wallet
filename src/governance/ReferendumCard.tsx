@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import { useFacts, useSymbol } from '@/chain/queries'
 import { explorerReferendum } from '@/chain/config'
 import { useChain } from '@/chain/provider'
@@ -34,7 +36,7 @@ function Needs({ percent }: { percent: number | undefined }) {
 
 /** When the treasury lets a booking go, which is the whole point of splitting one up. */
 function due(validFrom: number | null, height: number, blockSeconds: number): string {
-  return validFrom == null || validFrom <= height ? 'immediately' : `in ${daySpan(validFrom - height, blockSeconds)}`
+  return validFrom == null || validFrom <= height ? i18n._('immediately') : i18n._('in {daySpan}', { daySpan: daySpan(validFrom - height, blockSeconds) })
 }
 
 /**
@@ -56,8 +58,8 @@ function Spending({
   if (spends.length === 1 && first) {
     return (
       <>
-        Pay <span className="font-mono font-semibold">{formatAmount(first.amount, { precision: 2 })} {symbol}</span> to{' '}
-        <Beneficiary address={first.beneficiary} />
+        <Trans>Pay <span className="font-mono font-semibold">{formatAmount(first.amount, { precision: 2 })} {symbol}</span> to{' '}
+        <Beneficiary address={first.beneficiary} /></Trans>
       </>
     )
   }
@@ -65,13 +67,13 @@ function Spending({
   const total = spends.reduce((sum, spend) => sum + spend.amount, 0n)
   return (
     <>
-      Pay <span className="font-mono font-semibold">{formatAmount(total, { precision: 2 })} {symbol}</span> over{' '}
-      {spends.length} payouts
+      <Trans>Pay <span className="font-mono font-semibold">{formatAmount(total, { precision: 2 })} {symbol}</span> over{' '}
+      {spends.length} payouts</Trans>
       <ul className="mt-1.5 space-y-0.5 text-[12.5px]">
         {spends.map((spend, index) => (
           <li key={index} className="text-muted-foreground">
-            <span className="font-mono">{formatAmount(spend.amount, { precision: 2 })} {symbol}</span>{' '}
-            to <Beneficiary address={spend.beneficiary} />
+            <Trans><span className="font-mono">{formatAmount(spend.amount, { precision: 2 })} {symbol}</span>{' '}
+            to <Beneficiary address={spend.beneficiary} /></Trans>
             {blockSeconds !== undefined && (
               <span className="text-dim"> {due(spend.validFrom, height, blockSeconds)}</span>
             )}
@@ -126,12 +128,12 @@ export function ReferendumCard({
         <CardTitle>{referendum.title ?? trackLabel(tracks, referendum.track)}</CardTitle>
         <Button asChild variant="link" size="sm" className="p-0 font-normal">
           <a href={explorerReferendum(network, referendum.index)} target="_blank" rel="noopener">
-            View on explorer
+            {i18n._('View on explorer')}
           </a>
         </Button>
       </CardHeader>
 
-      <CardContent>
+      <CardContent dir="auto" className="rtl:text-right">
         {proposal.kind === 'spend' ? (
           <Spending
             spends={proposal.spends}
@@ -145,11 +147,11 @@ export function ReferendumCard({
       </CardContent>
 
       <CardContent className="flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
-        <Stat label="Approval">
+        <Stat label={i18n._('Approval')}>
           {approval(referendum.tally).toFixed(2)}%<Needs percent={needs?.approval} />
         </Stat>
         {issuance !== undefined && (
-          <Stat label="Support">
+          <Stat label={i18n._('Support')}>
             {support(referendum.tally, issuance).toFixed(2)}%<Needs percent={needs?.support} />
           </Stat>
         )}
@@ -161,19 +163,19 @@ export function ReferendumCard({
       {canSign && (
         <CardFooter>
           <Button type="button" onClick={() => onVote(referendum)}>
-            Vote
+            {i18n._('Vote')}
           </Button>
           <Button type="button" variant="outline" onClick={() => onRemoveVote(referendum)}>
-            Take back
+            {i18n._('Take back')}
           </Button>
           {referendum.decisionDeposit === null && (
             <Button type="button" variant="outline" onClick={() => onDeposit(referendum)}>
-              Place decision deposit
+              {i18n._('Place decision deposit')}
             </Button>
           )}
           {mine.includes(referendum.submitter) && (
             <Button type="button" variant="outline" onClick={() => onEdit(referendum)}>
-              Edit the text
+              {i18n._('Edit the text')}
             </Button>
           )}
         </CardFooter>

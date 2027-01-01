@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useId, type ReactNode } from 'react'
 import { useAskableRegistrars, useFacts, useStanding, useSymbol } from '@/chain/queries'
 import {
@@ -40,8 +41,8 @@ import { VerifyIdentity } from './VerifyIdentity'
 type Mode = 'verify' | 'manual'
 
 const MODES: TabOption<Mode>[] = [
-  { id: 'verify', label: 'Automatic' },
-  { id: 'manual', label: 'Manual' },
+  { id: 'verify', get label() { return i18n._('Automatic') } },
+  { id: 'manual', get label() { return i18n._('Manual') } },
 ]
 
 /**
@@ -153,12 +154,12 @@ function EditIdentity({ account, signers, tabs, draft, patch, sent, onClose }: I
 
   const form = () => {
     if (isEmpty(current)) {
-      return call.refuse('Fill in at least one field, or clear the identity instead')
+      return call.refuse(i18n._('Fill in at least one field, or clear the identity instead'))
     }
-    if (!named(current.display)) return call.refuse('The record needs a display name')
+    if (!named(current.display)) return call.refuse(i18n._('The record needs a display name'))
 
     const [long] = overlong(current)
-    if (long) return call.refuse(`${LABELS[long]} is longer than ${MAX_BYTES[long]} bytes`)
+    if (long) return call.refuse(i18n._('{value1} is longer than {value2} bytes', { value1: LABELS[long], value2: MAX_BYTES[long] }))
 
     return call.run(submit(operation, call.password), { sent })
   }
@@ -174,14 +175,14 @@ function EditIdentity({ account, signers, tabs, draft, patch, sent, onClose }: I
 
   return (
     <CallPage
-      title="On chain identity"
+      title={i18n._('On chain identity')}
       doc={asking ? 'identityManual' : 'identityUnverified'}
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       aside={tabs}
       footNote={
         facts &&
-        `${formatAmount(depositFor(current, facts.identityBasicDeposit, facts.identityByteDeposit), { precision: 2 })} ${symbol} deposit, returned when the identity is cleared`
+        i18n._('{amount} {symbol} deposit, returned when the identity is cleared', { amount: formatAmount(depositFor(current, facts.identityBasicDeposit, facts.identityByteDeposit), { precision: 2 }), symbol })
       }
       from={signer.address}
       needsPassword={needsPassword}
@@ -194,12 +195,11 @@ function EditIdentity({ account, signers, tabs, draft, patch, sent, onClose }: I
     >
       {loses && (
         <p className="text-[12.5px] text-destructive">
-          Changing any field drops the judgement this identity already has. It has to be checked
-          again.
+          {i18n._('Changing any field drops the judgement this identity already has. It has to be checked again.')}
         </p>
       )}
 
-      <p className={NOTE}>Anyone can read this.</p>
+      <p className={NOTE}>{i18n._('Anyone can read this.')}</p>
       {PROFILE.map(line)}
       {CONTACT.map(line)}
 
@@ -207,13 +207,12 @@ function EditIdentity({ account, signers, tabs, draft, patch, sent, onClose }: I
           one checked, and a form that stops here says none of that */}
       {askable?.length === 0 && (
         <p className={cn('mt-4', NOTE)}>
-          No registrar takes a manual request on this chain. What goes on here is still public and
-          still costs the deposit, there is simply nobody to ask about it from this tab.
+          {i18n._('No registrar takes a manual request on this chain. What goes on here is still public and still costs the deposit, there is simply nobody to ask about it from this tab.')}
         </p>
       )}
       {registrar && askable && (
         <FieldSet className="mt-4">
-          <FieldLegend>Checking</FieldLegend>
+          <FieldLegend>{i18n._('Checking')}</FieldLegend>
           <RegistrarField
             registrars={askable}
             value={registrar.index}
@@ -226,26 +225,22 @@ function EditIdentity({ account, signers, tabs, draft, patch, sent, onClose }: I
               className="mt-0.5"
               onCheckedChange={(checked) => patch({ ask: checked === true })}
             />
-            <FieldLabel htmlFor={askId}>Ask this registrar to check it in the same signature</FieldLabel>
+            <FieldLabel htmlFor={askId}>{i18n._('Ask this registrar to check it in the same signature')}</FieldLabel>
           </Field>
 
           {/* The switch says what it does. This says where it leaves you. */}
           <FieldDescription>
             {asking ? (
               <>
-                The request goes on chain beside it, and the{' '}
-                {formatAmount(registrar.fee, { precision: 4 })} {symbol} is paid whatever the
-                registrar decides. Both calls land together or neither does.
+                {i18n._('The request goes on chain beside it, and the {amount} {symbol} is paid whatever the registrar decides. Both calls land together or neither does.', { amount: formatAmount(registrar.fee, { precision: 4 }), symbol })}
               </>
             ) : waiting ? (
               <>
-                Registrar {pending} was already asked, and a paid request outlives an edit, so what
-                you write here is what it looks at.
+                {i18n._('Registrar {pending} was already asked, and a paid request outlives an edit, so what you write here is what it looks at.', { pending })}
               </>
             ) : (
               <>
-                No request goes on chain. Asking later is another signature, at whatever the
-                registrar charges then.
+                {i18n._('No request goes on chain. Asking later is another signature, at whatever the registrar charges then.')}
               </>
             )}
           </FieldDescription>
@@ -277,9 +272,9 @@ export function ClearIdentityModal({
 
   return (
     <CallModal
-      title="Clear on chain identity"
+      title={i18n._('Clear on chain identity')}
       doc="identityClear"
-      submitLabel="Clear it"
+      submitLabel={i18n._('Clear it')}
       busy={call.busy}
       danger
       from={signer.address}
@@ -292,9 +287,7 @@ export function ClearIdentityModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        {account.name} goes back to being an address with nothing attached, and the{' '}
-        {formatAmount(registration?.deposit ?? 0n, { precision: 2 })} {symbol} deposit is
-        released. Anything that gates on a checked identity stops letting this account through.
+        {i18n._('{name} goes back to being an address with nothing attached, and the {amount} {symbol} deposit is released. Anything that gates on a checked identity stops letting this account through.', { name: account.name, amount: formatAmount(registration?.deposit ?? 0n, { precision: 2 }), symbol })}
       </p>
 
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />

@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
+import { lingui } from '@lingui/vite-plugin'
 import { fileURLToPath, URL } from 'node:url'
 
 /**
@@ -8,6 +9,7 @@ import { fileURLToPath, URL } from 'node:url'
  * the default include deliberately skips it.
  */
 export default defineConfig({
+  plugins: [lingui({ macroTransform: true, failOnCompileError: true, failOnMissing: true })],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

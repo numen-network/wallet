@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { cn } from '@/lib/cn'
 import { Field, INSIDE } from '@/ui/Field'
 import { Select } from '@/ui/Select'
@@ -20,7 +21,7 @@ export function EvmSignerField() {
   if (!wallet || wallets.length < 2) return null
 
   return (
-    <Field label="Signer">
+    <Field label={i18n._('Signer')}>
       <Select
         value={wallet.info.rdns}
         onValueChange={(rdns) => {
@@ -32,7 +33,7 @@ export function EvmSignerField() {
           label: each.info.name,
           icon: <WalletIcon wallet={each} className="size-3.5" />,
         }))}
-        label="Signer"
+        label={i18n._('Signer')}
         className={INSIDE}
       >
         <WalletIcon wallet={wallet} className="size-3.5" />

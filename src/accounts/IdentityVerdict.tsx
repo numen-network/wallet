@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import {
   backing,
   identityState,
@@ -21,7 +22,7 @@ export function IdentityVerdict({ standing }: { standing: Standing }) {
 
   const verdict = identityState(registration)
   const says = isQualified(standing)
-    ? `${STATE_WORDS[verdict]}, so this account clears the identity standard`
+    ? i18n._('{value}, so this account clears the identity standard', { value: STATE_WORDS[verdict] })
     : `${STATE_WORDS[verdict]}. ${shortfall(standing) ?? ''}`
 
   return (

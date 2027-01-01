@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useExtensionsStore } from '@/accounts/extensions'
 import type { Account } from '@/accounts/types'
@@ -71,10 +72,10 @@ type Modal =
 type Tab = 'referenda' | 'spends' | 'bounties' | 'deposits'
 
 const TABS: readonly TabOption<Tab>[] = [
-  { id: 'referenda', label: 'Referenda' },
-  { id: 'spends', label: 'Approved spends' },
-  { id: 'bounties', label: 'Bounties' },
-  { id: 'deposits', label: 'Deposits to return' },
+  { id: 'referenda', get label() { return i18n._('Referenda') } },
+  { id: 'spends', get label() { return i18n._('Approved spends') } },
+  { id: 'bounties', get label() { return i18n._('Bounties') } },
+  { id: 'deposits', get label() { return i18n._('Deposits to return') } },
 ]
 
 /**
@@ -118,7 +119,7 @@ export function GovernanceView({
     onVoteTaken()
     const referendum = referenda.find((entry) => entry.index === vote)
     if (referendum) setModal({ kind: 'vote', referendum })
-    else toastProblem(`Referendum #${vote} is not running`)
+    else toastProblem(i18n._('Referendum #{vote} is not running', { vote }))
   }, [vote, referenda])
 
   const dispatchers = useDispatchVoters(accounts)
@@ -162,7 +163,7 @@ export function GovernanceView({
     opens: Modal,
     idle: string | null = null,
     allowed = canDispatch,
-    whyNot = 'No account here can sign',
+    whyNot = i18n._('No account here can sign'),
   ) => (
     <Tip text={allowed ? idle : whyNot}>
       <span className="inline-flex has-[:disabled]:cursor-not-allowed">
@@ -180,39 +181,39 @@ export function GovernanceView({
     <Tabs value={tab} onChange={setTab}>
       <section className={cn(SHELL, 'flex flex-wrap items-center gap-3 pt-6 pb-1.5')}>
         <TabBar options={TABS.map((option) => ({ ...option, count: counts[option.id] }))} />
-        <div className="ml-auto flex flex-wrap gap-2 max-[560px]:ml-0">
+        <div className="ms-auto flex flex-wrap gap-2 max-[560px]:ms-0">
           {pill(
-            'Referendum',
+            i18n._('Referendum'),
             <Plus />,
             { kind: 'propose' },
             null,
             canSign,
-            canDispatch ? 'Opening a referendum needs a Numen account' : 'No account here can sign',
+            canDispatch ? i18n._('Opening a referendum needs a Numen account') : i18n._('No account here can sign'),
           )}
           {pill(
-            'Batch vote',
+            i18n._('Batch vote'),
             <Vote />,
             { kind: 'voteAll' },
-            running.length > 1 ? null : 'Too few running to vote at once',
+            running.length > 1 ? null : i18n._('Too few running to vote at once'),
           )}
           {pill(
-            'Claim every ready spend',
+            i18n._('Claim every ready spend'),
             <Coins />,
             { kind: 'claimAll' },
-            ready.length > 0 ? null : 'No spend is ready to claim',
+            ready.length > 0 ? null : i18n._('No spend is ready to claim'),
           )}
           {pill(
-            'Return every deposit',
+            i18n._('Return every deposit'),
             <LockOpen />,
             { kind: 'returnAll' },
-            owed.length > 0 ? null : 'Nothing to hand back',
+            owed.length > 0 ? null : i18n._('Nothing to hand back'),
           )}
           <ToolLink
             href={explorerGovernance(network)}
             target="_blank"
             rel="noopener"
             icon={<ArrowUpRight />}
-            label="Browse every referendum"
+            label={i18n._('Browse every referendum')}
           />
         </div>
       </section>
@@ -220,14 +221,13 @@ export function GovernanceView({
       <main className={cn(SHELL, 'grow pt-1.5 pb-16')}>
         <TabPanel value="referenda">
           {isPending ? (
-            <Empty>Reading the chain…</Empty>
+            <Empty>{i18n._('Reading the chain…')}</Empty>
           ) : running.length === 0 ? (
             <Empty>
-              Nothing is running. Any account whose identity a registrar has checked may open a
-              referendum.
+              {i18n._('Nothing is running. Any account whose identity a registrar has checked may open a referendum.')}
             </Empty>
           ) : (
-            <section aria-label="Running referenda" className="grid gap-2.5">
+            <section aria-label={i18n._('Running referenda')} className="grid gap-2.5">
               {running.map((referendum) => (
                 <ReferendumCard
                   key={referendum.index}
@@ -247,11 +247,10 @@ export function GovernanceView({
         <TabPanel value="spends">
           {booked.length === 0 ? (
             <Empty>
-              Nothing to claim. A referendum that passed books its payment here, and somebody has to
-              claim it before the window shuts.
+              {i18n._('Nothing to claim. A referendum that passed books its payment here, and somebody has to claim it before the window shuts.')}
             </Empty>
           ) : (
-            <section aria-label="Approved spends" className="grid gap-2.5">
+            <section aria-label={i18n._('Approved spends')} className="grid gap-2.5">
               {booked.map((spend) => (
                 <SpendCard
                   key={spend.index}
@@ -268,11 +267,10 @@ export function GovernanceView({
         <TabPanel value="bounties">
           {board.length === 0 ? (
             <Empty>
-              No bounties. A bounty sets treasury money aside for a job, and a curator hands it over
-              once the job is done.
+              {i18n._('No bounties. A bounty sets treasury money aside for a job, and a curator hands it over once the job is done.')}
             </Empty>
           ) : (
-            <section aria-label="Bounties" className="grid gap-2.5">
+            <section aria-label={i18n._('Bounties')} className="grid gap-2.5">
               {board.map((bounty) => (
                 <BountyCard
                   key={bounty.index}
@@ -294,11 +292,10 @@ export function GovernanceView({
         <TabPanel value="deposits">
           {owed.length === 0 ? (
             <Empty>
-              Nothing to hand back. A referendum that is over, or a preimage nobody points at any
-              more, still holds its deposit until somebody frees it.
+              {i18n._('Nothing to hand back. A referendum that is over, or a preimage nobody points at any more, still holds its deposit until somebody frees it.')}
             </Empty>
           ) : (
-            <section aria-label="Deposits to return" className="grid gap-2.5">
+            <section aria-label={i18n._('Deposits to return')} className="grid gap-2.5">
               {(settled ?? []).map((entry) => (
                 <SettledCard
                   key={entry.index}

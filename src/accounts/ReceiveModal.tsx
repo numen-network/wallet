@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -44,7 +45,7 @@ function AddressBlock({
   return (
     <div className="flex min-w-[150px] flex-1 flex-col items-center gap-[7px]">
       <div className="flex items-center gap-1.5">
-        <span className={CAPTION}>{heading ?? `${kind} address`}</span>
+        <span className={CAPTION}>{heading ?? i18n._('{kind} address', { kind })}</span>
         {badge && <Badge variant="destructive">{badge}</Badge>}
       </div>
       {notice && (
@@ -67,17 +68,17 @@ function AddressBlock({
       </div>
       <Button type="button" variant="outline" size="sm" onClick={() => copyText(address)}>
         <Copy />
-        Copy
+        {i18n._('Copy')}
       </Button>
       {/* The heading says which address this is, the label has to say it again */}
       <Button
         type="button"
         variant="link"
         size="sm"
-        aria-label={`${hidden ? 'Show' : 'Hide'} the ${kind} QR code`}
+        aria-label={hidden ? i18n._('Show the {kind} QR code', { kind }) : i18n._('Hide the {kind} QR code', { kind })}
         onClick={() => setHidden(!hidden)}
       >
-        {hidden ? 'Show QR code' : 'Hide QR code'}
+        {hidden ? i18n._('Show QR code') : i18n._('Hide QR code')}
       </Button>
       {warning && <p className="text-[12.5px] text-destructive">{warning}</p>}
     </div>
@@ -136,9 +137,9 @@ export function ReceiveModal({
     return (
       <ModalFrame onClose={onClose}>
         <ModalPage
-          title={token ? `Receive ${token.symbol}` : 'Receive'}
+          title={token ? i18n._('Receive {symbol}', { symbol: token.symbol }) : i18n._('Receive')}
           doc={token ? 'receiveToken' : 'receiveEvm'}
-          submitLabel="Done"
+          submitLabel={i18n._('Done')}
           cancelLabel={null}
           onClose={onClose}
         >
@@ -160,9 +161,9 @@ export function ReceiveModal({
     <ModalFrame onClose={onClose}>
       {step === 'numen' && (
         <ModalPage
-          title={token ? `Receive ${token.symbol}` : 'Receive'}
+          title={token ? i18n._('Receive {symbol}', { symbol: token.symbol }) : i18n._('Receive')}
           doc={token ? 'receiveToken' : 'receiveNumen'}
-          submitLabel="Done"
+          submitLabel={i18n._('Done')}
           cancelLabel={null}
           onClose={onClose}
         >
@@ -175,8 +176,8 @@ export function ReceiveModal({
             {evm.address && (
               <div className="mt-2 w-full border-t border-border pt-3 text-left">
                 <ChoiceRow
-                  title="Receive from MetaMask or an EVM app"
-                  description="For senders that only accept 0x addresses"
+                  title={i18n._('Receive from MetaMask or an EVM app')}
+                  description={i18n._('For senders that only accept 0x addresses')}
                   onClick={() => setStep('check')}
                 />
               </div>
@@ -187,25 +188,25 @@ export function ReceiveModal({
 
       {step === 'check' && (
         <ModalPage
-          title="Check sender's network"
+          title={i18n._("Check sender's network")}
           doc={token ? 'receiveToken' : 'receiveEvm'}
           submitLabel={null}
-          cancelLabel={initialStep === 'numen' ? 'Back' : 'Cancel'}
+          cancelLabel={initialStep === 'numen' ? i18n._('Back') : i18n._('Cancel')}
           onCancel={initialStep === 'numen' ? () => setStep('numen') : undefined}
           onClose={onClose}
         >
-          <p className={LEDE}>Choose where the transfer comes from.</p>
+          <p className={LEDE}>{i18n._('Choose where the transfer comes from.')}</p>
           <div className="mt-3 flex flex-col gap-2.5">
             <ChoiceRow
               icon={<Layers className="size-4" />}
-              title="Numen network"
-              description="MetaMask on Numen, Numen ERC-20 tokens, or bridge back from Base"
+              title={i18n._('Numen network')}
+              description={i18n._('MetaMask on Numen, Numen ERC-20 tokens, or bridge back from Base')}
               onClick={() => setStep('evm')}
             />
             <ChoiceRow
               icon={<Globe className="size-4" />}
-              title="Ethereum, Base, other chains, or an exchange"
-              description="ETH, USDC, exchange withdrawals, or any network outside Numen"
+              title={i18n._('Ethereum, Base, other chains, or an exchange')}
+              description={i18n._('ETH, USDC, exchange withdrawals, or any network outside Numen')}
               onClick={() => setStep('blocked')}
             />
           </div>
@@ -214,10 +215,10 @@ export function ReceiveModal({
 
       {step === 'evm' && (
         <ModalPage
-          title="Numen-only 0x address"
+          title={i18n._('Numen-only 0x address')}
           doc={token ? 'receiveToken' : 'receiveEvm'}
-          submitLabel="Done"
-          cancelLabel="Back"
+          submitLabel={i18n._('Done')}
+          cancelLabel={i18n._('Back')}
           onCancel={() => setStep('check')}
           onClose={onClose}
         >
@@ -229,10 +230,10 @@ export function ReceiveModal({
               <AddressBlock
                 kind="Numen-only 0x"
                 heading="0x address"
-                badge="Numen only"
-                notice="Valid on Numen network only. Funds sent on Ethereum, Base, or from exchanges are lost."
+                badge={i18n._('Numen only')}
+                notice={i18n._('Valid on Numen network only. Funds sent on Ethereum, Base, or from exchanges are lost.')}
                 address={evm.address}
-                warning={evm.mapped ? undefined : 'Not activated'}
+                warning={evm.mapped ? undefined : i18n._('Not activated')}
               />
             )}
           </div>
@@ -241,10 +242,10 @@ export function ReceiveModal({
 
       {step === 'blocked' && (
         <ModalPage
-          title="Cannot receive from other networks"
+          title={i18n._('Cannot receive from other networks')}
           doc={token ? 'receiveToken' : 'receiveEvm'}
-          submitLabel="Done"
-          cancelLabel="Back"
+          submitLabel={i18n._('Done')}
+          cancelLabel={i18n._('Back')}
           onCancel={() => setStep('check')}
           onClose={onClose}
         >
@@ -253,11 +254,10 @@ export function ReceiveModal({
               <OctagonAlert className="mt-0.5 size-[18px] shrink-0 text-destructive" />
               <div className="min-w-0 flex-1">
                 <div className="text-[14px] font-bold text-destructive">
-                  Do not use this account outside Numen
+                  {i18n._('Do not use this account outside Numen')}
                 </div>
                 <p className="mt-1 text-[13px] text-foreground">
-                  {account.name} is a native Numen account and has no key on Ethereum, Base, or
-                  other EVM chains.
+                  {i18n._('{name} is a native Numen account and has no key on Ethereum, Base, or other EVM chains.', { name: account.name })}
                 </p>
               </div>
             </div>
@@ -266,19 +266,18 @@ export function ReceiveModal({
           <ItemGroup variant="outline" className="mt-3 bg-muted">
             <Item className="py-2.5">
               <ItemContent>
-                <ItemTitle className="whitespace-normal">Permanent loss on other chains</ItemTitle>
+                <ItemTitle className="whitespace-normal">{i18n._('Permanent loss on other chains')}</ItemTitle>
                 <ItemDescription className="mt-0.5 whitespace-normal">
-                  Transfers sent to its derived 0x on Base, Ethereum, or from an exchange cannot be
-                  recovered.
+                  {i18n._('Transfers sent to its derived 0x on Base, Ethereum, or from an exchange cannot be recovered.')}
                 </ItemDescription>
               </ItemContent>
             </Item>
             <ItemSeparator />
             <Item className="py-2.5">
               <ItemContent>
-                <ItemTitle className="whitespace-normal">Use a standard EVM wallet instead</ItemTitle>
+                <ItemTitle className="whitespace-normal">{i18n._('Use a standard EVM wallet instead')}</ItemTitle>
                 <ItemDescription className="mt-0.5 whitespace-normal">
-                  Connect MetaMask or Rabby and receive with its 0x address.
+                  {i18n._('Connect MetaMask or Rabby and receive with its 0x address.')}
                 </ItemDescription>
               </ItemContent>
             </Item>

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment, useId } from 'react'
 import { AmountField } from '@/accounts/AmountField'
 import { CallModal, useCall } from '@/accounts/Authorize'
@@ -22,13 +23,13 @@ import { Check, X, Minus } from 'lucide-react'
 import { LEDE } from '@/ui/Modal'
 import { Select } from '@/ui/Select'
 import { useField } from '@/ui/reopen'
-import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
+import { connectToSign, useVoter, VoterField } from './Voter'
 
 
 const SIDES = [
-  { id: 'aye', label: 'Aye' },
-  { id: 'nay', label: 'Nay' },
-  { id: 'abstain', label: 'Abstain' },
+  { id: 'aye', get label() { return i18n._('Aye') } },
+  { id: 'nay', get label() { return i18n._('Nay') } },
+  { id: 'abstain', get label() { return i18n._('Abstain') } },
 ] as const
 
 type Side = (typeof SIDES)[number]['id']
@@ -93,13 +94,13 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
       : votable
 
   const form = () => {
-    if (!account) return call.refuse(CONNECT_TO_SIGN)
+    if (!account) return call.refuse(connectToSign())
     const problem = amountProblem(amount)
     if (problem) return call.refuse(problem)
     const planck = parseAmount(amount)
-    if (planck > votable) return call.refuse('Enter an amount within what this account holds')
+    if (planck > votable) return call.refuse(i18n._('Enter an amount within what this account holds'))
     if (maxVote === undefined) return false
-    if (planck > maxVote) return call.refuse('Enter an amount that leaves room for the fees')
+    if (planck > maxVote) return call.refuse(i18n._('Enter an amount that leaves room for the fees'))
 
     return call.run(
       voter.submit({ kind: 'vote', poll: referendum.index, ballot: ballotFor(planck) }, call.password),
@@ -108,12 +109,12 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
 
   return (
     <CallModal
-      title={`Vote on referendum ${referendum.index}`}
+      title={i18n._('Vote on referendum {index}', { index: referendum.index })}
       doc="vote"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!account || maxVote === undefined}
-      footNote={!account ? CONNECT_TO_SIGN : undefined}
+      footNote={!account ? connectToSign() : undefined}
       from={signerAddress}
       needsPassword={voter.needsPassword}
       operation={
@@ -132,8 +133,7 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
       onSubmit={form}
     >
       <p className={LEDE}>
-        {trackLabel(tracks, referendum.track)}. Your vote locks the amount you enter. Only winning
-        votes at 1x or higher add a lock period after the referendum ends.
+        {i18n._('{track}. Your vote locks the amount you enter. Only winning votes at 1x or higher add a lock period after the referendum ends.', { track: trackLabel(tracks, referendum.track) })}
       </p>
 
       <VoterField
@@ -144,13 +144,13 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
           !account
             ? undefined
             : maxVote === undefined
-              ? 'Estimating…'
-              : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
+              ? i18n._('Estimating…')
+              : i18n._('{maxVote} {symbol} to vote', { maxVote: formatAmount(maxVote, { precision: 4 }), symbol })
         }
       />
 
       <FieldSet className="mt-3.5">
-        <FieldLegend>Vote</FieldLegend>
+        <FieldLegend>{i18n._('Vote')}</FieldLegend>
         <RadioGroup
           value={side}
           onValueChange={(value) => setSide(value as Side)}
@@ -170,7 +170,7 @@ export function VoteModal({ referendum, accounts, balances, onClose }: VoteProps
         <ConvictionField value={conviction} onChange={setConviction} />
       )}
 
-      <AmountField label="Amount" value={amount} onChange={setAmount} max={maxVote} />
+      <AmountField label={i18n._('Amount')} value={amount} onChange={setAmount} max={maxVote} />
     </CallModal>
   )
 }
@@ -200,12 +200,12 @@ export function RemoveVoteModal({
 
   return (
     <CallModal
-      title={`Take back the vote on ${referendum.index}`}
+      title={i18n._('Take back the vote on {index}', { index: referendum.index })}
       doc="vote"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
-      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      footNote={!voter.account ? connectToSign() : undefined}
       from={signerAddress}
       needsPassword={voter.needsPassword}
       operation={voter.account ? voter.wrap(operation) : null}
@@ -216,8 +216,7 @@ export function RemoveVoteModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        Your vote stops counting without starting a new lock period. After signing, choose
-        Release vote locks on your account card. Other locks may still apply.
+        {i18n._('Your vote stops counting without starting a new lock period. After signing, choose Release vote locks on your account card. Other locks may still apply.')}
       </p>
 
       <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
@@ -226,10 +225,10 @@ export function RemoveVoteModal({
 }
 
 const CHOICES = [
-  { value: 'skip', label: 'Skip', tone: 'text-dim', mark: null },
-  { value: 'aye', label: 'Aye', tone: 'text-good', mark: <Check strokeWidth={2.4} /> },
-  { value: 'nay', label: 'Nay', tone: 'text-destructive', mark: <X strokeWidth={2.4} /> },
-  { value: 'abstain', label: 'Abstain', tone: 'text-primary', mark: <Minus strokeWidth={2.4} /> },
+  { value: 'skip', get label() { return i18n._('Skip') }, tone: 'text-dim', mark: null },
+  { value: 'aye', get label() { return i18n._('Aye') }, tone: 'text-good', mark: <Check strokeWidth={2.4} /> },
+  { value: 'nay', get label() { return i18n._('Nay') }, tone: 'text-destructive', mark: <X strokeWidth={2.4} /> },
+  { value: 'abstain', get label() { return i18n._('Abstain') }, tone: 'text-primary', mark: <Minus strokeWidth={2.4} /> },
 ] as const
 
 type Choice = (typeof CHOICES)[number]
@@ -312,27 +311,27 @@ export function VoteManyModal({
       : votable
 
   const form = () => {
-    if (!account) return call.refuse(CONNECT_TO_SIGN)
-    if (chosen.length === 0) return call.refuse('Say how at least one of these should go')
+    if (!account) return call.refuse(connectToSign())
+    if (chosen.length === 0) return call.refuse(i18n._('Say how at least one of these should go'))
 
     const problem = amountProblem(amount)
     if (problem) return call.refuse(problem)
     const planck = parseAmount(amount)
-    if (planck > votable) return call.refuse('Enter an amount within what this account holds')
+    if (planck > votable) return call.refuse(i18n._('Enter an amount within what this account holds'))
     if (maxVote === undefined) return false
-    if (planck > maxVote) return call.refuse('Enter an amount that leaves room for the fees')
+    if (planck > maxVote) return call.refuse(i18n._('Enter an amount that leaves room for the fees'))
 
     return call.run(voter.submit(batched(callsFor(planck)), call.password))
   }
 
   return (
     <CallModal
-      title="Batch vote"
+      title={i18n._('Batch vote')}
       doc="batchVote"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!account || maxVote === undefined}
-      footNote={!account ? CONNECT_TO_SIGN : undefined}
+      footNote={!account ? connectToSign() : undefined}
       width={640}
       from={signerAddress}
       needsPassword={voter.needsPassword}
@@ -346,8 +345,7 @@ export function VoteManyModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        The same amount is locked once across all these votes. Only winning votes at 1x or higher
-        add a lock period, starting when each referendum ends.
+        {i18n._('The same amount is locked once across all these votes. Only winning votes at 1x or higher add a lock period, starting when each referendum ends.')}
       </p>
 
       <VoterField
@@ -358,8 +356,8 @@ export function VoteManyModal({
           !account
             ? undefined
             : maxVote === undefined
-              ? 'Estimating…'
-              : `${formatAmount(maxVote, { precision: 4 })} ${symbol} to vote`
+              ? i18n._('Estimating…')
+              : i18n._('{maxVote} {symbol} to vote', { maxVote: formatAmount(maxVote, { precision: 4 }), symbol })
         }
       />
 
@@ -384,7 +382,7 @@ export function VoteManyModal({
                     })
                   }
                   options={CHOICE_OPTIONS}
-                  label={`Vote on referendum ${referendum.index}`}
+                  label={i18n._('Vote on referendum {index}', { index: referendum.index })}
                   variant="boxed"
                   className={cn('w-[120px]', choice.tone)}
                 >
@@ -399,7 +397,7 @@ export function VoteManyModal({
       <div className="mt-3.5 grid grid-cols-2 gap-x-3.5 gap-y-2.5 *:mt-0 max-[560px]:grid-cols-1">
         <ConvictionField value={conviction} onChange={setConviction} />
 
-        <AmountField label="Amount" value={amount} onChange={setAmount} max={maxVote} />
+        <AmountField label={i18n._('Amount')} value={amount} onChange={setAmount} max={maxVote} />
       </div>
     </CallModal>
   )

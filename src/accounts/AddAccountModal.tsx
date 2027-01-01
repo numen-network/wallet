@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useChain } from '@/chain/provider'
 import { useFacts } from '@/chain/queries'
@@ -12,7 +13,6 @@ import {
   reviveAccount,
   toNumenAddress,
 } from '@/lib/address'
-import { plural } from '@/lib/plural'
 import { addressOf, newMnemonic, previewSuri, seedOf } from '@/signing/vault'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -55,10 +55,10 @@ import { AddressField } from './AddressField'
 type Kind = 'extension' | 'create' | 'phrase' | 'watch'
 
 const KINDS: Array<{ id: Kind; label: string }> = [
-  { id: 'extension', label: 'Browser extension' },
-  { id: 'create', label: 'New account' },
-  { id: 'phrase', label: 'From seed' },
-  { id: 'watch', label: 'Watch only' },
+  { id: 'extension', get label() { return i18n._('Browser extension') } },
+  { id: 'create', get label() { return i18n._('New account') } },
+  { id: 'phrase', get label() { return i18n._('From seed') } },
+  { id: 'watch', get label() { return i18n._('Watch only') } },
 ]
 
 const KIND_DOCS: Record<Kind, DocKey> = {
@@ -97,21 +97,20 @@ function MnemonicNotice({
 
   return (
     <Modal
-      title="Write this down"
+      title={i18n._('Write this down')}
       doc="createLocal"
-      submitLabel="Done"
+      submitLabel={i18n._('Done')}
       cancelLabel={null}
       disabled={!saved}
       onSubmit={onDone}
       onClose={onClose}
     >
       <p className={LEDE}>
-        The secret seed value for this account. Ensure that you keep this in a safe place, with
-        access to the seed you can re-create the account.
+        {i18n._('The secret seed value for this account. Ensure that you keep this in a safe place, with access to the seed you can re-create the account.')}
       </p>
 
       <FieldSet className="mt-3">
-        <FieldLegend>Mnemonic seed</FieldLegend>
+        <FieldLegend>{i18n._('Mnemonic seed')}</FieldLegend>
         {/* Ordered, because the words in another order open another account */}
         <Card asChild variant="muted" className="grid grid-cols-4 gap-x-2 gap-y-2.5">
           <ol>
@@ -125,7 +124,7 @@ function MnemonicNotice({
       </FieldSet>
 
       <FieldSet className="mt-3">
-        <FieldLegend>Raw seed</FieldLegend>
+        <FieldLegend>{i18n._('Raw seed')}</FieldLegend>
         <Card asChild variant="muted" className="p-3 font-mono text-[12.5px] break-all">
           <p>{seed}</p>
         </Card>
@@ -133,7 +132,7 @@ function MnemonicNotice({
 
       <Row orientation="horizontal" className="mt-3.5">
         <Checkbox id={savedId} checked={saved} onCheckedChange={(checked) => setSaved(checked === true)} />
-        <FieldLabel htmlFor={savedId}>I have written the seed down somewhere safe</FieldLabel>
+        <FieldLabel htmlFor={savedId}>{i18n._('I have written the seed down somewhere safe')}</FieldLabel>
       </Row>
     </Modal>
   )
@@ -212,8 +211,8 @@ export function AddAccountModal({
         const count = await connectEvmWallet(selectedExtension.wallet)
         toast(
           count
-            ? `${plural(count, 'account')} connected`
-            : `${selectedExtension.wallet.info.name} shared no accounts`,
+            ? i18n._('{count, plural, =1 {1 account} other {{count} accounts}} connected', { count })
+            : i18n._('{name} shared no accounts', { name: selectedExtension.wallet.info.name }),
         )
         onClose()
         return
@@ -221,23 +220,23 @@ export function AddAccountModal({
       const count = await connectExtension(selectedExtension?.backend.id)
       toast(
         count
-          ? `${plural(count, 'account')} imported`
-          : `${selectedExtension?.label ?? 'The extension'} shared no accounts`,
+          ? i18n._('{count, plural, =1 {1 account} other {{count} accounts}} imported', { count })
+          : i18n._('{value} shared no accounts', { value: selectedExtension?.label ?? 'The extension' }),
       )
       onClose()
     } catch (problem) {
       if (selectedExtension?.kind === 'evm') {
         if (!wasRejected(problem)) {
           setError(
-            evmErrorMessage(problem, `${selectedExtension.wallet.info.name} refused the connection`),
+            evmErrorMessage(problem, i18n._('{name} refused the connection', { name: selectedExtension.wallet.info.name })),
           )
         }
         return
       }
       setError(
         problem instanceof NoExtensionError
-          ? 'No signing extension found. Install one and reload the page.'
-          : `${selectedExtension?.label ?? 'The extension'} refused the connection`,
+          ? i18n._('No signing extension found. Install one and reload the page.')
+          : i18n._('{value} refused the connection', { value: selectedExtension?.label ?? 'The extension' }),
       )
     } finally {
       setBusy(false)
@@ -247,7 +246,7 @@ export function AddAccountModal({
   const addWatchAccount = async () => {
     const input = address.trim()
     if (!isEvmAddress(input) && !isSubstrateAddress(input)) {
-      setError('Enter a Numen or EVM address')
+      setError(i18n._('Enter a Numen or EVM address'))
       return
     }
 
@@ -255,9 +254,9 @@ export function AddAccountModal({
     try {
       const owner = isEvmAddress(input) && evm === 'revive' ? await repository.evmAccount(input) : null
       const entry = watched(input, owner, evm)
-      addWatch({ ...entry, name: name.trim() || 'Watched account' })
+      addWatch({ ...entry, name: name.trim() || i18n._('Watched account') })
       place(entry.address)
-      toast('Watch account added')
+      toast(i18n._('Watch account added'))
       onClose()
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : String(problem))
@@ -267,8 +266,8 @@ export function AddAccountModal({
   }
 
   const passwordProblem = () => {
-    if (!password) return 'Set a password. An empty one stores the account unencrypted'
-    if (password !== repeat) return 'The two passwords do not match'
+    if (!password) return i18n._('Set a password. An empty one stores the account unencrypted')
+    if (password !== repeat) return i18n._('The two passwords do not match')
     return ''
   }
 
@@ -285,12 +284,12 @@ export function AddAccountModal({
 
   const storeLocalKey = () => {
     try {
-      place(importSuri(name.trim() || 'Local account', draft, password))
+      place(importSuri(name.trim() || i18n._('Local account'), draft, password))
     } catch (problem) {
-      toastProblem(problem instanceof Error ? problem.message : 'That account could not be stored')
+      toastProblem(problem instanceof Error ? problem.message : i18n._('That account could not be stored'))
       return false
     }
-    toast('Account created')
+    toast(i18n._('Account created'))
   }
 
   const importPhrase = () => {
@@ -301,11 +300,11 @@ export function AddAccountModal({
     }
 
     try {
-      place(importSuri(name.trim() || 'Local account', phrase, password))
-      toast('Account imported')
+      place(importSuri(name.trim() || i18n._('Local account'), phrase, password))
+      toast(i18n._('Account imported'))
       return true
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'That seed could not be read')
+      setError(problem instanceof Error ? problem.message : i18n._('That seed could not be read'))
       return false
     }
   }
@@ -329,11 +328,11 @@ export function AddAccountModal({
   }
 
   const nameField = (
-    <Field label="Name">
+    <Field label={i18n._('Name')}>
       <Input
         value={name}
         maxLength={40}
-        placeholder={kind === 'watch' ? 'Watched account' : 'Local account'}
+        placeholder={kind === 'watch' ? i18n._('Watched account') : i18n._('Local account')}
         onChange={(event) => setName(event.target.value)}
       />
     </Field>
@@ -341,7 +340,7 @@ export function AddAccountModal({
 
   const passwordFields = (
     <FieldSet className="mt-5">
-      <Field label="Password">
+      <Field label={i18n._('Password')}>
         <Input
           type="password"
           value={password}
@@ -349,7 +348,7 @@ export function AddAccountModal({
           onChange={(event) => setPassword(event.target.value)}
         />
       </Field>
-      <Field label="Repeat password">
+      <Field label={i18n._('Repeat password')}>
         <Input
           type="password"
           value={repeat}
@@ -362,15 +361,15 @@ export function AddAccountModal({
 
   return (
     <Modal
-      title="Add account"
+      title={i18n._('Add account')}
       doc={KIND_DOCS[kind]}
-      submitLabel={kind === 'extension' ? 'Connect' : kind === 'create' ? 'Create' : 'Add'}
+      submitLabel={kind === 'extension' ? i18n._('Connect') : kind === 'create' ? i18n._('Create') : i18n._('Add')}
       busy={busy}
       onClose={onClose}
       onSubmit={submit}
     >
       <FieldSet>
-        <FieldLegend>Source</FieldLegend>
+        <FieldLegend>{i18n._('Source')}</FieldLegend>
         <RadioGroup
           value={kind}
           onValueChange={(value) => setKind(value as Kind)}
@@ -391,18 +390,17 @@ export function AddAccountModal({
             <Empty className="mt-3 p-6">
               <EmptyHeader>
                 <EmptyTitle className="font-semibold text-foreground">
-                  No wallet extension found
+                  {i18n._('No wallet extension found')}
                 </EmptyTitle>
                 <EmptyDescription>
-                  Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this
-                  page inside MetaMask's browser.
+                  {i18n._("Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this page inside MetaMask's browser.")}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : (
             <>
               {extensionChoices.length > 1 && selectedExtension && (
-                <Field label="Extension" aside={selectedExtension.kind === 'evm' ? 'EVM' : 'Substrate'}>
+                <Field label={i18n._('Extension')} aside={selectedExtension.kind === 'evm' ? 'EVM' : 'Substrate'}>
                   <Select
                     value={selectedExtension.id}
                     onValueChange={setPickedExt}
@@ -412,7 +410,7 @@ export function AddAccountModal({
                       group: hasBothKinds ? (choice.kind === 'evm' ? 'EVM' : 'Substrate') : undefined,
                       icon: <ExtensionIcon choice={choice} className="size-3.5" />,
                     }))}
-                    label="Extension"
+                    label={i18n._('Extension')}
                     className={INSIDE}
                   >
                     <ExtensionIcon choice={selectedExtension} className="size-3.5" />
@@ -439,9 +437,9 @@ export function AddAccountModal({
               <p className={cn('mt-3.5', LEDE)}>
                 {selectedExtension?.kind === 'evm'
                   ? facts?.dispatchPrecompile
-                    ? 'Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account.'
-                    : 'Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account.'
-                  : 'Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over.'}
+                    ? i18n._('Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account.')
+                    : i18n._('Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account.')
+                  : i18n._('Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over.')}
               </p>
             </>
           )}
@@ -459,15 +457,14 @@ export function AddAccountModal({
             <ItemActions>
               <Button type="button" variant="outline" onClick={() => setDraft(newMnemonic())}>
                 <RefreshCw />
-                Reroll
+                {i18n._('Reroll')}
               </Button>
             </ItemActions>
           </Item>
           {passwordFields}
           <GroupField value={groupId} onChange={setGroupId} />
           <p className={cn('mt-3', NOTE)}>
-            The account is kept in this browser, encrypted with this password. Losing both the
-            password and the seed loses it.
+            {i18n._('The account is kept in this browser, encrypted with this password. Losing both the password and the seed loses it.')}
           </p>
         </>
       )}
@@ -479,22 +476,22 @@ export function AddAccountModal({
             className="mt-3 justify-between gap-2.5 rounded-lg p-2.5 max-[560px]:flex-col max-[560px]:items-start"
           >
             <ItemContent>
-              <ItemTitle className="whitespace-normal">Numen (nu…) seeds only</ItemTitle>
+              <ItemTitle className="whitespace-normal">{i18n._('Numen (nu…) seeds only')}</ItemTitle>
               <ItemDescription className="mt-0.5 text-[12px] whitespace-normal">
-                MetaMask and EVM seeds do not work here. Connect your extension instead.
+                {i18n._('MetaMask and EVM seeds do not work here. Connect your extension instead.')}
               </ItemDescription>
             </ItemContent>
             <ItemActions>
               <Button type="button" variant="outline" size="sm" onClick={useExtension}>
-                Use extension
+                {i18n._('Use extension')}
               </Button>
             </ItemActions>
           </Item>
-          <Field label="Seed" className="mt-3">
+          <Field label={i18n._('Seed')} className="mt-3">
             <Input
               className="font-mono"
               value={phrase}
-              placeholder="twelve words, or a seed and //path"
+              placeholder={i18n._('twelve words, or a seed and //path')}
               autoComplete="off"
               spellCheck={false}
               onChange={(event) => setPhrase(event.target.value)}
@@ -506,7 +503,7 @@ export function AddAccountModal({
                 <Identicon address={previewAddress} />
               </ItemMedia>
               <ItemContent>
-                <span className={CAPTION}>Numen address</span>
+                <span className={CAPTION}>{i18n._('Numen address')}</span>
                 <span className="mt-0.5 font-mono text-[12.5px] break-all">{previewAddress}</span>
               </ItemContent>
             </Item>
@@ -522,7 +519,7 @@ export function AddAccountModal({
           {nameField}
           {/* Nothing to offer, since an account this wallet already holds is
               not one worth watching */}
-          <AddressField label="Address" value={address} onChange={setAddress} accounts={[]} verbatim />
+          <AddressField label={i18n._('Address')} value={address} onChange={setAddress} accounts={[]} verbatim />
           <GroupField value={groupId} onChange={setGroupId} />
         </>
       )}

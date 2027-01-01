@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import {
   byteLength,
   LABELS,
@@ -32,7 +33,7 @@ export function IdentityLine({
 
   const error = bytes > max && (
     <FieldError>
-      {bytes} bytes, {max} is the most the chain holds
+      {i18n._('{bytes} bytes, {value2} is the most the chain holds', { bytes, value2: max })}
     </FieldError>
   )
 

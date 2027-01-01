@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { AddressField } from '@/accounts/AddressField'
 import { RegistrarField } from '@/accounts/RegistrarField'
 import { newestFirst, trackLabel, type Motion } from '@/chain/governance'
@@ -26,12 +27,12 @@ export function PollField({ value, onChange }: { value: string; onChange: (poll:
   }))
 
   return (
-    <Field label="Referendum">
+    <Field label={i18n._('Referendum')}>
       <Select
         value={value}
         onValueChange={onChange}
         options={options}
-        label="Referendum"
+        label={i18n._('Referendum')}
         className={INSIDE}
       />
     </Field>
@@ -52,10 +53,10 @@ export interface IdentityDraft {
 }
 
 const ACTS: { value: IdentityAct; label: string }[] = [
-  { value: 'addRegistrar', label: 'Add a registrar' },
-  { value: 'removeRegistrar', label: 'Remove a registrar' },
-  { value: 'addUsernameAuthority', label: 'Add a username authority' },
-  { value: 'removeUsernameAuthority', label: 'Remove a username authority' },
+  { value: 'addRegistrar', get label() { return i18n._('Add a registrar') } },
+  { value: 'removeRegistrar', get label() { return i18n._('Remove a registrar') } },
+  { value: 'addUsernameAuthority', get label() { return i18n._('Add a username authority') } },
+  { value: 'removeUsernameAuthority', get label() { return i18n._('Remove a username authority') } },
 ]
 
 const U32_MAX = 4_294_967_295
@@ -71,18 +72,18 @@ export function readIdentity(
     case 'addRegistrar':
       return target
         ? ready({ kind: 'addRegistrar', account: target })
-        : missing('Give it the account to add')
+        : missing(i18n._('Give it the account to add'))
     case 'removeRegistrar':
       return draft.registrar === null
-        ? missing('Pick the registrar to remove')
+        ? missing(i18n._('Pick the registrar to remove'))
         : ready({ kind: 'removeRegistrar', registrar: draft.registrar })
     case 'addUsernameAuthority': {
-      if (!target) return missing('Give it the account to add')
+      if (!target) return missing(i18n._('Give it the account to add'))
       const problem = suffixProblem(draft.suffix, maxSuffixLength)
       if (problem) return missing(problem)
       const allocation = Number(draft.allocation)
       if (!/^\d+$/.test(draft.allocation) || allocation > U32_MAX) {
-        return missing('Give it a whole number of usernames it may hand out')
+        return missing(i18n._('Give it a whole number of usernames it may hand out'))
       }
       return ready({ kind: 'addUsernameAuthority', authority: target, suffix: draft.suffix, allocation })
     }
@@ -90,7 +91,7 @@ export function readIdentity(
       const held = authorities.find((entry) => entry.suffix === draft.suffix)
       return held
         ? ready({ kind: 'removeUsernameAuthority', authority: held.account, suffix: held.suffix })
-        : missing('Pick the authority to remove')
+        : missing(i18n._('Pick the authority to remove'))
     }
   }
 }
@@ -114,19 +115,19 @@ export function IdentityFields({
 
   return (
     <>
-      <Field label="Change">
+      <Field label={i18n._('Change')}>
         <Select
           value={draft.act}
           onValueChange={(act) => onChange({ act: act as IdentityAct })}
           options={ACTS}
-          label="Change"
+          label={i18n._('Change')}
           className={INSIDE}
         />
       </Field>
 
       {adding && (
         <AddressField
-          label="Account"
+          label={i18n._('Account')}
           value={draft.account}
           onChange={(account) => onChange({ account })}
           accounts={accounts}
@@ -144,8 +145,8 @@ export function IdentityFields({
       {draft.act === 'addUsernameAuthority' && (
         <>
           <Field
-            label="Suffix"
-            aside={maxSuffixLength === undefined ? null : `up to ${maxSuffixLength} characters`}
+            label={i18n._('Suffix')}
+            aside={maxSuffixLength === undefined ? null : i18n._('up to {maxSuffixLength} characters', { maxSuffixLength })}
           >
             <Input
               value={draft.suffix}
@@ -154,11 +155,11 @@ export function IdentityFields({
               onChange={(event) => onChange({ suffix: event.target.value })}
             />
           </Field>
-          <Field label="Allocation">
+          <Field label={i18n._('Allocation')}>
             <Input
               value={draft.allocation}
               inputMode="numeric"
-              placeholder="Usernames it may hand out"
+              placeholder={i18n._('Usernames it may hand out')}
               autoComplete="off"
               onChange={(event) => onChange({ allocation: event.target.value })}
             />
@@ -167,7 +168,7 @@ export function IdentityFields({
       )}
 
       {draft.act === 'removeUsernameAuthority' && (
-        <Field label="Authority">
+        <Field label={i18n._('Authority')}>
           <Select
             value={draft.suffix}
             onValueChange={(suffix) => onChange({ suffix })}
@@ -175,7 +176,7 @@ export function IdentityFields({
               value: entry.suffix,
               label: `${entry.suffix} · ${shorten(entry.account)}`,
             }))}
-            label="Authority"
+            label={i18n._('Authority')}
             className={INSIDE}
           />
         </Field>

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { Network } from './config'
 import { BOT_CHANNELS, type Proven } from './identity'
 
@@ -104,7 +105,7 @@ export function verify(
   // The window opens on the click itself. Signing may sit behind an extension
   // prompt, and a window opened after that wait is one the browser blocks
   const popup = window.open('', 'numen-identity', WINDOW)
-  if (!popup) return Promise.reject(new VerifyError('The browser blocked the sign in window'))
+  if (!popup) return Promise.reject(new VerifyError(i18n._('The browser blocked the sign in window')))
 
   return new Promise<Verified>((resolve, reject) => {
     const stop = (settle: () => void) => {
@@ -124,12 +125,12 @@ export function verify(
       if (proven && typeof expiresAt === 'number') {
         stop(() => resolve({ proven, expiresAt }))
       } else {
-        stop(() => reject(new VerifyError(refused ?? `${PROVIDER_NAMES[provider]} said no`)))
+        stop(() => reject(new VerifyError(refused ?? i18n._('{provider} said no', { provider: PROVIDER_NAMES[provider] }))))
       }
     }
 
     const watch = setInterval(() => {
-      if (popup.closed) stop(() => reject(new VerifyError('That window closed with nothing proved')))
+      if (popup.closed) stop(() => reject(new VerifyError(i18n._('That window closed with nothing proved'))))
     }, WATCH_MS)
 
     window.addEventListener('message', read)

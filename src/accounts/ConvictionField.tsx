@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useFacts } from '@/chain/queries'
 import { CONVICTIONS, type Conviction } from '@/chain/types'
 import { waitFor } from '@/lib/blocks'
@@ -19,21 +20,19 @@ export function ConvictionField({
   const options = CONVICTIONS.map((conviction) => ({
     value: conviction.value,
     label: conviction.periods
-      ? `${conviction.weight}, locked ${
-          facts
+      ? i18n._('{weight}, locked {value2}', { weight: conviction.weight, value2: facts
             ? waitFor(conviction.periods * facts.voteLockingPeriod, facts.blockSeconds)
-            : 'while it stands'
-        }`
-      : `${conviction.weight}, no lock`,
+            : 'while it stands' })
+      : i18n._('{weight}, no lock', { weight: conviction.weight }),
   }))
 
   return (
-    <Field label="Conviction">
+    <Field label={i18n._('Conviction')}>
       <Select
         value={value}
         onValueChange={(next) => onChange(next as Conviction)}
         options={options}
-        label="Conviction"
+        label={i18n._('Conviction')}
         className={INSIDE}
       />
     </Field>

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useSortable } from '@dnd-kit/sortable'
 import { SortableContext, type SortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -63,13 +64,13 @@ export function GroupSection({
 
   const system = isSystemGroup(group)
   const menu: MenuSection[] = [
-    { items: [{ label: 'Rename group', icon: <Pencil />, onSelect: () => onRename(group) }] },
+    { items: [{ label: i18n._('Rename group'), icon: <Pencil />, onSelect: () => onRename(group) }] },
   ]
   if (!system) {
     menu.push({
       items: [
         {
-          label: 'Delete group',
+          label: i18n._('Delete group'),
           icon: <Trash2 />,
           danger: true,
           onSelect: () => onDelete(group),
@@ -102,7 +103,7 @@ export function GroupSection({
                   variant="ghost"
                   size="icon"
                   data-nodrag
-                  aria-label={group.collapsed ? 'Expand group' : 'Collapse group'}
+                  aria-label={group.collapsed ? i18n._('Expand group') : i18n._('Collapse group')}
                 >
                   <ChevronDown
                     className={cn('size-4 transition-transform', group.collapsed && '-rotate-90')}
@@ -121,7 +122,7 @@ export function GroupSection({
                 {formatAmount(sum, { precision: 2 })} {symbol}
               </span>
 
-              <Menu label="Group menu" sections={menu} />
+              <Menu label={i18n._('Group menu')} sections={menu} />
             </header>
           </Card>
         )}
@@ -150,7 +151,7 @@ export function GroupSection({
                     dropTarget ? 'border-primary text-primary' : 'text-dim',
                   )}
                 >
-                  {system ? 'New accounts land here' : 'Drop accounts here'}
+                  {system ? i18n._('New accounts land here') : i18n._('Drop accounts here')}
                 </Empty>
               )}
             </div>

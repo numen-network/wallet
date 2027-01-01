@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useEffect } from 'react'
 import { useSymbol } from '@/chain/queries'
 import type { Operation } from '@/chain/types'
@@ -22,10 +23,10 @@ export function standing(job: Job, progress: Progress) {
   const going = total - progress.over
   if (progress.failed.length === 0) {
     const stage = WORKING[progress.stage]
-    return total === 1 ? stage : `${progress.over} of ${total} done, ${stage.toLowerCase()}`
+    return total === 1 ? stage : i18n._('{over} of {total} done, {value3}', { over: progress.over, total, value3: stage.toLowerCase() })
   }
   if (total === 1) return progress.failed[0]!.error!
-  return `${progress.failed.length} of ${total} failed${going > 0 ? `, ${going} still going` : ''}`
+  return going > 0 ? i18n._('{failed} of {total} failed, {going} still going', { failed: progress.failed.length, total, going }) : i18n._('{failed} of {total} failed', { failed: progress.failed.length, total })
 }
 
 /**

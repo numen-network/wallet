@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { toast, toastProblem } from './Toast'
 
 /**
@@ -7,12 +8,12 @@ import { toast, toastProblem } from './Toast'
  */
 export function copyText(text: string): void {
   if (!navigator.clipboard) {
-    toastProblem('Copying needs a page served over https')
+    toastProblem(i18n._('Copying needs a page served over https'))
     return
   }
 
   navigator.clipboard.writeText(text).then(
-    () => toast('Copied'),
-    () => toastProblem('Could not reach the clipboard'),
+    () => toast(i18n._('Copied')),
+    () => toastProblem(i18n._('Could not reach the clipboard')),
   )
 }

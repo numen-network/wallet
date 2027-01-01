@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import {
   OUTCOME_LABELS,
   refundsSubmission,
@@ -35,7 +36,7 @@ function Line({
       <span className="font-mono font-semibold">
         {formatAmount(held.amount, { precision: 0 })} {symbol}
       </span>
-      <span className="text-muted-foreground">to</span>
+      <span className="text-muted-foreground">{i18n._('to')}</span>
       <Beneficiary address={held.who} />
       {action}
     </CardContent>
@@ -71,12 +72,12 @@ export function SettledCard({
 
       {settled.decision && (
         <Line
-          label="Decision deposit"
+          label={i18n._('Decision deposit')}
           held={settled.decision}
           action={
             canSign && (
               <Button type="button" variant="outline" onClick={() => onRefundDecision(settled)}>
-                Return it
+                {i18n._('Return it')}
               </Button>
             )
           }
@@ -85,18 +86,18 @@ export function SettledCard({
 
       {settled.submission && (
         <Line
-          label="Submission deposit"
+          label={i18n._('Submission deposit')}
           held={settled.submission}
           action={
             back ? (
               canSign && (
                 <Button type="button" variant="outline" onClick={() => onRefundSubmission(settled)}>
-                  Return it
+                  {i18n._('Return it')}
                 </Button>
               )
             ) : (
               <span className={NOTE}>
-                kept, which is what {OUTCOME_LABELS[settled.outcome]} costs
+                {i18n._('kept, which is what {outcome} costs', { outcome: OUTCOME_LABELS[settled.outcome] })}
               </span>
             )
           }

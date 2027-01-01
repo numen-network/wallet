@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useStranded, useSymbol } from '@/chain/queries'
 import type { Operation } from '@/chain/types'
 import { Card } from '@/components/ui/card'
@@ -32,15 +33,15 @@ export function ClaimFallbackModal({
   const operation: Operation = { kind: 'claimFallback', to: account.address }
 
   const form = () => {
-    if (!stranded) return call.refuse(`Nothing is waiting at this account's EVM address`)
+    if (!stranded) return call.refuse(i18n._("Nothing is waiting at this account's EVM address"))
     return call.run(submit(operation, call.password))
   }
 
   return (
     <CallModal
-      title="Claim"
+      title={i18n._('Claim')}
       doc="claimFallback"
-      submitLabel="Sign and claim"
+      submitLabel={i18n._('Sign and claim')}
       busy={call.busy}
       from={signer.address}
       needsPassword={needsPassword}
@@ -52,12 +53,11 @@ export function ClaimFallbackModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        Someone paid this account's EVM address before the account existed. Claiming moves the
-        funds here.
+        {i18n._("Someone paid this account's EVM address before the account existed. Claiming moves the funds here.")}
       </p>
 
       <AddressField
-        label="To"
+        label={i18n._('To')}
         value={account.address}
         onChange={() => {}}
         accounts={[account]}
@@ -69,13 +69,13 @@ export function ClaimFallbackModal({
       <Card variant="muted" size="sm" className="mt-2.5">
         <Facts
           rows={[
-            { name: 'EVM address', value: shorten(reviveAddress(account.address)) },
-            { name: 'held at', value: shorten(fallbackAccount(account.address)) },
+            { name: i18n._('EVM address'), value: shorten(reviveAddress(account.address)) },
+            { name: i18n._('held at'), value: shorten(fallbackAccount(account.address)) },
             {
-              name: 'amount',
+              name: i18n._('amount'),
               value:
                 stranded === undefined
-                  ? 'reading…'
+                  ? i18n._('reading…')
                   : `${formatAmount(stranded, { precision: DECIMALS, pad: false })} ${symbol}`,
             },
           ]}

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { Account } from '@/accounts/types'
 import { CallModal, useCall } from '@/accounts/Authorize'
 import { refundsSubmission, type NotedPreimage, type Settled, type Spend } from '@/chain/governance'
@@ -5,10 +6,9 @@ import { useSymbol } from '@/chain/queries'
 import { batched, type Operation } from '@/chain/types'
 import { formatAmount } from '@/lib/balance'
 import type { DocKey } from '@/lib/docs'
-import { plural } from '@/lib/plural'
 import { LEDE } from '@/ui/Modal'
 import { useField } from '@/ui/reopen'
-import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
+import { connectToSign, useVoter, VoterField } from './Voter'
 
 /**
  * The whole of a list in one signature. Both of these stand next to a board
@@ -57,13 +57,13 @@ function Sweep({
     <CallModal
       title={title}
       doc={doc}
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account || calls.length === 0}
       footNote={
         !voter.account
-          ? CONNECT_TO_SIGN
-          : `${formatAmount(worth, { precision: 0 })} ${symbol} over ${plural(calls.length, 'call')}`
+          ? connectToSign()
+          : i18n._('{worth} {symbol} over {count, plural, =1 {1 call} other {{count} calls}}', { worth: formatAmount(worth, { precision: 0 }), symbol, count: calls.length })
       }
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -93,14 +93,14 @@ export function ClaimAllModal({
 }) {
   return (
     <Sweep
-      title="Claim every ready spend"
+      title={i18n._('Claim every ready spend')}
       doc="claimSpend"
       accounts={accounts}
       onClose={onClose}
       plan={() => ({
         calls: spends.map((spend) => ({ kind: 'payout', spend: spend.index })),
         worth: spends.reduce((sum, spend) => sum + spend.amount, 0n),
-        says: `The treasury has booked ${plural(spends.length, 'payment')} nobody has claimed yet. Anybody may claim one and the money still goes only where the referendum sent it, so this costs whoever signs the fee and nothing else.`,
+        says: i18n._('The treasury has booked {count, plural, =1 {1 payment} other {{count} payments}} nobody has claimed yet. Anybody may claim one and the money still goes only where the referendum sent it, so this costs whoever signs the fee and nothing else.', { count: spends.length }),
       })}
     />
   )
@@ -139,7 +139,7 @@ export function ReturnAllModal({
 
   return (
     <Sweep
-      title="Return every deposit"
+      title={i18n._('Return every deposit')}
       doc="reclaimDeposits"
       accounts={accounts}
       allowEvm={settled.length > 0}
@@ -155,7 +155,7 @@ export function ReturnAllModal({
             ...mine.map((preimage) => ({ kind: 'unnotePreimage' as const, hash: preimage.hash })),
           ],
           worth: owed + mine.reduce((sum, preimage) => sum + preimage.amount, 0n),
-          says: `${plural(refunds.length, 'deposit')} from finished referenda, and ${plural(mine.length, 'preimage')} this account noted. Each one goes back to whoever put it down, and only its own noter may clear a preimage.`,
+          says: i18n._('{count, plural, =1 {1 deposit} other {{count} deposits}} from finished referenda, and {count2, plural, =1 {1 preimage} other {{count2} preimages}} this account noted. Each one goes back to whoever put it down, and only its own noter may clear a preimage.', { count: refunds.length, count2: mine.length }),
         }
       }}
     />

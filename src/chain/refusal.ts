@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 /**
  * Why a node turned a transaction down before it ever reached a block. The
  * reasons come from sp_runtime's TransactionValidityError, which papi passes
@@ -11,32 +12,32 @@ export interface Validity {
 }
 
 const INVALID: Record<string, string> = {
-  Call: 'This chain does not take that call',
-  Payment: 'This account cannot pay the fee',
-  Future: 'Something this account signed earlier has not landed yet',
-  Stale: 'This was already sent',
-  BadProof: 'The signature does not match what was signed',
-  AncientBirthBlock: 'This was signed too long ago and has expired',
-  ExhaustsResources: 'The block is full, try again',
-  BadMandatory: 'A call the block author owes this block failed',
-  MandatoryValidation: 'Only the block author may send that call',
-  BadSigner: 'This account may not sign on this chain',
-  IndeterminateImplicit: 'The wallet and the chain disagree on what gets signed',
-  UnknownOrigin: 'Nothing authorised this call',
+  get Call() { return i18n._('This chain does not take that call') },
+  get Payment() { return i18n._('This account cannot pay the fee') },
+  get Future() { return i18n._('Something this account signed earlier has not landed yet') },
+  get Stale() { return i18n._('This was already sent') },
+  get BadProof() { return i18n._('The signature does not match what was signed') },
+  get AncientBirthBlock() { return i18n._('This was signed too long ago and has expired') },
+  get ExhaustsResources() { return i18n._('The block is full, try again') },
+  get BadMandatory() { return i18n._('A call the block author owes this block failed') },
+  get MandatoryValidation() { return i18n._('Only the block author may send that call') },
+  get BadSigner() { return i18n._('This account may not sign on this chain') },
+  get IndeterminateImplicit() { return i18n._('The wallet and the chain disagree on what gets signed') },
+  get UnknownOrigin() { return i18n._('Nothing authorised this call') },
 }
 
 const UNKNOWN: Record<string, string> = {
-  CannotLookup: 'The chain could not resolve the address',
-  NoUnsignedValidator: 'Nothing on this chain checks an unsigned call like this',
+  get CannotLookup() { return i18n._('The chain could not resolve the address') },
+  get NoUnsignedValidator() { return i18n._('Nothing on this chain checks an unsigned call like this') },
 }
 
 export function refusalMessage(validity: Validity): string {
   const reason = validity.value?.type
-  if (!reason) return 'The chain turned this down'
-  if (reason === 'Custom') return `The chain turned this down with code ${validity.value?.value}`
+  if (!reason) return i18n._('The chain turned this down')
+  if (reason === 'Custom') return i18n._('The chain turned this down with code {value}', { value: validity.value?.value })
 
   const reasons = validity.type === 'Unknown' ? UNKNOWN : INVALID
-  return reasons[reason] ?? `The chain turned this down for ${reason}`
+  return reasons[reason] ?? i18n._('The chain turned this down for {reason}', { reason })
 }
 
 /** A refusal that carries the raw reason as well as the reading of it. */

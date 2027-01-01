@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Field, INSIDE } from '@/ui/Field'
 import { Select } from '@/ui/Select'
 import { useAccountsStore } from './store'
@@ -7,12 +8,12 @@ export function GroupField({ value, onChange }: { value: string; onChange: (id: 
   const groups = useAccountsStore((s) => s.layout.groups)
 
   return (
-    <Field label="Group">
+    <Field label={i18n._('Group')}>
       <Select
         value={value}
         onValueChange={onChange}
         options={groups.map((group) => ({ value: group.id, label: group.name }))}
-        label="Group"
+        label={i18n._('Group')}
         className={INSIDE}
       />
     </Field>

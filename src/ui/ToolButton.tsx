@@ -10,7 +10,7 @@ const Disc = ({ icon }: { icon: ReactNode }) => (
 
 interface ToolButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: ReactNode
-  label: string
+  label: ReactNode
   /** Only the glyph on a phone, where the header has no room for the word. */
   narrow?: boolean
 }
@@ -23,10 +23,10 @@ export function ToolButton({ icon, label, narrow = false, className, ...props }:
       variant="pill"
       size="pill"
       {...props}
-      className={cn(narrow && 'max-[560px]:pr-1', className)}
+      className={cn(narrow && 'max-[1050px]:px-1', className)}
     >
       <Disc icon={icon} />
-      <span className={cn(narrow && 'max-[560px]:sr-only')}>{label}</span>
+      <span className={cn(narrow && 'max-[1050px]:sr-only')}>{label}</span>
     </Button>
   )
 }
@@ -44,11 +44,11 @@ export function ToolLink({ icon, label, narrow = false, className, ...props }: T
       asChild
       variant="pill"
       size="pill"
-      className={cn(narrow && 'max-[560px]:pr-1', className)}
+      className={cn(narrow && 'max-[1050px]:px-1', className)}
     >
       <a {...props}>
         <Disc icon={icon} />
-        <span className={cn(narrow && 'max-[560px]:sr-only')}>{label}</span>
+        <span className={cn(narrow && 'max-[1050px]:sr-only')}>{label}</span>
       </a>
     </Button>
   )

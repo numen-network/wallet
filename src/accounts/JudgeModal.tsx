@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useRegistrars, useStanding, useSymbol } from '@/chain/queries'
 import {
   feePaidTo,
@@ -71,9 +72,9 @@ export function JudgeModal({
       : null
 
   const form = () => {
-    if (!seat) return call.refuse('This account is not a registrar on this chain')
-    if (!target) return call.refuse('Enter a Numen or EVM address')
-    if (!registration) return call.refuse('That account has no identity to judge')
+    if (!seat) return call.refuse(i18n._('This account is not a registrar on this chain'))
+    if (!target) return call.refuse(i18n._('Enter a Numen or EVM address'))
+    if (!registration) return call.refuse(i18n._('That account has no identity to judge'))
     if (!operation) return false
 
     return call.run(submit(operation, call.password))
@@ -81,11 +82,11 @@ export function JudgeModal({
 
   return (
     <CallModal
-      title="Judge an identity"
-      submitLabel="Sign and send"
+      title={i18n._('Judge an identity')}
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       footNote={
-        seat ? `Signing as registrar ${seat.index}` : 'This account is not a registrar'
+        seat ? i18n._('Signing as registrar {index}', { index: seat.index }) : i18n._('This account is not a registrar')
       }
       from={signer.address}
       needsPassword={needsPassword}
@@ -96,7 +97,7 @@ export function JudgeModal({
       onClose={onClose}
       onSubmit={form}
     >
-      <AddressField label="Account" value={to} onChange={setTo} accounts={accounts} />
+      <AddressField label={i18n._('Account')} value={to} onChange={setTo} accounts={accounts} />
 
       {/* Exactly what is being vouched for. The chain hashes these fields and
           turns the call down if they have moved since this was read */}
@@ -104,11 +105,11 @@ export function JudgeModal({
         <Card variant="muted" size="sm" className="mt-2.5">
           {registration === null ? (
             <p className={NOTE}>
-              Nothing on chain for this account, so there is nothing to judge.
+              {i18n._('Nothing on chain for this account, so there is nothing to judge.')}
             </p>
           ) : claimed.length === 0 ? (
             <p className={NOTE}>
-              An identity with every field empty. There is nothing here to check.
+              {i18n._('An identity with every field empty. There is nothing here to check.')}
             </p>
           ) : (
             <Facts
@@ -125,14 +126,14 @@ export function JudgeModal({
           judged, and that work goes unpaid */}
       {seat && registration && (
         <Field className="mt-2.5">
-          <FieldTitle>Your fee</FieldTitle>
+          <FieldTitle>{i18n._('Your fee')}</FieldTitle>
           <p className="flex items-center gap-2 text-[15px] text-muted-foreground">
             <MarkDisc
               className="size-4"
               fill={owed === null ? 'var(--color-destructive)' : 'var(--color-good)'}
               mark={owed === null ? CROSS : TICK}
             />
-            {owed === null ? 'Not paid' : 'Paid'}
+            {owed === null ? i18n._('Not paid') : i18n._('Paid')}
             {owed !== null && (
               <span className="ml-auto font-mono">
                 {formatAmount(owed, { precision: 4 })} {symbol}
@@ -142,12 +143,12 @@ export function JudgeModal({
         </Field>
       )}
 
-      <Field label="Judgement">
+      <Field label={i18n._('Judgement')}>
         <Select
           value={verdict}
           onValueChange={(value) => setVerdict(value as Ruling)}
           options={OPTIONS}
-          label="Judgement"
+          label={i18n._('Judgement')}
           className={INSIDE}
         />
       </Field>
@@ -189,7 +190,7 @@ export function SetFeeModal({
     : null
 
   const form = () => {
-    if (!seat) return call.refuse('This account is not a registrar on this chain')
+    if (!seat) return call.refuse(i18n._('This account is not a registrar on this chain'))
 
     const problem = amountProblem(fee, 0n)
     if (problem) return call.refuse(problem)
@@ -200,10 +201,10 @@ export function SetFeeModal({
 
   return (
     <CallModal
-      title="Set the judgement fee"
-      submitLabel="Sign and send"
+      title={i18n._('Set the judgement fee')}
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
-      footNote={seat ? `Signing as registrar ${seat.index}` : 'This account is not a registrar'}
+      footNote={seat ? i18n._('Signing as registrar {index}', { index: seat.index }) : i18n._('This account is not a registrar')}
       from={signer.address}
       needsPassword={needsPassword}
       operation={probe ? wrap(probe) : null}
@@ -214,14 +215,13 @@ export function SetFeeModal({
       onSubmit={form}
     >
       <AmountField
-        label="Fee"
+        label={i18n._('Fee')}
         value={fee}
         onChange={setFee}
-        aside={seat && `charges ${formatAmount(seat.fee, { precision: 4 })} ${symbol} today`}
+        aside={seat && i18n._('charges {amount} {symbol} today', { amount: formatAmount(seat.fee, { precision: 4 }), symbol })}
       />
       <p className={cn('mt-1.5', NOTE)}>
-        Whoever asks this registrar reserves the fee with the request, and it is handed over when
-        the judgement lands. Zero makes the work free.
+        {i18n._('Whoever asks this registrar reserves the fee with the request, and it is handed over when the judgement lands. Zero makes the work free.')}
       </p>
 
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />

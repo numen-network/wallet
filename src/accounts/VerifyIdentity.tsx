@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import { useEffect, useState } from 'react'
 import { defaultNetwork, IDENTITY_CHECK_FEE, NETWORKS, siteOf, type NetworkId } from '@/chain/config'
 import {
@@ -51,7 +53,7 @@ const SITE_NAMES: Record<NetworkId, string> = {
 /** Half a minute, so a row never shows a minute that has already gone. */
 const TICK_MS = 30_000
 
-const DEADLINE = 'Your sign-in lasts an hour. Sign too late and the registrar rejects your identity.'
+const deadline = () => i18n._('Your sign-in lasts an hour. Sign too late and the registrar rejects your identity.')
 
 /**
  * The wall clock, read afresh each render and nudged so the renders keep
@@ -175,13 +177,13 @@ export function VerifyIdentity({
   // declared, the reserve rides the record
   const bill: Fact[] = [
     {
-      name: 'Sign fee',
+      name: i18n._('Sign fee'),
       value: `${fresh.length} × ${formatAmount(IDENTITY_CHECK_FEE, { precision: 4 })} = ${formatAmount(cost, { precision: 4 })} ${symbol}`,
     },
     ...(registrar !== undefined && !asked
       ? [
           {
-            name: 'Judgement',
+            name: i18n._('Judgement'),
             value: `${formatAmount(registrar.fee, { precision: 4 })} ${symbol}`,
           },
         ]
@@ -189,7 +191,7 @@ export function VerifyIdentity({
     ...(facts
       ? [
           {
-            name: 'Reserve',
+            name: i18n._('Reserve'),
             value: `${formatAmount(depositFor(record, facts.identityBasicDeposit, facts.identityByteDeposit), { precision: 2 })} ${symbol}`,
           },
         ]
@@ -207,7 +209,7 @@ export function VerifyIdentity({
         signMessage(signerFor(account, password), message),
       )
       const handle = outcome.proven[provider]
-      if (!handle) throw new VerifyError('The site proved nothing for this channel')
+      if (!handle) throw new VerifyError(i18n._('The site proved nothing for this channel'))
       patch({
         checks: {
           ...checks,
@@ -216,7 +218,7 @@ export function VerifyIdentity({
       })
       setRemoved((was) => ({ ...was, [provider]: false }))
     } catch (problem) {
-      const why = problem instanceof Error ? problem.message : 'Nothing was proved'
+      const why = problem instanceof Error ? problem.message : i18n._('Nothing was proved')
       setFailed((was) => ({ ...was, [provider]: why }))
     } finally {
       setBusy(null)
@@ -239,7 +241,7 @@ export function VerifyIdentity({
     const standing = alive(draft.checks)
     if (fresh.some((provider) => standing[provider] === undefined)) {
       patch({ checks: standing })
-      setError('A sign in expired, verify that channel again')
+      setError(i18n._('A sign in expired, verify that channel again'))
       return
     }
 
@@ -249,7 +251,7 @@ export function VerifyIdentity({
       await launch([submit(operation, password)], { sent })
       onClose()
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'The identity was refused')
+      setError(problem instanceof Error ? problem.message : i18n._('The identity was refused'))
     } finally {
       setBusy(null)
     }
@@ -262,11 +264,11 @@ export function VerifyIdentity({
 
   return (
     <CallPage
-      title="On chain identity"
+      title={i18n._('On chain identity')}
       doc="identityAuto"
-      submitLabel={signable ? 'Sign and send' : null}
+      submitLabel={signable ? i18n._('Sign and send') : null}
       busy={busy === 'signing'}
-      cancelLabel="Close"
+      cancelLabel={i18n._('Close')}
       disabled={stuck || busy !== null}
       aside={tabs}
       from={signer.address}
@@ -280,26 +282,24 @@ export function VerifyIdentity({
     >
       {offsite && (
         <p className="mb-3 text-[12.5px] text-destructive">
-          Sign ins here only work with the {SITE_NAMES[home]} endpoint.
+          {i18n._('Sign ins here only work with the {network} endpoint.', { network: SITE_NAMES[home] })}
           {elsewhere && (
             <>
               {' '}
-              To verify on {SITE_NAMES[elsewhere.id]}, go to{' '}
-              <span className="whitespace-nowrap">{elsewhere.host}</span>
+              <Trans>To verify on {SITE_NAMES[elsewhere.id]}, go to{' '}
+              <span className="whitespace-nowrap">{elsewhere.host}</span></Trans>
             </>
           )}
         </p>
       )}
       {asked && (
         <p className="mb-3 text-[12.5px] text-destructive">
-          The last check hasn't been judged yet. Wait for its verdict before you change anything.
-          Whatever you sign until then never gets checked.
+          {i18n._("The last check hasn't been judged yet. Wait for its verdict before you change anything. Whatever you sign until then never gets checked.")}
         </p>
       )}
       {loses.length > 0 && (
         <p className="mb-3 text-[12.5px] text-destructive">
-          This replaces what is on chain now, so {list.format(loses.map((field) => LABELS[field]))}{' '}
-          {loses.length === 1 ? 'goes' : 'go'} with it.
+          {i18n._('This replaces what is on chain now, so {fields} {count, plural, =1 {goes} other {go}} with it.', { fields: list.format(loses.map((field) => LABELS[field])), count: loses.length })}
         </p>
       )}
 
@@ -308,7 +308,7 @@ export function VerifyIdentity({
         value={profile.display}
         onChange={(next) => patch({ display: next })}
       />
-      {proven > 0 && !hasName && <FieldError>The record needs a display name</FieldError>}
+      {proven > 0 && !hasName && <FieldError>{i18n._('The record needs a display name')}</FieldError>}
       <IdentityLine
         field="avatar"
         value={profile.avatar}
@@ -316,7 +316,7 @@ export function VerifyIdentity({
       />
       {!hasPicture && (
         <FieldError>
-          The avatar needs an https address ending in .png, .jpg, .jpeg, .gif or .webp
+          {i18n._('The avatar needs an https address ending in .png, .jpg, .jpeg, .gif or .webp')}
         </FieldError>
       )}
       <IdentityLine field="bio" value={profile.bio} onChange={(next) => patch({ bio: next })} />
@@ -333,17 +333,17 @@ export function VerifyIdentity({
           const riding = worn[provider] !== ''
           const trouble = failed[provider]
           const chain = !stood
-            ? 'Not verified'
+            ? i18n._('Not verified')
             : removed[provider]
-              ? 'Removed when you sign'
-              : `Verified as ${stood}`
+              ? i18n._('Removed when you sign')
+              : i18n._('Verified as {stood}', { stood })
           const signin = keyless
-            ? "Needs this account's key"
+            ? i18n._("Needs this account's key")
             : held
               ? held.handle
               : !offsite && draft.checks[provider]
-                ? 'Expired'
-                : 'None'
+                ? i18n._('Expired')
+                : i18n._('None')
           return (
             <Item key={provider} className="col-span-full grid grid-cols-subgrid gap-y-2 p-0">
               {/* Rows share the group's columns, so labels and values line up across channels */}
@@ -354,19 +354,19 @@ export function VerifyIdentity({
                 disabled={busy !== null || keyless || offsite}
                 onClick={() => void run(provider)}
               >
-                {busy === provider ? `Waiting for ${name}…` : `Verify with ${name}`}
+                {busy === provider ? i18n._('Waiting for {name}…', { name }) : i18n._('Verify with {name}', { name })}
               </Button>
               <ItemContent className="col-span-2 grid grid-cols-subgrid items-baseline gap-x-2.5 text-[12.5px] leading-[1.5]">
-                <span className={CAPTION}>On chain</span>
+                <span className={CAPTION}>{i18n._('On chain')}</span>
                 <span className={cn('truncate', stood && riding ? 'text-good' : 'text-dim')}>{chain}</span>
-                <span className={CAPTION}>Sign-in</span>
+                <span className={CAPTION}>{i18n._('Sign-in')}</span>
                 <span className={trouble ? 'text-destructive' : 'truncate'}>{trouble ?? signin}</span>
                 {held && (
                   <>
-                    <span className={CAPTION}>Sign within</span>
+                    <span className={CAPTION}>{i18n._('Sign within')}</span>
                     <span className="flex items-center gap-1.5">
-                      {minutesLeft(held.expiresAt, now)} min
-                      <Tip text={DEADLINE}>
+                      {i18n._('{minutes} min', { minutes: minutesLeft(held.expiresAt, now) })}
+                      <Tip text={deadline()}>
                         <span className="inline-flex text-dim">
                           <Info className="size-3" />
                         </span>
@@ -381,7 +381,7 @@ export function VerifyIdentity({
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label={`Remove ${name}`}
+                    aria-label={i18n._('Remove {name}', { name })}
                     disabled={busy !== null}
                     onClick={() => remove(provider)}
                   >
@@ -395,21 +395,17 @@ export function VerifyIdentity({
       </ItemGroup>
       {closing.length > 0 && (
         <p className="mt-3 text-[12.5px] text-destructive">
-          Your {list.format(closing.map((provider) => PROVIDER_NAMES[provider]))}{' '}
-          {closing.length === 1 ? 'sign in runs' : 'sign ins run'} out within {SPARE_MINUTES} min.
-          If the identity lands after that, it's rejected in a way an edit won't undo. Verify again
-          before you sign.
+          {i18n._("Your {providers} {count, plural, =1 {sign in runs} other {sign ins run}} out within {minutes} min. If the identity lands after that, it's rejected in a way an edit won't undo. Verify again before you sign.", { providers: list.format(closing.map((provider) => PROVIDER_NAMES[provider])), count: closing.length, minutes: SPARE_MINUTES })}
         </p>
       )}
 
       {registrar === undefined ? (
         <p className={cn('mt-3', NOTE)}>
-          Nobody on this chain checks sign ins automatically yet.
+          {i18n._('Nobody on this chain checks sign ins automatically yet.')}
         </p>
       ) : emptied ? (
         <p className="mt-3.5 text-[12.5px] text-muted-foreground">
-          Every channel is off this record, so there is nothing left to sign. Clear on chain
-          identity in the account menu takes the whole identity down.
+          {i18n._('Every channel is off this record, so there is nothing left to sign. Clear on chain identity in the account menu takes the whole identity down.')}
         </p>
       ) : (
         <div className="mt-3.5">

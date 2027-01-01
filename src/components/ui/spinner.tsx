@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import * as React from 'react'
 import { LoaderCircle } from 'lucide-react'
 
@@ -8,7 +9,7 @@ function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
     <LoaderCircle
       data-slot="spinner"
       role="status"
-      aria-label="Loading"
+      aria-label={i18n._('Loading')}
       className={cn('animate-spin', className)}
       {...props}
     />

@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import { SPEND_LABELS, spendState, type Spend } from '@/chain/governance'
 import { useSymbol } from '@/chain/queries'
 import { formatAmount } from '@/lib/balance'
@@ -38,24 +40,24 @@ export function SpendCard({ spend, height, canSign, onPayout }: CardProps) {
         <Badge variant={TONE[state] ?? 'default'}>{SPEND_LABELS[state]}</Badge>
       </CardHeader>
 
-      <CardContent>
-        To <Beneficiary address={spend.beneficiary} />
+      <CardContent dir="auto" className="rtl:text-right">
+        <Trans>To <Beneficiary address={spend.beneficiary} /></Trans>
       </CardContent>
 
       <CardDescription>
         {state === 'waiting'
-          ? `Claimable from block ${spend.validFrom.toLocaleString('en-US')}`
+          ? i18n._('Claimable from block {value}', { value: spend.validFrom.toLocaleString('en-US') })
           : state === 'ready'
-            ? `Claimable until block ${spend.expireAt.toLocaleString('en-US')}, after which the treasury keeps it`
+            ? i18n._('Claimable until block {value}, after which the treasury keeps it', { value: spend.expireAt.toLocaleString('en-US') })
             : state === 'expired'
-              ? 'Nobody claimed it in time, so the treasury kept it'
-              : 'The money has moved, and the record clears itself'}
+              ? i18n._('Nobody claimed it in time, so the treasury kept it')
+              : i18n._('The money has moved, and the record clears itself')}
       </CardDescription>
 
       {canSign && state === 'ready' && (
         <CardFooter>
           <Button type="button" onClick={() => onPayout(spend)}>
-            Pay out
+            {i18n._('Pay out')}
           </Button>
         </CardFooter>
       )}

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useEffect, useMemo } from 'react'
 import { create } from 'zustand'
 import {
@@ -75,7 +76,7 @@ export const useExtensionsStore = create<ExtensionsState>((set, get) => ({
   connectSubstrate: async (id) => {
     const backends = await get().refreshSubstrate()
     const target = backends.find((entry) => entry.id === id)
-    if (!target) throw new Error('That signing extension is no longer available')
+    if (!target) throw new Error(i18n._('That signing extension is no longer available'))
     const accounts = await target.connect()
     get().setSubstrateAccounts(id, accounts)
     return accounts

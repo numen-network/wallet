@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useId, useMemo } from 'react'
 import { useSymbol } from '@/chain/queries'
 import { totalOf, type AccountBalance } from '@/chain/types'
@@ -40,7 +41,7 @@ export function TickHead({
         <span className={cn('truncate whitespace-nowrap', NOTE)}>{note}</span>
         {onAll && (
           <Button type="button" variant="link" size="xs" className="h-auto shrink-0 p-0" onClick={onAll}>
-            {all ? 'Clear all' : 'Select all'}
+            {all ? i18n._('Clear all') : i18n._('Select all')}
           </Button>
         )}
       </div>

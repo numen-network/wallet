@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { CallModal, SignerField, useCall } from '@/accounts/Authorize'
 import type { Account } from '@/accounts/types'
 import {
@@ -44,7 +45,7 @@ import { useField } from '@/ui/reopen'
 import { CAPTION, NOTE } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 import { MarkdownField } from '@/ui/MarkdownField'
-import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
+import { connectToSign, useVoter, VoterField } from './Voter'
 import { Plus, Trash2 } from 'lucide-react'
 import { AddressField } from '@/accounts/AddressField'
 import { AmountField } from '@/accounts/AmountField'
@@ -84,15 +85,11 @@ const SHAPES: Partial<Record<string, Exclude<Shape, 'spend'>>> = {
 }
 
 const LEDES: Record<Shape, string> = {
-  spend:
-    'A referendum here asks the treasury to pay somebody, in one go or against milestones. Which track it runs on follows from the whole ask, and the bigger the ask the longer it runs and the more it costs to start deciding.',
-  remark:
-    'Nothing runs if this passes, so the title and description are the whole proposal. Any question for the network goes here.',
-  identity:
-    'Registrars check identities and username authorities hand out usernames. Passing this adds or removes one of them.',
-  cancel:
-    'If this passes, the referendum picked below stops and both of its deposits can be claimed back.',
-  kill: 'If this passes, the referendum picked below stops and both of its deposits are slashed.',
+  get spend() { return i18n._('A referendum here asks the treasury to pay somebody, in one go or against milestones. Which track it runs on follows from the whole ask, and the bigger the ask the longer it runs and the more it costs to start deciding.') },
+  get remark() { return i18n._('Nothing runs if this passes, so the title and description are the whole proposal. Any question for the network goes here.') },
+  get identity() { return i18n._('Registrars check identities and username authorities hand out usernames. Passing this adds or removes one of them.') },
+  get cancel() { return i18n._('If this passes, the referendum picked below stops and both of its deposits can be claimed back.') },
+  get kill() { return i18n._('If this passes, the referendum picked below stops and both of its deposits are slashed.') },
 }
 
 const IDENTITY_DOCS: Record<IdentityAct, DocKey> = {
@@ -164,7 +161,7 @@ export function ProposeModal({
   })
   const chosen = offered.find((entry) => String(entry.track.id) === pick)
   const picks = [
-    { value: SPEND, label: 'Spender' },
+    { value: SPEND, label: i18n._('Spender') },
     ...offered.map((entry) => ({ value: String(entry.track.id), label: entry.track.name })),
   ]
   const stopping = referenda?.find((referendum) => String(referendum.index) === poll)
@@ -176,15 +173,15 @@ export function ProposeModal({
       case 'cancel':
         return stopping
           ? ready({ kind: 'cancel', poll: stopping.index })
-          : missing('Pick the referendum to stop')
+          : missing(i18n._('Pick the referendum to stop'))
       case 'kill':
         return stopping
           ? ready({ kind: 'kill', poll: stopping.index })
-          : missing('Pick the referendum to stop')
+          : missing(i18n._('Pick the referendum to stop'))
       case 'identity':
         return facts
           ? readIdentity(draft, facts.maxSuffixLength, authorities ?? [])
-          : missing('Still reading the chain, so give it a moment')
+          : missing(i18n._('Still reading the chain, so give it a moment'))
     }
   }
 
@@ -203,7 +200,7 @@ export function ProposeModal({
   const untilOf = (row: PayoutDraft): string => {
     const at = release(row)
     if (at == null || !head || !facts || at <= head.number) return 'immediately'
-    return `in ${daySpan(at - head.number, facts.blockSeconds)} · #${at.toLocaleString('en-US')}`
+    return i18n._('in {daySpan} · #{value2}', { daySpan: daySpan(at - head.number, facts.blockSeconds), value2: at.toLocaleString('en-US') })
   }
 
   // Every row that reads as a payout. The form turns anything short of all of
@@ -223,7 +220,7 @@ export function ProposeModal({
     ? readMotion(chosen.shape).motion
     : { kind: 'spend', payouts: booked }
   const running = tracks?.find((entry) => entry.id === track)
-  const trackName = track === null ? 'Over every cap' : trackLabel(tracks, track)
+  const trackName = track === null ? i18n._('Over every cap') : trackLabel(tracks, track)
   // Held by the submit call itself, so the track it lands on never changes it
   const depositLine = facts
     ? `${formatAmount(facts.submissionDeposit, { precision: 0 })} ${symbol}`
@@ -233,13 +230,13 @@ export function ProposeModal({
   const bytes = dumpBytes(metadataDump(title, description))
   const noted = chosen?.shape === 'remark' ? [bytes, remarkBytes(bytes)] : [bytes]
   const textCost = facts
-    ? `${bytes.toLocaleString('en-US')} bytes · holds ${formatAmount(
+    ? i18n._('{value1} bytes · holds {amount} {symbol}', { value1: bytes.toLocaleString('en-US'), amount: formatAmount(
         noted.reduce(
           (sum, length) => sum + facts.preimageBaseDeposit + BigInt(length) * facts.preimageByteDeposit,
           0n,
         ),
         { precision: 2 },
-      )} ${symbol}`
+      ), symbol })
     : null
   // How long the referendum itself can take before the spends are booked
   const runsFor = running
@@ -262,14 +259,14 @@ export function ProposeModal({
     )
 
   const form = () => {
-    if (!voter.account) return call.refuse(CONNECT_TO_SIGN)
+    if (!voter.account) return call.refuse(connectToSign())
     // Without a head every date reads as no date at all, which would sign away
     // the schedule and pay the lot at once
-    if (!head || !facts) return call.refuse('Still reading the chain, so give it a moment')
-    if (!qualified) return call.refuse('This account does not clear the identity standard')
+    if (!head || !facts) return call.refuse(i18n._('Still reading the chain, so give it a moment'))
+    if (!qualified) return call.refuse(i18n._('This account does not clear the identity standard'))
 
     if (title.trim() === '') {
-      return call.refuse('Give it a title, since that is what the list shows')
+      return call.refuse(i18n._('Give it a title, since that is what the list shows'))
     }
 
     if (chosen) {
@@ -285,7 +282,7 @@ export function ProposeModal({
         const problem = amountProblem(row.amount)
         if (problem) return call.refuse(problem)
       }
-      return call.refuse('Every payout needs an amount and an address to pay it to')
+      return call.refuse(i18n._('Every payout needs an amount and an address to pay it to'))
     }
 
     if (track === null) {
@@ -293,7 +290,7 @@ export function ProposeModal({
         (most, spender) => (spender.cap > most ? spender.cap : most),
         0n,
       )
-      return call.refuse(`One referendum can ask for at most ${formatAmount(biggest, { precision: 0 })}`)
+      return call.refuse(i18n._('One referendum can ask for at most {biggest}', { biggest: formatAmount(biggest, { precision: 0 }) }))
     }
 
     // pallet_treasury throws out a spend whose claim window has already shut by
@@ -303,7 +300,7 @@ export function ProposeModal({
     )
     if (shut) {
       const least = daySpan(Math.max(0, runsFor - facts.payoutPeriod), facts.blockSeconds)
-      return call.refuse(`A payout has to be dated at least ${least} out, or its claim window shuts before the referendum enacts`)
+      return call.refuse(i18n._('A payout has to be dated at least {least} out, or its claim window shuts before the referendum enacts', { least }))
     }
 
     return propose(track, { kind: 'spend', payouts: booked })
@@ -311,12 +308,12 @@ export function ProposeModal({
 
   return (
     <CallModal
-      title="Open a referendum"
+      title={i18n._('Open a referendum')}
       doc={proposeDoc(chosen?.shape ?? 'spend', draft.act)}
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account || !qualified || !head || !facts}
-      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      footNote={!voter.account ? connectToSign() : undefined}
       width={800}
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -335,24 +332,23 @@ export function ProposeModal({
 
       {/* What the referendum says, then what it does */}
       <div className="mt-3.5">
-        <Field label="Track">
+        <Field label={i18n._('Track')}>
           <Select
             value={pick}
             onValueChange={(next) => patch({ pick: next })}
             options={picks}
-            label="Track"
+            label={i18n._('Track')}
             className={INSIDE}
           />
         </Field>
 
         {chosen?.shape === 'remark' && (
           <p className="mt-2.5 text-[12.5px] text-destructive">
-            The title and description also go into the System.remark call, where they can't be
-            edited. Check for missing details and typos before you sign.
+            {i18n._("The title and description also go into the System.remark call, where they can't be edited. Check for missing details and typos before you sign.")}
           </p>
         )}
 
-        <Field label="Title">
+        <Field label={i18n._('Title')}>
           {/* One line of text, which is not the same as one line of box. A
               title long enough to fill the cap only fits by wrapping, and Enter
               would put a break in a field that has nowhere to keep one */}
@@ -361,18 +357,18 @@ export function ProposeModal({
             rows={2}
             maxLength={TITLE_MAX}
             className="resize-none"
-            placeholder="What it asks for"
+            placeholder={i18n._('What it asks for')}
             onKeyDown={(event) => event.key === 'Enter' && event.preventDefault()}
             onChange={(event) => patch({ title: event.target.value.replace(/[\r\n]+/g, ' ') })}
           />
         </Field>
 
         <MarkdownField
-          label="Description"
+          label={i18n._('Description')}
           aside={textCost}
           value={description}
           rows={6}
-          placeholder="A short summary of the case"
+          placeholder={i18n._('A short summary of the case')}
           onChange={(next) => patch({ description: next })}
         />
 
@@ -392,7 +388,7 @@ export function ProposeModal({
 
         {voter.account && !qualified && (
           <p className="mt-2.5 text-[12.5px] text-destructive">
-            Only an account whose identity a registrar has checked may open one.{' '}
+            {i18n._('Only an account whose identity a registrar has checked may open one.')}{' '}
             {shortfall(standing ?? null)}.
           </p>
         )}
@@ -400,16 +396,16 @@ export function ProposeModal({
         {!chosen && (
           <div className="@container">
             <div className={cn('mt-4 @max-[746px]:hidden', COLUMNS)}>
-              <span className={CAPTION}>Address</span>
-              <span className={CAPTION}>Amount</span>
-              <span className={CAPTION}>Release</span>
+              <span className={CAPTION}>{i18n._('Address')}</span>
+              <span className={CAPTION}>{i18n._('Amount')}</span>
+              <span className={CAPTION}>{i18n._('Release')}</span>
               <span />
             </div>
 
             {payouts.map((row, index) => (
               <div key={index} className={cn('mt-1.5 items-start', COLUMNS)}>
                 <AddressField
-                  label={`Address ${index + 1}`}
+                  label={i18n._('Address {value}', { value: index + 1 })}
                   value={row.to}
                   onChange={(next: string) => editPayout(index, { to: next })}
                   accounts={accounts}
@@ -418,14 +414,14 @@ export function ProposeModal({
                 />
 
                 <AmountField
-                  label={`Amount ${index + 1}`}
+                  label={i18n._('Amount {value}', { value: index + 1 })}
                   value={row.amount}
                   onChange={(amount) => editPayout(index, { amount })}
                   labelled={false}
                 />
 
                 <DateField
-                  label={`Release date for payout ${index + 1}`}
+                  label={i18n._('Release date for payout {value}', { value: index + 1 })}
                   value={row.on}
                   min={earliest}
                   onChange={(on: string) => editPayout(index, { on })}
@@ -435,7 +431,7 @@ export function ProposeModal({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Remove payout ${index + 1}`}
+                  aria-label={i18n._('Remove payout {value}', { value: index + 1 })}
                   className="mt-1 @max-[746px]:col-start-3 @max-[746px]:row-start-1"
                   onClick={() => {
                     // Removing the only payout leaves a blank one, so the form never goes empty
@@ -460,7 +456,7 @@ export function ProposeModal({
               onClick={() => patch({ payouts: [...payouts, BLANK] })}
             >
               <Plus />
-              Add
+              {i18n._('Add')}
             </Button>
           </div>
         )}
@@ -482,22 +478,17 @@ export function ProposeModal({
       </div>
 
       <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-        <Figure label="Track" value={trackName} />
-        <Figure label="Submission deposit" value={depositLine} />
+        <Figure label={i18n._('Track')} value={trackName} />
+        <Figure label={i18n._('Submission deposit')} value={depositLine} />
       </div>
 
       <p className={cn('mt-2.5', NOTE)}>
-        Opening it holds a submission deposit, and putting the text on chain holds a smaller one
-        that grows with its length. Nothing starts deciding until somebody also places the decision
-        deposit, which can be you or anybody else.
+        {i18n._('Opening it holds a submission deposit, and putting the text on chain holds a smaller one that grows with its length. Nothing starts deciding until somebody also places the decision deposit, which can be you or anybody else.')}
       </p>
 
       {!chosen && payouts.length > 1 && facts && track !== null && (
         <p className={cn('mt-2', NOTE)}>
-          A date is read against today, not against the day the referendum passes, and this track
-          can take {waitFor(runsFor, facts.blockSeconds)} to get there. Each payout is then
-          claimable for {waitFor(facts.payoutPeriod, facts.blockSeconds)}, and whatever nobody
-          claims stays in the treasury.
+          {i18n._('A date is read against today, not against the day the referendum passes, and this track can take {waitFor} to get there. Each payout is then claimable for {waitFor2}, and whatever nobody claims stays in the treasury.', { waitFor: waitFor(runsFor, facts.blockSeconds), waitFor2: waitFor(facts.payoutPeriod, facts.blockSeconds) })}
         </p>
       )}
     </CallModal>
@@ -546,23 +537,23 @@ export function EditTextModal({
 
   const bytes = dumpBytes(metadataDump(title, description))
   const textCost = facts
-    ? `${bytes.toLocaleString('en-US')} bytes · holds ${formatAmount(facts.preimageBaseDeposit + BigInt(bytes) * facts.preimageByteDeposit, { precision: 2 })} ${symbol}`
+    ? i18n._('{value1} bytes · holds {amount} {symbol}', { value1: bytes.toLocaleString('en-US'), amount: formatAmount(facts.preimageBaseDeposit + BigInt(bytes) * facts.preimageByteDeposit, { precision: 2 }), symbol })
     : null
   const oldBytes = clear
-    ? 'The old bytes come off in the same signature and their deposit comes back.'
+    ? i18n._('The old bytes come off in the same signature and their deposit comes back.')
     : referendum.metadataHash
-      ? 'The old bytes stay up, since only the account that noted them may clear them.'
+      ? i18n._('The old bytes stay up, since only the account that noted them may clear them.')
       : null
 
   const form = () => {
     if (title.trim() === '') {
-      return call.refuse('Give it a title, since that is what the list shows')
+      return call.refuse(i18n._('Give it a title, since that is what the list shows'))
     }
 
     // The chain refuses to note the very same bytes twice, and there is
     // nothing to change anyway
     if (metadataDump(title, description) === metadataDump(referendum.title ?? '', referendum.description ?? '')) {
-      return call.refuse('It already says exactly that')
+      return call.refuse(i18n._('It already says exactly that'))
     }
 
     return call.run(voter.submit(operation, call.password))
@@ -570,12 +561,12 @@ export function EditTextModal({
 
   return (
     <CallModal
-      title={`Edit the text of referendum ${referendum.index}`}
+      title={i18n._('Edit the text of referendum {index}', { index: referendum.index })}
       doc="propose"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account || !facts}
-      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      footNote={!voter.account ? connectToSign() : undefined}
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
       operation={voter.account ? voter.wrap(operation) : null}
@@ -586,34 +577,33 @@ export function EditTextModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        This referendum is still running, so the account that opened it may swap what it says.
-        What it runs is settled and stays settled. This rewrites the pitch and nothing else.
+        {i18n._('This referendum is still running, so the account that opened it may swap what it says. What it runs is settled and stays settled. This rewrites the pitch and nothing else.')}
       </p>
 
       <p className={cn('mt-2.5', NOTE)}>
-        The new text holds its own deposit by the byte.
+        {i18n._('The new text holds its own deposit by the byte.')}
         {oldBytes && ` ${oldBytes}`}
       </p>
 
       <div className="mt-3.5">
-        <Field label="Title">
+        <Field label={i18n._('Title')}>
           <Textarea
             value={title}
             rows={2}
             maxLength={TITLE_MAX}
             className="resize-none"
-            placeholder="What it asks for"
+            placeholder={i18n._('What it asks for')}
             onKeyDown={(event) => event.key === 'Enter' && event.preventDefault()}
             onChange={(event) => setTitle(event.target.value.replace(/[\r\n]+/g, ' '))}
           />
         </Field>
 
         <MarkdownField
-          label="Description"
+          label={i18n._('Description')}
           aside={textCost}
           value={description}
           rows={6}
-          placeholder="A short summary of the case"
+          placeholder={i18n._('A short summary of the case')}
           onChange={setDescription}
         />
       </div>
@@ -656,15 +646,15 @@ export function PreimageModal({
 
   return (
     <CallModal
-      title="Clear the preimage"
+      title={i18n._('Clear the preimage')}
       doc="reclaimDeposits"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
       footNote={
         !voter.account
-          ? CONNECT_TO_SIGN
-          : `${formatAmount(preimage.amount, { precision: 2 })} ${symbol} back to ${shorten(preimage.who)}`
+          ? connectToSign()
+          : i18n._('{amount} {symbol} back to {address}', { amount: formatAmount(preimage.amount, { precision: 2 }), symbol, address: shorten(preimage.who) })
       }
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -676,14 +666,11 @@ export function PreimageModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        {preimage.len.toLocaleString('en-US')} bytes are on chain at this account's expense. Clearing
-        them takes the bytes off and gives the deposit back, and only the account that put them
-        there may ask, so this one signs.
+        {i18n._("{value} bytes are on chain at this account's expense. Clearing them takes the bytes off and gives the deposit back, and only the account that put them there may ask, so this one signs.", { value: preimage.len.toLocaleString('en-US') })}
       </p>
 
       <p className={cn('mt-2.5', NOTE)}>
-        Anything still pointing at these bytes loses what they hold. Wait if you noted them for a
-        referendum you have not opened yet.
+        {i18n._('Anything still pointing at these bytes loses what they hold. Wait if you noted them for a referendum you have not opened yet.')}
       </p>
 
       {/* No account to pick, the chain named one. Who signs for it is still open */}
@@ -729,15 +716,15 @@ export function RefundModal({
 
   return (
     <CallModal
-      title={`Return the ${what} deposit`}
+      title={i18n._('Return the {what} deposit', { what })}
       doc="reclaimDeposits"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
       footNote={
         !voter.account
-          ? CONNECT_TO_SIGN
-          : `${formatAmount(held.amount, { precision: 0 })} ${symbol} to ${shorten(held.who)}`
+          ? connectToSign()
+          : i18n._('{amount} {symbol} to {address}', { amount: formatAmount(held.amount, { precision: 0 }), symbol, address: shorten(held.who) })
       }
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -749,8 +736,7 @@ export function RefundModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        Referendum {poll} is over and the chain is still holding this. It goes back to the account
-        that put it down whoever asks for it, so signing costs the fee and nothing else.
+        {i18n._('Referendum {poll} is over and the chain is still holding this. It goes back to the account that put it down whoever asks for it, so signing costs the fee and nothing else.', { poll })}
       </p>
 
       <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
@@ -782,15 +768,15 @@ export function PayoutModal({
 
   return (
     <CallModal
-      title={`Pay out spend ${spend.index}`}
+      title={i18n._('Pay out spend {index}', { index: spend.index })}
       doc="claimSpend"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
       footNote={
         !voter.account
-          ? CONNECT_TO_SIGN
-          : `${formatAmount(spend.amount, { precision: 2 })} ${symbol} to ${shorten(spend.beneficiary)}`
+          ? connectToSign()
+          : i18n._('{amount} {symbol} to {address}', { amount: formatAmount(spend.amount, { precision: 2 }), symbol, address: shorten(spend.beneficiary) })
       }
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -802,8 +788,7 @@ export function PayoutModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        The referendum booked this and left the money where it was. Whoever signs pays only the fee,
-        the amount comes out of the treasury and goes to the beneficiary either way.
+        {i18n._('The referendum booked this and left the money where it was. Whoever signs pays only the fee, the amount comes out of the treasury and goes to the beneficiary either way.')}
       </p>
 
       <VoterField accounts={accounts} voter={voter} onChange={setAddress} />
@@ -838,17 +823,17 @@ export function DepositModal({
 
   return (
     <CallModal
-      title={`Start referendum ${referendum.index} deciding`}
+      title={i18n._('Start referendum {index} deciding', { index: referendum.index })}
       doc="propose"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
       footNote={
         !voter.account
-          ? CONNECT_TO_SIGN
+          ? connectToSign()
           : deposit === null
             ? undefined
-            : `${trackLabel(tracks, referendum.track)}, decision deposit ${formatAmount(deposit, { precision: 0 })} ${symbol}`
+            : i18n._('{trackLabel}, decision deposit {deposit} {symbol}', { trackLabel: trackLabel(tracks, referendum.track), deposit: formatAmount(deposit, { precision: 0 }), symbol })
       }
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -860,9 +845,7 @@ export function DepositModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        Nothing is counted until the decision deposit is down. The track sets what it costs, so
-        there is no amount to pick here. It is held for the length of the referendum and returned
-        afterwards, and it need not come from whoever opened it.
+        {i18n._('Nothing is counted until the decision deposit is down. The track sets what it costs, so there is no amount to pick here. It is held for the length of the referendum and returned afterwards, and it need not come from whoever opened it.')}
       </p>
 
       <VoterField accounts={accounts} voter={voter} onChange={setAddress} />

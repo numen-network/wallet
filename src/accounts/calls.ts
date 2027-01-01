@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { create } from 'zustand'
 import type { ReadCall } from '@/chain/types'
 
@@ -16,7 +17,7 @@ export async function readAgainst(
 ): Promise<ReadCall> {
   const seen = await read(hex)
   if (seen.hash !== callHash) {
-    throw new Error('Those bytes are some other call, not the one waiting here')
+    throw new Error(i18n._('Those bytes are some other call, not the one waiting here'))
   }
   return seen
 }

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useEffect, useState, type ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
@@ -40,7 +41,7 @@ export function CopyButton({ text, label, spelled = false, variant = spelled ? '
         onClick={copy}
       >
         {copied ? <Check strokeWidth={2.4} /> : <Copy />}
-        {spelled && (copied ? 'Copied' : label)}
+        {spelled && (copied ? i18n._('Copied') : label)}
       </Button>
     </Tip>
   )

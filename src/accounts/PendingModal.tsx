@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import { useCallback, useEffect, useState } from 'react'
 import { useChain } from '@/chain/provider'
 import { usePending, useSymbol } from '@/chain/queries'
@@ -53,14 +55,14 @@ export function PendingModal({
   const signatories = account.multisig?.signatories ?? []
   // A signatory this wallet holds has a name worth more than its address
   const name = (address: string) =>
-    accounts.find((entry) => entry.address === address)?.name ?? 'Not in this wallet'
+    accounts.find((entry) => entry.address === address)?.name ?? i18n._('Not in this wallet')
 
   return (
     <CallModal
-      title="Multisig approvals"
+      title={i18n._('Multisig approvals')}
       doc="multisigApprovals"
       submitLabel={null}
-      cancelLabel="Close"
+      cancelLabel={i18n._('Close')}
       from={signer.address}
       needsPassword={waiting.length > 0 && needsPassword}
       operation={null}
@@ -70,11 +72,10 @@ export function PendingModal({
       onClose={onClose}
     >
       {isPending ? (
-        <Empty className="mt-0 p-6">Reading the chain…</Empty>
+        <Empty className="mt-0 p-6">{i18n._('Reading the chain…')}</Empty>
       ) : waiting.length === 0 ? (
         <Empty className="mt-0 p-6">
-          Nothing is waiting. A call this multisig starts shows up here until enough signatories
-          have put their name to it.
+          {i18n._('Nothing is waiting. A call this multisig starts shows up here until enough signatories have put their name to it.')}
         </Empty>
       ) : (
         <div className="grid gap-2.5">
@@ -178,7 +179,7 @@ function WaitingCall({
         setKnown({ hex, read })
         if (keep) remember(call.callHash, hex)
       } catch (trouble) {
-        setProblem(trouble instanceof Error ? trouble.message : 'Those bytes are not a call')
+        setProblem(trouble instanceof Error ? trouble.message : i18n._('Those bytes are not a call'))
       } finally {
         setReading(false)
       }
@@ -201,12 +202,12 @@ function WaitingCall({
     <Card variant="muted" className="gap-0 p-3">
       <CardHeader>
         <CardTitle>
-          {call.approvals.length} of {threshold} signed
+          {i18n._('{value1} of {threshold} signed', { value1: call.approvals.length, threshold })}
         </CardTitle>
         <span className="ml-auto text-[12px] text-dim">
-          call hash <span className="font-mono">{shorten(call.callHash)}</span>
+          <Trans>call hash <span className="font-mono">{shorten(call.callHash)}</span></Trans>
         </span>
-        <CopyButton text={call.callHash} label="Copy the call hash" />
+        <CopyButton text={call.callHash} label={i18n._('Copy the call hash')} />
       </CardHeader>
 
       {known ? (
@@ -221,8 +222,7 @@ function WaitingCall({
         </div>
       ) : (
         <p className={cn('mt-1.5', NOTE)}>
-          Nobody has shown this wallet what that hash stands for. Whoever started it can copy the
-          call data across.
+          {i18n._('Nobody has shown this wallet what that hash stands for. Whoever started it can copy the call data across.')}
         </p>
       )}
 
@@ -240,20 +240,19 @@ function WaitingCall({
             </ItemTitle>
             <ItemActions className="ml-auto">
               <span className="font-mono text-[11.5px] text-dim">{shorten(address)}</span>
-              {address === call.depositor && <Badge>started it</Badge>}
+              {address === call.depositor && <Badge>{i18n._('started it')}</Badge>}
             </ItemActions>
           </Item>
         ))}
       </ItemGroup>
 
       <p className={cn('mt-1.5', NOTE)}>
-        Holding {formatAmount(call.deposit, { precision: 2 })} {symbol} from whoever started it,
-        until it lands or is called off
+        {i18n._('Holding {amount} {symbol} from whoever started it, until it lands or is called off', { amount: formatAmount(call.deposit, { precision: 2 }), symbol })}
       </p>
 
       {!known && (
         <>
-          <Field label="Call data">
+          <Field label={i18n._('Call data')}>
             <Input
               value={typed}
               spellCheck={false}
@@ -269,7 +268,7 @@ function WaitingCall({
             disabled={reading || typed.trim() === ''}
             onClick={() => void check(typed.trim(), true)}
           >
-            Read it
+            {i18n._('Read it')}
           </Button>
         </>
       )}
@@ -282,20 +281,20 @@ function WaitingCall({
             type="button"
             onClick={() => onSign(known.hex, said ? said.title : known.read.label)}
           >
-            {signed ? 'Run it' : enough ? 'Sign and run it' : 'Add my signature'}
+            {signed ? i18n._('Run it') : enough ? i18n._('Sign and run it') : i18n._('Add my signature')}
           </Button>
         )}
         {known && signed && call.approvals.length < threshold && (
           <span className={NOTE}>
-            You have signed this one. It runs once the rest have.
+            {i18n._('You have signed this one. It runs once the rest have.')}
           </span>
         )}
         {known && (
-          <CopyButton text={known.hex} label="Copy the call data" spelled variant="outline" />
+          <CopyButton text={known.hex} label={i18n._('Copy the call data')} spelled variant="outline" />
         )}
         {mine && (
           <Button type="button" variant="outline" disabled={busy} onClick={onCancel}>
-            Call it off
+            {i18n._('Call it off')}
           </Button>
         )}
       </div>

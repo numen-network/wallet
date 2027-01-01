@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { WalletAccount } from '@/signing/types'
 import type {
   Ballot,
@@ -115,9 +116,9 @@ export const CONVICTIONS: { value: Conviction; weight: string; periods: number }
 export type ProxyType = 'Any' | 'NonTransfer' | 'Governance'
 
 export const PROXY_TYPES: { value: ProxyType; label: string }[] = [
-  { value: 'Any', label: 'Any, the whole account' },
-  { value: 'NonTransfer', label: 'Everything but moving funds' },
-  { value: 'Governance', label: 'Governance only' },
+  { value: 'Any', get label() { return i18n._('Any, the whole account') } },
+  { value: 'NonTransfer', get label() { return i18n._('Everything but moving funds') } },
+  { value: 'Governance', get label() { return i18n._('Governance only') } },
 ]
 
 /** A block and the extrinsic in it, which is how a multisig names its first approval. */

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useMemo } from 'react'
 import encodeQR from 'qr'
 
@@ -26,7 +27,7 @@ export function Qr({ text, size = QR_SIZE }: { text: string; size?: number }) {
       height={size}
       shapeRendering="crispEdges"
       role="img"
-      aria-label={`QR code for ${text}`}
+      aria-label={i18n._('QR code for {text}', { text })}
     >
       <rect width={modules} height={modules} fill="#ffffff" />
       <path d={path} fill="#15181a" />

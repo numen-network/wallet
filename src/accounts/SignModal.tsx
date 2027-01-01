@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useMemo, useState, type ReactNode } from 'react'
 import { evmErrorMessage, signPersonalMessage, useEvmWallets, wasRejected } from '@/evm/wallet'
 import { cn } from '@/lib/cn'
@@ -18,8 +19,8 @@ import { canEvmSignMessage, needsPassword, signsAlone, type Account } from './ty
 type Mode = 'sign' | 'verify'
 
 const MODES: TabOption<Mode>[] = [
-  { id: 'sign', label: 'Sign' },
-  { id: 'verify', label: 'Verify' },
+  { id: 'sign', get label() { return i18n._('Sign') } },
+  { id: 'verify', get label() { return i18n._('Verify') } },
 ]
 
 /**
@@ -86,11 +87,11 @@ function Sign({
   const sign = () => {
     setError('')
     if (!account) {
-      setError('This wallet holds no key that could sign it')
+      setError(i18n._('This wallet holds no key that could sign it'))
       return false
     }
     if (message === '') {
-      setError('Write the message this account is putting its name to')
+      setError(i18n._('Write the message this account is putting its name to'))
       return false
     }
 
@@ -100,7 +101,7 @@ function Sign({
         if (account.source === 'evm') {
           const wallet = evmWallets.find((entry) => entry.info.rdns === account.evmWallet)
           if (!wallet || !account.evmAddress) {
-            setError('Connect the EVM wallet for this account first')
+            setError(i18n._('Connect the EVM wallet for this account first'))
             return
           }
           setSignature(await signPersonalMessage(wallet, account.evmAddress, message))
@@ -109,7 +110,7 @@ function Sign({
         setSignature(await signMessage(signerFor(account, password), message))
       } catch (problem) {
         if (account.source === 'evm' && wasRejected(problem)) return
-        setError(evmErrorMessage(problem, 'That account would not sign it'))
+        setError(evmErrorMessage(problem, i18n._('That account would not sign it')))
       } finally {
         setBusy(false)
       }
@@ -119,20 +120,20 @@ function Sign({
 
   return (
     <ModalPage
-      title="Sign a message"
+      title={i18n._('Sign a message')}
       doc="signMessage"
-      submitLabel="Sign it"
+      submitLabel={i18n._('Sign it')}
       busy={busy}
       disabled={!account}
-      footNote={!account ? 'Connect an extension to sign' : undefined}
-      cancelLabel="Close"
+      footNote={!account ? i18n._('Connect an extension to sign') : undefined}
+      cancelLabel={i18n._('Close')}
       aside={tabs}
       footer={
         <>
           {account && needsPassword(account) && (
             <AccountPassword
               value={password}
-              note="Unlocks this account for one signature"
+              note={i18n._('Unlocks this account for one signature')}
               onChange={setPassword}
             />
           )}
@@ -143,7 +144,7 @@ function Sign({
       onSubmit={sign}
     >
       <SignerPicker
-        label="Signed by"
+        label={i18n._('Signed by')}
         value={account?.address ?? ''}
         onChange={(next) => {
           setSigning(next)
@@ -153,11 +154,11 @@ function Sign({
         allowEvm
       />
 
-      <Field label="Message">
+      <Field label={i18n._('Message')}>
         <Textarea
           value={message}
           rows={4}
-          placeholder="Whatever this account is saying"
+          placeholder={i18n._('Whatever this account is saying')}
           onChange={(event) => {
             setMessage(event.target.value)
             setSignature('')
@@ -168,15 +169,13 @@ function Sign({
       {signature && (
         <>
           <Field
-            label="Signature"
-            aside={<CopyButton text={signature} label="Copy the signature" spelled />}
+            label={i18n._('Signature')}
+            aside={<CopyButton text={signature} label={i18n._('Copy the signature')} spelled />}
           >
             <p className="font-mono text-[12.5px] break-all">{signature}</p>
           </Field>
           <p className={cn('mt-1.5', NOTE)}>
-            Whoever you hand this to needs the message and{' '}
-            {shorten(account?.evmAddress ?? account?.address ?? signing)} as well, since a signature
-            on its own says nothing.
+            {i18n._('Whoever you hand this to needs the message and {address} as well, since a signature on its own says nothing.', { address: shorten(account?.evmAddress ?? account?.address ?? signing) })}
           </p>
         </>
       )}
@@ -214,23 +213,23 @@ function Verify({
     try {
       setVerdict(verifyMessage(address, message, signature.trim()))
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'That signature could not be read')
+      setError(problem instanceof Error ? problem.message : i18n._('That signature could not be read'))
     }
     return false
   }
 
   return (
     <ModalPage
-      title="Verify a message"
+      title={i18n._('Verify a message')}
       doc="verifyMessage"
-      submitLabel="Check it"
-      cancelLabel="Close"
+      submitLabel={i18n._('Check it')}
+      cancelLabel={i18n._('Close')}
       aside={tabs}
       onClose={onClose}
       onSubmit={check}
     >
       <AddressField
-        label="Signed by"
+        label={i18n._('Signed by')}
         value={address}
         onChange={(next) => {
           setAddress(next)
@@ -240,11 +239,11 @@ function Verify({
         verbatim
       />
 
-      <Field label="Message">
+      <Field label={i18n._('Message')}>
         <Textarea
           value={message}
           rows={4}
-          placeholder="The message, exactly as it was signed"
+          placeholder={i18n._('The message, exactly as it was signed')}
           onChange={(event) => {
             setMessage(event.target.value)
             setVerdict(null)
@@ -254,7 +253,7 @@ function Verify({
 
       {/* Two lines, which is what a signature takes at this width, so it wraps
           the way the one on the other tab is shown rather than scrolling away */}
-      <Field label="Signature">
+      <Field label={i18n._('Signature')}>
         <Textarea
           value={signature}
           rows={2}
@@ -273,8 +272,8 @@ function Verify({
       {verdict && (
         <p className={cn('mt-3 text-[13.5px]', verdict.valid ? 'text-good' : 'text-destructive')}>
           {verdict.valid
-            ? `That address signed that message, over ${verdict.crypto}`
-            : 'That address did not sign that message'}
+            ? i18n._('That address signed that message, over {crypto}', { crypto: verdict.crypto })
+            : i18n._('That address did not sign that message')}
         </p>
       )}
     </ModalPage>

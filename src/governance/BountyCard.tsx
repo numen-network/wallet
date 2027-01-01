@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import {
   awaitsChildCurator,
   awaitsCurator,
@@ -77,32 +79,32 @@ function Child({
         <CardFooter>
           {asked && (
             <Button type="button" variant="outline" onClick={() => onAct(child, 'accept')}>
-              Take it on
+              {i18n._('Take it on')}
             </Button>
           )}
           {held && (
             <Button type="button" variant="outline" onClick={() => onAct(child, 'award')}>
-              Award it
+              {i18n._('Award it')}
             </Button>
           )}
           {parentCurator && child.state === 'added' && (
             <Button type="button" variant="outline" onClick={() => onAct(child, 'propose')}>
-              Name a curator
+              {i18n._('Name a curator')}
             </Button>
           )}
           {(held || asked) && (
             <Button type="button" variant="outline" onClick={() => onAct(child, 'unassign')}>
-              Stand down
+              {i18n._('Stand down')}
             </Button>
           )}
           {parentCurator && child.state !== 'pendingPayout' && (
             <Button type="button" variant="outline" onClick={() => onAct(child, 'close')}>
-              Close it
+              {i18n._('Close it')}
             </Button>
           )}
           {childClaimable(child, height) && (
             <Button type="button" onClick={() => onAct(child, 'claim')}>
-              Pay it out
+              {i18n._('Pay it out')}
             </Button>
           )}
         </CardFooter>
@@ -138,21 +140,21 @@ export function BountyCard({
         <Badge variant={TONE[bounty.state] ?? 'default'}>{BOUNTY_LABELS[bounty.state]}</Badge>
       </CardHeader>
 
-      <CardContent>
-        Pays <span className="font-mono font-semibold">{amount(bounty.value)}</span>, of which{' '}
-        <span className="font-mono font-semibold">{amount(bounty.fee)}</span> goes to the curator
+      <CardContent dir="auto" className="rtl:text-right">
+        <Trans>Pays <span className="font-mono font-semibold">{amount(bounty.value)}</span>, of which{' '}
+        <span className="font-mono font-semibold">{amount(bounty.fee)}</span> goes to the curator</Trans>
       </CardContent>
 
       {bounty.curator && (
         <CardContent className="flex flex-wrap items-center gap-x-2">
-          <span className="text-muted-foreground">Curated by</span>
+          <span className="text-muted-foreground">{i18n._('Curated by')}</span>
           <Beneficiary address={bounty.curator} />
         </CardContent>
       )}
 
       {bounty.beneficiary && (
         <CardContent className="flex flex-wrap items-center gap-x-2">
-          <span className="text-muted-foreground">Awarded to</span>
+          <span className="text-muted-foreground">{i18n._('Awarded to')}</span>
           <Beneficiary address={bounty.beneficiary} />
         </CardContent>
       )}
@@ -160,8 +162,8 @@ export function BountyCard({
       {bounty.state === 'pendingPayout' && (
         <CardDescription>
           {claimable(bounty, height)
-            ? 'The delay is up, so anybody may hand it over'
-            : `Claimable from block ${(bounty.until ?? 0).toLocaleString('en-US')}`}
+            ? i18n._('The delay is up, so anybody may hand it over')
+            : i18n._('Claimable from block {value}', { value: (bounty.until ?? 0).toLocaleString('en-US') })}
         </CardDescription>
       )}
 
@@ -169,32 +171,32 @@ export function BountyCard({
         <CardFooter>
           {asked.length > 0 && (
             <Button type="button" onClick={() => onAct(bounty, 'accept')}>
-              Take it on
+              {i18n._('Take it on')}
             </Button>
           )}
           {held.length > 0 && (
             <>
               <Button type="button" onClick={() => onAct(bounty, 'award')}>
-                Award it
+                {i18n._('Award it')}
               </Button>
               <Button type="button" variant="outline" onClick={() => onAct(bounty, 'extend')}>
-                Extend it
+                {i18n._('Extend it')}
               </Button>
             </>
           )}
           {(held.length > 0 || asked.length > 0) && (
             <Button type="button" variant="outline" onClick={() => onAct(bounty, 'unassign')}>
-              Stand down
+              {i18n._('Stand down')}
             </Button>
           )}
           {held.length > 0 && (
             <Button type="button" variant="outline" onClick={() => onAct(bounty, 'addChild')}>
-              Split off a piece
+              {i18n._('Split off a piece')}
             </Button>
           )}
           {claimable(bounty, height) && (
             <Button type="button" onClick={() => onAct(bounty, 'claim')}>
-              Pay it out
+              {i18n._('Pay it out')}
             </Button>
           )}
         </CardFooter>

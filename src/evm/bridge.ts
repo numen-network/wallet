@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { hexToU8a, u8aToHex } from '@polkadot/util'
 import { createContract } from 'micro-eth-signer/abi.js'
 import { DECIMALS, type BridgeBase, type BridgeRoute, type Network } from '@/chain/config'
@@ -62,7 +63,7 @@ const hexQuantity = (value: bigint): string => `0x${value.toString(16)}`
 
 /** Left-pads an H160 address to the 32 bytes Hyperlane expects for a recipient. */
 export function padAddress32(address: string): Uint8Array {
-  if (!isEvmAddress(address)) throw new Error('Not a valid 0x address')
+  if (!isEvmAddress(address)) throw new Error(i18n._('Not a valid 0x address'))
   const raw = hexToU8a(address)
   const padded = new Uint8Array(32)
   padded.set(raw, 12)
@@ -93,12 +94,12 @@ export function transferRemoteCall(
 
 export function bridgeRecipientProblem(input: string, route: BridgeRoute): string | null {
   const target = input.trim()
-  if (target === '') return 'Enter a 0x recipient address'
-  if (isSubstrateAddress(target)) return 'Enter a 0x address, not a Numen nu… address'
-  if (!isEvmAddress(target)) return 'Not a valid 0x address'
-  if (same(target, ZERO_ADDRESS)) return 'Cannot bridge to the zero address'
+  if (target === '') return i18n._('Enter a 0x recipient address')
+  if (isSubstrateAddress(target)) return i18n._('Enter a 0x address, not a Numen nu… address')
+  if (!isEvmAddress(target)) return i18n._('Not a valid 0x address')
+  if (same(target, ZERO_ADDRESS)) return i18n._('Cannot bridge to the zero address')
   if (same(target, route.numenBridge) || same(target, route.base.token)) {
-    return 'That is the bridge contract itself. Anything sent there is gone for good'
+    return i18n._('That is the bridge contract itself. Anything sent there is gone for good')
   }
   return null
 }
@@ -115,21 +116,21 @@ export function bridgeNumenRecipientProblem(
 ): string | null {
   const target = input.trim()
   if (target === '') {
-    return evm === 'revive' ? 'Choose or enter a recipient address' : 'Enter a 0x recipient address'
+    return evm === 'revive' ? i18n._('Choose or enter a recipient address') : i18n._('Enter a 0x recipient address')
   }
   if (evm === null && isSubstrateAddress(target)) {
-    return 'Waiting for chain runtime to verify this address'
+    return i18n._('Waiting for chain runtime to verify this address')
   }
   if (evm === 'frontier' && isSubstrateAddress(target)) {
-    return 'Enter a 0x address, not a Numen nu… address'
+    return i18n._('Enter a 0x address, not a Numen nu… address')
   }
   const h160 = bridgeNumenTarget(target, evm)
   if (!h160) {
-    return evm === 'revive' ? 'Not a valid Numen or 0x address' : 'Not a valid 0x address'
+    return evm === 'revive' ? i18n._('Not a valid Numen or 0x address') : i18n._('Not a valid 0x address')
   }
-  if (same(h160, ZERO_ADDRESS)) return 'Cannot bridge to the zero address'
+  if (same(h160, ZERO_ADDRESS)) return i18n._('Cannot bridge to the zero address')
   if (same(h160, route.numenBridge) || same(h160, route.base.token)) {
-    return 'That is the bridge contract itself. Anything sent there is gone for good'
+    return i18n._('That is the bridge contract itself. Anything sent there is gone for good')
   }
   return null
 }
@@ -174,11 +175,11 @@ export function derivedBaseRecipientProblem(
   if (owner.address === reviveAccount(h160)) return null
   if (owner.name) {
     const hint = hasSelf
-      ? `Click Self or use a ${baseName} wallet address.`
-      : `Use a ${baseName} wallet address.`
-    return `This 0x belongs to your Numen account ${owner.name} (${shorten(owner.address)}) and has no key on ${baseName}. ${hint}`
+      ? i18n._('Click Self or use a {baseName} wallet address.', { baseName })
+      : i18n._('Use a {baseName} wallet address.', { baseName })
+    return i18n._('This 0x belongs to your Numen account {name} ({address}) and has no key on {baseName}. {hint}', { name: owner.name, address: shorten(owner.address), baseName, hint })
   }
-  return `This 0x belongs to Numen account ${shorten(owner.address)} and has no key on ${baseName}. Use a ${baseName} wallet address.`
+  return i18n._('This 0x belongs to Numen account {address} and has no key on {baseName}. Use a {baseName3} wallet address.', { address: shorten(owner.address), baseName, baseName3: baseName })
 }
 
 /** Most NUMN that can leave the Numen account once bridge fee and gas are kept back. */

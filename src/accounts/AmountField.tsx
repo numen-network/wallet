@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { ReactNode } from 'react'
 import { DECIMALS } from '@/chain/config'
 import { useSymbol } from '@/chain/queries'
@@ -46,7 +47,7 @@ export function AmountField({
   const { symbol, decimals } = unit ?? { symbol: coin, decimals: DECIMALS }
 
   const box = (
-    <InputGroup>
+    <InputGroup dir="ltr">
       <InputGroupInput
         className={cn(!readOnly && 'font-mono')}
         value={value}
@@ -66,7 +67,7 @@ export function AmountField({
               onChange(formatAmount(max, { precision: decimals, grouped: false, pad: false, decimals }))
             }
           >
-            MAX
+            {i18n._('MAX')}
           </InputGroupButton>
         )}
         <InputGroupText>{symbol}</InputGroupText>

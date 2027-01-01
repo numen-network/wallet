@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { execSync } from 'node:child_process'
 import { defineConfig } from 'vite'
+import { lingui } from '@lingui/vite-plugin'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
@@ -8,7 +9,11 @@ import { fileURLToPath, URL } from 'node:url'
 const commit = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
 
 export default defineConfig({
-  plugins: [react(), tailwind()],
+  plugins: [
+    react(),
+    tailwind(),
+    lingui({ macroTransform: true, failOnCompileError: true, failOnMissing: true }),
+  ],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

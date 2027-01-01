@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment } from 'react'
 import {
   lockAfter,
@@ -12,7 +13,6 @@ import { useFacts, useHead, useLocks, useSymbol, useTracks } from '@/chain/queri
 import { batched, type Operation } from '@/chain/types'
 import { resolveAddress } from '@/lib/address'
 import { formatAmount } from '@/lib/balance'
-import { plural } from '@/lib/plural'
 import { daySpan } from '@/lib/blocks'
 import { cn } from '@/lib/cn'
 import { Empty } from '@/components/ui/empty'
@@ -28,8 +28,8 @@ const STATE = 'text-[11.5px] w-[104px] text-right'
 
 /** What to say when a vote is free before its conviction would have let go. */
 const FREED: Record<'cancelled' | 'lost', string> = {
-  cancelled: 'free, cancelled',
-  lost: 'free, losing side',
+  get cancelled() { return i18n._('free, cancelled') },
+  get lost() { return i18n._('free, losing side') },
 }
 
 /** How a vote reads back, which is the side it took and the conviction behind it. */
@@ -82,13 +82,13 @@ export function UnlockModal({
     )
 
   const wait = (blocks: number) =>
-    facts ? `${daySpan(blocks, facts.blockSeconds)} left` : 'held by the conviction'
+    facts ? i18n._('{daySpan} left', { daySpan: daySpan(blocks, facts.blockSeconds) }) : i18n._('held by the conviction')
 
   const trackWord = (lock: ClassLock): string => {
     const release = trackRelease(lock, period, height)
     switch (release.kind) {
       case 'running':
-        return `${release.count} running`
+        return i18n._('{count} running', { count: release.count })
       case 'held':
         return wait(release.until - height)
       case 'free':
@@ -100,7 +100,7 @@ export function UnlockModal({
     const release = releaseOf(vote, period, height)
     switch (release.kind) {
       case 'running':
-        return 'still running'
+        return i18n._('still running')
       case 'held':
         return wait(release.until - height)
       case 'free':
@@ -132,7 +132,7 @@ export function UnlockModal({
   const operation = batched(calls)
 
   const form = () => {
-    if (calls.length === 0) return call.refuse('Nothing is free to unlock yet')
+    if (calls.length === 0) return call.refuse(i18n._('Nothing is free to unlock yet'))
 
     return call.run(submit(operation, call.password))
   }
@@ -145,9 +145,9 @@ export function UnlockModal({
 
   return (
     <CallModal
-      title="Release vote locks"
+      title={i18n._('Release vote locks')}
       doc="unlockVotes"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       from={signer.address}
       needsPassword={needsPassword}
@@ -159,19 +159,19 @@ export function UnlockModal({
       onSubmit={form}
     >
       <AddressField
-        label="For"
+        label={i18n._('For')}
         value={target}
         onChange={(address) => setTarget(resolveAddress(address)!)}
         accounts={accounts}
       />
 
       {!ready ? (
-        <Empty className="mt-2.5 p-6">Reading the chain…</Empty>
+        <Empty className="mt-2.5 p-6">{i18n._('Reading the chain…')}</Empty>
       ) : held.length === 0 ? (
-        <Empty className="mt-2.5 p-6">No vote is locking anything here.</Empty>
+        <Empty className="mt-2.5 p-6">{i18n._('No vote is locking anything here.')}</Empty>
       ) : (
         <>
-          <p className={cn(LEDE, 'mt-2.5 mb-2.5')}>Each track locks its largest vote, not the sum.</p>
+          <p className={cn(LEDE, 'mt-2.5 mb-2.5')}>{i18n._('Each track locks its largest vote, not the sum.')}</p>
 
           <ItemGroup variant="outline" className="bg-muted">
             {held.map((lock, index) => (
@@ -201,7 +201,7 @@ export function UnlockModal({
 
                   {lock.prior.amount > 0n && (
                     <div className="flex items-baseline gap-2 pl-4">
-                      <span className="flex-1 text-[12px] text-dim italic">votes taken back</span>
+                      <span className="flex-1 text-[12px] text-dim italic">{i18n._('votes taken back')}</span>
                       <span className={cn(AMOUNT, 'w-[96px] text-right text-dim')}>
                         {formatAmount(lock.prior.amount, { precision: 2 })}
                       </span>
@@ -218,12 +218,11 @@ export function UnlockModal({
           {takes > 0 && (
             <Item variant="muted" className="mt-2.5 flex-col items-stretch gap-0.5">
               <span className="text-[12.5px]">
-                Unlocks {formatAmount(now - after, { precision: 2 })} {symbol} by taking back{' '}
-                {plural(takes, 'vote')}.
+                {i18n._('Unlocks {amount} {symbol} by taking back {takes, plural, =1 {1 vote} other {{takes} votes}}.', { amount: formatAmount(now - after, { precision: 2 }), symbol, takes })}
               </span>
               {after > 0n && (
                 <span className="text-[11.5px] text-dim">
-                  {formatAmount(after, { precision: 2 })} {symbol} stays locked.
+                  {i18n._('{after} {symbol} stays locked.', { after: formatAmount(after, { precision: 2 }), symbol })}
                 </span>
               )}
             </Item>

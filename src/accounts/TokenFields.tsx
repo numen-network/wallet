@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import logo from '@/assets/logo.svg'
 import { useChain } from '@/chain/provider'
 import type { EvmLayer, Holding, Token } from '@/chain/types'
@@ -33,7 +34,7 @@ export function TokenField({
   const holding = holdings.find((entry) => entry.token.address === picked)
 
   return (
-    <Field label="Token" aside={holding && `holds ${tokenAmount(holding)} ${holding.token.symbol}`}>
+    <Field label={i18n._('Token')} aside={holding && i18n._('holds {tokenAmount} {symbol}', { tokenAmount: tokenAmount(holding), symbol: holding.token.symbol })}>
       <Select
         value={holding || !coin ? picked : COIN}
         onValueChange={onPick}
@@ -46,7 +47,7 @@ export function TokenField({
             detail: tokenAmount(entry),
           })),
         ]}
-        label="Token"
+        label={i18n._('Token')}
         className={INSIDE}
       >
         {holding ? mark(holding.token) : coin && COIN_MARK}
@@ -102,7 +103,7 @@ export function TokenRecipientField({
   return (
     <>
       <AddressField
-        label="To"
+        label={i18n._('To')}
         value={value}
         onChange={onChange}
         accounts={others}
@@ -110,11 +111,11 @@ export function TokenRecipientField({
         verbatim={acceptsNumen}
       />
       {resolved && same(resolved, source) && (
-        <p className="mt-1.5 text-[12.5px] text-destructive">That is the address sending it</p>
+        <p className="mt-1.5 text-[12.5px] text-destructive">{i18n._('That is the address sending it')}</p>
       )}
       {resolved && same(resolved, token) && (
         <p className="mt-1.5 text-[12.5px] text-destructive">
-          That is the token's own contract. Anything sent there is gone for good
+          {i18n._("That is the token's own contract. Anything sent there is gone for good")}
         </p>
       )}
     </>

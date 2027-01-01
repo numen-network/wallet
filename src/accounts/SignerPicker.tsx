@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState, type ReactNode } from 'react'
 import { Puzzle } from 'lucide-react'
 import { useChain } from '@/chain/provider'
@@ -67,7 +68,7 @@ export function SignerPicker({
       if (choice.kind === 'evm') {
         const found = await connectEvm(choice.wallet)
         if (found.length === 0) {
-          setError(`${choice.label} shared no accounts`)
+          setError(i18n._('{label} shared no accounts', { label: choice.label }))
           return
         }
         if (evm) onChange(mirrorOf(found[0]!, evm))
@@ -76,18 +77,18 @@ export function SignerPicker({
       const found = await connectSubstrate(choice.backend.id)
       const first = found.find((entry) => isSubstrateAddress(entry.address))
       if (!first) {
-        setError(`${choice.label} shared no accounts`)
+        setError(i18n._('{label} shared no accounts', { label: choice.label }))
         return
       }
       onChange(toNumenAddress(first.address))
     } catch (problem) {
       if (choice.kind === 'evm') {
         if (!wasRejected(problem)) {
-          setError(evmErrorMessage(problem, `${choice.label} refused the connection`))
+          setError(evmErrorMessage(problem, i18n._('{label} refused the connection', { label: choice.label })))
         }
         return
       }
-      setError(`${choice.label} refused the connection`)
+      setError(i18n._('{label} refused the connection', { label: choice.label }))
     } finally {
       setBusy(false)
     }
@@ -97,12 +98,12 @@ export function SignerPicker({
     const fallback =
       emptyReason ??
       (allowEvm
-        ? 'No signing account or browser extension found'
-        : 'Needs a Numen account or Substrate extension')
+        ? i18n._('No signing account or browser extension found')
+        : i18n._('Needs a Numen account or Substrate extension'))
 
     return (
       <>
-        <Field label={label} aside={selected ? 'Not connected' : undefined}>
+        <Field label={label} aside={selected ? i18n._('Not connected') : undefined}>
           {!selected ? (
             <p className="pt-0.5 text-[13.5px] text-dim">{fallback}</p>
           ) : (
@@ -117,7 +118,7 @@ export function SignerPicker({
                     group: hasBothKinds ? (choice.kind === 'evm' ? 'EVM' : 'Substrate') : undefined,
                     icon: <ExtensionIcon choice={choice} className="size-3.5" />,
                   }))}
-                  label="Browser extension"
+                  label={i18n._('Browser extension')}
                   className="min-w-0 text-[15px] font-semibold"
                   trailing={
                     <Badge variant="muted">{selected.kind === 'evm' ? 'EVM' : 'Substrate'}</Badge>
@@ -140,7 +141,7 @@ export function SignerPicker({
                 onClick={() => void connect(selected)}
               >
                 {busy && <Spinner />}
-                Connect
+                {i18n._('Connect')}
               </Button>
             </div>
           )}
@@ -162,7 +163,7 @@ export function SignerPicker({
         footer={
           unconnected.length > 0
             ? (close) => (
-                <CommandGroup heading="Browser extensions">
+                <CommandGroup heading={i18n._('Browser extensions')}>
                   {unconnected.map((choice) => (
                     <CommandItem
                       key={choice.id}
@@ -180,7 +181,7 @@ export function SignerPicker({
                       </span>
                       <Badge variant="muted">{choice.kind === 'evm' ? 'EVM' : 'Substrate'}</Badge>
                       <span className="shrink-0 rounded-md bg-primary-soft px-2 py-[3px] text-[11px] font-bold text-primary">
-                        Connect
+                        {i18n._('Connect')}
                       </span>
                     </CommandItem>
                   ))}

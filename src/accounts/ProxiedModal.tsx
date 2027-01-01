@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
 import { isSubstrateAddress, toNumenAddress } from '@/lib/address'
@@ -31,49 +32,49 @@ export function ProxiedModal({ accounts, onClose }: { accounts: Account[]; onClo
   const submit = () => {
     const input = address.trim()
     if (!isSubstrateAddress(input)) {
-      setError('Enter the Numen address being acted for')
+      setError(i18n._('Enter the Numen address being acted for'))
       return false
     }
     if (!proxy) {
-      setError('The wallet holds no account that could act as the proxy')
+      setError(i18n._('The wallet holds no account that could act as the proxy'))
       return false
     }
 
     const real = toNumenAddress(input)
     if (real === proxy) {
-      setError('An account cannot be its own proxy')
+      setError(i18n._('An account cannot be its own proxy'))
       return false
     }
     if (known.some((entry) => entry.address === real)) {
-      setError('That account is already in the wallet')
+      setError(i18n._('That account is already in the wallet'))
       return false
     }
 
-    addProxied({ address: real, name: name.trim() || 'Proxied', proxy })
+    addProxied({ address: real, name: name.trim() || i18n._('Proxied'), proxy })
     moveAccount(real, groupId, Number.MAX_SAFE_INTEGER)
-    toast('Proxied account added')
+    toast(i18n._('Proxied account added'))
   }
 
   return (
-    <Modal title="Add proxied account" doc="proxiedAdd" submitLabel="Add" onClose={onClose} onSubmit={submit}>
-      <Field label="Name">
+    <Modal title={i18n._('Add proxied account')} doc="proxiedAdd" submitLabel={i18n._('Add')} onClose={onClose} onSubmit={submit}>
+      <Field label={i18n._('Name')}>
         <Input
           value={name}
           maxLength={40}
-          placeholder="Proxied"
+          placeholder={i18n._('Proxied')}
           onChange={(event) => setName(event.target.value)}
         />
       </Field>
 
       <AddressField
-          label="Acting for"
+          label={i18n._('Acting for')}
           value={address}
           onChange={setAddress}
           accounts={accounts}
         />
 
       <AddressField
-          label="Acting through"
+          label={i18n._('Acting through')}
           value={proxy}
           onChange={setProxy}
           accounts={signers}
@@ -83,8 +84,7 @@ export function ProxiedModal({ accounts, onClose }: { accounts: Account[]; onClo
       <GroupField value={groupId} onChange={setGroupId} />
 
       <p className={cn('mt-3', NOTE)}>
-        The proxy has to have been granted on chain already. Nothing here checks that, and the
-        chain rejects calls from a pairing it never saw.
+        {i18n._('The proxy has to have been granted on chain already. Nothing here checks that, and the chain rejects calls from a pairing it never saw.')}
       </p>
 
       <FieldError>{error}</FieldError>

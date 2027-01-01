@@ -1,5 +1,5 @@
+import { i18n } from '@/i18n'
 import { DECIMALS } from '@/chain/config'
-import { plural } from './plural'
 
 /**
  * Balances are 18 decimal bigints end to end, and a token brings its own
@@ -16,12 +16,12 @@ export class AmountError extends Error {}
 export function parseAmount(input: string, decimals = DECIMALS): bigint {
   const clean = input.trim().replace(/,/g, '')
   if (!/^\d*\.?\d*$/.test(clean) || clean === '' || clean === '.') {
-    throw new AmountError(`Not a number: ${input}`)
+    throw new AmountError(i18n._('Not a number: {input}', { input }))
   }
 
   const [whole = '', frac = ''] = clean.split('.')
   if (frac.length > decimals) {
-    throw new AmountError(`More than ${plural(decimals, 'decimal')}: ${input}`)
+    throw new AmountError(i18n._('More than {decimals, plural, =1 {1 decimal} other {{decimals} decimals}}: {input}', { decimals, input }))
   }
 
   return BigInt(whole || '0') * 10n ** BigInt(decimals) + BigInt(frac.padEnd(decimals, '0') || '0')
@@ -43,9 +43,9 @@ export function amountOrZero(input: string): bigint {
  * an answer in its own right, the way it is for a fee.
  */
 export function amountProblem(input: string, least = 1n, decimals = DECIMALS): string | null {
-  if (input.trim() === '') return 'Enter an amount'
+  if (input.trim() === '') return i18n._('Enter an amount')
   try {
-    return parseAmount(input, decimals) < least ? 'Enter an amount' : null
+    return parseAmount(input, decimals) < least ? i18n._('Enter an amount') : null
   } catch (problem) {
     return (problem as AmountError).message
   }

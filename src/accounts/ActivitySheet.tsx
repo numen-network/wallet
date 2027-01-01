@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment, useEffect } from 'react'
 import { explorerAccount, explorerExtrinsic, explorerTx } from '@/chain/config'
 import { useChain } from '@/chain/provider'
@@ -45,13 +46,13 @@ function Row({
   // row apiece. A line per kind of call said more about which kinds somebody
   // had got round to writing than about the call in hand
   const rows: Fact[] = [
-    { name: 'call', value: entry.call?.name ?? '…' },
+    { name: i18n._('call'), value: entry.call?.name ?? '…' },
     ...(entry.call?.args ?? []),
   ]
-  if (entry.error) rows.push({ name: 'refused', value: entry.error, bad: true })
+  if (entry.error) rows.push({ name: i18n._('refused'), value: entry.error, bad: true })
   if (entry.hash) {
     rows.push({
-      name: 'transaction',
+      name: i18n._('transaction'),
       value: (
         <span className="flex items-center gap-1.5">
           <a
@@ -62,7 +63,7 @@ function Row({
           >
             {shorten(entry.hash)}
           </a>
-          <CopyButton text={entry.hash} label="Copy transaction hash" />
+          <CopyButton text={entry.hash} label={i18n._('Copy transaction hash')} />
         </span>
       ),
     })
@@ -122,7 +123,7 @@ function Failed({
       <CardHeader>
         <CardTitle className="text-[13.5px]">{what(job, symbol)}</CardTitle>
         <Badge variant="destructive">
-          {job.parts.length === 1 ? 'refused' : `${progress.failed.length} of ${job.parts.length} failed`}
+          {job.parts.length === 1 ? 'refused' : i18n._('{value1} of {value2} failed', { value1: progress.failed.length, value2: job.parts.length })}
         </Badge>
         <CardAction>
           <span className={NOTE}>{clock.format(job.at)}</span>
@@ -154,11 +155,11 @@ function Failed({
 
       <CardFooter className="justify-end gap-2">
         <Button type="button" variant="outline" size="sm" onClick={() => finish(job.id)}>
-          Dismiss
+          {i18n._('Dismiss')}
         </Button>
         {job.retry && (
           <Button type="button" size="sm" onClick={() => job.retry?.(progress.failed)}>
-            Edit and retry
+            {i18n._('Edit and retry')}
           </Button>
         )}
       </CardFooter>
@@ -193,29 +194,28 @@ export function ActivitySheet({ accounts }: { accounts: Account[] }) {
     <Sheet open={open} onOpenChange={setSidebar}>
       <SheetContent className="gap-0">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-border bg-card py-4 pr-14 pl-5">
-          <SheetTitle>Activity</SheetTitle>
+          <SheetTitle>{i18n._('Activity')}</SheetTitle>
           <DocLink to={failing.length > 0 ? 'activityRetry' : 'activity'} />
-          <span className={NOTE}>Gone when the tab closes</span>
+          <span className={NOTE}>{i18n._('Gone when the tab closes')}</span>
         </div>
 
         <div className="grid min-h-0 flex-1 content-start gap-2.5 overflow-y-auto px-5 pt-4 pb-10">
           {failing.length > 0 && (
-            <section aria-label="Needs attention" className="grid gap-2.5">
-              <h3 className={CAPTION}>Needs attention</h3>
+            <section aria-label={i18n._('Needs attention')} className="grid gap-2.5">
+              <h3 className={CAPTION}>{i18n._('Needs attention')}</h3>
               {failing.map((job) => (
                 <Failed key={job.id} job={job} symbol={symbol} named={named} />
               ))}
             </section>
           )}
 
-          <h3 className={cn(CAPTION, failing.length > 0 && 'mt-3')}>History</h3>
+          <h3 className={cn(CAPTION, failing.length > 0 && 'mt-3')}>{i18n._('History')}</h3>
           {submissions.length === 0 ? (
             <Empty className="mt-0 p-6">
-              Nothing sent yet. Every call any account in this wallet signs shows up here, which is
-              all the wallet keeps. The chain's own record belongs to the explorer.
+              {i18n._("Nothing sent yet. Every call any account in this wallet signs shows up here, which is all the wallet keeps. The chain's own record belongs to the explorer.")}
             </Empty>
           ) : (
-            <section aria-label="Sent from this tab" className="grid gap-2.5">
+            <section aria-label={i18n._('Sent from this tab')} className="grid gap-2.5">
               {submissions.map((entry) => (
                 <Row key={entry.id} entry={entry} name={named(entry.address)} symbol={symbol} />
               ))}

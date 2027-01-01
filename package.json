@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "i18n:extract": "lingui extract --locale en --clean",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -19,7 +20,13 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/noto-sans-bengali": "6.0.0",
+    "@fontsource-variable/noto-sans-devanagari": "6.0.0",
+    "@fontsource-variable/noto-sans-tamil": "6.0.0",
+    "@fontsource-variable/noto-sans-telugu": "6.0.0",
     "@icons-pack/react-simple-icons": "13.15.1",
+    "@lingui/core": "6.13.0",
+    "@lingui/react": "6.13.0",
     "@polkadot-api/descriptors": "file:.papi/descriptors",
     "@polkadot-api/signers-common": "^0.4.0",
     "@polkadot/keyring": "^14.0.3",
@@ -53,6 +60,8 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@lingui/cli": "6.13.0",
+    "@lingui/vite-plugin": "6.13.0",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "^4.3.3",

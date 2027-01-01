@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useChain } from '@/chain/provider'
@@ -286,7 +287,7 @@ function AddressMenu<T extends Pickable>({
       <CommandList ref={setListEl}>
         {!readOnly && typed !== '' && !accepts(typed) && (
           <p className="px-3 py-2.5 text-[13.5px] text-destructive">
-            {evm ? 'Not an EVM address' : 'Not a Numen or EVM address'}
+            {evm ? i18n._('Not an EVM address') : i18n._('Not a Numen or EVM address')}
           </p>
         )}
         {!readOnly && accepts(typed) && (
@@ -297,10 +298,10 @@ function AddressMenu<T extends Pickable>({
           >
             <AddressRow
               account={typedAccount ?? ''}
-              title={matched ? matched.name : 'Use this address'}
+              title={matched ? matched.name : i18n._('Use this address')}
               bold={Boolean(matched)}
               fallbackSubtitle={
-                mapsToNumen ? (typedAccount ? (matched ? null : 'Numen account') : 'Resolving…') : null
+                mapsToNumen ? (typedAccount ? (matched ? null : i18n._('Numen account')) : i18n._('Resolving…')) : null
               }
               primaryAddress={mapsToNumen ? shorten(trimmed) : shown(typed, typedAccount)}
               secondaryAddress={mapsToNumen && typedAccount ? shorten(typedAccount) : null}
@@ -381,7 +382,7 @@ export function AddressField<T extends Pickable>({
   className = WIDE,
   evm = false,
   verbatim = false,
-  placeholder = evm ? '0x…' : 'nu… or 0x…',
+  placeholder = evm ? '0x…' : i18n._('nu… or 0x…'),
   labelled = true,
   readOnly = false,
   footer,
@@ -440,7 +441,7 @@ export function AddressField<T extends Pickable>({
   const landing = resolved ? balances[resolved] : undefined
   const holds =
     landing &&
-    `transferable ${formatAmount(landing.transferable, { precision: 4 })} ${symbol}`
+    i18n._('transferable {amount} {symbol}', { amount: formatAmount(landing.transferable, { precision: 4 }), symbol })
 
   const raw = entered && entered.account === value ? entered.raw : null
   const trimmedValue = value.trim()
@@ -473,9 +474,9 @@ export function AddressField<T extends Pickable>({
   const right = known && isValid && primaryShown && primaryShown !== known.name ? primaryShown : null
   const subline =
     (knownEvm || typedEvm) && resolved
-      ? `Numen account ${shorten(resolved)}`
+      ? i18n._('Numen account {resolved}', { resolved: shorten(resolved) })
       : matchedTypedEvm
-        ? `EVM address ${shorten(matchedTypedEvm)}`
+        ? i18n._('EVM address {matchedTypedEvm}', { matchedTypedEvm: shorten(matchedTypedEvm) })
         : null
 
   const take = (address: string, input?: string) => {

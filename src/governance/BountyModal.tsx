@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { AmountField } from '@/accounts/AmountField'
 import { CallModal, useCall } from '@/accounts/Authorize'
 import type { Account } from '@/accounts/types'
@@ -10,7 +11,7 @@ import { LEDE } from '@/ui/Modal'
 import { Field } from '@/ui/Field'
 import { useField } from '@/ui/reopen'
 import { Input } from '@/components/ui/input'
-import { CONNECT_TO_SIGN, useVoter, VoterField } from './Voter'
+import { connectToSign, useVoter, VoterField } from './Voter'
 import { AddressField } from '@/accounts/AddressField'
 import type { BountyAct, ChildAct } from './BountyCard'
 
@@ -25,43 +26,43 @@ interface Ask {
 
 const ASKS: Record<BountyAct | ChildAct, Ask> = {
   accept: {
-    title: 'Take on the bounty',
-    note: 'Taking it on holds a deposit worked out from the fee, and it comes back when the bounty is awarded or you stand down before anybody complains.',
+    get title() { return i18n._('Take on the bounty') },
+    get note() { return i18n._('Taking it on holds a deposit worked out from the fee, and it comes back when the bounty is awarded or you stand down before anybody complains.') },
     wants: 'nothing',
   },
   award: {
-    title: 'Award the bounty',
-    note: 'The beneficiary is paid after a delay, and the curator fee comes out of the total rather than on top of it.',
+    get title() { return i18n._('Award the bounty') },
+    get note() { return i18n._('The beneficiary is paid after a delay, and the curator fee comes out of the total rather than on top of it.') },
     wants: 'beneficiary',
   },
   claim: {
-    title: 'Pay out the bounty',
-    note: 'The delay is up. Anybody may sign this, and the money goes to the beneficiary either way.',
+    get title() { return i18n._('Pay out the bounty') },
+    get note() { return i18n._('The delay is up. Anybody may sign this, and the money goes to the beneficiary either way.') },
     wants: 'nothing',
   },
   unassign: {
-    title: 'Stand down as curator',
-    note: 'The bounty goes back to looking for a curator. Standing down after the update was due costs the deposit.',
+    get title() { return i18n._('Stand down as curator') },
+    get note() { return i18n._('The bounty goes back to looking for a curator. Standing down after the update was due costs the deposit.') },
     wants: 'nothing',
   },
   extend: {
-    title: 'Extend the bounty',
-    note: 'Puts the next update off, which is what keeps a bounty from looking abandoned.',
+    get title() { return i18n._('Extend the bounty') },
+    get note() { return i18n._('Puts the next update off, which is what keeps a bounty from looking abandoned.') },
     wants: 'nothing',
   },
   addChild: {
-    title: 'Split off a piece',
-    note: 'A child bounty comes out of what the parent holds, and the parent curator names who runs it. Nothing here waits on governance.',
+    get title() { return i18n._('Split off a piece') },
+    get note() { return i18n._('A child bounty comes out of what the parent holds, and the parent curator names who runs it. Nothing here waits on governance.') },
     wants: 'piece',
   },
   propose: {
-    title: 'Name a curator',
-    note: 'The fee comes out of what the child bounty pays, and the account named has to accept before it is theirs.',
+    get title() { return i18n._('Name a curator') },
+    get note() { return i18n._('The fee comes out of what the child bounty pays, and the account named has to accept before it is theirs.') },
     wants: 'curator',
   },
   close: {
-    title: 'Close the child bounty',
-    note: 'What it holds goes back to the parent bounty. One already awarded cannot be closed.',
+    get title() { return i18n._('Close the child bounty') },
+    get note() { return i18n._('What it holds goes back to the parent bounty. One already awarded cannot be closed.') },
     wants: 'nothing',
   },
 }
@@ -140,16 +141,16 @@ export function BountyModal({
   const probe = build(activeAddress, amountOrZero(job.call === 'propose' ? fee : amount))
 
   const form = () => {
-    if (!voter.account) return call.refuse(CONNECT_TO_SIGN)
+    if (!voter.account) return call.refuse(connectToSign())
     if (ask.wants === 'beneficiary') {
       const paid = resolveAddress(beneficiary)
-      if (!paid) return call.refuse('Enter the Numen or EVM address it would go to')
+      if (!paid) return call.refuse(i18n._('Enter the Numen or EVM address it would go to'))
       return call.run(voter.submit(build(paid, 0n), call.password))
     }
 
     if (ask.wants === 'piece') {
       if (description.trim() === '') {
-        return call.refuse('Say what the piece is for, since that is all the list shows')
+        return call.refuse(i18n._('Say what the piece is for, since that is all the list shows'))
       }
       const problem = amountProblem(amount)
       if (problem) return call.refuse(problem)
@@ -158,7 +159,7 @@ export function BountyModal({
 
     if (ask.wants === 'curator') {
       const named = resolveAddress(curator)
-      if (!named) return call.refuse('Enter the Numen or EVM address that would run it')
+      if (!named) return call.refuse(i18n._('Enter the Numen or EVM address that would run it'))
       const problem = amountProblem(fee, 0n)
       if (problem) return call.refuse(problem)
       return call.run(voter.submit(build(named, parseAmount(fee)), call.password))
@@ -170,13 +171,13 @@ export function BountyModal({
   return (
     <CallModal
       title={ask.title}
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
       footNote={
         !voter.account
-          ? CONNECT_TO_SIGN
-          : `${'child' in job ? `Bounty ${bounty}.${job.child.index}` : `Bounty ${bounty}`}, ${formatAmount(target.value, { precision: 0 })} ${symbol}`
+          ? connectToSign()
+          : `${'child' in job ? i18n._('Bounty {bounty}.{index}', { bounty, index: job.child.index }) : i18n._('Bounty {bounty}', { bounty })}, ${formatAmount(target.value, { precision: 0 })} ${symbol}`
       }
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
@@ -193,7 +194,7 @@ export function BountyModal({
 
       {ask.wants === 'beneficiary' && (
         <AddressField
-          label="Paid to"
+          label={i18n._('Paid to')}
           value={beneficiary}
           onChange={setBeneficiary}
           accounts={accounts}
@@ -202,27 +203,27 @@ export function BountyModal({
 
       {ask.wants === 'piece' && (
         <>
-          <Field label="What it is for">
+          <Field label={i18n._('What it is for')}>
             <Input
               value={description}
-              placeholder="Write the faucet a status page"
+              placeholder={i18n._('Write the faucet a status page')}
               autoComplete="off"
               onChange={(event) => setDescription(event.target.value)}
             />
           </Field>
-          <AmountField label="Amount" value={amount} onChange={setAmount} />
+          <AmountField label={i18n._('Amount')} value={amount} onChange={setAmount} />
         </>
       )}
 
       {ask.wants === 'curator' && (
         <>
           <AddressField
-          label="Curated by"
+          label={i18n._('Curated by')}
           value={curator}
           onChange={setCurator}
           accounts={accounts}
         />
-          <AmountField label="Their fee" value={fee} onChange={setFee} />
+          <AmountField label={i18n._('Their fee')} value={fee} onChange={setFee} />
         </>
       )}
     </CallModal>
@@ -247,9 +248,9 @@ export function ProposeBountyModal({
   const operation = { kind: 'proposeBounty' as const, value: amountOrZero(amount), description }
 
   const form = () => {
-    if (!voter.account) return call.refuse(CONNECT_TO_SIGN)
+    if (!voter.account) return call.refuse(connectToSign())
     if (description.trim() === '') {
-      return call.refuse('Say what the bounty is for, since that is all the list shows')
+      return call.refuse(i18n._('Say what the bounty is for, since that is all the list shows'))
     }
 
     const problem = amountProblem(amount)
@@ -260,11 +261,11 @@ export function ProposeBountyModal({
 
   return (
     <CallModal
-      title="Propose a bounty"
-      submitLabel="Sign and send"
+      title={i18n._('Propose a bounty')}
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!voter.account}
-      footNote={!voter.account ? CONNECT_TO_SIGN : undefined}
+      footNote={!voter.account ? connectToSign() : undefined}
       from={voter.signer?.address ?? ''}
       needsPassword={voter.needsPassword}
       operation={voter.account ? voter.wrap(operation) : null}
@@ -275,22 +276,21 @@ export function ProposeBountyModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        A bounty is work the treasury pays for once somebody has done it. Proposing one holds a
-        bond until governance funds it or throws it out, and governance puts the curator on it.
+        {i18n._('A bounty is work the treasury pays for once somebody has done it. Proposing one holds a bond until governance funds it or throws it out, and governance puts the curator on it.')}
       </p>
 
       <VoterField accounts={accounts} voter={voter} onChange={setAddress} allowEvm={false} />
 
-      <Field label="What it is for">
+      <Field label={i18n._('What it is for')}>
         <Input
           value={description}
-          placeholder="Port the explorer to mobile"
+          placeholder={i18n._('Port the explorer to mobile')}
           autoComplete="off"
           onChange={(event) => setDescription(event.target.value)}
         />
       </Field>
 
-      <AmountField label="Amount" value={amount} onChange={setAmount} />
+      <AmountField label={i18n._('Amount')} value={amount} onChange={setAmount} />
     </CallModal>
   )
 }

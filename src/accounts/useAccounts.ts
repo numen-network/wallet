@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useChain } from '@/chain/provider'
 import { useEvmAddress } from '@/chain/queries'
@@ -190,7 +191,7 @@ export function useAccounts(evm: EvmLayer | null = 'frontier') {
     async (id?: string) => {
       const backends = await availableBackends()
       const targets = id ? backends.filter((backend) => backend.id === id) : backends
-      if (!targets.length) throw new NoExtensionError('No signing extension found')
+      if (!targets.length) throw new NoExtensionError(i18n._('No signing extension found'))
 
       const results = await Promise.all(
         targets.map(async (backend) => ({ id: backend.id, accounts: await backend.connect() })),

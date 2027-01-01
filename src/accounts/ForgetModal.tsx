@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { verifyPassword } from '@/signing/vault'
 import { LEDE, Modal } from '@/ui/Modal'
@@ -24,19 +25,19 @@ export function ForgetModal({ account, onClose }: { account: Account; onClose: (
       try {
         verifyPassword(account.address, password)
       } catch (problem) {
-        setError(problem instanceof Error ? problem.message : 'That account could not be read')
+        setError(problem instanceof Error ? problem.message : i18n._('That account could not be read'))
         return false
       }
     }
 
     forgetAccount(account.address)
-    toast('Account forgotten')
+    toast(i18n._('Account forgotten'))
   }
 
   return (
     <Modal
-      title="Forget this account"
-      submitLabel="Forget"
+      title={i18n._('Forget this account')}
+      submitLabel={i18n._('Forget')}
       danger
       footer={
         local && (
@@ -51,8 +52,8 @@ export function ForgetModal({ account, onClose }: { account: Account; onClose: (
     >
       <p className={LEDE}>
         {local
-          ? `This browser holds the only copy of ${account.name}. Without the seed or a backup file, the funds go with it.`
-          : `This removes ${account.name} from the wallet view. Funds on chain are not affected.`}
+          ? i18n._('This browser holds the only copy of {name}. Without the seed or a backup file, the funds go with it.', { name: account.name })
+          : i18n._('This removes {name} from the wallet view. Funds on chain are not affected.', { name: account.name })}
       </p>
     </Modal>
   )

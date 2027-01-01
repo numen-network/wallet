@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { LEDE, Modal } from '@/ui/Modal'
 import { Field } from '@/ui/Field'
@@ -30,11 +31,11 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
     setError('')
 
     if (!password) {
-      setError('Set a password. An empty one stores the key unencrypted')
+      setError(i18n._('Set a password. An empty one stores the key unencrypted'))
       return false
     }
     if (password !== repeat) {
-      setError('The two passwords do not match')
+      setError(i18n._('The two passwords do not match'))
       return false
     }
 
@@ -48,21 +49,20 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
       )
       moveAccount(derived, groupId, Number.MAX_SAFE_INTEGER)
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'That path could not be derived')
+      setError(problem instanceof Error ? problem.message : i18n._('That path could not be derived'))
       return false
     }
 
-    toast('Account derived')
+    toast(i18n._('Account derived'))
   }
 
   return (
-    <Modal title="Derive an account" doc="derive" submitLabel="Derive" onClose={onClose} onSubmit={submit}>
+    <Modal title={i18n._('Derive an account')} doc="derive" submitLabel={i18n._('Derive')} onClose={onClose} onSubmit={submit}>
       <p className={LEDE}>
-        The new account comes out of {account.name} and the path below. Both are needed to restore
-        it, so keep the path with the seed.
+        {i18n._('The new account comes out of {name} and the path below. Both are needed to restore it, so keep the path with the seed.', { name: account.name })}
       </p>
 
-      <Field label="Derivation path">
+      <Field label={i18n._('Derivation path')}>
         <Input
           className="font-mono"
           value={path}
@@ -73,7 +73,7 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
         />
       </Field>
 
-      <Field label="Name">
+      <Field label={i18n._('Name')}>
         <Input
           value={name}
           maxLength={40}
@@ -83,7 +83,7 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
       </Field>
 
       <FieldSet className="mt-5">
-        <Field label={`Password for ${account.name}`}>
+        <Field label={i18n._('Password for {name}', { name: account.name })}>
           <Input
             type="password"
             value={parentPassword}
@@ -92,7 +92,7 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
           />
         </Field>
 
-        <Field label="New account password">
+        <Field label={i18n._('New account password')}>
           <Input
             type="password"
             value={password}
@@ -101,7 +101,7 @@ export function DeriveModal({ account, onClose }: { account: Account; onClose: (
           />
         </Field>
 
-        <Field label="Repeat">
+        <Field label={i18n._('Repeat')}>
           <Input
             type="password"
             value={repeat}

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 
 /**
  * On chain identity, as numen_runtime::identity_info::IdentityInfo has it. The
@@ -118,12 +119,12 @@ export type Ruling = Exclude<Judgement, 'FeePaid'>
 
 /** Each ruling and what it claims. */
 export const VERDICTS: { value: Ruling; says: string }[] = [
-  { value: 'Reasonable', says: 'The data looks right. Nobody was met and no formal KYC was run' },
-  { value: 'KnownGood', says: 'The registrar knows this account directly and vouches for all of it' },
-  { value: 'OutOfDate', says: 'It was right once. Nothing malicious, and editing the identity lifts it' },
-  { value: 'LowQuality', says: 'Too vague to be worth anything. Editing the identity lifts it' },
-  { value: 'Erroneous', says: 'It is wrong, possibly on purpose. An edit will not lift this one' },
-  { value: 'Unknown', says: 'No opinion, which is where every identity starts' },
+  { value: 'Reasonable', get says() { return i18n._('The data looks right. Nobody was met and no formal KYC was run') } },
+  { value: 'KnownGood', get says() { return i18n._('The registrar knows this account directly and vouches for all of it') } },
+  { value: 'OutOfDate', get says() { return i18n._('It was right once. Nothing malicious, and editing the identity lifts it') } },
+  { value: 'LowQuality', get says() { return i18n._('Too vague to be worth anything. Editing the identity lifts it') } },
+  { value: 'Erroneous', get says() { return i18n._('It is wrong, possibly on purpose. An edit will not lift this one') } },
+  { value: 'Unknown', get says() { return i18n._('No opinion, which is where every identity starts') } },
 ]
 
 /**
@@ -210,9 +211,9 @@ export interface UsernameAuthority {
 
 /** Why pallet_identity would turn this suffix down, or null if it wouldn't. */
 export function suffixProblem(suffix: string, maxLength: number): string | null {
-  if (suffix === '') return 'Give it the suffix its usernames end in'
-  if (!/^[a-z0-9]+$/.test(suffix)) return 'A suffix takes lowercase letters and digits only'
-  if (suffix.length > maxLength) return `A suffix runs to ${maxLength} characters at most`
+  if (suffix === '') return i18n._('Give it the suffix its usernames end in')
+  if (!/^[a-z0-9]+$/.test(suffix)) return i18n._('A suffix takes lowercase letters and digits only')
+  if (suffix.length > maxLength) return i18n._('A suffix runs to {maxLength} characters at most', { maxLength })
   return null
 }
 
@@ -285,24 +286,24 @@ export function identityState(registration: Registration): IdentityState {
 }
 
 export const STATE_WORDS: Record<IdentityState, string> = {
-  verified: 'Checked by a registrar',
-  stale: 'A registrar marked this out of date',
-  pending: 'A registrar is being paid to check this',
-  unjudged: 'No registrar has checked this',
-  bad: 'A registrar rejected this',
+  get verified() { return i18n._('Checked by a registrar') },
+  get stale() { return i18n._('A registrar marked this out of date') },
+  get pending() { return i18n._('A registrar is being paid to check this') },
+  get unjudged() { return i18n._('No registrar has checked this') },
+  get bad() { return i18n._('A registrar rejected this') },
 }
 
 /** Why the account falls short, in the order it has to fix them. */
 export function shortfall(standing: Standing | null): string | null {
   const registration = backing(standing)
-  if (!registration) return 'This account has no on chain identity yet'
+  if (!registration) return i18n._('This account has no on chain identity yet')
   if (!CHANNELS.some((channel) => registration.info[channel] !== '')) {
-    return 'Add an X, Telegram or Discord handle'
+    return i18n._('Add an X, Telegram or Discord handle')
   }
   if (!registration.judgements.some((verdict) => isChecked(verdict.judgement))) {
     return pendingWith(registration) === null
-      ? 'Ask a registrar to check it'
-      : 'A registrar is checking it'
+      ? i18n._('Ask a registrar to check it')
+      : i18n._('A registrar is checking it')
   }
   return null
 }
@@ -356,11 +357,11 @@ export function channelsOf(info: IdentityInfo): [IdentityField, string][] {
 }
 
 export const LABELS: Record<IdentityField, string> = {
-  display: 'Display name',
-  avatar: 'Avatar',
-  bio: 'Bio',
-  web: 'Website',
-  email: 'Email',
+  get display() { return i18n._('Display name') },
+  get avatar() { return i18n._('Avatar') },
+  get bio() { return i18n._('Bio') },
+  get web() { return i18n._('Website') },
+  get email() { return i18n._('Email') },
   github: 'GitHub',
   matrix: 'Matrix',
   x: 'X',
@@ -369,9 +370,9 @@ export const LABELS: Record<IdentityField, string> = {
 }
 
 export const PLACEHOLDERS: Record<IdentityField, string> = {
-  display: 'The name this account goes by',
+  get display() { return i18n._('The name this account goes by') },
   avatar: 'https://example.com/you.png',
-  bio: 'The first line is the Short Bio; the rest is the Full Bio.',
+  get bio() { return i18n._('The first line is the Short Bio; the rest is the Full Bio.') },
   web: 'https://example.com',
   email: 'you@example.com',
   github: 'you',

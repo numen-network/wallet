@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { useChain } from '@/chain/provider'
 import { useSymbol, useTokenQuote } from '@/chain/queries'
@@ -74,8 +75,8 @@ export function TokenSendModal({
       reaches
         ? ''
         : evm === 'revive'
-          ? 'Enter a Numen or EVM address other than the sender and the token'
-          : 'Enter an EVM address other than the sender and the token',
+          ? i18n._('Enter a Numen or EVM address other than the sender and the token')
+          : i18n._('Enter an EVM address other than the sender and the token'),
     )
 
     const problem = amountProblem(amount, 1n, token.decimals)
@@ -85,7 +86,7 @@ export function TokenSendModal({
     }
     const planck = parseAmount(amount, token.decimals)
     if (planck > holding.balance) {
-      setAmountError('More than this account holds')
+      setAmountError(i18n._('More than this account holds'))
       return false
     }
     setAmountError('')
@@ -103,16 +104,16 @@ export function TokenSendModal({
   }
 
   const notes = [
-    quote && quote.deposit > 0n && `${formatAmount(quote.deposit, { precision: 6 })} ${symbol} storage deposit`,
+    quote && quote.deposit > 0n && i18n._('{amount} {symbol} storage deposit', { amount: formatAmount(quote.deposit, { precision: 6 }), symbol }),
     account.multisig &&
-      `Needs any ${account.multisig.threshold} of ${account.multisig.signatories.length} signatures`,
+      i18n._('Needs any {threshold} of {value2} signatures', { threshold: account.multisig.threshold, value2: account.multisig.signatories.length }),
   ].filter(Boolean)
 
   return (
     <CallModal
-      title={`Send ${holding?.token.symbol ?? initial.token.symbol}`}
+      title={i18n._('Send {value}', { value: holding?.token.symbol ?? initial.token.symbol })}
       doc="sendTokenNumen"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       footNote={notes.length > 0 && notes.join('. ')}
       from={signer.address}
@@ -121,12 +122,12 @@ export function TokenSendModal({
       password={call.password}
       onPassword={call.setPassword}
       error={call.error}
-      note="Unlocks this account for one transfer"
+      note={i18n._('Unlocks this account for one transfer')}
       onClose={onClose}
       onSubmit={form}
     >
       <AddressField
-        label="From"
+        label={i18n._('From')}
         value={account.evmAddress ?? account.address}
         onChange={() => {}}
         accounts={[{ address: account.evmAddress ?? account.address, name: account.name }]}
@@ -148,7 +149,7 @@ export function TokenSendModal({
       <FieldError>{toError}</FieldError>
 
       <AmountField
-        label="Amount"
+        label={i18n._('Amount')}
         value={amount}
         onChange={setAmount}
         max={holding?.balance ?? 0n}

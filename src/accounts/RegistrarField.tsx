@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { Registrar } from '@/chain/identity'
 import { useSymbol } from '@/chain/queries'
 import { formatAmount } from '@/lib/balance'
@@ -24,7 +25,7 @@ export function RegistrarField({
   // field drew both of them twice
   return (
     <AddressField
-      label="Registrar"
+      label={i18n._('Registrar')}
       value={registrars.find((entry) => entry.index === value)?.account ?? ''}
       onChange={() => {}}
       onPick={(picked) => onChange(picked.index)}

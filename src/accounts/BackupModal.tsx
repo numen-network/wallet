@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState } from 'react'
 import { exportKey } from '@/signing/vault'
 import { downloadJson } from '@/ui/download'
@@ -18,18 +19,18 @@ export function BackupModal({ account, onClose }: { account: Account; onClose: (
     try {
       downloadJson(`${account.address}.json`, exportKey(account.address, password))
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'That account could not be read')
+      setError(problem instanceof Error ? problem.message : i18n._('That account could not be read'))
       return false
     }
 
-    toast('Backup file saved')
+    toast(i18n._('Backup file saved'))
   }
 
   return (
     <Modal
-      title="Create a backup file"
+      title={i18n._('Create a backup file')}
       doc="backup"
-      submitLabel="Save file"
+      submitLabel={i18n._('Save file')}
       footer={
         <>
           <AccountPassword value={password} onChange={setPassword} />
@@ -40,8 +41,7 @@ export function BackupModal({ account, onClose }: { account: Account; onClose: (
       onSubmit={submit}
     >
       <p className={LEDE}>
-        The file carries this account under the same password, so it restores {account.name} into any
-        wallet that reads the polkadot-js format.
+        {i18n._('The file carries this account under the same password, so it restores {name} into any wallet that reads the polkadot-js format.', { name: account.name })}
       </p>
     </Modal>
   )

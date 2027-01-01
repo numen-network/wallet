@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { ArrowLeftRight, ExternalLink, Play } from 'lucide-react'
 import NetworkBase from '@web3icons/react/icons/networks/NetworkBase'
@@ -164,7 +165,7 @@ function ChainTile({
             {isNumen ? numenName : base.name}
           </span>
           <Badge variant="muted" className="max-[420px]:hidden">
-            {isNumen ? 'Native' : 'ERC-20'}
+            {isNumen ? i18n._('Native') : 'ERC-20'}
           </Badge>
         </div>
       </div>
@@ -184,10 +185,10 @@ function ContractValue({
   return (
     <span className="inline-flex items-center gap-1">
       <span>{shorten(address)}</span>
-      <CopyButton text={address} label={`Copy ${label} address`} />
-      <Tip text={`View ${label}`}>
+      <CopyButton text={address} label={i18n._('Copy {label} address', { label })} />
+      <Tip text={i18n._('View {label}', { label })}>
         <Button asChild variant="plain" size="icon-xs">
-          <a href={href} target="_blank" rel="noopener" aria-label={`View ${label}`}>
+          <a href={href} target="_blank" rel="noopener" aria-label={i18n._('View {label}', { label })}>
             <ExternalLink />
           </a>
         </Button>
@@ -360,7 +361,7 @@ export function BridgeView({
   const n2bRecipientAlert =
     derivedProblem ??
     (lookupH160 && chainOwnerQuery.isError
-      ? 'Could not verify whether this 0x belongs to a Numen account. Try again.'
+      ? i18n._('Could not verify whether this 0x belongs to a Numen account. Try again.')
       : recipientError)
 
   const trimmedNumenRecipient = numenRecipient.trim()
@@ -425,7 +426,7 @@ export function BridgeView({
         setBaseState(null)
         setBaseLoading(false)
         setBaseError(
-          problem instanceof Error ? problem.message : `Could not read ${route.base.name} balance`,
+          problem instanceof Error ? problem.message : i18n._('Could not read {name} balance', { name: route.base.name }),
         )
       },
     )
@@ -449,7 +450,7 @@ export function BridgeView({
       if (id !== null) setWalletChainId(id)
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(evmErrorMessage(problem, `Could not connect ${wallet.info.name}`))
+        toastProblem(evmErrorMessage(problem, i18n._('Could not connect {name}', { name: wallet.info.name })))
       }
     } finally {
       setSwitching(false)
@@ -466,7 +467,7 @@ export function BridgeView({
     } catch (problem) {
       if (!wasRejected(problem)) {
         toastProblem(
-          evmErrorMessage(problem, `Could not open ${route.base.name} in ${wallet.info.name}`),
+          evmErrorMessage(problem, i18n._('Could not open {name} in {name2}', { name: route.base.name, name2: wallet.info.name })),
         )
       }
     } finally {
@@ -481,10 +482,10 @@ export function BridgeView({
       await addBaseNetwork(wallet, route.base)
       const id = await currentChainId(wallet)
       setWalletChainId(id ?? route.base.chainId)
-      toast(`${route.base.name} added to ${wallet.info.name}`)
+      toast(i18n._('{name} added to {name2}', { name: route.base.name, name2: wallet.info.name }))
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(evmErrorMessage(problem, `${wallet.info.name} refused ${route.base.name}`))
+        toastProblem(evmErrorMessage(problem, i18n._('{name} refused {name2}', { name: wallet.info.name, name2: route.base.name })))
       }
     } finally {
       setSwitching(false)
@@ -498,10 +499,10 @@ export function BridgeView({
       const symbol = await watchBaseToken(wallet, route.base)
       const id = await currentChainId(wallet)
       if (id !== null) setWalletChainId(id)
-      if (symbol) toast(`${symbol} added to ${wallet.info.name} on ${route.base.name}`)
+      if (symbol) toast(i18n._('{symbol} added to {name} on {name3}', { symbol, name: wallet.info.name, name3: route.base.name }))
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(evmErrorMessage(problem, `Could not import token on ${route.base.name}`))
+        toastProblem(evmErrorMessage(problem, i18n._('Could not import token on {name}', { name: route.base.name })))
       }
     } finally {
       setSwitching(false)
@@ -545,7 +546,7 @@ export function BridgeView({
     if (n2b) {
       const target = trimmedBaseRecipient
       if (evm === null) {
-        setRecipientError('Waiting for chain runtime to verify this address')
+        setRecipientError(i18n._('Waiting for chain runtime to verify this address'))
         return
       }
       if (evm === 'revive' && !isSelfBaseRecipient) {
@@ -562,11 +563,11 @@ export function BridgeView({
         }
       }
       if (numenBridgeFee === undefined) {
-        setAmountError('Reading bridge fee from chain')
+        setAmountError(i18n._('Reading bridge fee from chain'))
         return
       }
       if (numenTransferable !== undefined && planck + numenBridgeFee > numenTransferable) {
-        setAmountError('More than this account can bridge after the bridge fee')
+        setAmountError(i18n._('More than this account can bridge after the bridge fee'))
         return
       }
       if (
@@ -574,7 +575,7 @@ export function BridgeView({
         numenGas !== null &&
         planck + numenBridgeFee + numenGas > numenTransferable
       ) {
-        setAmountError(`Leave enough ${facts.symbol} for Numen gas`)
+        setAmountError(i18n._('Leave enough {symbol} for Numen gas', { symbol: facts.symbol }))
         return
       }
 
@@ -586,7 +587,7 @@ export function BridgeView({
             chainOwner = await repository.evmAccount(target)
           } catch {
             setRecipientError(
-              'Could not verify whether this 0x belongs to a Numen account. Try again.',
+              i18n._('Could not verify whether this 0x belongs to a Numen account. Try again.'),
             )
             return
           }
@@ -619,12 +620,12 @@ export function BridgeView({
           hash,
         })
         setAmount('')
-        toast(`${wallet.info.name} sent it`)
+        toast(i18n._('{name} sent it', { name: wallet.info.name }))
         const id = await currentChainId(wallet)
         if (id !== null) setWalletChainId(id)
       } catch (problem) {
         if (!wasRejected(problem)) {
-          toastProblem(evmErrorMessage(problem, `${wallet.info.name} turned it down`))
+          toastProblem(evmErrorMessage(problem, i18n._('{name} turned it down', { name: wallet.info.name })))
         }
       } finally {
         setBusy(false)
@@ -636,15 +637,15 @@ export function BridgeView({
     if (!h160Target) return
 
     if (!baseState) {
-      setAmountError(`Reading ${route.base.name} balance`)
+      setAmountError(i18n._('Reading {name} balance', { name: route.base.name }))
       return
     }
     if (planck > baseState.tokenBalance) {
-      setAmountError(`More than this account holds on ${route.base.name}`)
+      setAmountError(i18n._('More than this account holds on {name}', { name: route.base.name }))
       return
     }
     if (baseState.ethBalance <= baseState.fee) {
-      setAmountError(`Needs ETH on ${route.base.name} for gas`)
+      setAmountError(i18n._('Needs ETH on {name} for gas', { name: route.base.name }))
       return
     }
 
@@ -666,11 +667,11 @@ export function BridgeView({
         hash,
       })
       setAmount('')
-      toast(`${wallet.info.name} sent it`)
+      toast(i18n._('{name} sent it', { name: wallet.info.name }))
       setRefreshTick((tick) => tick + 1)
     } catch (problem) {
       if (!wasRejected(problem)) {
-        toastProblem(evmErrorMessage(problem, `${wallet.info.name} turned it down`))
+        toastProblem(evmErrorMessage(problem, i18n._('{name} turned it down', { name: wallet.info.name })))
       }
     } finally {
       setBusy(false)
@@ -703,82 +704,82 @@ export function BridgeView({
 
   const baseSymbol = baseState?.symbol ?? facts.symbol
   const sourceSymbol = n2b ? facts.symbol : baseSymbol
-  const walletName = wallet?.info.name ?? 'EVM wallet'
+  const walletName = wallet?.info.name ?? i18n._('EVM wallet')
 
   const ctaLabel = !sender
-    ? `Connect ${walletName}`
+    ? i18n._('Connect {walletName}', { walletName })
     : !n2b && !onBase
-      ? `Use ${route.base.name}`
+      ? i18n._('Use {name}', { name: route.base.name })
       : n2b
-        ? `Bridge to ${route.base.name}`
-        : `Bridge to ${network.name}`
+        ? i18n._('Bridge to {name}', { name: route.base.name })
+        : i18n._('Bridge to {name}', { name: network.name })
 
   const quoteRows = n2b
     ? [
         {
-          name: 'You receive',
-          value: `${parsedAmount !== null ? formatAmount(parsedAmount, { precision: 4, pad: false }) : '0'} ${baseSymbol} (ERC-20 on ${route.base.name})`,
+          name: i18n._('You receive'),
+          value: i18n._('{value1} {baseSymbol} (ERC-20 on {name})', { value1: parsedAmount !== null ? formatAmount(parsedAmount, { precision: 4, pad: false }) : '0', baseSymbol, name: route.base.name }),
         },
         {
-          name: 'Bridge fee',
+          name: i18n._('Bridge fee'),
           value:
             numenBridgeFee !== undefined
               ? `${formatAmount(numenBridgeFee, { precision: 4, pad: false })} ${facts.symbol}`
-              : 'Reading…',
+              : i18n._('Reading…'),
         },
         {
-          name: 'Total debited',
+          name: i18n._('Total debited'),
           value:
             numenBridgeFee !== undefined
-              ? `${formatAmount((parsedAmount ?? 0n) + numenBridgeFee, { precision: 4, pad: false })} ${facts.symbol} + Numen gas`
-              : 'Reading…',
+              ? i18n._('{amount} {symbol} + Numen gas', { amount: formatAmount((parsedAmount ?? 0n) + numenBridgeFee, { precision: 4, pad: false }), symbol: facts.symbol })
+              : i18n._('Reading…'),
         },
-        { name: 'Delivery', value: 'Automatic after GRANDPA finality' },
+        { name: i18n._('Delivery'), value: i18n._('Automatic after GRANDPA finality') },
       ]
     : [
         {
-          name: 'You receive',
-          value: `${parsedAmount !== null ? formatAmount(parsedAmount, { precision: 4, pad: false }) : '0'} ${facts.symbol} (native on ${network.name})`,
+          name: i18n._('You receive'),
+          value: i18n._('{value1} {symbol} (native on {name})', { value1: parsedAmount !== null ? formatAmount(parsedAmount, { precision: 4, pad: false }) : '0', symbol: facts.symbol, name: network.name }),
         },
         {
-          name: 'Bridge fee',
+          name: i18n._('Bridge fee'),
           value: baseState
-            ? `${formatAmount(baseState.fee, { precision: 6, pad: false })} ETH`
+            ? i18n._('{amount} ETH', { amount: formatAmount(baseState.fee, { precision: 6, pad: false }) })
             : onBase
-              ? 'Reading…'
-              : `Needs ${route.base.name}`,
+              ? i18n._('Reading…')
+              : i18n._('Needs {name}', { name: route.base.name }),
         },
         {
-          name: 'Total debited',
-          value: `${parsedAmount !== null ? formatAmount(parsedAmount, { precision: 4, pad: false }) : '0'} ${baseSymbol} + ${route.base.name} ETH gas`,
+          name: i18n._('Total debited'),
+          value: i18n._('{value1} {baseSymbol} + {name} ETH gas', { value1: parsedAmount !== null ? formatAmount(parsedAmount, { precision: 4, pad: false }) : '0', baseSymbol, name: route.base.name }),
         },
-        { name: 'Delivery', value: `Automatic after ${route.base.name} finality` },
+        { name: i18n._('Delivery'), value: i18n._('Automatic after {name} finality', { name: route.base.name }) },
       ]
 
   const senderAside = !sender
     ? undefined
     : n2b
       ? numenTransferable !== undefined
-        ? `holds ${formatAmount(numenTransferable, { precision: 4 })} ${facts.symbol}`
+        ? i18n._('holds {numenTransferable} {symbol}', { numenTransferable: formatAmount(numenTransferable, { precision: 4 }), symbol: facts.symbol })
         : undefined
       : !onBase
-        ? `Add ${route.base.name} to view balance`
+        ? i18n._('Add {name} to view balance', { name: route.base.name })
         : baseLoading
-          ? 'reading…'
+          ? i18n._('reading…')
           : baseState
-            ? `holds ${formatAmount(baseState.tokenBalance, { precision: 4 })} ${baseState.symbol}`
+            ? i18n._('holds {amount} {symbol}', { amount: formatAmount(baseState.tokenBalance, { precision: 4 }), symbol: baseState.symbol })
             : undefined
 
   return (
     <>
       <section className={cn(SHELL, 'flex flex-wrap items-end gap-10 pt-6 pb-3 max-[560px]:gap-6')}>
         <BridgeStat
-          label={n2b ? `${walletName} on ${network.name}` : `${walletName} on ${route.base.name}`}
+          label={n2b ? i18n._('{walletName} on {name}', { walletName, name: network.name }) : i18n._('{walletName} on {name}', { walletName, name: route.base.name })}
           value={statBalanceValue}
           unit={statBalanceValue !== '-' && statBalanceValue !== '…' ? sourceSymbol : undefined}
           lead
         />
-        <BridgeStat label="Bridge fee" value={statFeeValue} unit={statFeeUnit} />
+        <BridgeStat label={i18n._('Bridge fee')} value={statFeeValue} unit={statFeeUnit} />
       </section>
 
       <main className={cn(SHELL, 'grow pt-2 pb-16')}>
@@ -786,10 +787,9 @@ export function BridgeView({
           {!wallet ? (
             <Empty className="mt-0 border-solid">
               <EmptyHeader>
-                <EmptyTitle className="font-bold">No EVM wallet on this browser.</EmptyTitle>
+                <EmptyTitle className="font-bold">{i18n._('No EVM wallet on this browser.')}</EmptyTitle>
                 <EmptyDescription>
-                  Bridge transfers require an EVM signature from a browser wallet so the Hyperlane
-                  relayer can index and deliver them.
+                  {i18n._('Bridge transfers require an EVM signature from a browser wallet so the Hyperlane relayer can index and deliver them.')}
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent className="flex-row flex-wrap justify-center gap-2">
@@ -797,8 +797,8 @@ export function BridgeView({
                 <DocLink
                   to="bridge"
                   size="default"
-                  label="Video tutorial"
-                  tip="Watch bridge video tutorial on docs.numen-network.org"
+                  label={i18n._('Video tutorial')}
+                  tip={i18n._('Watch bridge video tutorial on docs.numen-network.org')}
                   icon={<Play className="size-3 fill-current text-primary" />}
                 />
               </EmptyContent>
@@ -806,13 +806,13 @@ export function BridgeView({
           ) : (
             <Card className="p-4">
               <CardHeader className="pb-1">
-                <CardTitle className="text-[15px]">Bridge {facts.symbol}</CardTitle>
+                <CardTitle className="text-[15px]">{i18n._('Bridge {symbol}', { symbol: facts.symbol })}</CardTitle>
                 <div className="flex flex-wrap items-center gap-1.5 max-[560px]:order-3 max-[560px]:basis-full">
                   <DocLink to={n2b ? 'bridgeToBase' : 'bridgeToNumen'} />
                   <DocLink
                     to="bridge"
-                    label="Video tutorial"
-                    tip="Watch bridge video tutorial on docs.numen-network.org"
+                    label={i18n._('Video tutorial')}
+                    tip={i18n._('Watch bridge video tutorial on docs.numen-network.org')}
                     icon={<Play className="size-3 fill-current text-primary" />}
                   />
                 </div>
@@ -824,17 +824,17 @@ export function BridgeView({
               <CardContent>
                 <div className="flex items-center gap-2">
                   <ChainTile
-                    role="From"
+                    role={i18n._('From')}
                     chain={n2b ? 'numen' : 'base'}
                     numenName={network.name}
                     base={route.base}
                   />
-                  <Tip text="Swap direction">
+                  <Tip text={i18n._('Swap direction')}>
                     <Button
                       type="button"
                       variant="outline"
                       size="icon"
-                      aria-label="Swap direction"
+                      aria-label={i18n._('Swap direction')}
                       onClick={swapDirection}
                     >
                       <ArrowLeftRight />
@@ -850,10 +850,10 @@ export function BridgeView({
 
                 <EvmSignerField />
 
-                <Field label="Sender" aside={senderAside}>
+                <Field label={i18n._('Sender')} aside={senderAside}>
                   {!sender ? (
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="text-[13.5px] text-dim">Not connected</span>
+                      <span className="text-[13.5px] text-dim">{i18n._('Not connected')}</span>
                       <Button
                         type="button"
                         variant="soft"
@@ -861,7 +861,7 @@ export function BridgeView({
                         disabled={switching}
                         onClick={() => void connect()}
                       >
-                        Connect
+                        {i18n._('Connect')}
                       </Button>
                     </div>
                   ) : walletAccounts.length > 1 ? (
@@ -872,7 +872,7 @@ export function BridgeView({
                         value: address,
                         label: shorten(address),
                       }))}
-                      label="Sender"
+                      label={i18n._('Sender')}
                       className={INSIDE}
                     >
                       <WalletIcon wallet={wallet} className="size-4" />
@@ -896,14 +896,14 @@ export function BridgeView({
                 {n2b ? (
                   <>
                     <Field
-                      label={`Recipient on ${route.base.name}`}
-                      aside={verifyingRecipient ? 'checking…' : undefined}
+                      label={i18n._('Recipient on {name}', { name: route.base.name })}
+                      aside={verifyingRecipient ? i18n._('checking…') : undefined}
                       invalid={Boolean(n2bRecipientAlert)}
                     >
                       <InputGroup>
                         <InputGroupInput
                           className="font-mono"
-                          aria-label={`Recipient on ${route.base.name}`}
+                          aria-label={i18n._('Recipient on {name}', { name: route.base.name })}
                           value={baseRecipient}
                           onChange={(event) => {
                             const next = event.target.value
@@ -925,7 +925,7 @@ export function BridgeView({
                                 setRecipientError('')
                               }}
                             >
-                              Self
+                              {i18n._('Self')}
                             </InputGroupButton>
                           </InputGroupAddon>
                         )}
@@ -935,15 +935,14 @@ export function BridgeView({
                       <FieldError>{n2bRecipientAlert}</FieldError>
                     ) : (
                       <p className="mt-1.5 text-[12.5px] text-destructive">
-                        Self-custody {route.base.name} 0x address only. Exchange deposit addresses
-                        will lose funds.
+                        {i18n._('Self-custody {name} 0x address only. Exchange deposit addresses will lose funds.', { name: route.base.name })}
                       </p>
                     )}
                   </>
                 ) : (
                   <>
                     <AddressField
-                      label={`Recipient on ${network.name}`}
+                      label={i18n._('Recipient on {name}', { name: network.name })}
                       value={numenRecipient}
                       onChange={(next) => {
                         setCustomNumenRecipient(
@@ -961,21 +960,20 @@ export function BridgeView({
                       <FieldError>{b2nRecipientAlert}</FieldError>
                     ) : unactivatedB2nRecipient ? (
                       <p className="mt-1.5 text-[12.5px] text-destructive">
-                        This account is not activated yet. Bridged {facts.symbol} must be claimed
-                        once it holds {facts.symbol} for gas. Do not send to an exchange.
+                        {i18n._('This account is not activated yet. Bridged {symbol} must be claimed once it holds {symbol2} for gas. Do not send to an exchange.', { symbol: facts.symbol, symbol2: facts.symbol })}
                       </p>
                     ) : (
                       <p className="mt-1.5 text-[12.5px] text-destructive">
                         {acceptsNumen
-                          ? `Self-custody ${network.name} address only. Exchange deposit addresses will lose funds.`
-                          : `${network.name} 0x address only. Do not enter a nu… or exchange address.`}
+                          ? i18n._('Self-custody {name} address only. Exchange deposit addresses will lose funds.', { name: network.name })
+                          : i18n._('{name} 0x address only. Do not enter a nu… or exchange address.', { name: network.name })}
                       </p>
                     )}
                   </>
                 )}
 
                 <AmountField
-                  label="Amount"
+                  label={i18n._('Amount')}
                   value={amount}
                   onChange={(next) => {
                     setAmount(next)
@@ -984,7 +982,7 @@ export function BridgeView({
                   max={maxSendable}
                   aside={
                     maxSendable !== undefined
-                      ? `max ${formatAmount(maxSendable, { precision: 4 })} ${sourceSymbol}`
+                      ? i18n._('max {maxSendable} {sourceSymbol}', { maxSendable: formatAmount(maxSendable, { precision: 4 }), sourceSymbol })
                       : undefined
                   }
                   unit={{ symbol: sourceSymbol, decimals: DECIMALS }}
@@ -1022,7 +1020,7 @@ export function BridgeView({
           <div className="grid gap-4">
             <Card className="p-4">
               <CardHeader>
-                <CardTitle className="text-[14px]">Route</CardTitle>
+                <CardTitle className="text-[14px]">{i18n._('Route')}</CardTitle>
                 <CardAction>
                   <Badge variant="muted">{route.label}</Badge>
                 </CardAction>
@@ -1031,12 +1029,12 @@ export function BridgeView({
                 <Facts
                   rows={[
                     {
-                      name: 'Numen bridge',
+                      name: i18n._('Numen bridge'),
                       value: (
                         <ContractValue
                           address={route.numenBridge}
                           href={explorerAddress(network, route.numenBridge)}
-                          label="Numen bridge"
+                          label={i18n._('Numen bridge')}
                         />
                       ),
                     },
@@ -1050,14 +1048,14 @@ export function BridgeView({
                         />
                       ),
                     },
-                    { name: `${route.base.name} asset`, value: `ERC-20 (${DECIMALS} decimals)` },
-                    { name: 'Domains', value: `${route.numenDomain} ↔ ${route.base.domain}` },
+                    { name: i18n._('{name} asset', { name: route.base.name }), value: i18n._('ERC-20 ({value} decimals)', { value: DECIMALS }) },
+                    { name: i18n._('Domains'), value: `${route.numenDomain} ↔ ${route.base.domain}` },
                   ]}
                 />
               </CardContent>
               {wallet && (
                 <CardFooter className="pt-1">
-                  <Tip text={`Add ${route.base.name} to ${wallet.info.name} to view balance on ${route.base.name}`}>
+                  <Tip text={i18n._('Add {name} to {name2} to view balance on {name3}', { name: route.base.name, name2: wallet.info.name, name3: route.base.name })}>
                     <Button
                       type="button"
                       variant="outline"
@@ -1066,11 +1064,11 @@ export function BridgeView({
                       onClick={() => void addBase()}
                     >
                       <BaseMark base={route.base} className="size-3.5" />
-                      Add {route.base.name}
+                      {i18n._('Add {network}', { network: route.base.name })}
                     </Button>
                   </Tip>
                   <Tip
-                    text={`Import ${baseSymbol} into ${wallet.info.name} so the balance shows on ${route.base.name}`}
+                    text={i18n._('Import {baseSymbol} into {name} so the balance shows on {name3}', { baseSymbol, name: wallet.info.name, name3: route.base.name })}
                   >
                     <Button
                       type="button"
@@ -1080,7 +1078,7 @@ export function BridgeView({
                       onClick={() => void importBaseToken()}
                     >
                       <WalletIcon wallet={wallet} className="size-3.5" />
-                      Import {route.base.name} {baseSymbol}
+                      {i18n._('Import {network} {baseSymbol}', { network: route.base.name, baseSymbol })}
                     </Button>
                   </Tip>
                 </CardFooter>
@@ -1089,7 +1087,7 @@ export function BridgeView({
 
             <Card className="p-4">
               <CardHeader>
-                <CardTitle className="text-[14px]">Session transfers</CardTitle>
+                <CardTitle className="text-[14px]">{i18n._('Session transfers')}</CardTitle>
                 {sessionRecords.length > 0 && (
                   <CardAction>
                     <CardMark>{sessionRecords.length}</CardMark>
@@ -1099,7 +1097,7 @@ export function BridgeView({
               <CardContent>
                 {sessionRecords.length === 0 ? (
                   <Empty className="mt-0 border-0 p-4">
-                    <EmptyDescription>No bridge transfers in this session.</EmptyDescription>
+                    <EmptyDescription>{i18n._('No bridge transfers in this session.')}</EmptyDescription>
                   </Empty>
                 ) : (
                   <ItemGroup variant="outline">
@@ -1126,13 +1124,13 @@ export function BridgeView({
                                 {facts.symbol}
                               </ItemTitle>
                               <ItemDescription className="font-mono">
-                                To {shorten(entry.recipient)} · {formatClock(entry.at)}
+                                {i18n._('To {recipient}', { recipient: shorten(entry.recipient) })} · {formatClock(entry.at)}
                               </ItemDescription>
                             </ItemContent>
                             <ItemActions>
                               <Button asChild variant="outline" size="xs">
                                 <a href={txHref} target="_blank" rel="noopener">
-                                  Tx <ExternalLink className="size-3" />
+                                  {i18n._('Tx')}{' '}<ExternalLink className="size-3" />
                                 </a>
                               </Button>
                               <Button asChild variant="outline" size="xs">

@@ -1,3 +1,5 @@
+import { useLingui } from '@lingui/react'
+import { i18n } from '@/i18n'
 import { memo, type ReactNode } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -100,13 +102,13 @@ interface CardProps {
 }
 
 /** What kind of account this is, when it is not simply one the wallet can sign for. */
-const WATCHING = { icon: <Eye className="size-3" />, label: 'watch' }
+const WATCHING = { icon: <Eye className="size-3" />, get label() { return i18n._('watch') } }
 
 const BADGES: Partial<Record<Account['source'], { icon: ReactNode; label: string }>> = {
-  keystore: { icon: <HardDrive className="size-3" />, label: 'local' },
-  extension: { icon: <Puzzle className="size-3" />, label: 'extension' },
-  multisig: { icon: <Users className="size-3" />, label: 'multisig' },
-  proxied: { icon: <Waypoints className="size-3" />, label: 'proxied' },
+  keystore: { icon: <HardDrive className="size-3" />, get label() { return i18n._('local') } },
+  extension: { icon: <Puzzle className="size-3" />, get label() { return i18n._('extension') } },
+  multisig: { icon: <Users className="size-3" />, get label() { return i18n._('multisig') } },
+  proxied: { icon: <Waypoints className="size-3" />, get label() { return i18n._('proxied') } },
   watch: WATCHING,
 }
 
@@ -171,8 +173,8 @@ function FrontierClaim({ account, h160 }: { account: Account; h160: string }) {
 
   return (
     <ClaimNotice
-      text={`You have Frontier ${symbol} to claim`}
-      tip={`${amount} ${symbol} from before the EVM upgrade`}
+      text={i18n._('You have Frontier {symbol} to claim', { symbol })}
+      tip={i18n._('{amount} {symbol} from before the EVM upgrade', { amount, symbol })}
       disabled={claiming}
       onClaim={send}
     />
@@ -198,11 +200,11 @@ function StrandedClaim({
 
   const reason = !canSend(account)
     ? CANNOT_SEND[account.source]
-    : `Needs ${symbol} at the Numen address for the fee`
+    : i18n._('Needs {symbol} at the Numen address for the fee', { symbol })
 
   return (
     <ClaimNotice
-      text={`You have ${symbol} to claim`}
+      text={i18n._('You have {symbol} to claim', { symbol })}
       disabled={!mapped || !canSend(account)}
       reason={reason}
       onClaim={onClaim}
@@ -235,13 +237,13 @@ function AddressRow({
       <span data-nodrag className={cn('shrink-0 font-mono text-[12.5px]', PICKABLE)}>
         {short}
       </span>
-      <CopyButton text={full} label={`Copy ${kind} address`} />
+      <CopyButton text={full} label={i18n._('Copy {kind} address', { kind })} />
       {explorer && (
         // A new tab, since the wallet has nothing to index history with and no
         // business holding a worse copy of what the explorer already shows
-        <Tip text="View on the explorer">
+        <Tip text={i18n._('View on the explorer')}>
           <Button asChild variant="plain" size="icon-xs" data-nodrag>
-            <a href={explorer} target="_blank" rel="noopener" aria-label="View on the explorer">
+            <a href={explorer} target="_blank" rel="noopener" aria-label={i18n._('View on the explorer')}>
               <ExternalLink />
             </a>
           </Button>
@@ -256,6 +258,7 @@ function CardBody({
   balance,
   open,
 }: CardProps) {
+  useLingui()
   const { network, evm } = useChain()
   const evmWallets = useEvmWallets()
   const { data: facts } = useFacts()
@@ -277,7 +280,7 @@ function CardBody({
           ) : (
             <Puzzle className="size-3" />
           ),
-          label: 'extension',
+          label: i18n._('extension'),
         }
       : BADGES[account.source]
   // A multisig or a proxied account nobody here can sign for is watched and
@@ -300,7 +303,7 @@ function CardBody({
   const addChain = () => {
     if (!evmWallet || !facts) return
     addNetwork(evmWallet, network, facts).then(
-      () => toast(`${network.name} added to ${evmWallet.info.name}`),
+      () => toast(i18n._('{name} added to {name2}', { name: network.name, name2: evmWallet.info.name })),
       (error: unknown) => {
         if (!wasRejected(error)) toastProblem(refusalMessage(error, evmWallet, network))
       },
@@ -313,7 +316,7 @@ function CardBody({
     ...(canSend(account)
       ? [
           {
-            label: identity ? 'Edit the on chain identity' : 'Set an on chain identity',
+            label: identity ? i18n._('Edit the on chain identity') : i18n._('Set an on chain identity'),
             icon: <IdCard />,
             onSelect: ask('identity'),
           },
@@ -322,18 +325,18 @@ function CardBody({
     ...(canSend(account) && identity
       ? [
           {
-            label: asked ? 'Withdraw the request' : 'Ask a registrar',
+            label: asked ? i18n._('Withdraw the request') : i18n._('Ask a registrar'),
             icon: <Stamp />,
             onSelect: ask('judgement'),
           },
-          { label: 'Sub accounts', icon: <Award />, onSelect: ask('subs') },
-          { label: 'Clear on chain identity', icon: <Trash2 />, onSelect: ask('clearIdentity') },
+          { label: i18n._('Sub accounts'), icon: <Award />, onSelect: ask('subs') },
+          { label: i18n._('Clear on chain identity'), icon: <Trash2 />, onSelect: ask('clearIdentity') },
         ]
       : []),
     // A parent has no say in being dropped, and a multisig gets named a sub as
     // easily as anything else, so this one takes whoever can sign for it
     ...(canSend(account) && standing?.sub
-      ? [{ label: 'Reject the parent identity', icon: <Ban />, onSelect: ask('quitSub') }]
+      ? [{ label: i18n._('Reject the parent identity'), icon: <Ban />, onSelect: ask('quitSub') }]
       : []),
   ]
 
@@ -341,36 +344,36 @@ function CardBody({
   // account the chain has on its registrar list gets the heading
   const registrarItems = seat
     ? [
-        { label: 'Judge an identity', icon: <Stamp />, onSelect: ask('judge') },
-        { label: 'Set the judgement fee', icon: <Coins />, onSelect: ask('setFee') },
+        { label: i18n._('Judge an identity'), icon: <Stamp />, onSelect: ask('judge') },
+        { label: i18n._('Set the judgement fee'), icon: <Coins />, onSelect: ask('setFee') },
       ]
     : []
 
   const delegateItems = [
     ...(canSend(account) || evmDispatches
       ? [
-          { label: 'Delegate votes', icon: <Handshake />, onSelect: ask('delegate') },
-          { label: 'Take a delegation back', icon: <Handshake />, onSelect: ask('undelegate') },
+          { label: i18n._('Delegate votes'), icon: <Handshake />, onSelect: ask('delegate') },
+          { label: i18n._('Take a delegation back'), icon: <Handshake />, onSelect: ask('undelegate') },
         ]
       : []),
     ...(canSend(account)
       ? [
-          { label: 'Add proxy', icon: <Waypoints />, onSelect: ask('addProxy') },
-          { label: 'Remove proxy', icon: <Waypoints />, onSelect: ask('removeProxy') },
+          { label: i18n._('Add proxy'), icon: <Waypoints />, onSelect: ask('addProxy') },
+          { label: i18n._('Remove proxy'), icon: <Waypoints />, onSelect: ask('removeProxy') },
         ]
       : []),
   ]
 
   const menu: MenuSection[] = [
     {
-      label: 'Account',
+      label: i18n._('Account'),
       // The set-once key admin sits above what gets done over and over
       items: [
-        { label: 'Rename this account', icon: <Pencil />, onSelect: ask('renameAccount') },
+        { label: i18n._('Rename this account'), icon: <Pencil />, onSelect: ask('renameAccount') },
         ...(viaEvm && evmWallet && facts
           ? [
               {
-                label: `Add ${network.name} to ${evmWallet.info.name}`,
+                label: i18n._('Add {name} to {name2}', { name: network.name, name2: evmWallet.info.name }),
                 icon: <Plus />,
                 onSelect: addChain,
               },
@@ -379,18 +382,18 @@ function CardBody({
         ...(local
           ? [
               {
-                label: 'Change password',
+                label: i18n._('Change password'),
                 icon: <KeyRound />,
                 onSelect: ask('changePassword'),
               },
-              { label: 'Create a backup file', icon: <Download />, onSelect: ask('backup') },
-              { label: 'Derive an account', icon: <GitBranch />, onSelect: ask('derive') },
+              { label: i18n._('Create a backup file'), icon: <Download />, onSelect: ask('backup') },
+              { label: i18n._('Derive an account'), icon: <GitBranch />, onSelect: ask('derive') },
             ]
           : []),
         ...(account.multisig
           ? [
               {
-                label: 'Multisig approvals',
+                label: i18n._('Multisig approvals'),
                 icon: <Users />,
                 onSelect: ask('pending'),
               },
@@ -399,32 +402,32 @@ function CardBody({
         // A message signature comes from one key, so an account signing through
         // its signatories or its proxy has nothing to offer here
         ...(signsAlone(account) || canEvmSignMessage(account, evmWallets)
-          ? [{ label: 'Sign a message', icon: <Signature />, onSelect: ask('sign') }]
+          ? [{ label: i18n._('Sign a message'), icon: <Signature />, onSelect: ask('sign') }]
           : []),
         ...(canSend(account) || evmDispatches
           ? [
-              { label: 'Vesting', icon: <PiggyBank />, onSelect: ask('vesting') },
-              { label: 'Release vote locks', icon: <LockOpen />, onSelect: ask('unlock') },
+              { label: i18n._('Vesting'), icon: <PiggyBank />, onSelect: ask('vesting') },
+              { label: i18n._('Release vote locks'), icon: <LockOpen />, onSelect: ask('unlock') },
             ]
           : []),
       ],
     },
-    ...(identityItems.length > 0 ? [{ label: 'Identity', items: identityItems }] : []),
-    ...(registrarItems.length > 0 ? [{ label: 'Registrar', items: registrarItems }] : []),
+    ...(identityItems.length > 0 ? [{ label: i18n._('Identity'), items: identityItems }] : []),
+    ...(registrarItems.length > 0 ? [{ label: i18n._('Registrar'), items: registrarItems }] : []),
     ...(canSend(account)
       ? [
           {
-            label: 'Validator',
+            label: i18n._('Validator'),
             items: [
-              { label: 'Seat and session keys', icon: <ServerCog />, onSelect: ask('validator') },
+              { label: i18n._('Seat and session keys'), icon: <ServerCog />, onSelect: ask('validator') },
             ],
           },
         ]
       : []),
-    ...(delegateItems.length > 0 ? [{ label: 'Delegate', items: delegateItems }] : []),
+    ...(delegateItems.length > 0 ? [{ label: i18n._('Delegate'), items: delegateItems }] : []),
     {
       items: [
-        { label: 'Forget this account', icon: <Trash2 />, danger: true, onSelect: ask('forget') },
+        { label: i18n._('Forget this account'), icon: <Trash2 />, danger: true, onSelect: ask('forget') },
       ],
     },
   ]
@@ -481,7 +484,7 @@ function CardBody({
                   className="gap-1 bg-muted font-semibold text-muted-foreground hover:text-foreground"
                   onClick={ask('receiveEvm')}
                 >
-                  View Numen-only 0x address
+                  {i18n._('View Numen-only 0x address')}
                   <ChevronRight className="size-3" />
                 </Button>
               </div>
@@ -490,7 +493,7 @@ function CardBody({
         </div>
 
         <CardAction>
-          <Menu label="Account menu" sections={menu} />
+          <Menu label={i18n._('Account menu')} sections={menu} />
         </CardAction>
       </CardHeader>
 
@@ -516,8 +519,8 @@ function CardBody({
           <span className="ml-1 text-[11.5px] font-bold tracking-wide">{symbol}</span>
         </div>
         <div data-nodrag className={cn('mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground', PICKABLE)}>
-          <span>transferable {formatAmount(holdings.transferable, { precision: 2, compact: true })}</span>
-          <span>locked {formatAmount(lockedOf(holdings), { precision: 2, compact: true })}</span>
+          <span>{i18n._('transferable {amount}', { amount: formatAmount(holdings.transferable, { precision: 2, compact: true }) })}</span>
+          <span>{i18n._('locked {amount}', { amount: formatAmount(lockedOf(holdings), { precision: 2, compact: true }) })}</span>
         </div>
       </CardContent>
 
@@ -531,16 +534,16 @@ function CardBody({
               disabled={shut}
               onClick={ask(viaEvm ? 'evmSend' : 'send')}
             >
-              Send
+              {i18n._('Send')}
             </Button>
           </span>
         </Tip>
         <Button type="button" variant="outline" data-nodrag onClick={ask('receive')}>
-          Receive
+          {i18n._('Receive')}
         </Button>
         {shownEvm && (
           <Button type="button" variant="outline" data-nodrag onClick={ask('tokenBalances')}>
-            Tokens
+            {i18n._('Tokens')}
           </Button>
         )}
       </CardFooter>

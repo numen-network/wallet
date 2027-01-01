@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState, type ReactNode } from 'react'
 import { useChain } from '@/chain/provider'
 import {
@@ -47,7 +48,7 @@ export function AccountPassword({
   onChange: (password: string) => void
 }) {
   return (
-    <Field label="Account password">
+    <Field label={i18n._('Account password')}>
       <Input
         type="password"
         value={value}
@@ -100,7 +101,7 @@ export function CallPage({
   operation,
   password,
   onPassword,
-  note = 'Unlocks this account for one signature',
+  note = i18n._('Unlocks this account for one signature'),
   error,
   charges,
   children,
@@ -160,18 +161,18 @@ function useShortPayers(charges: Charge[], fees: bigint[] | undefined): ShortPay
 /** What the chain would charge for this call, as the form has it so far. */
 function FeeLine({ fee, payers, short }: { fee: bigint | undefined; payers: number; short: ShortPayer[] }) {
   const symbol = useSymbol()
-  const payer = (from: string) => (payers > 1 ? shorten(from) : 'Signer')
+  const payer = (from: string) => (payers > 1 ? shorten(from) : i18n._('Signer'))
 
   return (
     <>
       <p className="text-[11.5px] text-muted-foreground">
         {fee === undefined
-          ? 'Estimating fee…'
-          : `Estimated fee ${formatAmount(fee, { precision: 6 })} ${symbol}${payers > 1 ? ` for ${payers} accounts` : ''}`}
+          ? i18n._('Estimating fee…')
+          : payers > 1 ? i18n._('Estimated fee {fee} {symbol} for {payers} accounts', { fee: formatAmount(fee, { precision: 6 }), symbol, payers }) : i18n._('Estimated fee {fee} {symbol}', { fee: formatAmount(fee, { precision: 6 }), symbol })}
       </p>
       {short.map(({ from, payable }) => (
         <p key={from} className="text-[12.5px] text-destructive">
-          {`${payer(from)} has only ${formatAmount(payable, { precision: 6 })} ${symbol} spendable, not enough for the fee`}
+          {i18n._('{payer} has only {payable} {symbol} spendable, not enough for the fee', { payer: payer(from), payable: formatAmount(payable, { precision: 6 }), symbol })}
         </p>
       ))}
     </>
@@ -264,7 +265,7 @@ export function useLaunch() {
       if (result.reason instanceof Unsent) return result.reason.part
       throw result.reason
     })
-    if (parts.every((part) => part.error)) throw new Error(parts[0]?.error ?? 'Nothing was sent')
+    if (parts.every((part) => part.error)) throw new Error(parts[0]?.error ?? i18n._('Nothing was sent'))
 
     sent?.()
     const id = start({
@@ -348,13 +349,13 @@ export function SignerField({
     note !== undefined
       ? note
       : account.multisig
-        ? `One of ${account.multisig.threshold} signatures. Nothing runs until the rest are in, and starting it holds a small deposit from this account until it does.`
-        : 'This account registered the one above as a proxy, so the chain runs the call as this account.'
+        ? i18n._('One of {threshold} signatures. Nothing runs until the rest are in, and starting it holds a small deposit from this account until it does.', { threshold: account.multisig.threshold })
+        : i18n._('This account registered the one above as a proxy, so the chain runs the call as this account.')
 
   return (
     <>
       <AddressField
-        label="Signing as"
+        label={i18n._('Signing as')}
         value={signer.address}
         onChange={onChange}
         accounts={bench}
@@ -460,7 +461,7 @@ export function useSend() {
         : undefined
       if (!wallet || !account.evmAddress || !facts) {
         return Promise.reject(
-          new Unsent('Connect the EVM wallet for this account first', {
+          new Unsent(i18n._('Connect the EVM wallet for this account first'), {
             address: account.address,
             operation,
           }),
@@ -484,7 +485,7 @@ export function useSend() {
     try {
       signing = signerFor(account, password)
     } catch (problem) {
-      const message = problem instanceof Error ? problem.message : 'That account could not be opened'
+      const message = problem instanceof Error ? problem.message : i18n._('That account could not be opened')
       return Promise.reject(new Unsent(message, { address: account.address, operation }))
     }
     return track(account, operation, (onProgress) => repository.submit(signing, operation, onProgress))
@@ -556,10 +557,10 @@ function useTrack() {
         .catch((problem: unknown) => {
           if (!signed && wasRejected(problem)) {
             drop(id)
-            reject(Object.assign(new Unsent('Cancelled in wallet', part), { code: USER_REJECTED }))
+            reject(Object.assign(new Unsent(i18n._('Cancelled in wallet'), part), { code: USER_REJECTED }))
             return
           }
-          const message = evmErrorMessage(problem, 'The chain refused it')
+          const message = evmErrorMessage(problem, i18n._('The chain refused it'))
           fail(id, message, problem instanceof ChainError ? problem.detail : undefined)
           if (!signed) reject(new Unsent(message, part))
         })

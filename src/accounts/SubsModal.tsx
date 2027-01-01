@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro'
+import { i18n } from '@/i18n'
 import { byteLength, SUB_NAME_MAX_BYTES, type Sub } from '@/chain/identity'
 import { useFacts, useStanding, useSubs, useSymbol } from '@/chain/queries'
 import { isSubstrateAddress, shorten, toNumenAddress } from '@/lib/address'
@@ -58,16 +60,16 @@ export function SubsModal({
   const add = () => {
     const trimmed = address.trim()
     if (!isSubstrateAddress(trimmed)) {
-      call.setError('Enter a Numen address')
+      call.setError(i18n._('Enter a Numen address'))
       return
     }
     const numen = toNumenAddress(trimmed)
     if (subs.some((sub) => sub.address === numen)) {
-      call.setError('That account is already on the list')
+      call.setError(i18n._('That account is already on the list'))
       return
     }
     if (byteLength(name.trim()) > SUB_NAME_MAX_BYTES) {
-      call.setError(`A name is at most ${SUB_NAME_MAX_BYTES} bytes`)
+      call.setError(i18n._('A name is at most {value} bytes', { value: SUB_NAME_MAX_BYTES }))
       return
     }
 
@@ -81,11 +83,11 @@ export function SubsModal({
     // A filled in box is not the list, and signing over it would drop whatever
     // is in it without a word
     if (address.trim() !== '' || name.trim() !== '') {
-      toastProblem('Add the account to the list before signing')
+      toastProblem(i18n._('Add the account to the list before signing'))
       return false
     }
     if (!standing?.own) {
-      return call.refuse('This account has no identity of its own for a sub to hang off')
+      return call.refuse(i18n._('This account has no identity of its own for a sub to hang off'))
     }
 
     return call.run(submit(operation, call.password))
@@ -93,13 +95,13 @@ export function SubsModal({
 
   return (
     <CallModal
-      title="Sub accounts"
+      title={i18n._('Sub accounts')}
       doc="identitySubs"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       footNote={
         holding !== null &&
-        `${formatAmount(holding, { precision: 2 })} ${symbol} held while the list stands`
+        i18n._('{holding} {symbol} held while the list stands', { holding: formatAmount(holding, { precision: 2 }), symbol })
       }
       from={signer.address}
       needsPassword={needsPassword}
@@ -111,15 +113,12 @@ export function SubsModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        Each of these reads as this account's name over its own, and passes the identity standard
-        on this account's record. The whole list goes up in one call, so nothing changes until it
-        is signed.
+        {i18n._("Each of these reads as this account's name over its own, and passes the identity standard on this account's record. The whole list goes up in one call, so nothing changes until it is signed.")}
       </p>
 
       {!standing?.own && (
         <p className="mt-2.5 text-[12.5px] text-destructive">
-          This account has no identity of its own yet, and a sub has nothing to hang off without
-          one.
+          {i18n._('This account has no identity of its own yet, and a sub has nothing to hang off without one.')}
         </p>
       )}
 
@@ -134,7 +133,7 @@ export function SubsModal({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Remove ${sub.name || sub.address}`}
+                  aria-label={i18n._('Remove {value}', { value: sub.name || sub.address })}
                   onClick={() => setEdited(subs.filter((entry) => entry.address !== sub.address))}
                 >
                   <Trash2 />
@@ -145,13 +144,13 @@ export function SubsModal({
         </ItemGroup>
       )}
 
-      <AddressField label="Add an account" value={address} onChange={setAddress} accounts={others} />
+      <AddressField label={i18n._('Add an account')} value={address} onChange={setAddress} accounts={others} />
 
-      <Field label="Called">
+      <Field label={i18n._('Called')}>
         <Input
           value={name}
           maxLength={SUB_NAME_MAX_BYTES}
-          placeholder="Payouts"
+          placeholder={i18n._('Payouts')}
           autoComplete="off"
           onChange={(event) => setName(event.target.value)}
         />
@@ -159,7 +158,7 @@ export function SubsModal({
 
       <Button type="button" variant="outline" className="mt-2.5" onClick={add}>
         <Plus />
-        Add
+        {i18n._('Add')}
       </Button>
 
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />
@@ -196,9 +195,9 @@ export function QuitSubModal({
 
   return (
     <CallModal
-      title="Reject the parent identity"
+      title={i18n._('Reject the parent identity')}
       doc="identityQuitSub"
-      submitLabel="Reject it"
+      submitLabel={i18n._('Reject it')}
       busy={call.busy}
       danger
       from={signer.address}
@@ -211,9 +210,9 @@ export function QuitSubModal({
       onSubmit={form}
     >
       <p className={LEDE}>
-        <em>{account.name}</em> rejects <em>{named || shorten(parent?.parent ?? '')}</em>'s
+        <Trans><em>{account.name}</em> rejects <em>{named || shorten(parent?.parent ?? '')}</em>'s
         identity and takes their {facts && formatAmount(facts.subAccountDeposit, { precision: 2 })}{' '}
-        {symbol} deposit as the penalty for it.
+        {symbol} deposit as the penalty for it.</Trans>
       </p>
 
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />

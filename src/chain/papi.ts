@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { compactStripLength, hexToU8a, isHex } from '@polkadot/util'
 import { blake2AsHex } from '@polkadot/util-crypto'
 import {
@@ -458,7 +459,7 @@ function refused(problem: unknown): Error {
   if (problem instanceof InvalidTxError) {
     return new ChainError(refusalMessage(problem.error as Validity), problem.message)
   }
-  return problem instanceof Error ? problem : new Error('The chain refused it')
+  return problem instanceof Error ? problem : new Error(i18n._('The chain refused it'))
 }
 
 export function createPapiRepository(network: Network): ChainRepository {
@@ -523,7 +524,7 @@ export function createPapiRepository(network: Network): ChainRepository {
     }
 
     if (Array.isArray(value)) {
-      if (depth >= DEEP) return `${value.length} of them`
+      if (depth >= DEEP) return i18n._('{count} of them', { count: value.length })
       return value.map((entry) => spell(entry, depth + 1)).join(', ')
     }
 
@@ -613,7 +614,7 @@ export function createPapiRepository(network: Network): ChainRepository {
 
   const readProposal = async (proposal: ReferendumStatus['proposal']): Promise<Proposal> => {
     const bytes = await proposalBytes(proposal)
-    if (bytes == null) return { kind: 'other', label: 'a preimage the chain no longer holds' }
+    if (bytes == null) return { kind: 'other', label: i18n._('a preimage the chain no longer holds') }
 
     try {
       const { decodedCall } = await api.txFromCallData(bytes)
@@ -624,7 +625,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       }
       return { kind: 'spend', spends }
     } catch {
-      return { kind: 'other', label: 'a call this build cannot read' }
+      return { kind: 'other', label: i18n._('a call this build cannot read') }
     }
   }
 
@@ -789,13 +790,13 @@ export function createPapiRepository(network: Network): ChainRepository {
       tokenSymbol?: string
     }
     if (ss58Prefix !== SS58_PREFIX) {
-      throw new Error(`Chain uses address format ${ss58Prefix}, this wallet is built for ${SS58_PREFIX}`)
+      throw new Error(i18n._('Chain uses address format {prefix}, this wallet is built for {expected}', { prefix: ss58Prefix, expected: SS58_PREFIX }))
     }
     if (tokenDecimals !== DECIMALS) {
-      throw new Error(`Chain carries ${tokenDecimals} decimals, this wallet is built for ${DECIMALS}`)
+      throw new Error(i18n._('Chain carries {decimals} decimals, this wallet is built for {expected}', { decimals: tokenDecimals, expected: DECIMALS }))
     }
     if (!tokenSymbol) {
-      throw new Error('Chain names no token symbol in its spec')
+      throw new Error(i18n._('Chain names no token symbol in its spec'))
     }
 
     return {
@@ -848,7 +849,7 @@ export function createPapiRepository(network: Network): ChainRepository {
     const { size, decode } = await (keysLayout ??= readKeysLayout())
     const blob = hex.trim()
     if (!isHex(blob) || (blob.length - 2) / 2 !== size) {
-      throw new Error('Not the session keys this chain takes')
+      throw new Error(i18n._('Not the session keys this chain takes'))
     }
     return decode(hexToU8a(blob))
   }
@@ -872,7 +873,7 @@ export function createPapiRepository(network: Network): ChainRepository {
           }),
         )
         const [only] = spends
-        if (only == null) throw new Error('A proposal has to ask for something')
+        if (only == null) throw new Error(i18n._('A proposal has to ask for something'))
         // One payout stands on its own, several have to run or fail together
         return spends.length === 1
           ? only
@@ -906,7 +907,7 @@ export function createPapiRepository(network: Network): ChainRepository {
     await layer
     if (operation.kind === 'propose') {
       const track = (await trackTable()).find((entry) => entry.id === operation.track)
-      if (!track) throw new Error(`Track ${operation.track} takes no proposals`)
+      if (!track) throw new Error(i18n._('Track {track} takes no proposals', { track: operation.track }))
 
       // Referenda carries a short proposal in the call itself and leaves a
       // longer one in the preimage store, which is where instalments land. A
@@ -1007,7 +1008,7 @@ export function createPapiRepository(network: Network): ChainRepository {
 
     if (operation.kind === 'multisigCancel') {
       const when = await timepointOf(operation.multisig, operation.callHash)
-      if (!when) throw new Error('That call is no longer waiting on signatures')
+      if (!when) throw new Error(i18n._('That call is no longer waiting on signatures'))
 
       return api.tx.Multisig.cancel_as_multi({
         threshold: operation.threshold,
@@ -1021,7 +1022,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       const keys = await decodeKeys(operation.keys)
       const proof = hexToU8a(operation.proof)
       if (typeof keys === 'string') return current.tx.Session.set_keys({ keys, proof })
-      if (!legacy) throw new Error('Session keys changed. Register the new keys.')
+      if (!legacy) throw new Error(i18n._('Session keys changed. Register the new keys.'))
       return legacy.tx.Session.set_keys({ keys, proof })
     }
 
@@ -1231,11 +1232,11 @@ export function createPapiRepository(network: Network): ChainRepository {
       case 'setFee':
         return api.tx.Identity.set_fee({ index: operation.registrar, fee: operation.fee })
       case 'lockStake':
-        if (!legacy) throw new Error('Enter the amount to bond')
+        if (!legacy) throw new Error(i18n._('Enter the amount to bond'))
         return legacy.tx.Validator.lock()
       case 'bondStake':
       case 'increaseBond':
-        if (legacy) throw new Error('This chain sets the stake amount')
+        if (legacy) throw new Error(i18n._('This chain sets the stake amount'))
         return current.tx.Validator.lock({ amount: operation.amount })
       case 'requestExit':
         return api.tx.Validator.request_exit()
@@ -1297,7 +1298,7 @@ export function createPapiRepository(network: Network): ChainRepository {
 
   const bestBlock = async () => {
     const [best] = await client.getBestBlocks()
-    if (!best) throw new Error('No block available for validator data')
+    if (!best) throw new Error(i18n._('No block available for validator data'))
     return { at: best.hash }
   }
 
@@ -1446,7 +1447,7 @@ export function createPapiRepository(network: Network): ChainRepository {
     },
 
     async quoteTokenTransfer(from, token, to, amount): Promise<CallQuote> {
-      if ((await layer) === 'frontier') throw new Error('Only an EVM wallet moves tokens on this chain')
+      if ((await layer) === 'frontier') throw new Error(i18n._('Only an EVM wallet moves tokens on this chain'))
       const run = await revive.apis.ReviveApi.call(
         from,
         token,
@@ -1460,7 +1461,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       const { flags, data } = run.result.value
       // Bit zero flags a revert
       if (flags & 1) throw new Error(revertReason(data))
-      if (!readTransferred(data)) throw new Error('The token contract refused the transfer')
+      if (!readTransferred(data)) throw new Error(i18n._('The token contract refused the transfer'))
 
       const charged = (deposit: typeof run.storage_deposit) =>
         deposit.type === 'Charge' ? deposit.value : 0n
@@ -1789,7 +1790,7 @@ export function createPapiRepository(network: Network): ChainRepository {
      */
     async readCall(hex: string): Promise<ReadCall> {
       if (!/^0x[0-9a-fA-F]*$/.test(hex.trim()) || hex.trim().length % 2 !== 0) {
-        throw new Error('Call data is a 0x hex string')
+        throw new Error(i18n._('Call data is a 0x hex string'))
       }
 
       await layer
@@ -2028,7 +2029,7 @@ export function createPapiRepository(network: Network): ChainRepository {
       const { base_extrinsic: base, max_extrinsic: most } = (
         await api.constants.System.BlockWeights()
       ).per_class.normal
-      if (!most) throw new Error('This runtime sets no weight limit for a transaction')
+      if (!most) throw new Error(i18n._('This runtime sets no weight limit for a transaction'))
 
       // Asked of the chain whole, since a batch weighs more than its calls
       const fits = async (part: Operation[]) => {
@@ -2080,7 +2081,7 @@ export function createPapiRepository(network: Network): ChainRepository {
     ): Promise<string> {
       const [{ dispatchPrecompile }, tx] = await Promise.all([chainFacts(), build(operation)])
       if (!dispatchPrecompile) {
-        throw new Error('This chain does not dispatch calls for EVM wallets')
+        throw new Error(i18n._('This chain does not dispatch calls for EVM wallets'))
       }
       const scaleHex = toHex(await tx.getEncodedData())
       const txHash = await send(dispatchPrecompile, scaleHex)
@@ -2116,7 +2117,7 @@ export function createPapiRepository(network: Network): ChainRepository {
             )
             if (!receipt?.blockNumber || settled) return
             if (receipt.status === '0x0') {
-              done(() => reject(new Error('Transaction reverted on chain')))
+              done(() => reject(new Error(i18n._('Transaction reverted on chain'))))
               return
             }
             if (!inBlock) {

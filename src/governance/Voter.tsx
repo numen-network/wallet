@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useState, type ReactNode } from 'react'
 import { SignerField, through, Unsent, useSend } from '@/accounts/Authorize'
 import { SignerPicker } from '@/accounts/SignerPicker'
@@ -9,7 +10,7 @@ import { useEvmWallets } from '@/evm/wallet'
 /** A non-empty list of accounts, used by multi-account checklists that always keep one ticked. */
 export type Voters = [Account, ...Account[]]
 
-export const CONNECT_TO_SIGN = 'Connect an extension to sign'
+export const connectToSign = () => i18n._('Connect an extension to sign')
 
 export function voters(
   accounts: readonly Account[],
@@ -50,7 +51,7 @@ export function useVoter(accounts: readonly Account[], address: string) {
     wrap: (call: Operation) => (account && signer ? through(account, signer, call) : call),
     submit: (call: Operation, password: string) => {
       if (!account || !signer) {
-        return Promise.reject(new Unsent(CONNECT_TO_SIGN, { address: '', operation: call }))
+        return Promise.reject(new Unsent(connectToSign(), { address: '', operation: call }))
       }
       return send(signer, through(account, signer, call), password)
     },
@@ -66,7 +67,7 @@ export function VoterField({
   accounts,
   voter,
   onChange,
-  label = 'Voting as',
+  label = i18n._('Voting as'),
   aside,
   allowEvm = true,
 }: {

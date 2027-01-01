@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import type { ReactNode } from 'react'
 import { BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -16,10 +17,10 @@ interface DocLinkProps {
 
 export function DocLink({
   to,
-  label = 'Guide',
+  label = i18n._('Guide'),
   icon,
   size = 'xs',
-  tip = 'Open guide on docs.numen-network.org',
+  tip = i18n._('Open guide on docs.numen-network.org'),
   className,
 }: DocLinkProps) {
   const compact = size === 'xs'

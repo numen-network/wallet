@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { createStore, type EIP6963ProviderDetail } from 'mipd'
 import { useSyncExternalStore } from 'react'
 import { create } from 'zustand'
@@ -123,8 +124,8 @@ export function refusalMessage(error: unknown, wallet: EvmWallet, network: Netwo
   const detail = evmErrorMessage(error, '')
 
   return detail
-    ? `${wallet.info.name} refused ${network.name}. ${detail}`
-    : `${wallet.info.name} could not reach ${httpRpc(network)}`
+    ? i18n._('{name} refused {name2}. {detail}', { name: wallet.info.name, name2: network.name, detail })
+    : i18n._('{name} could not reach {httpRpc}', { name: wallet.info.name, httpRpc: httpRpc(network) })
 }
 
 const WITHDRAW = u8aToHex(keccakAsU8a('withdraw(bytes32,uint256)').subarray(0, 4))

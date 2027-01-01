@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { useEffect, useState } from 'react'
 import { useChain } from '@/chain/provider'
 import { useBalances, useEvmAccount, useFacts } from '@/chain/queries'
@@ -72,7 +73,7 @@ export function EvmSendModal({
         if (active) setHeld(list)
       },
       () => {
-        if (active) setError(`${wallet.info.name} would not say which accounts it holds`)
+        if (active) setError(i18n._('{name} would not say which accounts it holds', { name: wallet.info.name }))
       },
     )
     return () => {
@@ -130,7 +131,7 @@ export function EvmSendModal({
     }
     const planck = parseAmount(amount, decimals)
     if (planck > (token?.balance ?? movable)) {
-      setError('More than that address can send')
+      setError(i18n._('More than that address can send'))
       return false
     }
     if (!facts || !wallet) return false
@@ -142,13 +143,13 @@ export function EvmSendModal({
       : withdrawToSubstrate(wallet, network, facts, source, publicKeyOf(to), planck)
     sending.then(
       () => {
-        toast(`${wallet.info.name} is sending it`)
+        toast(i18n._('{name} is sending it', { name: wallet.info.name }))
         onClose()
       },
       (problem: unknown) => {
         setBusy(false)
         if (wasRejected(problem)) return
-        toastProblem(evmErrorMessage(problem, `${wallet.info.name} turned it down`))
+        toastProblem(evmErrorMessage(problem, i18n._('{name} turned it down', { name: wallet.info.name })))
       },
     )
     return false
@@ -157,15 +158,14 @@ export function EvmSendModal({
   if (!wallet) {
     return (
       <Modal
-        title="Send from EVM"
+        title={i18n._('Send from EVM')}
         doc={initial ? 'sendTokenEvm' : 'sendEvm'}
-        submitLabel="Done"
+        submitLabel={i18n._('Done')}
         cancelLabel={null}
         onClose={onClose}
       >
         <p className={LEDE}>
-          No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here
-          can move those funds without it.
+          {i18n._('No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here can move those funds without it.')}
         </p>
       </Modal>
     )
@@ -173,9 +173,9 @@ export function EvmSendModal({
 
   return (
     <Modal
-      title="Send from EVM"
+      title={i18n._('Send from EVM')}
       doc={token ? 'sendTokenEvm' : 'sendEvm'}
-      submitLabel={`Ask ${wallet.info.name}`}
+      submitLabel={i18n._('Ask {name}', { name: wallet.info.name })}
       busy={busy}
       disabled={!signable || !ready || !facts}
       onClose={onClose}
@@ -183,16 +183,16 @@ export function EvmSendModal({
     >
       {/* The EVM wallet holds this address, not Numen Wallet */}
       <AddressField
-        label="From"
+        label={i18n._('From')}
         value={source}
         onChange={() => {}}
         accounts={[]}
-        aside={`holds ${formatAmount(there, { precision: 4 })} ${facts?.symbol ?? ''}`}
+        aside={i18n._('holds {there} {value2}', { there: formatAmount(there, { precision: 4 }), value2: facts?.symbol ?? '' })}
         readOnly
       />
       {held.length > 0 && !signable && (
         <p className="mt-1.5 text-[12.5px] text-destructive">
-          {wallet.info.name} has not been let into this address, so nothing here can move what sits there
+          {i18n._('{name} has not been let into this address, so nothing here can move what sits there', { name: wallet.info.name })}
         </p>
       )}
 
@@ -213,17 +213,17 @@ export function EvmSendModal({
         />
       ) : (
         <>
-          <AddressField label="Into" value={to} onChange={setTo} accounts={accounts} readOnly />
+          <AddressField label={i18n._('Into')} value={to} onChange={setTo} accounts={accounts} readOnly />
           {itself && (
             <p className="mt-1.5 text-[12.5px] text-destructive">
-              This account is that EVM address, so its balance is already here
+              {i18n._('This account is that EVM address, so its balance is already here')}
             </p>
           )}
         </>
       )}
 
       <AmountField
-        label="Amount"
+        label={i18n._('Amount')}
         value={amount}
         onChange={setAmount}
         max={token?.balance ?? sendable}
@@ -233,7 +233,7 @@ export function EvmSendModal({
 
       {!token && fee !== null && (
         <p className={cn('mt-2.5', NOTE)}>
-          MAX keeps {formatAmount(fee, { precision: 6 })} {facts?.symbol ?? ''} back for gas.
+          {i18n._('MAX keeps {amount} {symbol} back for gas.', { amount: formatAmount(fee, { precision: 6 }), symbol: facts?.symbol ?? '' })}
         </p>
       )}
     </Modal>

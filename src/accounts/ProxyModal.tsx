@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n'
 import { AddressField } from './AddressField'
 import { useFacts, useProxies, useSymbol } from '@/chain/queries'
 import { PROXY_TYPES, type Proxy, type ProxyType } from '@/chain/types'
@@ -13,7 +14,6 @@ import { CallModal, SignerField, useCall, useSigning } from './Authorize'
 import type { Account } from './types'
 
 
-const typeOptions = PROXY_TYPES.map((type) => ({ value: type.value, label: type.label }))
 
 const proxyKey = (proxy: Proxy) => `${proxy.type}:${proxy.delegate}`
 
@@ -52,9 +52,9 @@ export function AddProxyModal({
 
   const form = () => {
     const target = resolveAddress(delegate)
-    if (!target) return call.refuse('Enter the Numen or EVM address to act for this account')
+    if (!target) return call.refuse(i18n._('Enter the Numen or EVM address to act for this account'))
     if (facts && (held?.length ?? 0) >= facts.maxProxies) {
-      return call.refuse(`This account already has ${facts.maxProxies} proxies`)
+      return call.refuse(i18n._('This account already has {maxProxies} proxies', { maxProxies: facts.maxProxies }))
     }
 
     const proxy: Proxy = { delegate: target, type }
@@ -63,13 +63,13 @@ export function AddProxyModal({
 
   return (
     <CallModal
-      title="Add proxy"
+      title={i18n._('Add proxy')}
       doc="proxyGrant"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       footNote={
         deposit !== null &&
-        `${formatAmount(deposit, { precision: 2 })} ${symbol} held on deposit`
+        i18n._('{deposit} {symbol} held on deposit', { deposit: formatAmount(deposit, { precision: 2 }), symbol })
       }
       from={signer.address}
       needsPassword={needsPassword}
@@ -81,18 +81,18 @@ export function AddProxyModal({
       onSubmit={form}
     >
       <AddressField
-        label="Proxy account"
+        label={i18n._('Proxy account')}
         value={delegate}
         onChange={setDelegate}
         accounts={others}
       />
 
-      <Field label="Allowed to do">
+      <Field label={i18n._('Allowed to do')}>
         <Select
           value={type}
           onValueChange={(value) => setType(value as ProxyType)}
-          options={typeOptions}
-          label="Proxy type"
+          options={PROXY_TYPES}
+          label={i18n._('Proxy type')}
           className={INSIDE}
         />
       </Field>
@@ -100,8 +100,7 @@ export function AddProxyModal({
       <SignerField account={account} signer={signer} bench={bench} onChange={choose} />
 
       <p className={cn('mt-3', NOTE)}>
-        {deposit !== null && formatAmount(deposit, { precision: 2 })} {symbol} is reserved while this proxy
-        stands, and returns when it is removed.
+        {i18n._('{amount} {symbol} is reserved while this proxy stands, and returns when it is removed.', { amount: deposit === null ? '' : formatAmount(deposit, { precision: 2 }), symbol })}
       </p>
     </CallModal>
   )
@@ -133,9 +132,9 @@ export function RemoveProxyModal({
 
   return (
     <CallModal
-      title="Remove proxy"
+      title={i18n._('Remove proxy')}
       doc="proxyGrant"
-      submitLabel="Sign and send"
+      submitLabel={i18n._('Sign and send')}
       busy={call.busy}
       disabled={!selected}
       from={signer.address}
@@ -149,12 +148,12 @@ export function RemoveProxyModal({
     >
       {proxies.length === 0 ? (
         <Empty className="mt-0 p-6">
-          {isPending ? 'Reading the chain…' : `Nothing acts for ${account.name}.`}
+          {isPending ? i18n._('Reading the chain…') : i18n._('Nothing acts for {name}.', { name: account.name })}
         </Empty>
       ) : (
         <>
           <AddressField
-            label="Proxy"
+            label={i18n._('Proxy')}
             value={selected?.delegate ?? ''}
             onChange={() => {}}
             onPick={(picked) => setChosen(picked.key)}
