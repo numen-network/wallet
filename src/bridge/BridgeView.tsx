@@ -1022,7 +1022,7 @@ export function BridgeView({
               <CardHeader>
                 <CardTitle className="text-[14px]">{i18n._('Route')}</CardTitle>
                 <CardAction>
-                  <Badge variant="muted">{route.label}</Badge>
+                  <Badge variant="muted">{route.base.testnet ? i18n._('Testnet') : i18n._('Mainnet')}</Badge>
                 </CardAction>
               </CardHeader>
               <CardContent>

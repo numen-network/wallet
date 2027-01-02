@@ -63,7 +63,7 @@ function isBatchBackup(value: unknown): boolean {
 
 function nameOf(json: KeyringPair$Json): string {
   const name = json.meta?.['name']
-  return typeof name === 'string' && name ? name : 'Local account'
+  return typeof name === 'string' && name ? name : i18n._('Local account')
 }
 
 export function listKeys(): VaultKey[] {
@@ -81,7 +81,7 @@ function find(address: string): KeyringPair$Json {
 }
 
 /** The one place a key is decrypted. The pair is the caller's to lock. */
-function open(json: KeyringPair$Json, password: string, wrong = 'Wrong password'): KeyringPair {
+function open(json: KeyringPair$Json, password: string, wrong = i18n._('Wrong password')): KeyringPair {
   if (password === '') throw new VaultError(i18n._('Enter the password for this account'))
   try {
     const pair = keyring.createFromJson(json)
@@ -216,7 +216,7 @@ export function importJson(json: unknown, password: string): string {
   }
   if (!isKeystore(json)) throw new VaultError(i18n._('That file is not a keystore'))
 
-  const pair = open(json, password, 'Wrong password for this file')
+  const pair = open(json, password, i18n._('Wrong password for this file'))
 
   // A file is whatever someone hands over, and its address may name nothing
   let address: string

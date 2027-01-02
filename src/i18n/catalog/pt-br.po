@@ -1,0 +1,6032 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31 18:28+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pt-br\n"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:96
+msgid "good link"
+msgstr "boa conexão"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:97
+msgid "a slow link"
+msgstr "conexão lenta"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:98
+msgid "a bad link"
+msgstr "conexão ruim"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:130
+msgid "{peers, plural, =1 {1 peer} other {{peers} peers}}"
+msgstr "{peers, plural, =0 {0 pares} one {{peers} par} other {{peers} pares}}"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:131
+msgid ", still catching up"
+msgstr ", ainda sincronizando"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:141
+msgid "RPC endpoint"
+msgstr "Endpoint RPC"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:142
+msgid "Nothing is connected, balances are invented"
+msgstr "Nada conectado, os saldos são fictícios"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:149
+msgid "{latency} ms"
+msgstr "{latency} ms"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:152
+#: src/App.tsx:153
+#: src/chain/EndpointModal.tsx:47
+msgid "Add an endpoint"
+msgstr "Adicionar um endpoint"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:159
+msgid "No node is attached. Every balance on this page is made up"
+msgstr "Nenhum nó conectado. Todos os saldos nesta página são fictícios"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:161
+msgid "mock data"
+msgstr "dados fictícios"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:197
+#: src/App.tsx:180
+msgid "Activity"
+msgstr "Atividade"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:203
+msgid "Accounts"
+msgstr "Contas"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:204
+msgid "Governance"
+msgstr "Governança"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:248
+msgid "Bridge"
+msgstr "Ponte"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:287
+msgid "That link doesn't name this chain"
+msgstr "Esse link não corresponde a esta rede"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:302
+msgid "Group deleted"
+msgstr "Grupo excluído"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:335
+#: src/ui/Footer.tsx:32
+msgid "Docs"
+msgstr "Docs"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:349
+msgid "This endpoint answers for a different chain."
+msgstr "Este endpoint responde por outra rede."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:351
+msgid "Pick another endpoint from the header."
+msgstr "Escolha outro endpoint no cabeçalho."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:374
+msgid "Total balance"
+msgstr "Saldo total"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:375
+msgid "Transferable"
+msgstr "Transferível"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:376
+msgid "Locked"
+msgstr "Bloqueado"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:369
+#: src/accounts/JudgeModal.tsx:100
+#: src/accounts/TokenBalancesModal.tsx:77
+#: src/App.tsx:381
+#: src/governance/MotionFields.tsx:130
+msgid "Account"
+msgstr "Conta"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:386
+msgid "From JSON"
+msgstr "De JSON"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:51
+#: src/accounts/MultisigModal.tsx:65
+#: src/App.tsx:391
+msgid "Multisig"
+msgstr "Conta multisig"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:53
+#: src/accounts/ProxiedModal.tsx:64
+#: src/App.tsx:396
+msgid "Proxied"
+msgstr "Representada"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:401
+msgid "Sign/Verify"
+msgstr "Assinar/Verificar"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupField.tsx:11
+#: src/accounts/GroupField.tsx:16
+#: src/App.tsx:406
+msgid "Group"
+msgstr "Grupo"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:417
+msgid "No accounts yet."
+msgstr "Nenhuma conta ainda."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:419
+msgid "Create a key here, import one you already have, connect a browser extension, or just watch an address without holding its key."
+msgstr "Crie uma chave aqui, importe uma que você já tenha, conecte uma extensão do navegador ou apenas acompanhe um endereço sem guardar a chave."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:364
+#: src/App.tsx:425
+msgid "Add account"
+msgstr "Adicionar conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:372
+#: src/App.tsx:589
+msgid "Rename this account"
+msgstr "Renomear esta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:331
+#: src/accounts/DeriveModal.tsx:76
+#: src/accounts/MultisigModal.tsx:61
+#: src/accounts/ProxiedModal.tsx:60
+#: src/App.tsx:590
+#: src/App.tsx:701
+#: src/App.tsx:711
+#: src/chain/EndpointModal.tsx:63
+msgid "Name"
+msgstr "Nome"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:592
+#: src/App.tsx:713
+#: src/ui/Modal.tsx:80
+msgid "Save"
+msgstr "Salvar"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:700
+msgid "New group"
+msgstr "Novo grupo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/App.tsx:702
+msgid "Create"
+msgstr "Criar"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:67
+#: src/App.tsx:710
+msgid "Rename group"
+msgstr "Renomear grupo"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:73
+#: src/App.tsx:721
+msgid "Delete group"
+msgstr "Excluir grupo"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:722
+msgid "Delete"
+msgstr "Excluir"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:726
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} will move to {name}."
+msgstr "{count, plural, =0 {0 contas irão} one {{count} conta irá} other {{count} contas irão}} para {name}."
+
+#. js-lingui-explicit-id
+#: src/main.tsx:38
+#: src/ui/LanguageMenu.tsx:54
+msgid "Could not load this language"
+msgstr "Não foi possível carregar este idioma"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:42
+#: src/ui/ClaimNotice.tsx:32
+msgid "Claim"
+msgstr "Resgatar"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:16
+#: src/ui/CopyButton.tsx:44
+msgid "Copied"
+msgstr "Copiado"
+
+#. js-lingui-explicit-id
+#: src/ui/DateField.tsx:29
+msgid "Pick a date"
+msgstr "Escolher uma data"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:20
+msgid "Guide"
+msgstr "Guia"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:23
+msgid "Open guide on docs.numen-network.org"
+msgstr "Abrir guia em docs.numen-network.org"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:23
+msgid "© 2026 Numen Network"
+msgstr "© 2026 Rede Numen"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:24
+msgid "Build "
+msgstr "Build "
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:38
+msgid "Search languages"
+msgstr "Buscar idiomas"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:39
+msgid "Select language"
+msgstr "Selecionar idioma"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:65
+#: src/accounts/SignModal.tsx:129
+#: src/accounts/SignModal.tsx:226
+#: src/accounts/VerifyIdentity.tsx:271
+#: src/components/ui/dialog.tsx:70
+#: src/components/ui/sheet.tsx:62
+#: src/ui/LanguageMenu.tsx:187
+msgid "Close"
+msgstr "Fechar"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:227
+msgid "Current language"
+msgstr "Idioma atual"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:238
+msgid "No languages found"
+msgstr "Nenhum idioma encontrado"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:258
+msgid "AI translations may contain errors."
+msgstr "Traduções por IA podem conter erros."
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:266
+msgid "Report an issue"
+msgstr "Relatar um problema"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:273
+msgid "Contributors"
+msgstr "Colaboradores"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:16
+msgid "Write"
+msgstr "Escrever"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:17
+msgid "Preview"
+msgstr "Prévia"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:32
+msgid "Nothing to preview"
+msgstr "Nada para pré-visualizar"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:23
+#: src/accounts/AddAccountModal.tsx:102
+#: src/accounts/EvmSendModal.tsx:163
+#: src/accounts/ManageTokensPage.tsx:73
+#: src/accounts/ReceiveModal.tsx:142
+#: src/accounts/ReceiveModal.tsx:166
+#: src/accounts/ReceiveModal.tsx:220
+#: src/accounts/ReceiveModal.tsx:247
+#: src/accounts/TokenBalancesModal.tsx:66
+#: src/ui/MarkdownField.tsx:47
+msgid "Done"
+msgstr "Concluído"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:106
+msgid "Expand editor"
+msgstr "Expandir editor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/ui/Modal.tsx:81
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. js-lingui-explicit-id
+#: src/ui/Qr.tsx:30
+msgid "QR code for {text}"
+msgstr "Código QR de {text}"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:11
+msgid "Copying needs a page served over https"
+msgstr "Copiar exige uma página servida por https"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:17
+msgid "Could not reach the clipboard"
+msgstr "Não foi possível acessar a área de transferência"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:37
+msgid "A signature is a 0x hex string"
+msgstr "Uma assinatura deve ser uma string hex 0x"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:44
+msgid "A signature is 65 bytes, this one is {length}"
+msgstr "Uma assinatura tem 65 bytes, esta tem {length}"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:55
+msgid "A signature is 64 bytes, this one is {length}"
+msgstr "Uma assinatura tem 64 bytes, esta tem {length}"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:62
+msgid "That is not an address this chain can read"
+msgstr "Esse endereço não é aceito por esta rede"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:287
+#: src/accounts/AddAccountModal.tsx:303
+#: src/accounts/AddAccountModal.tsx:335
+#: src/signing/vault.ts:66
+msgid "Local account"
+msgstr "Conta local"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:79
+msgid "No such account"
+msgstr "Conta não encontrada"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:84
+msgid "Wrong password"
+msgstr "Senha incorreta"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:85
+msgid "Enter the password for this account"
+msgstr "Digite a senha desta conta"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:96
+#: src/signing/vault.ts:255
+msgid "A password is required"
+msgstr "Uma senha é obrigatória"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:49
+#: src/signing/vault.ts:102
+msgid "That account is already in the wallet"
+msgstr "Essa conta já está na carteira"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:162
+msgid "Enter a seed"
+msgstr "Informe uma seed"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:165
+msgid "That is not a valid seed"
+msgstr "Essa seed não é válida"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:307
+#: src/signing/vault.ts:171
+msgid "That seed could not be read"
+msgstr "Não foi possível ler essa seed"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:198
+msgid "Enter a derivation path, such as //0 or //stash"
+msgstr "Informe um caminho de derivação, como //0 ou //stash"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:215
+msgid "That file backs up a whole keyring. Export the one account and try again"
+msgstr "Esse arquivo faz backup de um chaveiro inteiro. Exporte apenas uma conta e tente novamente"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:217
+msgid "That file is not a keystore"
+msgstr "Esse arquivo não é um keystore"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:219
+msgid "Wrong password for this file"
+msgstr "Senha incorreta para este arquivo"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:227
+msgid "That file names an address this chain cannot use, {address}"
+msgstr "Esse arquivo contém um endereço que esta rede não aceita, {address}"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:232
+msgid "That file has been altered. Its address does not match the key inside"
+msgstr "Esse arquivo foi alterado. O endereço não corresponde à chave interna"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:19
+msgid "Not a number: {input}"
+msgstr "Não é um número: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:24
+msgid "More than {decimals, plural, =1 {1 decimal} other {{decimals} decimals}}: {input}"
+msgstr "Mais de {decimals, plural, =0 {0 casas decimais} one {{decimals} casa decimal} other {{decimals} casas decimais}}: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:46
+#: src/lib/balance.ts:48
+msgid "Enter an amount"
+msgstr "Informe um valor"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:5
+msgid "a moment"
+msgstr "um instante"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:7
+msgid "about {hours, plural, =1 {1 hour} other {{hours} hours}}"
+msgstr "cerca de {hours, plural, =0 {0 horas} one {{hours} hora} other {{hours} horas}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:9
+msgid "about {days, plural, =1 {1 day} other {{days} days}}"
+msgstr "cerca de {days, plural, =0 {0 dias} one {{days} dia} other {{days} dias}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:16
+msgid "about {minutes, plural, =1 {1 minute} other {{minutes} minutes}}"
+msgstr "cerca de {minutes, plural, =0 {0 minutos} one {{minutes} minuto} other {{minutes} minutos}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y {months}mo"
+msgstr "{years}a {months}m"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y"
+msgstr "{years}a"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo {rest}d"
+msgstr "{months}m {rest}d"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo"
+msgstr "{months}m"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:39
+msgid "{days}d"
+msgstr "{days}d"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:82
+#: src/governance/BountyCard.tsx:174
+msgid "Take it on"
+msgstr "Assumir curadoria"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:87
+#: src/governance/BountyCard.tsx:180
+msgid "Award it"
+msgstr "Conceder"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:92
+#: src/governance/BountyModal.tsx:59
+msgid "Name a curator"
+msgstr "Indicar curador"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:97
+#: src/governance/BountyCard.tsx:189
+msgid "Stand down"
+msgstr "Deixar curadoria"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:102
+msgid "Close it"
+msgstr "Encerrar"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:107
+#: src/governance/BountyCard.tsx:199
+msgid "Pay it out"
+msgstr "Liberar pagamento"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:150
+#: src/governance/BountyModal.tsx:221
+msgid "Curated by"
+msgstr "Curadoria de"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:157
+msgid "Awarded to"
+msgstr "Concedida a"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:165
+msgid "The delay is up, so anybody may hand it over"
+msgstr "O prazo terminou, então qualquer pessoa pode liberar o pagamento"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:166
+#: src/governance/SpendCard.tsx:49
+msgid "Claimable from block {value}"
+msgstr "Resgatável a partir do bloco {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:183
+msgid "Extend it"
+msgstr "Prorrogar"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:194
+#: src/governance/BountyModal.tsx:54
+msgid "Split off a piece"
+msgstr "Criar sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:29
+msgid "Take on the bounty"
+msgstr "Assumir a recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:30
+msgid "Taking it on holds a deposit worked out from the fee, and it comes back when the bounty is awarded or you stand down before anybody complains."
+msgstr "Assumir a curadoria retém um depósito calculado sobre a taxa, devolvido quando a recompensa for concedida ou se você sair antes de qualquer reclamação."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:34
+msgid "Award the bounty"
+msgstr "Conceder a recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:35
+msgid "The beneficiary is paid after a delay, and the curator fee comes out of the total rather than on top of it."
+msgstr "O beneficiário recebe após um período de espera, e a taxa do curador é descontada do total, não somada a ele."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:39
+msgid "Pay out the bounty"
+msgstr "Pagar a recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:40
+msgid "The delay is up. Anybody may sign this, and the money goes to the beneficiary either way."
+msgstr "O prazo acabou. Qualquer pessoa pode assinar esta chamada, e o valor vai para o beneficiário de qualquer forma."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:256
+#: src/governance/BountyModal.tsx:44
+msgid "Stand down as curator"
+msgstr "Renunciar como curador"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:45
+msgid "The bounty goes back to looking for a curator. Standing down after the update was due costs the deposit."
+msgstr "A recompensa volta a buscar um curador. Renunciar após o vencimento da atualização faz perder o depósito."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:49
+msgid "Extend the bounty"
+msgstr "Prorrogar a recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:50
+msgid "Puts the next update off, which is what keeps a bounty from looking abandoned."
+msgstr "Adia a próxima atualização, evitando que a recompensa pareça abandonada."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:55
+msgid "A child bounty comes out of what the parent holds, and the parent curator names who runs it. Nothing here waits on governance."
+msgstr "Uma sub-recompensa sai do saldo da recompensa principal, e o curador principal indica quem a gerencia. Nada aqui depende de governança."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:60
+msgid "The fee comes out of what the child bounty pays, and the account named has to accept before it is theirs."
+msgstr "A taxa sai do valor pago pela sub-recompensa, e a conta indicada precisa aceitar antes de assumi-la."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:64
+msgid "Close the child bounty"
+msgstr "Encerrar a sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:65
+msgid "What it holds goes back to the parent bounty. One already awarded cannot be closed."
+msgstr "O saldo volta para a recompensa principal. Uma sub-recompensa já concedida não pode ser encerrada."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:147
+msgid "Enter the Numen or EVM address it would go to"
+msgstr "Informe o endereço Numen ou EVM que receberá o pagamento"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:153
+msgid "Say what the piece is for, since that is all the list shows"
+msgstr "Descreva a finalidade desta sub-recompensa, pois é tudo o que a lista mostra"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:162
+msgid "Enter the Numen or EVM address that would run it"
+msgstr "Informe o endereço Numen ou EVM que vai gerenciá-la"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:346
+#: src/accounts/DelegateModal.tsx:454
+#: src/accounts/DelegateModal.tsx:539
+#: src/accounts/IdentityModal.tsx:180
+#: src/accounts/JudgementModal.tsx:57
+#: src/accounts/JudgeModal.tsx:86
+#: src/accounts/JudgeModal.tsx:205
+#: src/accounts/ProxyModal.tsx:68
+#: src/accounts/ProxyModal.tsx:137
+#: src/accounts/SendManyModal.tsx:77
+#: src/accounts/SendModal.tsx:155
+#: src/accounts/SubsModal.tsx:100
+#: src/accounts/TokenSendModal.tsx:116
+#: src/accounts/UnlockModal.tsx:150
+#: src/accounts/ValidatorModal.tsx:480
+#: src/accounts/VerifyIdentity.tsx:269
+#: src/accounts/VestingModal.tsx:142
+#: src/accounts/VestingModal.tsx:296
+#: src/governance/BountyModal.tsx:174
+#: src/governance/BountyModal.tsx:265
+#: src/governance/ProposeModal.tsx:313
+#: src/governance/ProposeModal.tsx:566
+#: src/governance/ProposeModal.tsx:651
+#: src/governance/ProposeModal.tsx:721
+#: src/governance/ProposeModal.tsx:773
+#: src/governance/ProposeModal.tsx:828
+#: src/governance/SweepModal.tsx:60
+#: src/governance/VoteModal.tsx:114
+#: src/governance/VoteModal.tsx:205
+#: src/governance/VoteModal.tsx:331
+msgid "Sign and send"
+msgstr "Assinar e enviar"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}.{index}"
+msgstr "Recompensa {bounty}.{index}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}"
+msgstr "Recompensa {bounty}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:197
+msgid "Paid to"
+msgstr "Pago para"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:206
+#: src/governance/BountyModal.tsx:284
+msgid "What it is for"
+msgstr "Finalidade"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:209
+msgid "Write the faucet a status page"
+msgstr "Criar página de status para o faucet"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:378
+#: src/accounts/DelegateModal.tsx:500
+#: src/accounts/EvmSendModal.tsx:226
+#: src/accounts/SendManyModal.tsx:110
+#: src/accounts/SendModal.tsx:197
+#: src/accounts/TokenSendModal.tsx:152
+#: src/accounts/VestingModal.tsx:317
+#: src/bridge/BridgeView.tsx:976
+#: src/governance/BountyModal.tsx:214
+#: src/governance/BountyModal.tsx:293
+#: src/governance/ProposeModal.tsx:400
+#: src/governance/VoteModal.tsx:173
+#: src/governance/VoteModal.tsx:400
+msgid "Amount"
+msgstr "Valor"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:226
+msgid "Their fee"
+msgstr "Taxa do curador"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:253
+msgid "Say what the bounty is for, since that is all the list shows"
+msgstr "Descreva a finalidade da recompensa, pois é tudo o que a lista mostra"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:243
+#: src/governance/BountyModal.tsx:264
+msgid "Propose a bounty"
+msgstr "Propor uma recompensa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:279
+msgid "A bounty is work the treasury pays for once somebody has done it. Proposing one holds a bond until governance funds it or throws it out, and governance puts the curator on it."
+msgstr "Uma recompensa financia um trabalho pago pela tesouraria após a entrega. Propor uma retém uma garantia até a governança aprová-la ou rejeitá-la, e a governança define o curador."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:287
+msgid "Port the explorer to mobile"
+msgstr "Adaptar o explorador para celular"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:75
+msgid "Referenda"
+msgstr "Referendos"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:76
+#: src/governance/GovernanceView.tsx:253
+msgid "Approved spends"
+msgstr "Gastos aprovados"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:77
+#: src/governance/GovernanceView.tsx:273
+msgid "Bounties"
+msgstr "Recompensas"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:78
+#: src/governance/GovernanceView.tsx:298
+msgid "Deposits to return"
+msgstr "Depósitos a devolver"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:122
+msgid "Referendum #{vote} is not running"
+msgstr "O referendo #{vote} não está em andamento"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:166
+#: src/governance/GovernanceView.tsx:191
+msgid "No account here can sign"
+msgstr "Nenhuma conta aqui pode assinar"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:186
+#: src/governance/MotionFields.tsx:30
+#: src/governance/MotionFields.tsx:35
+msgid "Referendum"
+msgstr "Referendo"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:191
+msgid "Opening a referendum needs a Numen account"
+msgstr "Abrir um referendo exige uma conta Numen"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:194
+#: src/governance/VoteModal.tsx:329
+msgid "Batch vote"
+msgstr "Votar em lote"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:197
+msgid "Too few running to vote at once"
+msgstr "Há poucos referendos em andamento para votar em lote"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:200
+#: src/governance/SweepModal.tsx:96
+msgid "Claim every ready spend"
+msgstr "Resgatar todos os gastos prontos"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:203
+msgid "No spend is ready to claim"
+msgstr "Nenhum gasto pronto para resgate"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:206
+#: src/governance/SweepModal.tsx:142
+msgid "Return every deposit"
+msgstr "Devolver todos os depósitos"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:209
+msgid "Nothing to hand back"
+msgstr "Nada para devolver"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:216
+msgid "Browse every referendum"
+msgstr "Ver todos os referendos"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:87
+#: src/accounts/ManageTokensPage.tsx:171
+#: src/accounts/PendingModal.tsx:75
+#: src/accounts/ProxyModal.tsx:151
+#: src/accounts/TokenBalancesModal.tsx:89
+#: src/accounts/UnlockModal.tsx:169
+#: src/accounts/ValidatorModal.tsx:137
+#: src/accounts/ValidatorModal.tsx:256
+#: src/governance/GovernanceView.tsx:224
+msgid "Reading the chain…"
+msgstr "Lendo a blockchain…"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:227
+msgid "Nothing is running. Any account whose identity a registrar has checked may open a referendum."
+msgstr "Nada em andamento. Qualquer conta com identidade verificada por um registrador pode abrir um referendo."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:230
+msgid "Running referenda"
+msgstr "Referendos em andamento"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:250
+msgid "Nothing to claim. A referendum that passed books its payment here, and somebody has to claim it before the window shuts."
+msgstr "Nada para resgatar. Um referendo aprovado agenda o pagamento aqui, e alguém precisa resgatá-lo antes que o prazo se encerre."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:270
+msgid "No bounties. A bounty sets treasury money aside for a job, and a curator hands it over once the job is done."
+msgstr "Sem recompensas. Uma recompensa reserva fundos da tesouraria para uma tarefa, e um curador libera o pagamento quando ela é concluída."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:295
+msgid "Nothing to hand back. A referendum that is over, or a preimage nobody points at any more, still holds its deposit until somebody frees it."
+msgstr "Nada para devolver. Um referendo encerrado, ou uma pré-imagem que ninguém mais referencia, ainda retém seu depósito até alguém liberá-lo."
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:56
+msgid "Add a registrar"
+msgstr "Adicionar um registrador"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:57
+msgid "Remove a registrar"
+msgstr "Remover um registrador"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:58
+msgid "Add a username authority"
+msgstr "Adicionar uma autoridade de nomes de usuário"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:59
+msgid "Remove a username authority"
+msgstr "Remover uma autoridade de nomes de usuário"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:75
+#: src/governance/MotionFields.tsx:81
+msgid "Give it the account to add"
+msgstr "Informe a conta a adicionar"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:78
+msgid "Pick the registrar to remove"
+msgstr "Escolha o registrador a remover"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:86
+msgid "Give it a whole number of usernames it may hand out"
+msgstr "Informe um número inteiro de nomes de usuário que ela poderá distribuir"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:94
+msgid "Pick the authority to remove"
+msgstr "Escolha a autoridade a remover"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:44
+#: src/governance/MotionFields.tsx:118
+#: src/governance/MotionFields.tsx:123
+msgid "Change"
+msgstr "Alterar"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:148
+msgid "Suffix"
+msgstr "Sufixo"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:149
+msgid "up to {maxSuffixLength} characters"
+msgstr "até {maxSuffixLength} caracteres"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:158
+msgid "Allocation"
+msgstr "Cota"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:162
+msgid "Usernames it may hand out"
+msgstr "Nomes de usuário que pode distribuir"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:171
+#: src/governance/MotionFields.tsx:179
+msgid "Authority"
+msgstr "Autoridade"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:31
+msgid "{value} bytes"
+msgstr "{value} B"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:35
+msgid "Preimage deposit"
+msgstr "Depósito de pré-imagem"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:39
+msgid "from"
+msgstr "de"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:277
+#: src/governance/PreimageCard.tsx:43
+msgid "Clear it"
+msgstr "Limpar"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:88
+msgid "A referendum here asks the treasury to pay somebody, in one go or against milestones. Which track it runs on follows from the whole ask, and the bigger the ask the longer it runs and the more it costs to start deciding."
+msgstr "Este referendo pede à tesouraria um pagamento de uma só vez ou por etapas. A trilha depende do valor total pedido; quanto maior o pedido, mais tempo dura e mais custa para iniciar a decisão."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:89
+msgid "Nothing runs if this passes, so the title and description are the whole proposal. Any question for the network goes here."
+msgstr "Nada é executado na rede se passar, então o título e a descrição são toda a proposta. Qualquer consulta à rede vai aqui."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:90
+msgid "Registrars check identities and username authorities hand out usernames. Passing this adds or removes one of them."
+msgstr "Registradores verificam identidades e autoridades de nomes de usuário distribuem nomes de usuário. Aprovar isto adiciona ou remove um deles."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:91
+msgid "If this passes, the referendum picked below stops and both of its deposits can be claimed back."
+msgstr "Se passar, o referendo escolhido abaixo é encerrado e ambos os depósitos podem ser recuperados."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:92
+msgid "If this passes, the referendum picked below stops and both of its deposits are slashed."
+msgstr "Se passar, o referendo escolhido abaixo é encerrado e ambos os depósitos são confiscados."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:164
+msgid "Spender"
+msgstr "Gasto da tesouraria"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:176
+#: src/governance/ProposeModal.tsx:180
+msgid "Pick the referendum to stop"
+msgstr "Escolha o referendo a encerrar"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:184
+#: src/governance/ProposeModal.tsx:265
+msgid "Still reading the chain, so give it a moment"
+msgstr "Ainda lendo a blockchain, aguarde um instante"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:203
+msgid "in {daySpan} · #{value2}"
+msgstr "em {daySpan} · #{value2}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:223
+msgid "Over every cap"
+msgstr "Acima de todos os limites"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:233
+#: src/governance/ProposeModal.tsx:540
+msgid "{value1} bytes · holds {amount} {symbol}"
+msgstr "{value1} bytes · retém {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:266
+msgid "This account does not clear the identity standard"
+msgstr "Esta conta não atende ao critério de identidade"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:269
+#: src/governance/ProposeModal.tsx:550
+msgid "Give it a title, since that is what the list shows"
+msgstr "Dê um título, pois é o que aparece na lista"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:285
+msgid "Every payout needs an amount and an address to pay it to"
+msgstr "Cada pagamento precisa de um valor e de um endereço de destino"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:293
+msgid "One referendum can ask for at most {biggest}"
+msgstr "Um referendo pode pedir no máximo {biggest}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:303
+msgid "A payout has to be dated at least {least} out, or its claim window shuts before the referendum enacts"
+msgstr "O pagamento precisa ser agendado para pelo menos {least} à frente, senão o prazo de resgate vence antes da execução do referendo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:431
+#: src/governance/ProposeModal.tsx:311
+msgid "Open a referendum"
+msgstr "Abrir um referendo"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:335
+#: src/governance/ProposeModal.tsx:340
+#: src/governance/ProposeModal.tsx:481
+msgid "Track"
+msgstr "Trilha"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:347
+msgid "The title and description also go into the System.remark call, where they can't be edited. Check for missing details and typos before you sign."
+msgstr "O título e a descrição também vão na chamada System.remark, onde não podem ser editados. Revise detalhes e erros de digitação antes de assinar."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:351
+#: src/governance/ProposeModal.tsx:589
+msgid "Title"
+msgstr "Título"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:360
+#: src/governance/ProposeModal.tsx:595
+msgid "What it asks for"
+msgstr "O que está sendo pedido"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:367
+#: src/governance/ProposeModal.tsx:602
+msgid "Description"
+msgstr "Descrição"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:371
+#: src/governance/ProposeModal.tsx:606
+msgid "A short summary of the case"
+msgstr "Um breve resumo da proposta"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:391
+msgid "Only an account whose identity a registrar has checked may open one."
+msgstr "Apenas uma conta com identidade verificada por um registrador pode abrir um referendo."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:522
+#: src/accounts/SendManyModal.tsx:109
+#: src/accounts/SendModal.tsx:186
+#: src/chain/EndpointModal.tsx:52
+#: src/governance/ProposeModal.tsx:399
+msgid "Address"
+msgstr "Endereço"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:401
+msgid "Release"
+msgstr "Liberação"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:124
+#: src/governance/ProposeModal.tsx:408
+msgid "Address {value}"
+msgstr "Endereço {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:135
+#: src/governance/ProposeModal.tsx:417
+msgid "Amount {value}"
+msgstr "Valor {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:424
+msgid "Release date for payout {value}"
+msgstr "Data de liberação do pagamento {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:434
+msgid "Remove payout {value}"
+msgstr "Remover pagamento {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/ManageTokensPage.tsx:133
+#: src/accounts/MultisigModal.tsx:60
+#: src/accounts/ProxiedModal.tsx:59
+#: src/accounts/SendManyModal.tsx:164
+#: src/accounts/SubsModal.tsx:161
+#: src/chain/EndpointModal.tsx:47
+#: src/governance/ProposeModal.tsx:459
+msgid "Add"
+msgstr "Adicionar"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:482
+#: src/governance/SettledCard.tsx:89
+msgid "Submission deposit"
+msgstr "Depósito de envio"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:486
+msgid "Opening it holds a submission deposit, and putting the text on chain holds a smaller one that grows with its length. Nothing starts deciding until somebody also places the decision deposit, which can be you or anybody else."
+msgstr "Abrir o referendo retém um depósito de envio, e gravar o texto na blockchain retém um depósito menor que varia conforme o tamanho. A decisão só começa depois que alguém fizer o depósito de decisão, que pode ser você ou qualquer outra pessoa."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:491
+msgid "A date is read against today, not against the day the referendum passes, and this track can take {waitFor} to get there. Each payout is then claimable for {waitFor2}, and whatever nobody claims stays in the treasury."
+msgstr "A data conta a partir de hoje, não do dia em que o referendo passar, e esta trilha pode levar {waitFor} até lá. Depois disso, cada pagamento fica resgatável por {waitFor2}, e o que ninguém resgatar permanece na tesouraria."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:543
+msgid "The old bytes come off in the same signature and their deposit comes back."
+msgstr "Os bytes antigos são removidos na mesma assinatura e o depósito deles volta."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:545
+msgid "The old bytes stay up, since only the account that noted them may clear them."
+msgstr "Os bytes antigos permanecem na rede, pois só a conta que os registrou pode removê-los."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:556
+msgid "It already says exactly that"
+msgstr "O texto já diz exatamente isso"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:564
+msgid "Edit the text of referendum {index}"
+msgstr "Editar texto do referendo {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:580
+msgid "This referendum is still running, so the account that opened it may swap what it says. What it runs is settled and stays settled. This rewrites the pitch and nothing else."
+msgstr "Este referendo ainda está em andamento, então a conta que o abriu pode trocar o texto. O que ele executa já está fixado e não muda. Isto reescreve apenas a apresentação."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:584
+msgid "The new text holds its own deposit by the byte."
+msgstr "O novo texto retém seu próprio depósito por byte."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:649
+msgid "Clear the preimage"
+msgstr "Limpar a pré-imagem"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:657
+msgid "{amount} {symbol} back to {address}"
+msgstr "{amount} {symbol} de volta para {address}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:669
+msgid "{value} bytes are on chain at this account's expense. Clearing them takes the bytes off and gives the deposit back, and only the account that put them there may ask, so this one signs."
+msgstr "{value} bytes estão na blockchain às custas desta conta. Limpá-los remove os bytes e devolve o depósito; como só a conta que os registrou pode pedir, é ela quem assina."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:673
+msgid "Anything still pointing at these bytes loses what they hold. Wait if you noted them for a referendum you have not opened yet."
+msgstr "Qualquer coisa que ainda aponte para esses bytes perderá o conteúdo deles. Espere se você os registrou para um referendo que ainda não abriu."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:719
+msgid "Return the {what} deposit"
+msgstr "Devolver o depósito de {what}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:727
+#: src/governance/ProposeModal.tsx:779
+msgid "{amount} {symbol} to {address}"
+msgstr "{amount} {symbol} para {address}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:739
+msgid "Referendum {poll} is over and the chain is still holding this. It goes back to the account that put it down whoever asks for it, so signing costs the fee and nothing else."
+msgstr "O referendo {poll} terminou e a rede ainda retém este valor. Ele volta para a conta que depositou, independente de quem pedir, então assinar custa apenas a taxa."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:771
+msgid "Pay out spend {index}"
+msgstr "Pagar gasto {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:791
+msgid "The referendum booked this and left the money where it was. Whoever signs pays only the fee, the amount comes out of the treasury and goes to the beneficiary either way."
+msgstr "O referendo reservou este valor e o deixou na tesouraria. Quem assinar paga apenas a taxa; o valor sai da tesouraria e vai para o beneficiário de qualquer forma."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:826
+msgid "Start referendum {index} deciding"
+msgstr "Iniciar decisão do referendo {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:836
+msgid "{trackLabel}, decision deposit {deposit} {symbol}"
+msgstr "{trackLabel}, depósito de decisão de {deposit} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:848
+msgid "Nothing is counted until the decision deposit is down. The track sets what it costs, so there is no amount to pick here. It is held for the length of the referendum and returned afterwards, and it need not come from whoever opened it."
+msgstr "Os votos só passam a contar depois do depósito de decisão. A trilha define o valor, então não há quantia a escolher aqui. Ele fica retido durante o referendo e volta ao final, e não precisa vir de quem abriu a proposta."
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "immediately"
+msgstr "imediatamente"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "in {daySpan}"
+msgstr "em {daySpan}"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:131
+msgid "View on explorer"
+msgstr "Ver no explorador"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:150
+msgid "Approval"
+msgstr "Aprovação"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:154
+msgid "Support"
+msgstr "Apoio"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:166
+#: src/governance/VoteModal.tsx:153
+msgid "Vote"
+msgstr "Votar"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:169
+msgid "Take back"
+msgstr "Retirar voto"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:173
+msgid "Place decision deposit"
+msgstr "Fazer depósito de decisão"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:178
+msgid "Edit the text"
+msgstr "Editar texto"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:39
+msgid "to"
+msgstr "para"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:75
+msgid "Decision deposit"
+msgstr "Depósito de decisão"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:80
+#: src/governance/SettledCard.tsx:95
+msgid "Return it"
+msgstr "Devolver"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:100
+msgid "kept, which is what {outcome} costs"
+msgstr "retido, pois é o custo de {outcome}"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:51
+msgid "Claimable until block {value}, after which the treasury keeps it"
+msgstr "Resgatável até o bloco {value}; depois disso a tesouraria retém o valor"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:53
+msgid "Nobody claimed it in time, so the treasury kept it"
+msgstr "Ninguém resgatou a tempo, então a tesouraria ficou com o valor"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:54
+msgid "The money has moved, and the record clears itself"
+msgstr "O valor foi transferido e o registro se limpa sozinho"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:60
+msgid "Pay out"
+msgstr "Pagar"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:66
+msgid "{worth} {symbol} over {count, plural, =1 {1 call} other {{count} calls}}"
+msgstr "{worth} {symbol} em {count, plural, =0 {0 chamadas} one {{count} chamada} other {{count} chamadas}}"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:103
+msgid "The treasury has booked {count, plural, =1 {1 payment} other {{count} payments}} nobody has claimed yet. Anybody may claim one and the money still goes only where the referendum sent it, so this costs whoever signs the fee and nothing else."
+msgstr "A tesouraria reservou {count, plural, =0 {0 pagamentos} one {{count} pagamento} other {{count} pagamentos}} que ainda não foram resgatados. Qualquer pessoa pode resgatá-los e o valor vai apenas para o destino definido no referendo, então quem assina paga somente a taxa."
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:158
+msgid "{count, plural, =1 {1 deposit} other {{count} deposits}} from finished referenda, and {count2, plural, =1 {1 preimage} other {{count2} preimages}} this account noted. Each one goes back to whoever put it down, and only its own noter may clear a preimage."
+msgstr "{count, plural, =0 {0 depósitos} one {{count} depósito} other {{count} depósitos}} de referendos encerrados e {count2, plural, =0 {0 pré-imagens} one {{count2} pré-imagem} other {{count2} pré-imagens}} registradas por esta conta. Cada valor volta para quem depositou, e somente quem registrou pode limpar a pré-imagem."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:30
+#: src/governance/VoteModal.tsx:229
+msgid "Aye"
+msgstr "A favor"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:31
+#: src/governance/VoteModal.tsx:230
+msgid "Nay"
+msgstr "Contra"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:32
+#: src/governance/VoteModal.tsx:231
+msgid "Abstain"
+msgstr "Abstenção"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:101
+#: src/governance/VoteModal.tsx:320
+msgid "Enter an amount within what this account holds"
+msgstr "Informe um valor dentro do saldo desta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:333
+#: src/governance/VoteModal.tsx:103
+#: src/governance/VoteModal.tsx:322
+msgid "Enter an amount that leaves room for the fees"
+msgstr "Informe um valor que deixe saldo para as taxas"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:112
+#: src/governance/VoteModal.tsx:385
+msgid "Vote on referendum {index}"
+msgstr "Votar no referendo {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:136
+msgid "{track}. Your vote locks the amount you enter. Only winning votes at 1x or higher add a lock period after the referendum ends."
+msgstr "{track}. Seu voto bloqueia o valor informado. Apenas votos vencedores com 1x ou mais adicionam um período de bloqueio após o fim do referendo."
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:369
+#: src/governance/VoteModal.tsx:147
+#: src/governance/VoteModal.tsx:359
+msgid "Estimating…"
+msgstr "Estimando…"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:148
+#: src/governance/VoteModal.tsx:360
+msgid "{maxVote} {symbol} to vote"
+msgstr "{maxVote} {symbol} para votar"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:203
+msgid "Take back the vote on {index}"
+msgstr "Retirar o voto em {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:219
+msgid "Your vote stops counting without starting a new lock period. After signing, choose Release vote locks on your account card. Other locks may still apply."
+msgstr "Seu voto deixa de contar sem iniciar um novo bloqueio. Após assinar, escolha Liberar bloqueios de voto no cartão da conta. Outros bloqueios ainda podem valer."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:228
+msgid "Skip"
+msgstr "Pular"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:315
+msgid "Say how at least one of these should go"
+msgstr "Escolha o voto em pelo menos um referendo"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:348
+msgid "The same amount is locked once across all these votes. Only winning votes at 1x or higher add a lock period, starting when each referendum ends."
+msgstr "O mesmo valor fica bloqueado uma única vez para todos esses votos. Apenas votos vencedores com 1x ou mais adicionam bloqueio, a partir do fim de cada referendo."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:128
+#: src/governance/Voter.tsx:13
+msgid "Connect an extension to sign"
+msgstr "Conecte uma extensão para assinar"
+
+#. js-lingui-explicit-id
+#: src/governance/Voter.tsx:70
+msgid "Voting as"
+msgstr "Votando como"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:164
+#: src/evm/WalletControls.tsx:24
+#: src/evm/WalletControls.tsx:36
+msgid "Signer"
+msgstr "Assinante"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:66
+#: src/evm/bridge.ts:99
+#: src/evm/bridge.ts:129
+msgid "Not a valid 0x address"
+msgstr "Endereço 0x inválido"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:97
+#: src/evm/bridge.ts:119
+msgid "Enter a 0x recipient address"
+msgstr "Informe um endereço 0x de destino"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:98
+#: src/evm/bridge.ts:125
+msgid "Enter a 0x address, not a Numen nu… address"
+msgstr "Informe um endereço 0x, não um endereço Numen nu…"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:100
+#: src/evm/bridge.ts:131
+msgid "Cannot bridge to the zero address"
+msgstr "Não é possível usar a ponte para o endereço zero"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:102
+#: src/evm/bridge.ts:133
+msgid "That is the bridge contract itself. Anything sent there is gone for good"
+msgstr "Esse é o próprio contrato da ponte. Qualquer valor enviado para lá se perde para sempre"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:119
+msgid "Choose or enter a recipient address"
+msgstr "Escolha ou informe um endereço de destino"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:549
+#: src/evm/bridge.ts:122
+msgid "Waiting for chain runtime to verify this address"
+msgstr "Aguardando o runtime da rede verificar este endereço"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:129
+msgid "Not a valid Numen or 0x address"
+msgstr "Endereço Numen ou 0x inválido"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:178
+msgid "Click Self or use a {baseName} wallet address."
+msgstr "Clique em Própria ou use um endereço de carteira {baseName}."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:179
+msgid "Use a {baseName} wallet address."
+msgstr "Use um endereço de carteira {baseName}."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:180
+msgid "This 0x belongs to your Numen account {name} ({address}) and has no key on {baseName}. {hint}"
+msgstr "Este 0x pertence à sua conta Numen {name} ({address}) e não tem chave na {baseName}. {hint}"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:182
+msgid "This 0x belongs to Numen account {address} and has no key on {baseName}. Use a {baseName3} wallet address."
+msgstr "Este 0x pertence à conta Numen {address} e não tem chave na {baseName}. Use um endereço de carteira {baseName3}."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1464
+#: src/evm/erc20.ts:62
+msgid "The token contract refused the transfer"
+msgstr "O contrato do token recusou a transferência"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:127
+msgid "{name} refused {name2}. {detail}"
+msgstr "{name} recusou {name2}. {detail}"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:128
+msgid "{name} could not reach {httpRpc}"
+msgstr "{name} não conseguiu acessar {httpRpc}"
+
+#. js-lingui-explicit-id
+#: src/components/ui/spinner.tsx:12
+msgid "Loading"
+msgstr "Carregando"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:39
+msgid "That endpoint could not be added"
+msgstr "Não foi possível adicionar esse endpoint"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:43
+msgid "Endpoint added"
+msgstr "Endpoint adicionado"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:49
+msgid "A node of your own, for this chain. Point it somewhere else and the balances on screen will be that chain's, read with Numen's decimals."
+msgstr "Um nó próprio para esta rede. Se apontar para outra rede, os saldos na tela serão os dela, lidos com os decimais da Numen."
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:67
+msgid "From the address"
+msgstr "Do endereço"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:89
+msgid "Forget {name}"
+msgstr "Esquecer {name}"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:39
+msgid "proposed"
+msgstr "proposta"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:40
+#: src/chain/governance.ts:250
+msgid "approved"
+msgstr "aprovada"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:41
+#: src/chain/bounties.ts:68
+msgid "looking for a curator"
+msgstr "buscando curador"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:42
+#: src/chain/bounties.ts:69
+msgid "curator asked"
+msgstr "curador convidado"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:43
+#: src/chain/bounties.ts:70
+msgid "active"
+msgstr "ativa"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:44
+#: src/chain/bounties.ts:71
+msgid "awarded"
+msgstr "concedida"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:29
+msgid "Plain ws is only allowed to this machine. Use wss for anything else"
+msgstr "ws sem criptografia só é permitido nesta máquina. Use wss para qualquer outro endereço"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:32
+msgid "An RPC endpoint is a websocket, so ws or wss"
+msgstr "Um endpoint RPC usa websocket, portanto ws ou wss"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:68
+msgid "That endpoint is already in the list"
+msgstr "Esse endpoint já está na lista"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:207
+msgid "not yet"
+msgstr "ainda não"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:208
+msgid "ready"
+msgstr "pronto"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:209
+msgid "paid"
+msgstr "pago"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:210
+msgid "expired"
+msgstr "expirado"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:251
+msgid "rejected"
+msgstr "rejeitado"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:252
+msgid "timed out"
+msgstr "tempo esgotado"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:253
+msgid "cancelled"
+msgstr "cancelado"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:435
+msgid "Called off in"
+msgstr "Encerra sem voto em"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:438
+msgid "Passes in"
+msgstr "Aprova em"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:443
+msgid "Decision ends in"
+msgstr "Decisão termina em"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:156
+#: src/chain/governance.ts:467
+msgid "Track {id}"
+msgstr "Trilha {id}"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:492
+msgid "Vote byte {byte} names no conviction"
+msgstr "O byte de voto {byte} não indica nenhuma convicção"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:122
+msgid "The data looks right. Nobody was met and no formal KYC was run"
+msgstr "Os dados parecem corretos. Não houve encontro presencial nem KYC formal"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:123
+msgid "The registrar knows this account directly and vouches for all of it"
+msgstr "O registrador conhece esta conta diretamente e atesta todos os dados"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:124
+msgid "It was right once. Nothing malicious, and editing the identity lifts it"
+msgstr "Já esteve correto. Não há indício malicioso, e editar a identidade remove este status"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:125
+msgid "Too vague to be worth anything. Editing the identity lifts it"
+msgstr "Vago demais para ter valor. Editar a identidade remove este status"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:126
+msgid "It is wrong, possibly on purpose. An edit will not lift this one"
+msgstr "Está incorreto, possivelmente de propósito. Editar não remove este status"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:127
+msgid "No opinion, which is where every identity starts"
+msgstr "Sem parecer, que é o estado inicial de toda identidade"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:214
+msgid "Give it the suffix its usernames end in"
+msgstr "Informe o sufixo que termina os nomes de usuário"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:215
+msgid "A suffix takes lowercase letters and digits only"
+msgstr "O sufixo aceita apenas letras minúsculas e dígitos"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:216
+msgid "A suffix runs to {maxLength} characters at most"
+msgstr "O sufixo pode ter no máximo {maxLength} caracteres"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:289
+msgid "Checked by a registrar"
+msgstr "Verificada por um registrador"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:290
+msgid "A registrar marked this out of date"
+msgstr "Um registrador marcou como desatualizada"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:291
+msgid "A registrar is being paid to check this"
+msgstr "Um registrador foi pago para verificar isto"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:292
+msgid "No registrar has checked this"
+msgstr "Nenhum registrador verificou isto"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:293
+msgid "A registrar rejected this"
+msgstr "Um registrador rejeitou isto"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:299
+msgid "This account has no on chain identity yet"
+msgstr "Esta conta ainda não tem identidade na blockchain"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:301
+msgid "Add an X, Telegram or Discord handle"
+msgstr "Adicione um perfil de X, Telegram ou Discord"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:305
+msgid "Ask a registrar to check it"
+msgstr "Peça verificação a um registrador"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:306
+msgid "A registrar is checking it"
+msgstr "Um registrador está verificando"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:360
+msgid "Display name"
+msgstr "Nome de exibição"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:361
+msgid "Avatar"
+msgstr "Avatar"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:362
+msgid "Bio"
+msgstr "Bio"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:363
+msgid "Website"
+msgstr "Site"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:364
+msgid "Email"
+msgstr "E-mail"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:373
+msgid "The name this account goes by"
+msgstr "O nome pelo qual esta conta é conhecida"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:375
+msgid "The first line is the Short Bio; the rest is the Full Bio."
+msgstr "A primeira linha é a bio curta; o restante é a bio completa."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:563
+#: src/chain/papi.ts:462
+msgid "The chain refused it"
+msgstr "A rede recusou a chamada"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:527
+msgid "{count} of them"
+msgstr "{count} deles"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:617
+msgid "a preimage the chain no longer holds"
+msgstr "uma pré-imagem que a rede não mantém mais"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:628
+msgid "a call this build cannot read"
+msgstr "uma chamada que esta versão não consegue ler"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:793
+msgid "Chain uses address format {prefix}, this wallet is built for {expected}"
+msgstr "A rede usa formato de endereço {prefix}, mas esta carteira foi compilada para {expected}"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:796
+msgid "Chain carries {decimals} decimals, this wallet is built for {expected}"
+msgstr "A rede usa {decimals} decimais, mas esta carteira foi compilada para {expected}"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:799
+msgid "Chain names no token symbol in its spec"
+msgstr "A rede não informa símbolo de token na especificação"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:525
+#: src/chain/papi.ts:852
+msgid "Not the session keys this chain takes"
+msgstr "Não são as chaves de sessão aceitas por esta rede"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:876
+msgid "A proposal has to ask for something"
+msgstr "A proposta precisa pedir alguma coisa"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:910
+msgid "Track {track} takes no proposals"
+msgstr "A trilha {track} não aceita propostas"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1011
+msgid "That call is no longer waiting on signatures"
+msgstr "Essa chamada não está mais aguardando assinaturas"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1025
+msgid "Session keys changed. Register the new keys."
+msgstr "Chaves de sessão alteradas. Registre as novas chaves."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1235
+msgid "Enter the amount to bond"
+msgstr "Informe o valor da garantia"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1239
+msgid "This chain sets the stake amount"
+msgstr "Esta rede define o valor do stake"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1301
+msgid "No block available for validator data"
+msgstr "Nenhum bloco disponível para os dados do validador"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1450
+msgid "Only an EVM wallet moves tokens on this chain"
+msgstr "Apenas uma carteira EVM movimenta tokens nesta rede"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1793
+msgid "Call data is a 0x hex string"
+msgstr "Os dados da chamada devem ser uma string hex 0x"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2032
+msgid "This runtime sets no weight limit for a transaction"
+msgstr "Este runtime não define limite de peso para transações"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2084
+msgid "This chain does not dispatch calls for EVM wallets"
+msgstr "Esta rede não despacha chamadas para carteiras EVM"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2120
+msgid "Transaction reverted on chain"
+msgstr "Transação revertida na blockchain"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:15
+msgid "This chain does not take that call"
+msgstr "Esta rede não aceita essa chamada"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:16
+msgid "This account cannot pay the fee"
+msgstr "Esta conta não tem saldo para pagar a taxa"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:17
+msgid "Something this account signed earlier has not landed yet"
+msgstr "Algo assinado antes por esta conta ainda não entrou em um bloco"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:18
+msgid "This was already sent"
+msgstr "Isto já foi enviado"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:19
+msgid "The signature does not match what was signed"
+msgstr "A assinatura não corresponde ao conteúdo assinado"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:20
+msgid "This was signed too long ago and has expired"
+msgstr "Isto foi assinado há muito tempo e expirou"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:21
+msgid "The block is full, try again"
+msgstr "O bloco está cheio, tente novamente"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:22
+msgid "A call the block author owes this block failed"
+msgstr "Falhou uma chamada obrigatória do autor deste bloco"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:23
+msgid "Only the block author may send that call"
+msgstr "Apenas o autor do bloco pode enviar essa chamada"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:24
+msgid "This account may not sign on this chain"
+msgstr "Esta conta não pode assinar nesta rede"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:25
+msgid "The wallet and the chain disagree on what gets signed"
+msgstr "A carteira e a rede divergem sobre o formato da assinatura"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:26
+msgid "Nothing authorised this call"
+msgstr "Nada autorizou esta chamada"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:30
+msgid "The chain could not resolve the address"
+msgstr "A rede não conseguiu resolver o endereço"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:31
+msgid "Nothing on this chain checks an unsigned call like this"
+msgstr "Nada nesta rede valida uma chamada sem assinatura como esta"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:36
+msgid "The chain turned this down"
+msgstr "A rede recusou esta operação"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:37
+msgid "The chain turned this down with code {value}"
+msgstr "A rede recusou com o código {value}"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:40
+msgid "The chain turned this down for {reason}"
+msgstr "A rede recusou por {reason}"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:119
+msgid "Any, the whole account"
+msgstr "Qualquer ação, a conta inteira"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:120
+msgid "Everything but moving funds"
+msgstr "Tudo, exceto movimentar fundos"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:121
+msgid "Governance only"
+msgstr "Apenas governança"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:108
+msgid "The browser blocked the sign in window"
+msgstr "O navegador bloqueou a janela de login"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:128
+msgid "{provider} said no"
+msgstr "{provider} recusou"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:133
+msgid "That window closed with nothing proved"
+msgstr "A janela fechou sem comprovar nada"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:168
+msgid "Native"
+msgstr "Nativo"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:188
+msgid "Copy {label} address"
+msgstr "Copiar endereço {label}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:189
+#: src/bridge/BridgeView.tsx:191
+msgid "View {label}"
+msgstr "Ver {label}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:364
+#: src/bridge/BridgeView.tsx:590
+msgid "Could not verify whether this 0x belongs to a Numen account. Try again."
+msgstr "Não foi possível verificar se este 0x pertence a uma conta Numen. Tente novamente."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:429
+msgid "Could not read {name} balance"
+msgstr "Não foi possível ler o saldo em {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:453
+msgid "Could not connect {name}"
+msgstr "Não foi possível conectar {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:470
+msgid "Could not open {name} in {name2}"
+msgstr "Não foi possível abrir {name} em {name2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:306
+#: src/bridge/BridgeView.tsx:485
+msgid "{name} added to {name2}"
+msgstr "{name} adicionada a {name2}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:488
+msgid "{name} refused {name2}"
+msgstr "{name} recusou {name2}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:502
+msgid "{symbol} added to {name} on {name3}"
+msgstr "{symbol} adicionado a {name} na {name3}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:505
+msgid "Could not import token on {name}"
+msgstr "Não foi possível importar o token em {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:566
+msgid "Reading bridge fee from chain"
+msgstr "Lendo a taxa da ponte na rede"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:570
+msgid "More than this account can bridge after the bridge fee"
+msgstr "Acima do que esta conta pode enviar pela ponte após a taxa"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:578
+msgid "Leave enough {symbol} for Numen gas"
+msgstr "Deixe {symbol} suficiente para o gas na Numen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:623
+#: src/bridge/BridgeView.tsx:670
+msgid "{name} sent it"
+msgstr "{name} enviou a transação"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:152
+#: src/bridge/BridgeView.tsx:628
+#: src/bridge/BridgeView.tsx:674
+msgid "{name} turned it down"
+msgstr "{name} recusou a operação"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:640
+msgid "Reading {name} balance"
+msgstr "Lendo saldo na {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:644
+msgid "More than this account holds on {name}"
+msgstr "Acima do que esta conta tem na {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:648
+msgid "Needs ETH on {name} for gas"
+msgstr "Precisa de ETH na {name} para gas"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:707
+msgid "EVM wallet"
+msgstr "Carteira EVM"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:710
+msgid "Connect {walletName}"
+msgstr "Conectar {walletName}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:712
+msgid "Use {name}"
+msgstr "Usar {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:714
+#: src/bridge/BridgeView.tsx:715
+msgid "Bridge to {name}"
+msgstr "Enviar para {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:720
+#: src/bridge/BridgeView.tsx:741
+msgid "You receive"
+msgstr "Você recebe"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:721
+msgid "{value1} {baseSymbol} (ERC-20 on {name})"
+msgstr "{value1} {baseSymbol} (ERC-20 na {name})"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:724
+#: src/bridge/BridgeView.tsx:745
+#: src/bridge/BridgeView.tsx:782
+msgid "Bridge fee"
+msgstr "Taxa da ponte"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:728
+#: src/bridge/BridgeView.tsx:735
+#: src/bridge/BridgeView.tsx:749
+msgid "Reading…"
+msgstr "Lendo…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:731
+#: src/bridge/BridgeView.tsx:753
+msgid "Total debited"
+msgstr "Total debitado"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:734
+msgid "{amount} {symbol} + Numen gas"
+msgstr "{amount} {symbol} + gas na Numen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+#: src/bridge/BridgeView.tsx:756
+msgid "Delivery"
+msgstr "Entrega"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+msgid "Automatic after GRANDPA finality"
+msgstr "Automática após a finalização GRANDPA"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:742
+msgid "{value1} {symbol} (native on {name})"
+msgstr "{value1} {symbol} (nativo na {name})"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:747
+msgid "{amount} ETH"
+msgstr "{amount} ETH"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:750
+msgid "Needs {name}"
+msgstr "Precisa de {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:754
+msgid "{value1} {baseSymbol} + {name} ETH gas"
+msgstr "{value1} {baseSymbol} + gas em ETH na {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:756
+msgid "Automatic after {name} finality"
+msgstr "Automática após a finalização da {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:763
+msgid "holds {numenTransferable} {symbol}"
+msgstr "tem {numenTransferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:766
+msgid "Add {name} to view balance"
+msgstr "Adicione {name} para ver o saldo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:78
+#: src/bridge/BridgeView.tsx:768
+msgid "reading…"
+msgstr "lendo…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:770
+msgid "holds {amount} {symbol}"
+msgstr "tem {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:777
+#: src/bridge/BridgeView.tsx:777
+msgid "{walletName} on {name}"
+msgstr "{walletName} na {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:790
+msgid "No EVM wallet on this browser."
+msgstr "Nenhuma carteira EVM neste navegador."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:792
+msgid "Bridge transfers require an EVM signature from a browser wallet so the Hyperlane relayer can index and deliver them."
+msgstr "Transferências pela ponte exigem uma assinatura EVM de uma carteira do navegador para que o relayer da Hyperlane possa indexá-las e entregá-las."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:800
+#: src/bridge/BridgeView.tsx:814
+msgid "Video tutorial"
+msgstr "Tutorial em vídeo"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:801
+#: src/bridge/BridgeView.tsx:815
+msgid "Watch bridge video tutorial on docs.numen-network.org"
+msgstr "Assistir ao tutorial em vídeo da ponte em docs.numen-network.org"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:809
+msgid "Bridge {symbol}"
+msgstr "Ponte de {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:186
+#: src/accounts/SendManyModal.tsx:96
+#: src/accounts/SendModal.tsx:175
+#: src/accounts/TokenSendModal.tsx:130
+#: src/bridge/BridgeView.tsx:827
+msgid "From"
+msgstr "De"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:832
+#: src/bridge/BridgeView.tsx:837
+msgid "Swap direction"
+msgstr "Inverter direção"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:853
+#: src/bridge/BridgeView.tsx:875
+msgid "Sender"
+msgstr "Remetente"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:106
+#: src/bridge/BridgeView.tsx:856
+msgid "Not connected"
+msgstr "Desconectado"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/SignerPicker.tsx:144
+#: src/accounts/SignerPicker.tsx:184
+#: src/bridge/BridgeView.tsx:864
+msgid "Connect"
+msgstr "Conectar"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:899
+#: src/bridge/BridgeView.tsx:906
+#: src/bridge/BridgeView.tsx:945
+msgid "Recipient on {name}"
+msgstr "Destinatário na {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:900
+msgid "checking…"
+msgstr "verificando…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:928
+msgid "Self"
+msgstr "Própria"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:938
+msgid "Self-custody {name} 0x address only. Exchange deposit addresses will lose funds."
+msgstr "Apenas endereço 0x de autocustódia na {name}. Endereços de depósito de corretoras causarão perda dos fundos."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:963
+msgid "This account is not activated yet. Bridged {symbol} must be claimed once it holds {symbol2} for gas. Do not send to an exchange."
+msgstr "Esta conta ainda não foi ativada. Os {symbol} recebidos pela ponte precisarão ser resgatados assim que ela tiver {symbol2} para o gas. Não envie para corretoras."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:968
+msgid "Self-custody {name} address only. Exchange deposit addresses will lose funds."
+msgstr "Apenas endereço de autocustódia na {name}. Endereços de depósito de corretoras causarão perda dos fundos."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:969
+msgid "{name} 0x address only. Do not enter a nu… or exchange address."
+msgstr "Apenas endereço 0x na {name}. Não informe um endereço nu… nem de corretora."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:985
+msgid "max {maxSendable} {sourceSymbol}"
+msgstr "máx. {maxSendable} {sourceSymbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1023
+msgid "Route"
+msgstr "Rota"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Testnet"
+msgstr "Rede de teste"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Mainnet"
+msgstr "Rede principal"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1032
+#: src/bridge/BridgeView.tsx:1037
+msgid "Numen bridge"
+msgstr "Ponte Numen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "{name} asset"
+msgstr "Ativo na {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "ERC-20 ({value} decimals)"
+msgstr "ERC-20 ({value} decimais)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1052
+msgid "Domains"
+msgstr "Domínios"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1058
+msgid "Add {name} to {name2} to view balance on {name3}"
+msgstr "Adicione {name} em {name2} para ver o saldo na {name3}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1067
+msgid "Add {network}"
+msgstr "Adicionar {network}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1071
+msgid "Import {baseSymbol} into {name} so the balance shows on {name3}"
+msgstr "Importe {baseSymbol} em {name} para exibir o saldo na {name3}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1081
+msgid "Import {network} {baseSymbol}"
+msgstr "Importar {baseSymbol} ({network})"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1090
+msgid "Session transfers"
+msgstr "Transferências desta sessão"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1100
+msgid "No bridge transfers in this session."
+msgstr "Nenhuma transferência pela ponte nesta sessão."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1127
+msgid "To {recipient}"
+msgstr "Para {recipient}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1133
+msgid "Tx"
+msgstr "Tx"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:105
+msgid "watch"
+msgstr "observação"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:108
+msgid "local"
+msgstr "local"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:109
+#: src/accounts/AccountCard.tsx:283
+msgid "extension"
+msgstr "extensão"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:110
+msgid "multisig"
+msgstr "multiassinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:111
+msgid "proxied"
+msgstr "representada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:176
+msgid "You have Frontier {symbol} to claim"
+msgstr "Você tem {symbol} da Frontier para resgatar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:177
+msgid "{amount} {symbol} from before the EVM upgrade"
+msgstr "{amount} {symbol} de antes da atualização EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:203
+msgid "Needs {symbol} at the Numen address for the fee"
+msgstr "Precisa de {symbol} no endereço Numen para a taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:207
+msgid "You have {symbol} to claim"
+msgstr "Você tem {symbol} para resgatar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:240
+msgid "Copy {kind} address"
+msgstr "Copiar endereço {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:244
+#: src/accounts/AccountCard.tsx:246
+#: src/accounts/ManageTokensPage.tsx:117
+#: src/accounts/ManageTokensPage.tsx:123
+#: src/accounts/ManageTokensPage.tsx:177
+#: src/accounts/ManageTokensPage.tsx:183
+#: src/accounts/TokenBalancesModal.tsx:113
+#: src/accounts/TokenBalancesModal.tsx:119
+msgid "View on the explorer"
+msgstr "Ver no explorador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Edit the on chain identity"
+msgstr "Editar identidade na blockchain"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Set an on chain identity"
+msgstr "Registrar identidade na blockchain"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:337
+#: src/accounts/JudgementModal.tsx:55
+msgid "Withdraw the request"
+msgstr "Retirar solicitação"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:320
+#: src/accounts/JudgementModal.tsx:55
+msgid "Ask a registrar"
+msgstr "Pedir a um registrador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:332
+#: src/accounts/SubsModal.tsx:98
+msgid "Sub accounts"
+msgstr "Subcontas"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:333
+#: src/accounts/IdentityModal.tsx:275
+msgid "Clear on chain identity"
+msgstr "Apagar identidade na blockchain"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:339
+#: src/accounts/activity.ts:315
+#: src/accounts/SubsModal.tsx:198
+msgid "Reject the parent identity"
+msgstr "Rejeitar a identidade principal"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:347
+#: src/accounts/activity.ts:328
+#: src/accounts/JudgeModal.tsx:85
+msgid "Judge an identity"
+msgstr "Julgar uma identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:348
+#: src/accounts/activity.ts:340
+#: src/accounts/JudgeModal.tsx:204
+msgid "Set the judgement fee"
+msgstr "Definir taxa de julgamento"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:355
+#: src/accounts/activity.ts:192
+#: src/accounts/DelegateModal.tsx:344
+#: src/accounts/DelegateModal.tsx:452
+msgid "Delegate votes"
+msgstr "Delegar votos"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:356
+#: src/accounts/activity.ts:201
+#: src/accounts/DelegateModal.tsx:537
+msgid "Take a delegation back"
+msgstr "Revogar delegação"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:361
+#: src/accounts/activity.ts:204
+#: src/accounts/ProxyModal.tsx:66
+msgid "Add proxy"
+msgstr "Adicionar procurador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:362
+#: src/accounts/activity.ts:209
+#: src/accounts/ProxyModal.tsx:135
+msgid "Remove proxy"
+msgstr "Remover procurador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:376
+msgid "Add {name} to {name2}"
+msgstr "Adicionar {name} a {name2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:385
+#: src/accounts/PasswordModal.tsx:44
+msgid "Change password"
+msgstr "Alterar senha"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:389
+#: src/accounts/BackupModal.tsx:31
+msgid "Create a backup file"
+msgstr "Criar arquivo de backup"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:390
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive an account"
+msgstr "Derivar uma conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:396
+#: src/accounts/PendingModal.tsx:62
+msgid "Multisig approvals"
+msgstr "Aprovações multisig"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:405
+#: src/accounts/SignModal.tsx:123
+msgid "Sign a message"
+msgstr "Assinar uma mensagem"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:409
+#: src/accounts/VestingModal.tsx:140
+msgid "Vesting"
+msgstr "Vesting"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:410
+#: src/accounts/UnlockModal.tsx:148
+msgid "Release vote locks"
+msgstr "Liberar bloqueios de voto"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:415
+msgid "Identity"
+msgstr "Identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:416
+#: src/accounts/RegistrarField.tsx:28
+msgid "Registrar"
+msgstr "Registrador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:420
+msgid "Validator"
+msgstr "Validador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:422
+msgid "Seat and session keys"
+msgstr "Vaga e chaves de sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:427
+msgid "Delegate"
+msgstr "Delegar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:430
+#: src/accounts/ForgetModal.tsx:39
+msgid "Forget this account"
+msgstr "Esquecer esta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:487
+msgid "View Numen-only 0x address"
+msgstr "Ver endereço 0x somente Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:496
+msgid "Account menu"
+msgstr "Menu da conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:522
+msgid "transferable {amount}"
+msgstr "transferível {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:523
+msgid "locked {amount}"
+msgstr "bloqueado {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:537
+msgid "Send"
+msgstr "Enviar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:542
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+msgid "Receive"
+msgstr "Receber"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:546
+msgid "Tokens"
+msgstr "Tokens"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Clear all"
+msgstr "Limpar tudo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:49
+msgid "call"
+msgstr "chamada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:52
+msgid "refused"
+msgstr "recusada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:55
+msgid "transaction"
+msgstr "transação"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:66
+msgid "Copy transaction hash"
+msgstr "Copiar hash da transação"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:126
+msgid "{value1} of {value2} failed"
+msgstr "{value1} de {value2} falharam"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:158
+msgid "Dismiss"
+msgstr "Dispensar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:162
+msgid "Edit and retry"
+msgstr "Corrigir e reenviar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:199
+msgid "Gone when the tab closes"
+msgstr "Some ao fechar a aba"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:204
+#: src/accounts/ActivitySheet.tsx:205
+msgid "Needs attention"
+msgstr "Requer atenção"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:212
+msgid "History"
+msgstr "Histórico"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:215
+msgid "Nothing sent yet. Every call any account in this wallet signs shows up here, which is all the wallet keeps. The chain's own record belongs to the explorer."
+msgstr "Nada enviado ainda. Toda chamada assinada por qualquer conta desta carteira aparece aqui, que é tudo o que a carteira guarda. O registro completo da rede fica no explorador."
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:218
+msgid "Sent from this tab"
+msgstr "Enviado desta aba"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:58
+#: src/accounts/SignerPicker.tsx:121
+msgid "Browser extension"
+msgstr "Extensão do navegador"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:59
+msgid "New account"
+msgstr "Nova conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:60
+msgid "From seed"
+msgstr "Por seed"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:61
+msgid "Watch only"
+msgstr "Somente leitura"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:100
+msgid "Write this down"
+msgstr "Anote isto"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:109
+msgid "The secret seed value for this account. Ensure that you keep this in a safe place, with access to the seed you can re-create the account."
+msgstr "A frase secreta desta conta. Guarde-a em um local seguro; com acesso à seed você pode recriar a conta."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:113
+msgid "Mnemonic seed"
+msgstr "Seed mnemônica"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:127
+msgid "Raw seed"
+msgstr "Seed bruta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:135
+msgid "I have written the seed down somewhere safe"
+msgstr "Anotei a seed em um lugar seguro"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:214
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} connected"
+msgstr "{count, plural, =0 {0 contas conectadas} one {{count} conta conectada} other {{count} contas conectadas}}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:215
+msgid "{name} shared no accounts"
+msgstr "{name} não compartilhou contas"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:223
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} imported"
+msgstr "{count, plural, =0 {0 contas importadas} one {{count} conta importada} other {{count} contas importadas}}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:224
+msgid "{value} shared no accounts"
+msgstr "{value} não compartilhou contas"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:231
+msgid "{name} refused the connection"
+msgstr "{name} recusou a conexão"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:238
+msgid "No signing extension found. Install one and reload the page."
+msgstr "Nenhuma extensão de assinatura encontrada. Instale uma e recarregue a página."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:239
+msgid "{value} refused the connection"
+msgstr "{value} recusou a conexão"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:249
+#: src/accounts/JudgeModal.tsx:76
+#: src/accounts/payments.ts:21
+#: src/accounts/SendModal.tsx:119
+#: src/accounts/VestingModal.tsx:279
+msgid "Enter a Numen or EVM address"
+msgstr "Informe um endereço Numen ou EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:257
+#: src/accounts/AddAccountModal.tsx:335
+msgid "Watched account"
+msgstr "Conta observada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:259
+msgid "Watch account added"
+msgstr "Conta observada adicionada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:269
+#: src/accounts/PasswordModal.tsx:25
+msgid "Set a password. An empty one stores the account unencrypted"
+msgstr "Defina uma senha. Deixá-la vazia guarda a conta sem criptografia"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:270
+#: src/accounts/DeriveModal.tsx:38
+msgid "The two passwords do not match"
+msgstr "As duas senhas não coincidem"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:289
+msgid "That account could not be stored"
+msgstr "Não foi possível salvar essa conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:292
+msgid "Account created"
+msgstr "Conta criada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:304
+#: src/accounts/FromJsonModal.tsx:38
+msgid "Account imported"
+msgstr "Conta importada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:343
+msgid "Password"
+msgstr "Senha"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:351
+msgid "Repeat password"
+msgstr "Repita a senha"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:372
+msgid "Source"
+msgstr "Origem"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:393
+msgid "No wallet extension found"
+msgstr "Nenhuma extensão de carteira encontrada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:396
+msgid "Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this page inside MetaMask's browser."
+msgstr "Instale MetaMask, Rabby ou uma extensão Substrate e recarregue. No celular, abra esta página no navegador da MetaMask."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:403
+#: src/accounts/AddAccountModal.tsx:413
+msgid "Extension"
+msgstr "Extensão"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:440
+msgid "Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account."
+msgstr "Sua carteira EVM guarda as chaves e assina saques, transferências de tokens, votos de governança e vesting. Identidade e staking exigem uma conta Numen."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:441
+msgid "Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account."
+msgstr "Sua carteira EVM guarda as chaves e assina saques e transferências de tokens. Governança, identidade e staking exigem uma conta Numen."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:442
+msgid "Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over."
+msgstr "Sua extensão guarda as chaves e assina cada transferência. A carteira Numen vê apenas os endereços fornecidos por ela."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:460
+msgid "Reroll"
+msgstr "Gerar outra"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:467
+msgid "The account is kept in this browser, encrypted with this password. Losing both the password and the seed loses it."
+msgstr "A conta fica neste navegador, criptografada com esta senha. Perder a senha e a seed faz perder a conta."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:479
+msgid "Numen (nu…) seeds only"
+msgstr "Somente seeds Numen (nu…)"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:481
+msgid "MetaMask and EVM seeds do not work here. Connect your extension instead."
+msgstr "Seeds da MetaMask e EVM não funcionam aqui. Em vez disso, conecte sua extensão."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:486
+msgid "Use extension"
+msgstr "Usar extensão"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:490
+msgid "Seed"
+msgstr "Seed"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:494
+msgid "twelve words, or a seed and //path"
+msgstr "doze palavras, ou uma seed e //caminho"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:506
+msgid "Numen address"
+msgstr "Endereço Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not an EVM address"
+msgstr "Não é um endereço EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not a Numen or EVM address"
+msgstr "Não é um endereço Numen ou EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:301
+msgid "Use this address"
+msgstr "Usar este endereço"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Numen account"
+msgstr "Conta Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Resolving…"
+msgstr "Resolvendo…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:385
+msgid "nu… or 0x…"
+msgstr "nu… ou 0x…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:444
+msgid "transferable {amount} {symbol}"
+msgstr "transferível {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:477
+msgid "Numen account {resolved}"
+msgstr "Conta Numen {resolved}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:479
+msgid "EVM address {matchedTypedEvm}"
+msgstr "Endereço EVM {matchedTypedEvm}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AmountField.tsx:70
+msgid "MAX"
+msgstr "MÁX"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:51
+msgid "Account password"
+msgstr "Senha da conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:104
+#: src/accounts/SignModal.tsx:136
+msgid "Unlocks this account for one signature"
+msgstr "Desbloqueia esta conta para uma assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:170
+msgid "Estimating fee…"
+msgstr "Estimando taxa…"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol} for {payers} accounts"
+msgstr "Taxa estimada de {fee} {symbol} para {payers} contas"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol}"
+msgstr "Taxa estimada de {fee} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:175
+msgid "{payer} has only {payable} {symbol} spendable, not enough for the fee"
+msgstr "{payer} tem apenas {payable} {symbol} disponíveis, insuficiente para a taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:268
+msgid "Nothing was sent"
+msgstr "Nada foi enviado"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:352
+msgid "One of {threshold} signatures. Nothing runs until the rest are in, and starting it holds a small deposit from this account until it does."
+msgstr "Uma de {threshold} assinaturas. Nada é executado até chegarem as restantes, e iniciar retém um pequeno depósito desta conta até lá."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:353
+msgid "This account registered the one above as a proxy, so the chain runs the call as this account."
+msgstr "Esta conta registrou a conta acima como procurador, então a rede executa a chamada como esta conta."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:358
+msgid "Signing as"
+msgstr "Assinando como"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:464
+#: src/accounts/SignModal.tsx:104
+msgid "Connect the EVM wallet for this account first"
+msgstr "Conecte primeiro a carteira EVM desta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:488
+msgid "That account could not be opened"
+msgstr "Não foi possível abrir essa conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:560
+msgid "Cancelled in wallet"
+msgstr "Cancelado na carteira"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:22
+#: src/accounts/ForgetModal.tsx:28
+#: src/accounts/FromJsonModal.tsx:41
+msgid "That account could not be read"
+msgstr "Não foi possível ler essa conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:26
+msgid "Backup file saved"
+msgstr "Arquivo de backup salvo"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:33
+msgid "Save file"
+msgstr "Salvar arquivo"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:44
+msgid "The file carries this account under the same password, so it restores {name} into any wallet that reads the polkadot-js format."
+msgstr "O arquivo guarda esta conta com a mesma senha, permitindo restaurar {name} em qualquer carteira compatível com o formato polkadot-js."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:36
+msgid "Nothing is waiting at this account's EVM address"
+msgstr "Não há nada aguardando no endereço EVM desta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:44
+msgid "Sign and claim"
+msgstr "Assinar e resgatar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:56
+msgid "Someone paid this account's EVM address before the account existed. Claiming moves the funds here."
+msgstr "Alguém enviou fundos para o endereço EVM desta conta antes de ela existir. Resgatar move o saldo para cá."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:60
+#: src/accounts/TokenFields.tsx:106
+#: src/accounts/VestingModal.tsx:309
+msgid "To"
+msgstr "Para"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:72
+msgid "EVM address"
+msgstr "Endereço EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:73
+msgid "held at"
+msgstr "retido em"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:75
+msgid "amount"
+msgstr "valor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:23
+msgid "{weight}, locked {value2}"
+msgstr "{weight}, bloqueado por {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:25
+msgid "while it stands"
+msgstr "toda a vigência"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:26
+msgid "{weight}, no lock"
+msgstr "{weight}, sem bloqueio"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:30
+#: src/accounts/ConvictionField.tsx:35
+msgid "Conviction"
+msgstr "Convicção"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:76
+msgid "Tracks"
+msgstr "Trilhas"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:111
+#: src/accounts/SendModal.tsx:34
+msgid "Single"
+msgstr "Única"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:112
+msgid "Multiple"
+msgstr "Múltiplas"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:253
+msgid "Enter the Numen or EVM address to delegate to"
+msgstr "Informe o endereço Numen ou EVM para quem delegar"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:256
+msgid "Enter an address other than the delegating accounts"
+msgstr "Informe um endereço diferente das contas delegadoras"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:258
+#: src/accounts/DelegateModal.tsx:526
+msgid "Pick at least one track"
+msgstr "Escolha pelo menos uma trilha"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:297
+msgid "Delegate to"
+msgstr "Delegar para"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:334
+#: src/accounts/DelegateModal.tsx:434
+msgid "Nothing to send for the tracks picked"
+msgstr "Nada para enviar nas trilhas escolhidas"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:361
+#: src/accounts/DelegateModal.tsx:472
+#: src/accounts/DelegateModal.tsx:480
+msgid "Delegating as"
+msgstr "Delegando como"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:370
+msgid "{lockable} {symbol} to delegate"
+msgstr "{lockable} {symbol} para delegar"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:461
+msgid "Unlocks each account for its signatures"
+msgstr "Desbloqueia cada conta para suas assinaturas"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:500
+msgid "All each account holds, less fees"
+msgstr "Todo o saldo de cada conta, menos as taxas"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:552
+msgid "The votes come back to {name}. The balance behind them stays locked for as long as the conviction it was delegated under."
+msgstr "Os votos voltam para {name}. O saldo por trás deles continua bloqueado pelo prazo da convicção usada na delegação."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:34
+msgid "Set a password. An empty one stores the key unencrypted"
+msgstr "Defina uma senha. Deixá-la vazia guarda a chave sem criptografia"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:52
+msgid "That path could not be derived"
+msgstr "Não foi possível derivar esse caminho"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:56
+msgid "Account derived"
+msgstr "Conta derivada"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive"
+msgstr "Derivar"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:62
+msgid "The new account comes out of {name} and the path below. Both are needed to restore it, so keep the path with the seed."
+msgstr "A nova conta é derivada de {name} e do caminho abaixo. Ambos são necessários para restaurá-la, então guarde o caminho junto à seed."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:65
+msgid "Derivation path"
+msgstr "Caminho de derivação"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:86
+msgid "Password for {name}"
+msgstr "Senha de {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:95
+msgid "New account password"
+msgstr "Senha da nova conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:104
+msgid "Repeat"
+msgstr "Repetir"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:76
+msgid "{name} would not say which accounts it holds"
+msgstr "{name} não informou quais contas possui"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:134
+msgid "More than that address can send"
+msgstr "Acima do que esse endereço pode enviar"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:146
+msgid "{name} is sending it"
+msgstr "{name} está enviando"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:161
+#: src/accounts/EvmSendModal.tsx:176
+msgid "Send from EVM"
+msgstr "Enviar via EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:168
+msgid "No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here can move those funds without it."
+msgstr "Nenhuma carteira EVM neste navegador. A chave do endereço EVM fica nela, então nada aqui pode movimentar esses fundos sem ela."
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:178
+msgid "Ask {name}"
+msgstr "Pedir a {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:190
+msgid "holds {there} {value2}"
+msgstr "tem {there} {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:195
+msgid "{name} has not been let into this address, so nothing here can move what sits there"
+msgstr "{name} não tem acesso a este endereço, então nada aqui pode movimentar o que está nele"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:216
+msgid "Into"
+msgstr "Para"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:219
+msgid "This account is that EVM address, so its balance is already here"
+msgstr "Esta conta já é esse endereço EVM, então o saldo dela já está aqui"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:236
+msgid "MAX keeps {amount} {symbol} back for gas."
+msgstr "MÁX reserva {amount} {symbol} para o gas."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:34
+msgid "Account forgotten"
+msgstr "Conta esquecida"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:40
+msgid "Forget"
+msgstr "Esquecer"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:55
+msgid "This browser holds the only copy of {name}. Without the seed or a backup file, the funds go with it."
+msgstr "Este navegador guarda a única cópia de {name}. Sem a seed ou um arquivo de backup, os fundos se perdem junto."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:56
+msgid "This removes {name} from the wallet view. Funds on chain are not affected."
+msgstr "Isto remove {name} da lista da carteira. Os fundos na blockchain não são afetados."
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:24
+msgid "Choose a keystore file"
+msgstr "Escolha um arquivo keystore"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:25
+msgid "Enter the password for this file"
+msgstr "Digite a senha deste arquivo"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:31
+msgid "{name} is not a JSON file"
+msgstr "{name} não é um arquivo JSON"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:49
+msgid "Import from JSON"
+msgstr "Importar de JSON"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:51
+msgid "Import"
+msgstr "Importar"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:60
+msgid "Keystore file"
+msgstr "Arquivo keystore"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:70
+msgid "File password"
+msgstr "Senha do arquivo"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Expand group"
+msgstr "Expandir grupo"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Collapse group"
+msgstr "Recolher grupo"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:125
+msgid "Group menu"
+msgstr "Menu do grupo"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "New accounts land here"
+msgstr "Novas contas entram aqui"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "Drop accounts here"
+msgstr "Solte contas aqui"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityLine.tsx:36
+msgid "{bytes} bytes, {value2} is the most the chain holds"
+msgstr "{bytes} bytes, o máximo que a rede aceita é {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:44
+msgid "Automatic"
+msgstr "Automática"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:45
+msgid "Manual"
+msgstr "Manual"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:157
+msgid "Fill in at least one field, or clear the identity instead"
+msgstr "Preencha pelo menos um campo ou apague a identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:159
+#: src/accounts/VerifyIdentity.tsx:311
+msgid "The record needs a display name"
+msgstr "O registro precisa de um nome de exibição"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:162
+msgid "{value1} is longer than {value2} bytes"
+msgstr "{value1} ultrapassa {value2} bytes"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:178
+#: src/accounts/VerifyIdentity.tsx:267
+msgid "On chain identity"
+msgstr "Identidade na blockchain"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:185
+msgid "{amount} {symbol} deposit, returned when the identity is cleared"
+msgstr "Depósito de {amount} {symbol}, devolvido quando a identidade for apagada"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:198
+msgid "Changing any field drops the judgement this identity already has. It has to be checked again."
+msgstr "Alterar qualquer campo remove o julgamento atual desta identidade. Ela precisará ser verificada novamente."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:202
+msgid "Anyone can read this."
+msgstr "Qualquer pessoa pode ler isto."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:210
+msgid "No registrar takes a manual request on this chain. What goes on here is still public and still costs the deposit, there is simply nobody to ask about it from this tab."
+msgstr "Nenhum registrador aceita pedidos manuais nesta rede. O que for enviado aqui continua público e exige o depósito; apenas não há ninguém a quem pedir verificação nesta aba."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:215
+msgid "Checking"
+msgstr "Verificação"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:228
+msgid "Ask this registrar to check it in the same signature"
+msgstr "Pedir a este registrador para verificar na mesma assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:235
+msgid "The request goes on chain beside it, and the {amount} {symbol} is paid whatever the registrar decides. Both calls land together or neither does."
+msgstr "O pedido vai junto para a blockchain, e os {amount} {symbol} são pagos seja qual for a decisão do registrador. Ambas as chamadas entram juntas ou nenhuma entra."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:239
+msgid "Registrar {pending} was already asked, and a paid request outlives an edit, so what you write here is what it looks at."
+msgstr "O registrador {pending} já foi solicitado, e um pedido pago sobrevive a edições, então ele avaliará o que você salvar aqui."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:243
+msgid "No request goes on chain. Asking later is another signature, at whatever the registrar charges then."
+msgstr "Nenhum pedido será enviado à blockchain. Pedir depois exige outra assinatura, pelo valor que o registrador cobrar no momento."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:290
+msgid "{name} goes back to being an address with nothing attached, and the {amount} {symbol} deposit is released. Anything that gates on a checked identity stops letting this account through."
+msgstr "{name} volta a ser um endereço sem identidade vinculada, e o depósito de {amount} {symbol} é liberado. Tudo o que exige identidade verificada deixará de aceitar esta conta."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityVerdict.tsx:25
+msgid "{value}, so this account clears the identity standard"
+msgstr "{value}, portanto esta conta atende ao critério de identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:26
+msgid "{over} of {total} done, {value3}"
+msgstr "{over} de {total} concluídas, {value3}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed, {going} still going"
+msgstr "{failed} de {total} falharam, {going} ainda em andamento"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed"
+msgstr "{failed} de {total} falharam"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:75
+#: src/accounts/JudgeModal.tsx:193
+msgid "This account is not a registrar on this chain"
+msgstr "Esta conta não é um registrador nesta rede"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:77
+msgid "That account has no identity to judge"
+msgstr "Essa conta não tem identidade para julgar"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "Signing as registrar {index}"
+msgstr "Assinando como registrador {index}"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "This account is not a registrar"
+msgstr "Esta conta não é um registrador"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:108
+msgid "Nothing on chain for this account, so there is nothing to judge."
+msgstr "Nada na blockchain para esta conta, então não há o que julgar."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:112
+msgid "An identity with every field empty. There is nothing here to check."
+msgstr "Uma identidade com todos os campos vazios. Não há nada aqui para verificar."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:129
+msgid "Your fee"
+msgstr "Sua taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Not paid"
+msgstr "Não paga"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Paid"
+msgstr "Paga"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:146
+#: src/accounts/JudgeModal.tsx:151
+#: src/accounts/VerifyIdentity.tsx:186
+msgid "Judgement"
+msgstr "Julgamento"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:218
+msgid "Fee"
+msgstr "Taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:221
+msgid "charges {amount} {symbol} today"
+msgstr "cobra {amount} {symbol} atualmente"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:224
+msgid "Whoever asks this registrar reserves the fee with the request, and it is handed over when the judgement lands. Zero makes the work free."
+msgstr "Quem solicita este registrador reserva a taxa no pedido, e ela é repassada quando o julgamento é registrado. Zero torna o serviço gratuito."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:47
+msgid "Set an identity first, there is nothing to check yet"
+msgstr "Registre uma identidade primeiro, ainda não há nada para verificar"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:48
+msgid "This chain has no registrar to ask"
+msgstr "Esta rede não tem registradores disponíveis"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:57
+msgid "Withdraw it"
+msgstr "Retirar pedido"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:71
+msgid "Registrar {pending} is being paid to check this identity. Withdrawing takes the fee back and leaves the identity as it is."
+msgstr "O registrador {pending} foi pago para verificar esta identidade. Retirar devolve a taxa e mantém a identidade como está."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:76
+msgid "The registrar checks that the handles on this identity are yours, then records that on chain. The fee is reserved with this signature and only handed over when the judgement lands."
+msgstr "O registrador verifica se os perfis desta identidade pertencem a você e registra isso na blockchain. A taxa é reservada nesta assinatura e só é paga quando o julgamento é concluído."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:81
+msgid "This identity claims no X, Telegram or Discord handle, so there is nothing to check."
+msgstr "Esta identidade não declara nenhum perfil de X, Telegram ou Discord, então não há nada para verificar."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:85
+msgid "Claiming {channels}."
+msgstr "Declarando {channels}."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:91
+msgid "Registrar {registrar} has already checked this one."
+msgstr "O registrador {registrar} já verificou esta identidade."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:99
+msgid "No registrar takes a manual request on this chain, so there is nobody to ask here."
+msgstr "Nenhum registrador aceita pedidos manuais nesta rede, então não há a quem solicitar aqui."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:52
+msgid "Enter a 0x contract address"
+msgstr "Informe um endereço 0x de contrato"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:54
+msgid "Already listed. It appears once an account holds a balance."
+msgstr "Já está na lista. Ele aparece assim que uma conta tiver saldo."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:56
+msgid "Already added"
+msgstr "Já adicionado"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:58
+msgid "No ERC-20 token at this address"
+msgstr "Nenhum token ERC-20 neste endereço"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:71
+#: src/accounts/TokenBalancesModal.tsx:72
+msgid "Manage tokens"
+msgstr "Gerenciar tokens"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:82
+msgid "Add any ERC-20 token by contract address. Tokens you add show on all your accounts."
+msgstr "Adicione qualquer token ERC-20 pelo endereço do contrato. Os tokens adicionados aparecem em todas as suas contas."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:86
+msgid "Contract address"
+msgstr "Endereço do contrato"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:116
+msgid "{count} decimals"
+msgstr "{count} decimais"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:141
+msgid "Anyone can deploy a token under any name. Only add contracts you trust."
+msgstr "Qualquer pessoa pode publicar um token com qualquer nome. Adicione apenas contratos em que confia."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:145
+msgid "Added tokens"
+msgstr "Tokens adicionados"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:147
+msgid "No custom tokens added."
+msgstr "Nenhum token personalizado adicionado."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:171
+msgid "Unavailable contract"
+msgstr "Contrato indisponível"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:176
+#: src/accounts/TokenBalancesModal.tsx:112
+msgid "Copy contract address"
+msgstr "Copiar endereço do contrato"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:192
+#: src/accounts/ManageTokensPage.tsx:197
+msgid "Remove {label}"
+msgstr "Remover {label}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:41
+msgid "Enter at least two different signatory addresses and a threshold within their count"
+msgstr "Informe pelo menos dois endereços signatários diferentes e um limiar dentro dessa quantidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:45
+msgid "That multisig is already in the wallet"
+msgstr "Essa conta multisig já está na carteira"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:56
+msgid "Multisig added"
+msgstr "Conta multisig adicionada"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:60
+msgid "Add multisig"
+msgstr "Adicionar conta multisig"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:73
+msgid "Signatories"
+msgstr "Signatários"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:78
+msgid "Signatory {value}"
+msgstr "Signatário {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:89
+msgid "Remove signatory {value}"
+msgstr "Remover signatário {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:101
+msgid "Add signatory"
+msgstr "Adicionar signatário"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:106
+msgid "Threshold"
+msgstr "Limiar"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:123
+msgid "The address appears once the signatories and threshold add up"
+msgstr "O endereço aparece assim que os signatários e o limiar forem válidos"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:127
+msgid "Sending starts with one signatory here and runs once enough of the others have signed. A multisig with no signatory here only holds and receives."
+msgstr "O envio começa por um signatário aqui e é executado quando os demais assinarem. Uma multisig sem signatário nesta carteira apenas guarda e recebe fundos."
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:29
+msgid "The two new passwords do not match"
+msgstr "As duas novas senhas não coincidem"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:36
+msgid "That password could not be changed"
+msgstr "Não foi possível alterar essa senha"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:40
+msgid "Password changed"
+msgstr "Senha alterada"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:45
+msgid "Current password"
+msgstr "Senha atual"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:53
+msgid "New password"
+msgstr "Nova senha"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:61
+msgid "Repeat new password"
+msgstr "Repita a nova senha"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:58
+msgid "Not in this wallet"
+msgstr "Não está nesta carteira"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:78
+msgid "Nothing is waiting. A call this multisig starts shows up here until enough signatories have put their name to it."
+msgstr "Nada aguardando. Uma chamada iniciada por esta multisig aparece aqui até que signatários suficientes a assinem."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:182
+msgid "Those bytes are not a call"
+msgstr "Esses bytes não formam uma chamada"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:205
+msgid "{value1} of {threshold} signed"
+msgstr "{value1} de {threshold} assinaram"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:210
+msgid "Copy the call hash"
+msgstr "Copiar hash da chamada"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:225
+msgid "Nobody has shown this wallet what that hash stands for. Whoever started it can copy the call data across."
+msgstr "Ninguém informou a esta carteira a que esse hash corresponde. Quem iniciou pode copiar e enviar os dados da chamada."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:243
+msgid "started it"
+msgstr "iniciou"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:250
+msgid "Holding {amount} {symbol} from whoever started it, until it lands or is called off"
+msgstr "Retendo {amount} {symbol} de quem iniciou, até ser executada ou cancelada"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:255
+msgid "Call data"
+msgstr "Dados da chamada"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:271
+msgid "Read it"
+msgstr "Ler"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Run it"
+msgstr "Executar"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Sign and run it"
+msgstr "Assinar e executar"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Add my signature"
+msgstr "Adicionar minha assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:289
+msgid "You have signed this one. It runs once the rest have."
+msgstr "Você já assinou esta chamada. Ela será executada quando os demais assinarem."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:293
+msgid "Copy the call data"
+msgstr "Copiar dados da chamada"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:297
+msgid "Call it off"
+msgstr "Cancelar chamada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:35
+msgid "Enter the Numen address being acted for"
+msgstr "Informe o endereço Numen representado"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:39
+msgid "The wallet holds no account that could act as the proxy"
+msgstr "A carteira não tem nenhuma conta que possa atuar como procurador"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:45
+msgid "An account cannot be its own proxy"
+msgstr "Uma conta não pode ser procuradora de si mesma"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:55
+msgid "Proxied account added"
+msgstr "Conta representada adicionada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:59
+msgid "Add proxied account"
+msgstr "Adicionar conta representada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:70
+msgid "Acting for"
+msgstr "Representando"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:77
+msgid "Acting through"
+msgstr "Atuando por meio de"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:87
+msgid "The proxy has to have been granted on chain already. Nothing here checks that, and the chain rejects calls from a pairing it never saw."
+msgstr "O procurador já precisa estar autorizado na blockchain. Nada aqui verifica isso, e a rede rejeita chamadas de um vínculo que nunca foi registrado."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:55
+msgid "Enter the Numen or EVM address to act for this account"
+msgstr "Informe o endereço Numen ou EVM que vai atuar por esta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:57
+msgid "This account already has {maxProxies} proxies"
+msgstr "Esta conta já atingiu o limite de {maxProxies} procuradores"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:72
+msgid "{deposit} {symbol} held on deposit"
+msgstr "{deposit} {symbol} retidos em depósito"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:84
+msgid "Proxy account"
+msgstr "Conta do procurador"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:90
+msgid "Allowed to do"
+msgstr "Permissão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:95
+msgid "Proxy type"
+msgstr "Tipo de procurador"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:103
+msgid "{amount} {symbol} is reserved while this proxy stands, and returns when it is removed."
+msgstr "{amount} {symbol} ficam reservados enquanto este procurador existir e retornam quando ele for removido."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:151
+msgid "Nothing acts for {name}."
+msgstr "Nenhuma conta atua por {name}."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:156
+msgid "Proxy"
+msgstr "Procurador"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:48
+msgid "{kind} address"
+msgstr "Endereço {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:71
+msgid "Copy"
+msgstr "Copiar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Show the {kind} QR code"
+msgstr "Mostrar código QR {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Hide the {kind} QR code"
+msgstr "Ocultar código QR {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Show QR code"
+msgstr "Mostrar código QR"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Hide QR code"
+msgstr "Ocultar código QR"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+#: src/accounts/TokenBalancesModal.tsx:152
+#: src/accounts/TokenBalancesModal.tsx:157
+msgid "Receive {symbol}"
+msgstr "Receber {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:179
+msgid "Receive from MetaMask or an EVM app"
+msgstr "Receber da MetaMask ou de um app EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:180
+msgid "For senders that only accept 0x addresses"
+msgstr "Para remetentes que só aceitam endereços 0x"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:191
+msgid "Check sender's network"
+msgstr "Verifique a rede do remetente"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/accounts/ReceiveModal.tsx:221
+#: src/accounts/ReceiveModal.tsx:248
+msgid "Back"
+msgstr "Voltar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:198
+msgid "Choose where the transfer comes from."
+msgstr "Escolha de onde vem a transferência."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:202
+msgid "Numen network"
+msgstr "Rede Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:203
+msgid "MetaMask on Numen, Numen ERC-20 tokens, or bridge back from Base"
+msgstr "MetaMask na Numen, tokens ERC-20 da Numen ou ponte de volta da Base"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:208
+msgid "Ethereum, Base, other chains, or an exchange"
+msgstr "Ethereum, Base, outras redes ou uma corretora"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:209
+msgid "ETH, USDC, exchange withdrawals, or any network outside Numen"
+msgstr "ETH, USDC, saques de corretoras ou qualquer rede fora da Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:218
+msgid "Numen-only 0x address"
+msgstr "Endereço 0x somente Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:233
+msgid "Numen only"
+msgstr "Somente Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:234
+msgid "Valid on Numen network only. Funds sent on Ethereum, Base, or from exchanges are lost."
+msgstr "Válido apenas na rede Numen. Fundos enviados na Ethereum, na Base ou de corretoras serão perdidos."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:236
+msgid "Not activated"
+msgstr "Não ativada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:245
+msgid "Cannot receive from other networks"
+msgstr "Não pode receber de outras redes"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:257
+msgid "Do not use this account outside Numen"
+msgstr "Não use esta conta fora da Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:260
+msgid "{name} is a native Numen account and has no key on Ethereum, Base, or other EVM chains."
+msgstr "{name} é uma conta Numen nativa e não possui chave na Ethereum, na Base nem em outras redes EVM."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:269
+msgid "Permanent loss on other chains"
+msgstr "Perda permanente em outras redes"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:271
+msgid "Transfers sent to its derived 0x on Base, Ethereum, or from an exchange cannot be recovered."
+msgstr "Transferências enviadas ao 0x derivado dela na Base, na Ethereum ou de uma corretora não podem ser recuperadas."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:278
+msgid "Use a standard EVM wallet instead"
+msgstr "Em vez disso, use uma carteira EVM padrão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:280
+msgid "Connect MetaMask or Rabby and receive with its 0x address."
+msgstr "Conecte a MetaMask ou a Rabby e receba usando o endereço 0x dela."
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:67
+msgid "The rows come to more than this account can send, fee included"
+msgstr "O total das linhas ultrapassa o que esta conta pode enviar, incluindo a taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:75
+msgid "Batch send"
+msgstr "Envio em lote"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:82
+#: src/accounts/SendModal.tsx:160
+#: src/accounts/TokenSendModal.tsx:109
+msgid "Needs any {threshold} of {value2} signatures"
+msgstr "Exige quaisquer {threshold} de {value2} assinaturas"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:100
+#: src/accounts/SendModal.tsx:179
+msgid "transferable {transferable} {symbol}"
+msgstr "transferível {transferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:145
+msgid "Remove row {value}"
+msgstr "Remover linha {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:167
+msgid "{count, plural, =1 {1 payment} other {{count} payments}}, adding up to"
+msgstr "{count, plural, =0 {0 pagamentos} one {{count} pagamento} other {{count} pagamentos}}, totalizando"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:35
+msgid "Batch"
+msgstr "Lote"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:133
+msgid "Enter an amount within the transferable balance, fee included"
+msgstr "Informe um valor dentro do saldo transferível, incluindo a taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:138
+msgid "A new account needs {amount} {symbol} to exist"
+msgstr "Uma conta nova precisa de {amount} {symbol} para existir"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:183
+#: src/accounts/SendModal.tsx:153
+#: src/accounts/TokenBalancesModal.tsx:135
+#: src/accounts/TokenBalancesModal.tsx:144
+msgid "Send {symbol}"
+msgstr "Enviar {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:168
+#: src/accounts/TokenSendModal.tsx:125
+msgid "Unlocks this account for one transfer"
+msgstr "Desbloqueia esta conta para uma transferência"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:191
+msgid "needs {amount} to start"
+msgstr "precisa de {amount} para iniciar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:211
+msgid "Send the full balance, closing this account"
+msgstr "Enviar todo o saldo e encerrar esta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:22
+msgid "Sign"
+msgstr "Assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:23
+msgid "Verify"
+msgstr "Verificar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:90
+msgid "This wallet holds no key that could sign it"
+msgstr "Esta carteira não guarda nenhuma chave capaz de assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:94
+msgid "Write the message this account is putting its name to"
+msgstr "Escreva a mensagem que esta conta vai assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:113
+msgid "That account would not sign it"
+msgstr "Essa conta não pôde assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:125
+msgid "Sign it"
+msgstr "Assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:147
+#: src/accounts/SignModal.tsx:232
+msgid "Signed by"
+msgstr "Assinada por"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:157
+#: src/accounts/SignModal.tsx:242
+msgid "Message"
+msgstr "Mensagem"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:161
+msgid "Whatever this account is saying"
+msgstr "O que esta conta está declarando"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:172
+#: src/accounts/SignModal.tsx:256
+msgid "Signature"
+msgstr "Assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:173
+msgid "Copy the signature"
+msgstr "Copiar assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:178
+msgid "Whoever you hand this to needs the message and {address} as well, since a signature on its own says nothing."
+msgstr "Quem receber isto também precisa da mensagem e de {address}, pois uma assinatura sozinha não comprova nada."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:216
+msgid "That signature could not be read"
+msgstr "Não foi possível ler essa assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:223
+msgid "Verify a message"
+msgstr "Verificar uma mensagem"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:225
+msgid "Check it"
+msgstr "Verificar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:246
+msgid "The message, exactly as it was signed"
+msgstr "A mensagem, exatamente como foi assinada"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:275
+msgid "That address signed that message, over {crypto}"
+msgstr "Esse endereço assinou essa mensagem, usando {crypto}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:276
+msgid "That address did not sign that message"
+msgstr "Esse endereço não assinou essa mensagem"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:71
+#: src/accounts/SignerPicker.tsx:80
+msgid "{label} shared no accounts"
+msgstr "{label} não compartilhou contas"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:87
+#: src/accounts/SignerPicker.tsx:91
+msgid "{label} refused the connection"
+msgstr "{label} recusou a conexão"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:101
+msgid "No signing account or browser extension found"
+msgstr "Nenhuma conta assinante ou extensão do navegador encontrada"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:102
+msgid "Needs a Numen account or Substrate extension"
+msgstr "Precisa de uma conta Numen ou extensão Substrate"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:166
+msgid "Browser extensions"
+msgstr "Extensões do navegador"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:63
+msgid "Enter a Numen address"
+msgstr "Informe um endereço Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:68
+msgid "That account is already on the list"
+msgstr "Essa conta já está na lista"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:72
+msgid "A name is at most {value} bytes"
+msgstr "Um nome tem no máximo {value} bytes"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:86
+msgid "Add the account to the list before signing"
+msgstr "Adicione a conta à lista antes de assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:90
+msgid "This account has no identity of its own for a sub to hang off"
+msgstr "Esta conta não tem identidade própria para vincular subcontas"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:104
+msgid "{holding} {symbol} held while the list stands"
+msgstr "{holding} {symbol} retidos enquanto a lista existir"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:116
+msgid "Each of these reads as this account's name over its own, and passes the identity standard on this account's record. The whole list goes up in one call, so nothing changes until it is signed."
+msgstr "Cada uma delas exibe o nome desta conta sobre o próprio nome e herda a verificação de identidade dela. A lista inteira sobe em uma única chamada, então nada muda até assinar."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:121
+msgid "This account has no identity of its own yet, and a sub has nothing to hang off without one."
+msgstr "Esta conta ainda não tem identidade própria, e uma subconta precisa de uma para se vincular."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:136
+msgid "Remove {value}"
+msgstr "Remover {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:147
+msgid "Add an account"
+msgstr "Adicionar uma conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:149
+msgid "Called"
+msgstr "Nome da subconta"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:153
+msgid "Payouts"
+msgstr "Pagamentos"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:200
+msgid "Reject it"
+msgstr "Rejeitar"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:64
+msgid "Token balances"
+msgstr "Saldos de tokens"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:88
+msgid "{name} holds none of the tokens the wallet shows."
+msgstr "{name} não possui nenhum dos tokens exibidos pela carteira."
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:125
+msgid "Imported"
+msgstr "Importado"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:136
+#: src/accounts/types.ts:9
+msgid "Watch only account"
+msgstr "Conta somente leitura"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+#: src/accounts/TokenFields.tsx:50
+msgid "Token"
+msgstr "Token"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+msgid "holds {tokenAmount} {symbol}"
+msgstr "tem {tokenAmount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:114
+msgid "That is the address sending it"
+msgstr "Esse é o próprio endereço remetente"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:118
+msgid "That is the token's own contract. Anything sent there is gone for good"
+msgstr "Esse é o próprio contrato do token. Qualquer valor enviado para lá se perde para sempre"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:78
+msgid "Enter a Numen or EVM address other than the sender and the token"
+msgstr "Informe um endereço Numen ou EVM diferente do remetente e do token"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:79
+msgid "Enter an EVM address other than the sender and the token"
+msgstr "Informe um endereço EVM diferente do remetente e do token"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:89
+msgid "More than this account holds"
+msgstr "Acima do saldo desta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:107
+msgid "{amount} {symbol} storage deposit"
+msgstr "depósito de armazenamento de {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:114
+msgid "Send {value}"
+msgstr "Enviar {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:31
+msgid "free, cancelled"
+msgstr "livre, cancelado"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:32
+msgid "free, losing side"
+msgstr "livre, lado derrotado"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "{daySpan} left"
+msgstr "faltam {daySpan}"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "held by the conviction"
+msgstr "retido pela convicção"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:91
+msgid "{count} running"
+msgstr "{count} em andamento"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:103
+msgid "still running"
+msgstr "ainda em andamento"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:135
+msgid "Nothing is free to unlock yet"
+msgstr "Nada disponível para desbloquear ainda"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:162
+#: src/accounts/VestingModal.tsx:157
+msgid "For"
+msgstr "Para"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:171
+msgid "No vote is locking anything here."
+msgstr "Nenhum voto está bloqueando saldo aqui."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:174
+msgid "Each track locks its largest vote, not the sum."
+msgstr "Cada trilha bloqueia o maior voto, não a soma."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:204
+msgid "votes taken back"
+msgstr "votos retirados"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:221
+msgid "Unlocks {amount} {symbol} by taking back {takes, plural, =1 {1 vote} other {{takes} votes}}."
+msgstr "Desbloqueia {amount} {symbol} ao retirar {takes, plural, =0 {0 votos} one {{takes} voto} other {{takes} votos}}."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:225
+msgid "{after} {symbol} stays locked."
+msgstr "{after} {symbol} permanecem bloqueados."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:71
+msgid "Seat"
+msgstr "Vaga"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:72
+#: src/accounts/ValidatorModal.tsx:478
+msgid "Session keys"
+msgstr "Chaves de sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:76
+msgid "membership"
+msgstr "participação"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:77
+msgid "seats"
+msgstr "vagas"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:78
+msgid "session keys"
+msgstr "chaves de sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:79
+msgid "identity"
+msgstr "identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:80
+msgid "cooldown"
+msgstr "carência"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:81
+msgid "balance"
+msgstr "saldo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:89
+#: src/accounts/VestingModal.tsx:276
+msgid "block {value1}{value2}"
+msgstr "bloco {value1}{value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:136
+#: src/accounts/ValidatorModal.tsx:156
+msgid "Validator seat"
+msgstr "Vaga de validador"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:195
+msgid "not in the set"
+msgstr "fora do conjunto"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already queued"
+msgstr "já na fila"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already in the set"
+msgstr "já no conjunto"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:197
+msgid "{value1} of {value2} taken"
+msgstr "{value1} de {value2} ocupadas"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "replace under Session keys"
+msgstr "substituir em Chaves de sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "none, set them under Session keys"
+msgstr "nenhuma, defina em Chaves de sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:200
+msgid "clears the standard"
+msgstr "atende ao critério"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:201
+msgid "does not clear the standard"
+msgstr "não atende ao critério"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:204
+msgid "through {blockAt}"
+msgstr "até {blockAt}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:205
+msgid "{balance}, {coins} needed"
+msgstr "{balance}, faltam {coins}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Leave the set"
+msgstr "Sair do conjunto"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Join the set"
+msgstr "Entrar no conjunto"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+#: src/accounts/ValidatorModal.tsx:276
+msgid "stake"
+msgstr "stake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "exempt"
+msgstr "isento"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "non-exempt"
+msgstr "não isento"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:247
+msgid "locked until"
+msgstr "bloqueado até"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:248
+msgid "votes from"
+msgstr "vota a partir de"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid "Have the node online with its session keys by "
+msgstr "Deixe o nó online com as chaves de sessão até "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid ". Missing one session's heartbeat gets this account kicked."
+msgstr ". Perder o sinal de atividade de uma sessão faz esta conta ser removida."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "{coins} locked"
+msgstr "{coins} bloqueados"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "none locked"
+msgstr "nada bloqueado"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:278
+msgid "heartbeat"
+msgstr "sinal de atividade"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "received this session"
+msgstr "recebido nesta sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "none yet this session"
+msgstr "nenhum nesta sessão ainda"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "leaving takes effect"
+msgstr "saída entra em vigor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "at once"
+msgstr "imediatamente"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:283
+#: src/accounts/VestingModal.tsx:211
+#: src/accounts/VestingModal.tsx:357
+msgid "unlocks"
+msgstr "desbloqueia"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:288
+msgid "Nothing unlocks the stake before {until}. Joining again before then locks it for {duration} from that day."
+msgstr "Nada desbloqueia o stake antes de {until}. Entrar novamente antes disso o bloqueia por {duration} a partir daquele dia."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:302
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Add stake"
+msgstr "Adicionar stake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:303
+msgid "Exit"
+msgstr "Sair"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:330
+msgid "Add at least {coins}"
+msgstr "Adicione pelo menos {coins}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:331
+msgid "Leave enough for the fee and account deposit"
+msgstr "Deixe saldo para a taxa e o depósito da conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:356
+msgid "Target stake"
+msgstr "Stake alvo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Amount to add"
+msgstr "Valor a adicionar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Stake amount"
+msgstr "Valor do stake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:366
+msgid "Could not estimate the fee"
+msgstr "Não foi possível estimar a taxa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum addition"
+msgstr "acréscimo mínimo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum stake"
+msgstr "stake mínimo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:370
+msgid "per weight unit"
+msgstr "por unidade de peso"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:371
+msgid "available"
+msgstr "disponível"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:376
+msgid "Rejoining cancels the pending refund. "
+msgstr "Reingressar cancela o reembolso pendente. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:377
+msgid "Your stake goes into escrow. Refunds become eligible {delay} after duties end."
+msgstr "Seu stake vai para custódia. Os reembolsos ficam elegíveis {delay} após o término das obrigações."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:392
+msgid "earliest session"
+msgstr "primeira sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:395
+msgid "exit requested"
+msgstr "saída solicitada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "seat"
+msgstr "vaga"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "in escrow"
+msgstr "em custódia"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "refund"
+msgstr "reembolso"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "waiting for duties to end"
+msgstr "aguardando fim das obrigações"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "awaiting automatic payout"
+msgstr "aguardando pagamento automático"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "eligible from {at}"
+msgstr "elegível a partir de {at}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "GRANDPA vote"
+msgstr "voto GRANDPA"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "recorded this session"
+msgstr "registrado nesta sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "none recorded yet"
+msgstr "nenhum registrado ainda"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "state proofs"
+msgstr "provas de estado"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}, challenged"
+msgstr "{submitted} de {total}, contestadas"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}"
+msgstr "{submitted} de {total}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:409
+msgid "voting weight"
+msgstr "peso de voto"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:410
+msgid "reward weight"
+msgstr "peso de recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "missed sessions"
+msgstr "sessões perdidas"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "{offlineSessions} of {offlineThreshold}"
+msgstr "{offlineSessions} de {offlineThreshold}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "estimated end"
+msgstr "fim estimado"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "on exit"
+msgstr "ao sair"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:427
+msgid "rejoin cooldown"
+msgstr "carência de reingresso"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "earliest refund"
+msgstr "reembolso mais cedo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "nothing to refund"
+msgstr "nada a reembolsar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:432
+msgid "Keep your node online until all duties end. "
+msgstr "Mantenha seu nó online até o fim de todas as obrigações. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:433
+msgid "Refunds are automatic. Finality and the payout queue can delay payment."
+msgstr "Os reembolsos são automáticos. A finalização e a fila de pagamentos podem atrasar o recebimento."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:470
+msgid "Paste the keys the node answered with"
+msgstr "Cole as chaves retornadas pelo nó"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:471
+msgid "Paste the proof the node answered with"
+msgstr "Cole a prova retornada pelo nó"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:493
+msgid "Registered now"
+msgstr "Registradas agora"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+#: src/accounts/ValidatorModal.tsx:500
+msgid "keys"
+msgstr "chaves"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+msgid "reading the chain…"
+msgstr "lendo a blockchain…"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:506
+msgid "Run on the validator node"
+msgstr "Execute no nó do validador"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:511
+msgid "Copy the command"
+msgstr "Copiar comando"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:515
+msgid "Keys"
+msgstr "Chaves"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:527
+msgid "Proof"
+msgstr "Prova"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:537
+msgid "Not a 0x hex string"
+msgstr "Não é uma string hex 0x"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:541
+msgid "Pasted"
+msgstr "Colado"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid "The keys in use keep voting until "
+msgstr "As chaves em uso continuam votando até "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid ". Keep the node holding them running until then."
+msgstr ". Mantenha o nó que as guarda em execução até lá."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:56
+msgid "Your sign-in lasts an hour. Sign too late and the registrar rejects your identity."
+msgstr "Seu login vale por uma hora. Se assinar tarde demais, o registrador rejeita sua identidade."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:180
+msgid "Sign fee"
+msgstr "Taxa de assinatura"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:194
+msgid "Reserve"
+msgstr "Reserva"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:212
+msgid "The site proved nothing for this channel"
+msgstr "O site não comprovou nada para este canal"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:221
+msgid "Nothing was proved"
+msgstr "Nada foi comprovado"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:244
+msgid "A sign in expired, verify that channel again"
+msgstr "Um login expirou, verifique esse canal novamente"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:254
+msgid "The identity was refused"
+msgstr "A identidade foi recusada"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:285
+msgid "Sign ins here only work with the {network} endpoint."
+msgstr "Os logins aqui funcionam apenas com o endpoint {network}."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:297
+msgid "The last check hasn't been judged yet. Wait for its verdict before you change anything. Whatever you sign until then never gets checked."
+msgstr "A última verificação ainda não foi julgada. Aguarde o veredito antes de alterar qualquer coisa. O que você assinar até lá não será verificado."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:302
+msgid "This replaces what is on chain now, so {fields} {count, plural, =1 {goes} other {go}} with it."
+msgstr "Isto substitui o que está na blockchain agora, então {fields} {count, plural, one {será removido} other {serão removidos}} junto."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:319
+msgid "The avatar needs an https address ending in .png, .jpg, .jpeg, .gif or .webp"
+msgstr "O avatar precisa de um endereço https terminado em .png, .jpg, .jpeg, .gif ou .webp"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:336
+msgid "Not verified"
+msgstr "Não verificado"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:338
+msgid "Removed when you sign"
+msgstr "Removido ao assinar"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:339
+msgid "Verified as {stood}"
+msgstr "Verificado como {stood}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:341
+msgid "Needs this account's key"
+msgstr "Precisa da chave desta conta"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:345
+msgid "Expired"
+msgstr "Expirado"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:346
+msgid "None"
+msgstr "Nenhum"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Waiting for {name}…"
+msgstr "Aguardando {name}…"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Verify with {name}"
+msgstr "Verificar com {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:360
+msgid "On chain"
+msgstr "Na blockchain"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:362
+msgid "Sign-in"
+msgstr "Login"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:366
+msgid "Sign within"
+msgstr "Assine em até"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:368
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:384
+msgid "Remove {name}"
+msgstr "Remover {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:398
+msgid "Your {providers} {count, plural, =1 {sign in runs} other {sign ins run}} out within {minutes} min. If the identity lands after that, it's rejected in a way an edit won't undo. Verify again before you sign."
+msgstr "{count, plural, one {Seu login em {providers} expira} other {Seus logins em {providers} expiram}} em até {minutes} min. Se a identidade entrar depois disso, será rejeitada de um jeito que uma edição não corrige. Verifique novamente antes de assinar."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:404
+msgid "Nobody on this chain checks sign ins automatically yet."
+msgstr "Ninguém nesta rede verifica logins automaticamente ainda."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:408
+msgid "Every channel is off this record, so there is nothing left to sign. Clear on chain identity in the account menu takes the whole identity down."
+msgstr "Todos os canais foram removidos deste registro, então não há nada para assinar. Apagar identidade na blockchain no menu da conta remove a identidade inteira."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:383
+#: src/accounts/VestingModal.tsx:47
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:48
+msgid "Grant"
+msgstr "Conceder"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:52
+msgid "unlocked"
+msgstr "desbloqueado"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:53
+msgid "unlockable"
+msgstr "desbloqueável"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:54
+msgid "still vesting"
+msgstr "em vesting"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:130
+msgid "block {value}"
+msgstr "bloco {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:134
+msgid "{block}, fully vested"
+msgstr "{block}, totalmente liberado"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:146
+msgid "Nothing new to unlock"
+msgstr "Nada novo para desbloquear"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:164
+msgid "Nothing is vesting on this account."
+msgstr "Não há nada em vesting nesta conta."
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:170
+msgid "Unlockable"
+msgstr "Desbloqueável"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:171
+msgid "Still vesting"
+msgstr "Em vesting"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:185
+msgid "{done} vested"
+msgstr "{done} liberado"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:212
+msgid "{amount} a day"
+msgstr "{amount} por dia"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:216
+#: src/accounts/VestingModal.tsx:359
+msgid "ends"
+msgstr "termina"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:282
+msgid "A grant has to be at least {shown}"
+msgstr "Uma concessão precisa ser de pelo menos {shown}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:284
+msgid "More than this account can send"
+msgstr "Acima do que esta conta pode enviar"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:285
+msgid "Say how many days it unlocks over"
+msgstr "Informe em quantos dias o valor será desbloqueado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:307
+#: src/accounts/VestingModal.tsx:294
+msgid "Grant a vesting schedule"
+msgstr "Criar um cronograma de vesting"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:313
+msgid "this account, locking its own balance"
+msgstr "esta conta, bloqueando o próprio saldo"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:320
+msgid "{shown} to send"
+msgstr "{shown} para enviar"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:326
+msgid "Unlocks over"
+msgstr "Desbloqueia ao longo de"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:327
+msgid "ends at block {value}"
+msgstr "termina no bloco {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:332
+msgid "days"
+msgstr "dias"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "Starts at block"
+msgstr "Começa no bloco"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "now is {value}"
+msgstr "agora é {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:355
+msgid "starts"
+msgstr "começa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:357
+msgid "{shown} a day"
+msgstr "{shown} por dia"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:12
+msgid "signed"
+msgstr "assinada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:13
+msgid "sent to the network"
+msgstr "enviada à rede"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:14
+msgid "in a block"
+msgstr "em um bloco"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:15
+msgid "final"
+msgstr "final"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:20
+msgid "Signing"
+msgstr "Assinando"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:21
+msgid "Broadcasting"
+msgstr "Transmitindo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:22
+msgid "Being included"
+msgstr "Entrando em bloco"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:28
+#: src/accounts/activity.ts:29
+msgid "Transfer confirmed"
+msgstr "Transferência confirmada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:30
+msgid "EVM balance claimed"
+msgstr "Saldo EVM resgatado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:31
+msgid "Funds claimed"
+msgstr "Fundos resgatados"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:32
+msgid "Token transfer confirmed"
+msgstr "Transferência de token confirmada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:33
+msgid "Votes delegated"
+msgstr "Votos delegados"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:34
+msgid "Delegation ended"
+msgstr "Delegação encerrada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:35
+msgid "Proxy added"
+msgstr "Procurador adicionado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:36
+msgid "Proxy removed"
+msgstr "Procurador removido"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:37
+msgid "Identity registered"
+msgstr "Identidade registrada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:38
+msgid "Identity cleared"
+msgstr "Identidade apagada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:39
+msgid "Registrar asked"
+msgstr "Registrador solicitado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:40
+msgid "Judgement recorded"
+msgstr "Julgamento registrado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:41
+msgid "Request withdrawn"
+msgstr "Solicitação retirada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:42
+msgid "Judgement fee set"
+msgstr "Taxa de julgamento definida"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:43
+msgid "Session keys registered"
+msgstr "Chaves de sessão registradas"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:44
+#: src/accounts/activity.ts:45
+msgid "Queued for the validator set"
+msgstr "Na fila do conjunto de validadores"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:46
+msgid "Validator bond increased"
+msgstr "Garantia do validador aumentada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:47
+msgid "Leaving the validator set"
+msgstr "Saindo do conjunto de validadores"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:48
+msgid "Vote counted"
+msgstr "Voto contabilizado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:49
+#: src/accounts/activity.ts:50
+msgid "Vote taken back"
+msgstr "Voto retirado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:51
+msgid "Balance unlocked"
+msgstr "Saldo desbloqueado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:52
+msgid "Decision deposit placed"
+msgstr "Depósito de decisão feito"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:53
+msgid "Treasury spend paid"
+msgstr "Gasto da tesouraria pago"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:54
+msgid "Submission deposit returned"
+msgstr "Depósito de envio devolvido"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:55
+msgid "Decision deposit returned"
+msgstr "Depósito de decisão devolvido"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:56
+msgid "Preimage cleared"
+msgstr "Pré-imagem limpa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:57
+#: src/accounts/activity.ts:58
+msgid "Signature added"
+msgstr "Assinatura adicionada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:59
+msgid "Multisig call called off"
+msgstr "Chamada multisig cancelada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:60
+msgid "Sent as the proxied account"
+msgstr "Enviada como conta representada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:61
+msgid "Sub accounts saved"
+msgstr "Subcontas salvas"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:62
+msgid "Parent identity rejected"
+msgstr "Identidade principal rejeitada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:63
+#: src/accounts/activity.ts:64
+msgid "Vested balance unlocked"
+msgstr "Saldo de vesting desbloqueado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:65
+msgid "Vesting schedule granted"
+msgstr "Cronograma de vesting criado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:66
+msgid "Bounty proposed"
+msgstr "Recompensa proposta"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:67
+msgid "Curator role accepted"
+msgstr "Curadoria aceita"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:68
+msgid "Bounty awarded"
+msgstr "Recompensa concedida"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:69
+msgid "Bounty paid out"
+msgstr "Recompensa paga"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:70
+msgid "Curator stood down"
+msgstr "Curador renunciou"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:71
+msgid "Bounty expiry extended"
+msgstr "Prazo da recompensa prorrogado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:72
+msgid "Child bounty added"
+msgstr "Sub-recompensa adicionada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:73
+msgid "Child curator asked"
+msgstr "Curador da sub-recompensa convidado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:74
+msgid "Child curator role accepted"
+msgstr "Curadoria da sub-recompensa aceita"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:75
+msgid "Child bounty awarded"
+msgstr "Sub-recompensa concedida"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:76
+msgid "Child bounty paid out"
+msgstr "Sub-recompensa paga"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:77
+msgid "Child curator stood down"
+msgstr "Curador da sub-recompensa renunciou"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:78
+msgid "Child bounty closed"
+msgstr "Sub-recompensa encerrada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:79
+msgid "Referendum opened"
+msgstr "Referendo aberto"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:80
+msgid "Referendum text updated"
+msgstr "Texto do referendo atualizado"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:81
+msgid "All of it went through"
+msgstr "Tudo foi concluído"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:163
+msgid "any {threshold} of {value2}"
+msgstr "quaisquer {threshold} de {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:168
+msgid "Transfer"
+msgstr "Transferir"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:173
+msgid "Transfer all"
+msgstr "Transferir tudo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:174
+msgid "everything"
+msgstr "tudo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:177
+msgid "Claim an EVM balance"
+msgstr "Resgatar um saldo EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:179
+msgid "Claim from the EVM address"
+msgstr "Resgatar do endereço EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:214
+msgid "Set identity"
+msgstr "Registrar identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:235
+msgid "Set the sub accounts"
+msgstr "Definir subcontas"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:238
+msgid "none"
+msgstr "nenhuma"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:239
+msgid "no name"
+msgstr "sem nome"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:247
+msgid "Take on a bounty"
+msgstr "Assumir uma recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:250
+msgid "Award a bounty"
+msgstr "Conceder uma recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:254
+msgid "Claim a bounty"
+msgstr "Resgatar uma recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:258
+msgid "Extend a bounty"
+msgstr "Prorrogar uma recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:261
+msgid "Add a child bounty"
+msgstr "Adicionar uma sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:266
+msgid "Ask somebody to curate a child bounty"
+msgstr "Convidar curador para sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:275
+msgid "Take on a child bounty"
+msgstr "Assumir uma sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:280
+msgid "Award a child bounty"
+msgstr "Conceder uma sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:288
+msgid "Claim a child bounty"
+msgstr "Resgatar uma sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:293
+msgid "Stand down from a child bounty"
+msgstr "Renunciar a uma sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:298
+msgid "Close a child bounty"
+msgstr "Encerrar uma sub-recompensa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:302
+#: src/accounts/activity.ts:304
+msgid "Unlock vested balance"
+msgstr "Desbloquear saldo de vesting"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:311
+msgid "block {end}"
+msgstr "bloco {end}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:317
+msgid "Clear identity"
+msgstr "Apagar identidade"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:345
+msgid "Set session keys"
+msgstr "Definir chaves de sessão"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:349
+#: src/accounts/activity.ts:353
+msgid "Join the validator set"
+msgstr "Entrar no conjunto de validadores"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:353
+msgid "Increase validator bond"
+msgstr "Aumentar garantia do validador"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:357
+msgid "Leave the validator set"
+msgstr "Sair do conjunto de validadores"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:360
+msgid "Vote on referendum {poll}"
+msgstr "Votar no referendo {poll}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:363
+msgid "abstain"
+msgstr "abstenção"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:373
+#: src/accounts/activity.ts:378
+msgid "Take back the vote on {poll}"
+msgstr "Retirar o voto em {poll}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:387
+msgid "Place the decision deposit"
+msgstr "Fazer o depósito de decisão"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:389
+msgid "Pay out a treasury spend"
+msgstr "Pagar um gasto da tesouraria"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:392
+msgid "Return the submission deposit"
+msgstr "Devolver o depósito de envio"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:397
+msgid "Return the decision deposit"
+msgstr "Devolver o depósito de decisão"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:401
+msgid "Clear a preimage"
+msgstr "Limpar uma pré-imagem"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:405
+msgid "Sign {value}"
+msgstr "Assinar {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:408
+msgid "signatures"
+msgstr "assinaturas"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:414
+msgid "Sign a call this multisig has waiting"
+msgstr "Assinar uma chamada pendente desta multisig"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:422
+msgid "Call off a multisig call"
+msgstr "Cancelar uma chamada multisig"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:427
+msgid "as"
+msgstr "como"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:436
+msgid "Edit the text of referendum {poll}"
+msgstr "Editar o texto do referendo {poll}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:446
+msgid "Nothing"
+msgstr "Nada"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:451
+msgid "{value} calls"
+msgstr "{value} chamadas"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:469
+msgid "over {count} payouts"
+msgstr "em {count} pagamentos"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:476
+msgid "{size} accounts"
+msgstr "{size} contas"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:503
+msgid "nothing"
+msgstr "nada"
+
+#. js-lingui-explicit-id
+#: src/accounts/bond.ts:23
+msgid "Target stake is below the current stake"
+msgstr "O stake alvo é menor que o stake atual"
+
+#. js-lingui-explicit-id
+#: src/accounts/calls.ts:20
+msgid "Those bytes are some other call, not the one waiting here"
+msgstr "Esses bytes são de outra chamada, não da que está aguardando aqui"
+
+#. js-lingui-explicit-id
+#: src/accounts/extensions.ts:79
+msgid "That signing extension is no longer available"
+msgstr "Essa extensão de assinatura não está mais disponível"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:7
+msgid "No signatory of this multisig is in this wallet"
+msgstr "Nenhum signatário desta multisig está nesta carteira"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:8
+msgid "The account it acts through is not in this wallet"
+msgstr "A conta pela qual ela atua não está nesta carteira"
+
+#. js-lingui-explicit-id
+#: src/accounts/useAccounts.ts:194
+msgid "No signing extension found"
+msgstr "Nenhuma extensão de assinatura encontrada"
+
+#. placeholder {0}: formatAmount(spend.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:75
+msgid "<0>{0} {symbol}</0> to <1/>"
+msgstr "<0>{0} {symbol}</0> para <1/>"
+
+#. placeholder {0}: account.name
+#. placeholder {1}: named || shorten(parent?.parent ?? '')
+#. placeholder {2}: facts && formatAmount(facts.subAccountDeposit, { precision: 2 })
+#: src/accounts/SubsModal.tsx:213
+msgid "<0>{0}</0> rejects <1>{1}</1>'s identity and takes their {2} {symbol} deposit as the penalty for it."
+msgstr "<0>{0}</0> rejeita a identidade de <1>{1}</1> e fica com o depósito de {2} {symbol} como penalidade."
+
+#: src/accounts/activity.ts:120
+msgid "added"
+msgstr "adicionado"
+
+#. placeholder {0}: shorten(derived.address)
+#. placeholder {1}: derived.signatories.length
+#: src/accounts/MultisigModal.tsx:119
+msgid "Address <0>{0}</0>, spendable by any {threshold} of {1}"
+msgstr "Endereço <0>{0}</0>, movimentável por quaisquer {threshold} de {1}"
+
+#: src/accounts/activity.ts:133
+msgid "adds authority"
+msgstr "adiciona autoridade"
+
+#: src/accounts/activity.ts:131
+msgid "adds registrar"
+msgstr "adiciona registrador"
+
+#: src/accounts/activity.ts:135
+msgid "allocation"
+msgstr "cota"
+
+#: src/accounts/activity.ts:100
+msgid "amount"
+msgstr "valor"
+
+#: src/accounts/activity.ts:113
+msgid "bounty"
+msgstr "recompensa"
+
+#: src/accounts/activity.ts:125
+msgid "call"
+msgstr "chamada"
+
+#. placeholder {0}: shorten(call.callHash)
+#: src/accounts/PendingModal.tsx:208
+msgid "call hash <0>{0}</0>"
+msgstr "hash da chamada <0>{0}</0>"
+
+#: src/accounts/activity.ts:129
+msgid "cancels"
+msgstr "cancela"
+
+#: src/accounts/activity.ts:108
+msgid "checked for"
+msgstr "verificado para"
+
+#: src/accounts/activity.ts:105
+msgid "conviction"
+msgstr "convicção"
+
+#: src/accounts/activity.ts:115
+msgid "curator"
+msgstr "curador"
+
+#: src/accounts/activity.ts:117
+msgid "ends"
+msgstr "termina"
+
+#: src/accounts/activity.ts:116
+msgid "fee"
+msgstr "taxa"
+
+#: src/accounts/activity.ts:107
+msgid "filled in"
+msgstr "preenchido"
+
+#: src/accounts/activity.ts:103
+msgid "for"
+msgstr "para"
+
+#: src/accounts/activity.ts:119
+msgid "judgement"
+msgstr "julgamento"
+
+#: src/accounts/activity.ts:101
+msgid "keys"
+msgstr "chaves"
+
+#: src/accounts/activity.ts:130
+msgid "kills"
+msgstr "encerra com confisco"
+
+#: src/accounts/activity.ts:111
+msgid "max fee"
+msgstr "taxa máxima"
+
+#: src/accounts/activity.ts:114
+msgid "out of bounty"
+msgstr "da recompensa"
+
+#: src/accounts/activity.ts:128
+msgid "paid"
+msgstr "pago"
+
+#: src/accounts/activity.ts:109
+msgid "paid to"
+msgstr "pago para"
+
+#. placeholder {0}: formatAmount(total, { precision: 2 })
+#. placeholder {1}: spends.length
+#: src/governance/ReferendumCard.tsx:70
+msgid "Pay <0>{0} {symbol}</0> over {1} payouts"
+msgstr "Pagar <0>{0} {symbol}</0> em {1} pagamentos"
+
+#. placeholder {0}: formatAmount(first.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:61
+msgid "Pay <0>{0} {symbol}</0> to <1/>"
+msgstr "Pagar <0>{0} {symbol}</0> para <1/>"
+
+#. placeholder {0}: amount(bounty.value)
+#. placeholder {1}: amount(bounty.fee)
+#: src/governance/BountyCard.tsx:144
+msgid "Pays <0>{0}</0>, of which <1>{1}</1> goes to the curator"
+msgstr "Paga <0>{0}</0>, dos quais <1>{1}</1> vão para o curador"
+
+#: src/accounts/activity.ts:124
+msgid "preimage"
+msgstr "pré-imagem"
+
+#: src/accounts/activity.ts:122
+msgid "referendum"
+msgstr "referendo"
+
+#: src/accounts/activity.ts:110
+msgid "registrar"
+msgstr "registrador"
+
+#: src/accounts/activity.ts:136
+msgid "removes authority"
+msgstr "remove autoridade"
+
+#: src/accounts/activity.ts:132
+msgid "removes registrar"
+msgstr "remove registrador"
+
+#: src/accounts/activity.ts:126
+msgid "signatures"
+msgstr "assinaturas"
+
+#: src/accounts/activity.ts:123
+msgid "spend"
+msgstr "gasto"
+
+#: src/accounts/activity.ts:112
+msgid "subs"
+msgstr "subcontas"
+
+#: src/accounts/activity.ts:134
+msgid "suffix"
+msgstr "sufixo"
+
+#: src/accounts/activity.ts:118
+msgid "target"
+msgstr "alvo"
+
+#: src/accounts/activity.ts:127
+msgid "title"
+msgstr "título"
+
+#: src/accounts/activity.ts:102
+msgid "to"
+msgstr "para"
+
+#: src/governance/SpendCard.tsx:44
+msgid "To <0/>"
+msgstr "Para <0/>"
+
+#. placeholder {0}: SITE_NAMES[elsewhere.id]
+#. placeholder {1}: elsewhere.host
+#: src/accounts/VerifyIdentity.tsx:289
+msgid "To verify on {0}, go to <0>{1}</0>"
+msgstr "Para verificar em {0}, acesse <0>{1}</0>"
+
+#: src/accounts/activity.ts:104
+msgid "track"
+msgstr "trilha"
+
+#: src/accounts/activity.ts:106
+msgid "type"
+msgstr "tipo"
+
+#: src/accounts/activity.ts:121
+msgid "vote"
+msgstr "voto"

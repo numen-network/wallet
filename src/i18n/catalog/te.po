@@ -1,0 +1,6032 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31 18:28+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: te\n"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:96
+msgid "good link"
+msgstr "మంచి కనెక్షన్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:97
+msgid "a slow link"
+msgstr "నెమ్మదైన కనెక్షన్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:98
+msgid "a bad link"
+msgstr "బలహీన కనెక్షన్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:130
+msgid "{peers, plural, =1 {1 peer} other {{peers} peers}}"
+msgstr "{peers, plural, one {1 పియర్} other {{peers} పియర్లు}}"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:131
+msgid ", still catching up"
+msgstr ", ఇంకా సింక్ అవుతోంది"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:141
+msgid "RPC endpoint"
+msgstr "RPC ఎండ్‌పాయింట్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:142
+msgid "Nothing is connected, balances are invented"
+msgstr "ఏ నోడ్ కనెక్ట్ కాలేదు, బ్యాలెన్స్‌లు నమూనావి"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:149
+msgid "{latency} ms"
+msgstr "{latency} ms"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:152
+#: src/App.tsx:153
+#: src/chain/EndpointModal.tsx:47
+msgid "Add an endpoint"
+msgstr "ఎండ్‌పాయింట్ జోడించు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:159
+msgid "No node is attached. Every balance on this page is made up"
+msgstr "ఏ నోడ్ కనెక్ట్ కాలేదు. ఈ పేజీలోని ప్రతి బ్యాలెన్స్ నమూనా మాత్రమే"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:161
+msgid "mock data"
+msgstr "నమూనా డేటా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:197
+#: src/App.tsx:180
+msgid "Activity"
+msgstr "కార్యకలాపాలు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:203
+msgid "Accounts"
+msgstr "ఖాతాలు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:204
+msgid "Governance"
+msgstr "పాలన"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:248
+msgid "Bridge"
+msgstr "బ్రిడ్జ్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:287
+msgid "That link doesn't name this chain"
+msgstr "ఆ లింక్ ఈ చైన్‌కు సంబంధించినది కాదు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:302
+msgid "Group deleted"
+msgstr "గ్రూప్ తొలగించబడింది"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:335
+#: src/ui/Footer.tsx:32
+msgid "Docs"
+msgstr "డాక్స్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:349
+msgid "This endpoint answers for a different chain."
+msgstr "ఈ ఎండ్‌పాయింట్ వేరే చైన్‌కు సంబంధించినది."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:351
+msgid "Pick another endpoint from the header."
+msgstr "హెడర్ నుండి మరో ఎండ్‌పాయింట్‌ను ఎంచుకోండి."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:374
+msgid "Total balance"
+msgstr "మొత్తం బ్యాలెన్స్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:375
+msgid "Transferable"
+msgstr "బదిలీ చేయగలవి"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:376
+msgid "Locked"
+msgstr "లాక్ చేసినవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:369
+#: src/accounts/JudgeModal.tsx:100
+#: src/accounts/TokenBalancesModal.tsx:77
+#: src/App.tsx:381
+#: src/governance/MotionFields.tsx:130
+msgid "Account"
+msgstr "ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:386
+msgid "From JSON"
+msgstr "JSON నుండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:51
+#: src/accounts/MultisigModal.tsx:65
+#: src/App.tsx:391
+msgid "Multisig"
+msgstr "మల్టీసిగ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:53
+#: src/accounts/ProxiedModal.tsx:64
+#: src/App.tsx:396
+msgid "Proxied"
+msgstr "ప్రాక్సీడ్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:401
+msgid "Sign/Verify"
+msgstr "సంతకం/ధ్రువీకరణ"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupField.tsx:11
+#: src/accounts/GroupField.tsx:16
+#: src/App.tsx:406
+msgid "Group"
+msgstr "గ్రూప్"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:417
+msgid "No accounts yet."
+msgstr "ఖాతాలు ఇంకా లేవు."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:419
+msgid "Create a key here, import one you already have, connect a browser extension, or just watch an address without holding its key."
+msgstr "ఇక్కడే కొత్త కీని సృష్టించండి, మీ వద్ద ఉన్నదాన్ని దిగుమతి చేయండి, బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి లేదా కీ లేకుండానే చిరునామాను పర్యవేక్షించండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:364
+#: src/App.tsx:425
+msgid "Add account"
+msgstr "ఖాతా జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:372
+#: src/App.tsx:589
+msgid "Rename this account"
+msgstr "ఈ ఖాతా పేరు మార్చు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:331
+#: src/accounts/DeriveModal.tsx:76
+#: src/accounts/MultisigModal.tsx:61
+#: src/accounts/ProxiedModal.tsx:60
+#: src/App.tsx:590
+#: src/App.tsx:701
+#: src/App.tsx:711
+#: src/chain/EndpointModal.tsx:63
+msgid "Name"
+msgstr "పేరు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:592
+#: src/App.tsx:713
+#: src/ui/Modal.tsx:80
+msgid "Save"
+msgstr "సేవ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:700
+msgid "New group"
+msgstr "కొత్త గ్రూప్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/App.tsx:702
+msgid "Create"
+msgstr "సృష్టించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:67
+#: src/App.tsx:710
+msgid "Rename group"
+msgstr "గ్రూప్ పేరు మార్చు"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:73
+#: src/App.tsx:721
+msgid "Delete group"
+msgstr "గ్రూప్ తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:722
+msgid "Delete"
+msgstr "తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:726
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} will move to {name}."
+msgstr "{count, plural, one {1 ఖాతా} other {{count} ఖాతాలు}} {name} కు మారుతాయి."
+
+#. js-lingui-explicit-id
+#: src/main.tsx:38
+#: src/ui/LanguageMenu.tsx:54
+msgid "Could not load this language"
+msgstr "ఈ భాషను లోడ్ చేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:42
+#: src/ui/ClaimNotice.tsx:32
+msgid "Claim"
+msgstr "క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:16
+#: src/ui/CopyButton.tsx:44
+msgid "Copied"
+msgstr "కాపీ అయింది"
+
+#. js-lingui-explicit-id
+#: src/ui/DateField.tsx:29
+msgid "Pick a date"
+msgstr "తేదీని ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:20
+msgid "Guide"
+msgstr "గైడ్"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:23
+msgid "Open guide on docs.numen-network.org"
+msgstr "docs.numen-network.org లో గైడ్ తెరువు"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:23
+msgid "© 2026 Numen Network"
+msgstr "© 2026 Numen నెట్‌వర్క్"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:24
+msgid "Build "
+msgstr "బిల్డ్ "
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:38
+msgid "Search languages"
+msgstr "భాషలను వెతకండి"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:39
+msgid "Select language"
+msgstr "భాషను ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:65
+#: src/accounts/SignModal.tsx:129
+#: src/accounts/SignModal.tsx:226
+#: src/accounts/VerifyIdentity.tsx:271
+#: src/components/ui/dialog.tsx:70
+#: src/components/ui/sheet.tsx:62
+#: src/ui/LanguageMenu.tsx:187
+msgid "Close"
+msgstr "మూసివేయి"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:227
+msgid "Current language"
+msgstr "ప్రస్తుత భాష"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:238
+msgid "No languages found"
+msgstr "భాషలు కనుగొనబడలేదు"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:258
+msgid "AI translations may contain errors."
+msgstr "AI అనువాదాలలో లోపాలు ఉండవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:266
+msgid "Report an issue"
+msgstr "సమస్యను నివేదించండి"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:273
+msgid "Contributors"
+msgstr "సహకారులు"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:16
+msgid "Write"
+msgstr "రాయండి"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:17
+msgid "Preview"
+msgstr "ప్రివ్యూ"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:32
+msgid "Nothing to preview"
+msgstr "ప్రివ్యూ చేయడానికి ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:23
+#: src/accounts/AddAccountModal.tsx:102
+#: src/accounts/EvmSendModal.tsx:163
+#: src/accounts/ManageTokensPage.tsx:73
+#: src/accounts/ReceiveModal.tsx:142
+#: src/accounts/ReceiveModal.tsx:166
+#: src/accounts/ReceiveModal.tsx:220
+#: src/accounts/ReceiveModal.tsx:247
+#: src/accounts/TokenBalancesModal.tsx:66
+#: src/ui/MarkdownField.tsx:47
+msgid "Done"
+msgstr "పూర్తయింది"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:106
+msgid "Expand editor"
+msgstr "ఎడిటర్‌ను విస్తరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/ui/Modal.tsx:81
+msgid "Cancel"
+msgstr "రద్దు"
+
+#. js-lingui-explicit-id
+#: src/ui/Qr.tsx:30
+msgid "QR code for {text}"
+msgstr "{text} కోసం QR కోడ్"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:11
+msgid "Copying needs a page served over https"
+msgstr "కాపీ చేయడానికి పేజీ https లో తెరిచి ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:17
+msgid "Could not reach the clipboard"
+msgstr "క్లిప్‌బోర్డ్‌ను యాక్సెస్ చేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:37
+msgid "A signature is a 0x hex string"
+msgstr "సంతకం 0x హెక్స్ స్ట్రింగ్ అయి ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:44
+msgid "A signature is 65 bytes, this one is {length}"
+msgstr "సంతకం 65 బైట్లు ఉండాలి, ఇది {length} బైట్లు ఉంది"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:55
+msgid "A signature is 64 bytes, this one is {length}"
+msgstr "సంతకం 64 బైట్లు ఉండాలి, ఇది {length} బైట్లు ఉంది"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:62
+msgid "That is not an address this chain can read"
+msgstr "ఈ చైన్ గుర్తించగల చిరునామా ఇది కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:287
+#: src/accounts/AddAccountModal.tsx:303
+#: src/accounts/AddAccountModal.tsx:335
+#: src/signing/vault.ts:66
+msgid "Local account"
+msgstr "స్థానిక ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:79
+msgid "No such account"
+msgstr "అలాంటి ఖాతా లేదు"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:84
+msgid "Wrong password"
+msgstr "తప్పు పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:85
+msgid "Enter the password for this account"
+msgstr "ఈ ఖాతాకు పాస్‌వర్డ్ నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:96
+#: src/signing/vault.ts:255
+msgid "A password is required"
+msgstr "పాస్‌వర్డ్ తప్పనిసరి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:49
+#: src/signing/vault.ts:102
+msgid "That account is already in the wallet"
+msgstr "ఆ ఖాతా ఇప్పటికే వాలెట్‌లో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:162
+msgid "Enter a seed"
+msgstr "సీడ్‌ను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:165
+msgid "That is not a valid seed"
+msgstr "అది చెల్లుబాటు అయ్యే సీడ్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:307
+#: src/signing/vault.ts:171
+msgid "That seed could not be read"
+msgstr "ఆ సీడ్‌ను చదవలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:198
+msgid "Enter a derivation path, such as //0 or //stash"
+msgstr "//0 లేదా //stash వంటి డిరైవేషన్ పాత్ నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:215
+msgid "That file backs up a whole keyring. Export the one account and try again"
+msgstr "ఆ ఫైల్ మొత్తం కీరింగ్‌ను బ్యాకప్ చేస్తుంది. ఆ ఒక్క ఖాతాను మాత్రమే ఎగుమతి చేసి మళ్లీ ప్రయత్నించండి"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:217
+msgid "That file is not a keystore"
+msgstr "ఆ ఫైల్ కీస్టోర్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:219
+msgid "Wrong password for this file"
+msgstr "ఈ ఫైల్ పాస్‌వర్డ్ తప్పు"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:227
+msgid "That file names an address this chain cannot use, {address}"
+msgstr "ఆ ఫైల్‌లో ఈ చైన్ వాడలేని చిరునామా {address} ఉంది"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:232
+msgid "That file has been altered. Its address does not match the key inside"
+msgstr "ఆ ఫైల్ మార్చబడింది. దాని చిరునామా లోపల ఉన్న కీతో సరిపోలడం లేదు"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:19
+msgid "Not a number: {input}"
+msgstr "సంఖ్య కాదు: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:24
+msgid "More than {decimals, plural, =1 {1 decimal} other {{decimals} decimals}}: {input}"
+msgstr "{decimals, plural, one {1 దశాంశం} other {{decimals} దశాంశాలు}} కంటే ఎక్కువ: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:46
+#: src/lib/balance.ts:48
+msgid "Enter an amount"
+msgstr "మొత్తాన్ని నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:5
+msgid "a moment"
+msgstr "ఒక క్షణం"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:7
+msgid "about {hours, plural, =1 {1 hour} other {{hours} hours}}"
+msgstr "సుమారు {hours, plural, one {1 గంట} other {{hours} గంటలు}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:9
+msgid "about {days, plural, =1 {1 day} other {{days} days}}"
+msgstr "సుమారు {days, plural, one {1 రోజు} other {{days} రోజులు}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:16
+msgid "about {minutes, plural, =1 {1 minute} other {{minutes} minutes}}"
+msgstr "సుమారు {minutes, plural, one {1 నిమిషం} other {{minutes} నిమిషాలు}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y {months}mo"
+msgstr "{years}సం {months}నె"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y"
+msgstr "{years}సం"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo {rest}d"
+msgstr "{months}నె {rest}రో"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo"
+msgstr "{months}నె"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:39
+msgid "{days}d"
+msgstr "{days}రో"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:82
+#: src/governance/BountyCard.tsx:174
+msgid "Take it on"
+msgstr "బాధ్యత స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:87
+#: src/governance/BountyCard.tsx:180
+msgid "Award it"
+msgstr "అవార్డు చేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:92
+#: src/governance/BountyModal.tsx:59
+msgid "Name a curator"
+msgstr "క్యూరేటర్‌ను నియమించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:97
+#: src/governance/BountyCard.tsx:189
+msgid "Stand down"
+msgstr "వైదొలుగు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:102
+msgid "Close it"
+msgstr "మూసివేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:107
+#: src/governance/BountyCard.tsx:199
+msgid "Pay it out"
+msgstr "చెల్లించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:150
+#: src/governance/BountyModal.tsx:221
+msgid "Curated by"
+msgstr "క్యూరేటర్"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:157
+msgid "Awarded to"
+msgstr "అవార్డు పొందినవారు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:165
+msgid "The delay is up, so anybody may hand it over"
+msgstr "గడువు ముగిసింది, ఎవరైనా దీన్ని విడుదల చేయవచ్చు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:166
+#: src/governance/SpendCard.tsx:49
+msgid "Claimable from block {value}"
+msgstr "బ్లాక్ {value} నుండి క్లెయిమ్ చేయవచ్చు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:183
+msgid "Extend it"
+msgstr "గడువు పొడిగించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:194
+#: src/governance/BountyModal.tsx:54
+msgid "Split off a piece"
+msgstr "ఉప బౌంటీ విడదీయి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:29
+msgid "Take on the bounty"
+msgstr "బౌంటీ బాధ్యత స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:30
+msgid "Taking it on holds a deposit worked out from the fee, and it comes back when the bounty is awarded or you stand down before anybody complains."
+msgstr "బాధ్యత స్వీకరించేటప్పుడు ఫీజు ఆధారంగా డిపాజిట్ లాక్ అవుతుంది. బౌంటీ అవార్డు అయిన తర్వాత లేదా ఎవరూ ఫిర్యాదు చేయకముందే మీరు వైదొలిగితే అది తిరిగి వస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:34
+msgid "Award the bounty"
+msgstr "బౌంటీని అవార్డు చేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:35
+msgid "The beneficiary is paid after a delay, and the curator fee comes out of the total rather than on top of it."
+msgstr "కొంత ఆలస్యం తర్వాత లబ్ధిదారుకు చెల్లింపు అందుతుంది; క్యూరేటర్ ఫీజు అదనంగా కాకుండా మొత్తం నుండే తీసివేయబడుతుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:39
+msgid "Pay out the bounty"
+msgstr "బౌంటీని చెల్లించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:40
+msgid "The delay is up. Anybody may sign this, and the money goes to the beneficiary either way."
+msgstr "ఆలస్య గడువు ముగిసింది. ఎవరైనా దీనిపై సంతకం చేయవచ్చు, డబ్బు మాత్రం లబ్ధిదారుకే వెళ్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:256
+#: src/governance/BountyModal.tsx:44
+msgid "Stand down as curator"
+msgstr "క్యూరేటర్ బాధ్యత నుండి వైదొలుగు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:45
+msgid "The bounty goes back to looking for a curator. Standing down after the update was due costs the deposit."
+msgstr "బౌంటీ మళ్లీ కొత్త క్యూరేటర్ కోసం ఎదురుచూస్తుంది. అప్‌డేట్ గడువు దాటిన తర్వాత వైదొలిగితే డిపాజిట్ కోల్పోతారు."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:49
+msgid "Extend the bounty"
+msgstr "బౌంటీ గడువు పొడిగించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:50
+msgid "Puts the next update off, which is what keeps a bounty from looking abandoned."
+msgstr "తదుపరి అప్‌డేట్ గడువును పొడిగిస్తుంది, తద్వారా బౌంటీ వదిలేసినట్లు కనిపించదు."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:55
+msgid "A child bounty comes out of what the parent holds, and the parent curator names who runs it. Nothing here waits on governance."
+msgstr "ఉప బౌంటీ నిధులు మాతృ బౌంటీ నుండే వస్తాయి, దీన్ని నిర్వహించేవారిని మాతృ క్యూరేటర్ నియమిస్తారు. దీనికి పాలన ఆమోదం అవసరం లేదు."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:60
+msgid "The fee comes out of what the child bounty pays, and the account named has to accept before it is theirs."
+msgstr "ఫీజు ఉప బౌంటీ చెల్లింపు నుండే వస్తుంది; నియమించబడిన ఖాతా అంగీకరించిన తర్వాతే అది వారిదవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:64
+msgid "Close the child bounty"
+msgstr "ఉప బౌంటీని మూసివేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:65
+msgid "What it holds goes back to the parent bounty. One already awarded cannot be closed."
+msgstr "దీనిలోని నిధులు తిరిగి మాతృ బౌంటీకి వెళ్తాయి. ఇప్పటికే అవార్డు చేసినదాన్ని మూసివేయలేరు."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:147
+msgid "Enter the Numen or EVM address it would go to"
+msgstr "చెల్లింపు వెళ్లాల్సిన Numen లేదా EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:153
+msgid "Say what the piece is for, since that is all the list shows"
+msgstr "జాబితాలో ఇదే కనిపిస్తుంది కాబట్టి ఈ ఉప బౌంటీ ఉద్దేశాన్ని రాయండి"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:162
+msgid "Enter the Numen or EVM address that would run it"
+msgstr "దీన్ని నిర్వహించే Numen లేదా EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:346
+#: src/accounts/DelegateModal.tsx:454
+#: src/accounts/DelegateModal.tsx:539
+#: src/accounts/IdentityModal.tsx:180
+#: src/accounts/JudgementModal.tsx:57
+#: src/accounts/JudgeModal.tsx:86
+#: src/accounts/JudgeModal.tsx:205
+#: src/accounts/ProxyModal.tsx:68
+#: src/accounts/ProxyModal.tsx:137
+#: src/accounts/SendManyModal.tsx:77
+#: src/accounts/SendModal.tsx:155
+#: src/accounts/SubsModal.tsx:100
+#: src/accounts/TokenSendModal.tsx:116
+#: src/accounts/UnlockModal.tsx:150
+#: src/accounts/ValidatorModal.tsx:480
+#: src/accounts/VerifyIdentity.tsx:269
+#: src/accounts/VestingModal.tsx:142
+#: src/accounts/VestingModal.tsx:296
+#: src/governance/BountyModal.tsx:174
+#: src/governance/BountyModal.tsx:265
+#: src/governance/ProposeModal.tsx:313
+#: src/governance/ProposeModal.tsx:566
+#: src/governance/ProposeModal.tsx:651
+#: src/governance/ProposeModal.tsx:721
+#: src/governance/ProposeModal.tsx:773
+#: src/governance/ProposeModal.tsx:828
+#: src/governance/SweepModal.tsx:60
+#: src/governance/VoteModal.tsx:114
+#: src/governance/VoteModal.tsx:205
+#: src/governance/VoteModal.tsx:331
+msgid "Sign and send"
+msgstr "సంతకం చేసి పంపు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}.{index}"
+msgstr "బౌంటీ {bounty}.{index}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}"
+msgstr "బౌంటీ {bounty}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:197
+msgid "Paid to"
+msgstr "గ్రహీత"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:206
+#: src/governance/BountyModal.tsx:284
+msgid "What it is for"
+msgstr "దీని ఉద్దేశం"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:209
+msgid "Write the faucet a status page"
+msgstr "ఫాసెట్ కోసం స్టేటస్ పేజీ రాయడం"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:378
+#: src/accounts/DelegateModal.tsx:500
+#: src/accounts/EvmSendModal.tsx:226
+#: src/accounts/SendManyModal.tsx:110
+#: src/accounts/SendModal.tsx:197
+#: src/accounts/TokenSendModal.tsx:152
+#: src/accounts/VestingModal.tsx:317
+#: src/bridge/BridgeView.tsx:976
+#: src/governance/BountyModal.tsx:214
+#: src/governance/BountyModal.tsx:293
+#: src/governance/ProposeModal.tsx:400
+#: src/governance/VoteModal.tsx:173
+#: src/governance/VoteModal.tsx:400
+msgid "Amount"
+msgstr "మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:226
+msgid "Their fee"
+msgstr "వారి ఫీజు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:253
+msgid "Say what the bounty is for, since that is all the list shows"
+msgstr "జాబితాలో ఇదే కనిపిస్తుంది కాబట్టి ఈ బౌంటీ ఉద్దేశాన్ని రాయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:243
+#: src/governance/BountyModal.tsx:264
+msgid "Propose a bounty"
+msgstr "బౌంటీని ప్రతిపాదించు"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:279
+msgid "A bounty is work the treasury pays for once somebody has done it. Proposing one holds a bond until governance funds it or throws it out, and governance puts the curator on it."
+msgstr "పని పూర్తయిన తర్వాత ఖజానా చెల్లించే ప్రాజెక్టే బౌంటీ. దీన్ని ప్రతిపాదించడానికి బాండ్ ఉంచాలి; పాలన నిధులు ఇచ్చేవరకు లేదా తిరస్కరించేవరకు అది ఉంటుంది, క్యూరేటర్‌ను పాలనే నియమిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:287
+msgid "Port the explorer to mobile"
+msgstr "ఎక్స్‌ప్లోరర్‌ను మొబైల్‌కు అనుగుణంగా మార్చడం"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:75
+msgid "Referenda"
+msgstr "ప్రజాభిప్రాయాలు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:76
+#: src/governance/GovernanceView.tsx:253
+msgid "Approved spends"
+msgstr "ఆమోదించిన ఖర్చులు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:77
+#: src/governance/GovernanceView.tsx:273
+msgid "Bounties"
+msgstr "బౌంటీలు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:78
+#: src/governance/GovernanceView.tsx:298
+msgid "Deposits to return"
+msgstr "తిరిగి రావాల్సిన డిపాజిట్లు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:122
+msgid "Referendum #{vote} is not running"
+msgstr "ప్రజాభిప్రాయం #{vote} ప్రస్తుతం అమల్లో లేదు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:166
+#: src/governance/GovernanceView.tsx:191
+msgid "No account here can sign"
+msgstr "ఇక్కడ సంతకం చేయగల ఖాతా ఏదీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:186
+#: src/governance/MotionFields.tsx:30
+#: src/governance/MotionFields.tsx:35
+msgid "Referendum"
+msgstr "ప్రజాభిప్రాయం"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:191
+msgid "Opening a referendum needs a Numen account"
+msgstr "ప్రజాభిప్రాయ సేకరణ ప్రారంభించడానికి Numen ఖాతా అవసరం"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:194
+#: src/governance/VoteModal.tsx:329
+msgid "Batch vote"
+msgstr "బ్యాచ్ ఓటింగ్"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:197
+msgid "Too few running to vote at once"
+msgstr "ఒకేసారి ఓటు వేయడానికి తగినన్ని ప్రతిపాదనలు లేవు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:200
+#: src/governance/SweepModal.tsx:96
+msgid "Claim every ready spend"
+msgstr "సిద్ధమైన ఖర్చులన్నీ క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:203
+msgid "No spend is ready to claim"
+msgstr "క్లెయిమ్ చేయడానికి సిద్ధమైన ఖర్చులు లేవు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:206
+#: src/governance/SweepModal.tsx:142
+msgid "Return every deposit"
+msgstr "అన్ని డిపాజిట్లు తిరిగి పొందు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:209
+msgid "Nothing to hand back"
+msgstr "తిరిగి పొందడానికి ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:216
+msgid "Browse every referendum"
+msgstr "అన్ని ప్రజాభిప్రాయాలను చూడు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:87
+#: src/accounts/ManageTokensPage.tsx:171
+#: src/accounts/PendingModal.tsx:75
+#: src/accounts/ProxyModal.tsx:151
+#: src/accounts/TokenBalancesModal.tsx:89
+#: src/accounts/UnlockModal.tsx:169
+#: src/accounts/ValidatorModal.tsx:137
+#: src/accounts/ValidatorModal.tsx:256
+#: src/governance/GovernanceView.tsx:224
+msgid "Reading the chain…"
+msgstr "చైన్ చదువుతోంది…"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:227
+msgid "Nothing is running. Any account whose identity a registrar has checked may open a referendum."
+msgstr "ఏ ప్రతిపాదనలు ప్రస్తుతం నడవడం లేదు. రిజిస్ట్రార్ ధ్రువీకరించిన గుర్తింపు ఉన్న ఏ ఖాతా అయినా ప్రజాభిప్రాయ సేకరణ ప్రారంభించవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:230
+msgid "Running referenda"
+msgstr "కొనసాగుతున్న ప్రజాభిప్రాయాలు"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:250
+msgid "Nothing to claim. A referendum that passed books its payment here, and somebody has to claim it before the window shuts."
+msgstr "క్లెయిమ్ చేయడానికి ఏమీ లేదు. ఆమోదించిన ప్రజాభిప్రాయం తన చెల్లింపును ఇక్కడ నమోదు చేస్తుంది; గడువు ముగిసేలోపు ఎవరైనా దాన్ని క్లెయిమ్ చేయాలి."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:270
+msgid "No bounties. A bounty sets treasury money aside for a job, and a curator hands it over once the job is done."
+msgstr "బౌంటీలు ఏవీ లేవు. బౌంటీ ఒక పని కోసం ఖజానా నిధులను పక్కన పెడుతుంది, పని పూర్తయ్యాక క్యూరేటర్ దాన్ని చెల్లిస్తారు."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:295
+msgid "Nothing to hand back. A referendum that is over, or a preimage nobody points at any more, still holds its deposit until somebody frees it."
+msgstr "తిరిగి పొందడానికి ఏమీ లేదు. ముగిసిన ప్రజాభిప్రాయం లేదా వాడుకలో లేని ప్రీఇమేజ్ యొక్క డిపాజిట్ ఎవరైనా విడుదల చేసేవరకు లాక్ అయి ఉంటుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:56
+msgid "Add a registrar"
+msgstr "రిజిస్ట్రార్‌ను చేర్చు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:57
+msgid "Remove a registrar"
+msgstr "రిజిస్ట్రార్‌ను తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:58
+msgid "Add a username authority"
+msgstr "యూజర్‌నేమ్ అధికారిని చేర్చు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:59
+msgid "Remove a username authority"
+msgstr "యూజర్‌నేమ్ అధికారిని తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:75
+#: src/governance/MotionFields.tsx:81
+msgid "Give it the account to add"
+msgstr "చేర్చాల్సిన ఖాతాను ఇవ్వండి"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:78
+msgid "Pick the registrar to remove"
+msgstr "తొలగించాల్సిన రిజిస్ట్రార్‌ను ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:86
+msgid "Give it a whole number of usernames it may hand out"
+msgstr "జారీ చేయగల యూజర్‌నేమ్‌ల పూర్ణ సంఖ్యను ఇవ్వండి"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:94
+msgid "Pick the authority to remove"
+msgstr "తొలగించాల్సిన అధికారిని ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:44
+#: src/governance/MotionFields.tsx:118
+#: src/governance/MotionFields.tsx:123
+msgid "Change"
+msgstr "మార్చు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:148
+msgid "Suffix"
+msgstr "సఫిక్స్"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:149
+msgid "up to {maxSuffixLength} characters"
+msgstr "గరిష్టంగా {maxSuffixLength} అక్షరాలు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:158
+msgid "Allocation"
+msgstr "కేటాయింపు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:162
+msgid "Usernames it may hand out"
+msgstr "జారీ చేయగల యూజర్‌నేమ్‌లు"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:171
+#: src/governance/MotionFields.tsx:179
+msgid "Authority"
+msgstr "అధికారి"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:31
+msgid "{value} bytes"
+msgstr "{value} బైట్లు"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:35
+msgid "Preimage deposit"
+msgstr "ప్రీఇమేజ్ డిపాజిట్"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:39
+msgid "from"
+msgstr "నుండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:277
+#: src/governance/PreimageCard.tsx:43
+msgid "Clear it"
+msgstr "తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:88
+msgid "A referendum here asks the treasury to pay somebody, in one go or against milestones. Which track it runs on follows from the whole ask, and the bigger the ask the longer it runs and the more it costs to start deciding."
+msgstr "ఈ ప్రజాభిప్రాయం ఖజానా నుండి ఒకేసారి లేదా దశలవారీగా చెల్లింపు కోరుతుంది. మొత్తం అభ్యర్థన ఆధారంగా ట్రాక్ నిర్ణయించబడుతుంది; మొత్తం పెద్దదైతే నిర్ణయ సమయం, డిపాజిట్ పెరుగుతాయి."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:89
+msgid "Nothing runs if this passes, so the title and description are the whole proposal. Any question for the network goes here."
+msgstr "ఇది ఆమోదించబడినా చైన్‌లో ఏ కోడ్ అమలు కాదు, కాబట్టి శీర్షిక మరియు వివరణే పూర్తి ప్రతిపాదన. నెట్‌వర్క్‌కు ఏ ప్రశ్ననైనా ఇక్కడ అడగవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:90
+msgid "Registrars check identities and username authorities hand out usernames. Passing this adds or removes one of them."
+msgstr "రిజిస్ట్రార్లు గుర్తింపులను తనిఖీ చేస్తారు, యూజర్‌నేమ్ అధికారులు యూజర్‌నేమ్‌లను జారీ చేస్తారు. ఇది ఆమోదించబడితే వారిలో ఒకరిని చేర్చుతుంది లేదా తొలగిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:91
+msgid "If this passes, the referendum picked below stops and both of its deposits can be claimed back."
+msgstr "ఇది ఆమోదించబడితే, దిగువ ఎంచుకున్న ప్రజాభిప్రాయం ఆగిపోయి దాని రెండు డిపాజిట్లు తిరిగి పొందడానికి అందుబాటులోకి వస్తాయి."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:92
+msgid "If this passes, the referendum picked below stops and both of its deposits are slashed."
+msgstr "ఇది ఆమోదించబడితే, దిగువ ఎంచుకున్న ప్రజాభిప్రాయం ఆగిపోయి దాని రెండు డిపాజిట్లు జప్తు చేయబడతాయి."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:164
+msgid "Spender"
+msgstr "ఖర్చు ట్రాక్"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:176
+#: src/governance/ProposeModal.tsx:180
+msgid "Pick the referendum to stop"
+msgstr "ఆపాల్సిన ప్రజాభిప్రాయాన్ని ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:184
+#: src/governance/ProposeModal.tsx:265
+msgid "Still reading the chain, so give it a moment"
+msgstr "చైన్ డేటా ఇంకా లోడ్ అవుతోంది, కాస్త ఆగండి"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:203
+msgid "in {daySpan} · #{value2}"
+msgstr "{daySpan} లో · #{value2}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:223
+msgid "Over every cap"
+msgstr "అన్ని పరిమితులకు మించి ఉంది"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:233
+#: src/governance/ProposeModal.tsx:540
+msgid "{value1} bytes · holds {amount} {symbol}"
+msgstr "{value1} బైట్లు · {amount} {symbol} లాక్ అవుతుంది"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:266
+msgid "This account does not clear the identity standard"
+msgstr "ఈ ఖాతా గుర్తింపు ప్రమాణాన్ని పూర్తి చేయలేదు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:269
+#: src/governance/ProposeModal.tsx:550
+msgid "Give it a title, since that is what the list shows"
+msgstr "జాబితాలో ఇదే కనిపిస్తుంది కాబట్టి శీర్షికను ఇవ్వండి"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:285
+msgid "Every payout needs an amount and an address to pay it to"
+msgstr "ప్రతి చెల్లింపుకు మొత్తం మరియు గ్రహీత చిరునామా అవసరం"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:293
+msgid "One referendum can ask for at most {biggest}"
+msgstr "ఒక ప్రజాభిప్రాయం గరిష్టంగా {biggest} మాత్రమే కోరగలదు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:303
+msgid "A payout has to be dated at least {least} out, or its claim window shuts before the referendum enacts"
+msgstr "చెల్లింపు తేదీ కనీసం {least} తర్వాత ఉండాలి, లేకపోతే ప్రతిపాదన అమలు కాకముందే క్లెయిమ్ గడువు ముగిసిపోతుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:431
+#: src/governance/ProposeModal.tsx:311
+msgid "Open a referendum"
+msgstr "ప్రజాభిప్రాయం ప్రారంభించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:335
+#: src/governance/ProposeModal.tsx:340
+#: src/governance/ProposeModal.tsx:481
+msgid "Track"
+msgstr "ట్రాక్"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:347
+msgid "The title and description also go into the System.remark call, where they can't be edited. Check for missing details and typos before you sign."
+msgstr "శీర్షిక మరియు వివరణ System.remark కాల్‌లో కూడా నమోదవుతాయి, అక్కడ వాటిని సవరించలేరు. సంతకం చేసే ముందు వివరాలు, అక్షర దోషాలను సరిచూసుకోండి."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:351
+#: src/governance/ProposeModal.tsx:589
+msgid "Title"
+msgstr "శీర్షిక"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:360
+#: src/governance/ProposeModal.tsx:595
+msgid "What it asks for"
+msgstr "ఏమి కోరుతున్నారు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:367
+#: src/governance/ProposeModal.tsx:602
+msgid "Description"
+msgstr "వివరణ"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:371
+#: src/governance/ProposeModal.tsx:606
+msgid "A short summary of the case"
+msgstr "ప్రతిపాదన యొక్క సంక్షిప్త సారాంశం"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:391
+msgid "Only an account whose identity a registrar has checked may open one."
+msgstr "రిజిస్ట్రార్ ధ్రువీకరించిన గుర్తింపు ఉన్న ఖాతా మాత్రమే దీన్ని ప్రారంభించగలదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:522
+#: src/accounts/SendManyModal.tsx:109
+#: src/accounts/SendModal.tsx:186
+#: src/chain/EndpointModal.tsx:52
+#: src/governance/ProposeModal.tsx:399
+msgid "Address"
+msgstr "చిరునామా"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:401
+msgid "Release"
+msgstr "విడుదల తేదీ"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:124
+#: src/governance/ProposeModal.tsx:408
+msgid "Address {value}"
+msgstr "చిరునామా {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:135
+#: src/governance/ProposeModal.tsx:417
+msgid "Amount {value}"
+msgstr "మొత్తం {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:424
+msgid "Release date for payout {value}"
+msgstr "చెల్లింపు {value} విడుదల తేదీ"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:434
+msgid "Remove payout {value}"
+msgstr "చెల్లింపు {value} తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/ManageTokensPage.tsx:133
+#: src/accounts/MultisigModal.tsx:60
+#: src/accounts/ProxiedModal.tsx:59
+#: src/accounts/SendManyModal.tsx:164
+#: src/accounts/SubsModal.tsx:161
+#: src/chain/EndpointModal.tsx:47
+#: src/governance/ProposeModal.tsx:459
+msgid "Add"
+msgstr "జోడించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:482
+#: src/governance/SettledCard.tsx:89
+msgid "Submission deposit"
+msgstr "సమర్పణ డిపాజిట్"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:486
+msgid "Opening it holds a submission deposit, and putting the text on chain holds a smaller one that grows with its length. Nothing starts deciding until somebody also places the decision deposit, which can be you or anybody else."
+msgstr "ప్రారంభించడానికి సమర్పణ డిపాజిట్ లాక్ అవుతుంది, పాఠ్యాన్ని చైన్‌లో ఉంచడానికి దాని పొడవు ప్రకారం చిన్న డిపాజిట్ పడుతుంది. మీరు లేదా మరెవరైనా నిర్ణయ డిపాజిట్ ఉంచేవరకు నిర్ణయ దశ ప్రారంభం కాదు."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:491
+msgid "A date is read against today, not against the day the referendum passes, and this track can take {waitFor} to get there. Each payout is then claimable for {waitFor2}, and whatever nobody claims stays in the treasury."
+msgstr "తేదీ ఈరోజు నుండి లెక్కించబడుతుంది, ఆమోదించిన రోజు నుండి కాదు; ఈ ట్రాక్ పూర్తి కావడానికి {waitFor} పట్టవచ్చు. ఆ తర్వాత ప్రతి చెల్లింపు {waitFor2} వరకు క్లెయిమ్ చేయడానికి అందుబాటులో ఉంటుంది, క్లెయిమ్ చేయనిది ఖజానాలోనే ఉండిపోతుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:543
+msgid "The old bytes come off in the same signature and their deposit comes back."
+msgstr "అదే సంతకంలో పాత బైట్లు తొలగించబడి వాటి డిపాజిట్ తిరిగి వస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:545
+msgid "The old bytes stay up, since only the account that noted them may clear them."
+msgstr "పాత బైట్లను నమోదు చేసిన ఖాతా మాత్రమే వాటిని తొలగించగలదు కాబట్టి అవి అలాగే ఉంటాయి."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:556
+msgid "It already says exactly that"
+msgstr "ఇప్పటికే సరిగ్గా అదే ఉంది"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:564
+msgid "Edit the text of referendum {index}"
+msgstr "ప్రజాభిప్రాయం {index} పాఠ్యాన్ని సవరించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:580
+msgid "This referendum is still running, so the account that opened it may swap what it says. What it runs is settled and stays settled. This rewrites the pitch and nothing else."
+msgstr "ఈ ప్రజాభిప్రాయం ఇంకా కొనసాగుతోంది కాబట్టి దీన్ని ప్రారంభించిన ఖాతా పాఠ్యాన్ని మార్చవచ్చు. అమలయ్యే చర్య మాత్రం మారదు; ఇది కేవలం వివరణను మాత్రమే సవరిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:584
+msgid "The new text holds its own deposit by the byte."
+msgstr "కొత్త పాఠ్యానికి బైట్ల ప్రకారం దాని స్వంత డిపాజిట్ లాక్ అవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:649
+msgid "Clear the preimage"
+msgstr "ప్రీఇమేజ్ తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:657
+msgid "{amount} {symbol} back to {address}"
+msgstr "{address} కు {amount} {symbol} తిరిగి వస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:669
+msgid "{value} bytes are on chain at this account's expense. Clearing them takes the bytes off and gives the deposit back, and only the account that put them there may ask, so this one signs."
+msgstr "ఈ ఖాతా ఖర్చుతో {value} బైట్లు చైన్‌లో ఉన్నాయి. వీటిని తొలగిస్తే డిపాజిట్ తిరిగి వస్తుంది; వాటిని ఉంచిన ఖాతా మాత్రమే దీన్ని కోరగలదు కాబట్టి ఈ ఖాతా సంతకం చేస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:673
+msgid "Anything still pointing at these bytes loses what they hold. Wait if you noted them for a referendum you have not opened yet."
+msgstr "ఈ బైట్లపై ఆధారపడే ఏ అంశమైనా వాటి డేటాను కోల్పోతుంది. ఇంకా ప్రారంభించని ప్రజాభిప్రాయం కోసం వీటిని నమోదు చేసి ఉంటే ఆగండి."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:719
+msgid "Return the {what} deposit"
+msgstr "{what} డిపాజిట్ తిరిగి పొందు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:727
+#: src/governance/ProposeModal.tsx:779
+msgid "{amount} {symbol} to {address}"
+msgstr "{address} కు {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:739
+msgid "Referendum {poll} is over and the chain is still holding this. It goes back to the account that put it down whoever asks for it, so signing costs the fee and nothing else."
+msgstr "ప్రజాభిప్రాయం {poll} ముగిసింది, చైన్ ఇంకా దీన్ని ఉంచింది. ఎవరు కోరినా ఇది పెట్టిన ఖాతాకే తిరిగి వెళ్తుంది, కాబట్టి సంతకం చేసేవారికి ఫీజు తప్ప మరే ఖర్చూ ఉండదు."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:771
+msgid "Pay out spend {index}"
+msgstr "ఖర్చు {index} చెల్లించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:791
+msgid "The referendum booked this and left the money where it was. Whoever signs pays only the fee, the amount comes out of the treasury and goes to the beneficiary either way."
+msgstr "ప్రజాభిప్రాయం దీన్ని ఆమోదించి నిధులను ఖజానాలోనే ఉంచింది. ఎవరు సంతకం చేసినా ఫీజు మాత్రమే చెల్లిస్తారు, మొత్తం మాత్రం ఖజానా నుండి లబ్ధిదారుకే వెళ్తుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:826
+msgid "Start referendum {index} deciding"
+msgstr "ప్రజాభిప్రాయం {index} నిర్ణయ దశను ప్రారంభించు"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:836
+msgid "{trackLabel}, decision deposit {deposit} {symbol}"
+msgstr "{trackLabel}, నిర్ణయ డిపాజిట్ {deposit} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:848
+msgid "Nothing is counted until the decision deposit is down. The track sets what it costs, so there is no amount to pick here. It is held for the length of the referendum and returned afterwards, and it need not come from whoever opened it."
+msgstr "నిర్ణయ డిపాజిట్ ఉంచేవరకు ఓట్లు లెక్కించబడవు. దీని మొత్తాన్ని ట్రాక్ నిర్ణయిస్తుంది కాబట్టి మీరు ఎంచుకోవాల్సిన అవసరం లేదు. ప్రజాభిప్రాయం ముగిశాక ఇది తిరిగి వస్తుంది; దీన్ని ఎవరైనా ఉంచవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "immediately"
+msgstr "వెంటనే"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "in {daySpan}"
+msgstr "{daySpan} లో"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:131
+msgid "View on explorer"
+msgstr "ఎక్స్‌ప్లోరర్‌లో చూడు"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:150
+msgid "Approval"
+msgstr "ఆమోదం"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:154
+msgid "Support"
+msgstr "మద్దతు"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:166
+#: src/governance/VoteModal.tsx:153
+msgid "Vote"
+msgstr "ఓటు వేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:169
+msgid "Take back"
+msgstr "వెనక్కి తీసుకో"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:173
+msgid "Place decision deposit"
+msgstr "నిర్ణయ డిపాజిట్ ఉంచు"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:178
+msgid "Edit the text"
+msgstr "పాఠ్యం సవరించు"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:39
+msgid "to"
+msgstr "కు"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:75
+msgid "Decision deposit"
+msgstr "నిర్ణయ డిపాజిట్"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:80
+#: src/governance/SettledCard.tsx:95
+msgid "Return it"
+msgstr "తిరిగి పొందు"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:100
+msgid "kept, which is what {outcome} costs"
+msgstr "{outcome} కారణంగా జప్తు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:51
+msgid "Claimable until block {value}, after which the treasury keeps it"
+msgstr "బ్లాక్ {value} వరకు క్లెయిమ్ చేయవచ్చు, ఆ తర్వాత ఖజానా ఉంచుకుంటుంది"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:53
+msgid "Nobody claimed it in time, so the treasury kept it"
+msgstr "సమయానికి ఎవరూ క్లెయిమ్ చేయకపోవడంతో ఖజానా ఉంచుకుంది"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:54
+msgid "The money has moved, and the record clears itself"
+msgstr "నిధులు బదిలీ అయ్యాయి, రికార్డు దానంతటదే తొలగిపోతుంది"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:60
+msgid "Pay out"
+msgstr "చెల్లించు"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:66
+msgid "{worth} {symbol} over {count, plural, =1 {1 call} other {{count} calls}}"
+msgstr "{count, plural, one {1 కాల్} other {{count} కాల్‌లు}} ద్వారా {worth} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:103
+msgid "The treasury has booked {count, plural, =1 {1 payment} other {{count} payments}} nobody has claimed yet. Anybody may claim one and the money still goes only where the referendum sent it, so this costs whoever signs the fee and nothing else."
+msgstr "ఇంకా ఎవరూ క్లెయిమ్ చేయని {count, plural, one {1 చెల్లింపును} other {{count} చెల్లింపులను}} ఖజానా నమోదు చేసింది. ఎవరైనా క్లెయిమ్ చేయవచ్చు, నిధులు మాత్రం ప్రతిపాదన సూచించిన వారికే వెళ్తాయి; సంతకం చేసేవారికి ఫీజు మాత్రమే పడుతుంది."
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:158
+msgid "{count, plural, =1 {1 deposit} other {{count} deposits}} from finished referenda, and {count2, plural, =1 {1 preimage} other {{count2} preimages}} this account noted. Each one goes back to whoever put it down, and only its own noter may clear a preimage."
+msgstr "ముగిసిన ప్రజాభిప్రాయాల నుండి {count, plural, one {1 డిపాజిట్} other {{count} డిపాజిట్లు}}, ఈ ఖాతా నమోదు చేసిన {count2, plural, one {1 ప్రీఇమేజ్} other {{count2} ప్రీఇమేజ్‌లు}}. ప్రతి డిపాజిట్ దాన్ని ఉంచినవారికే తిరిగి వెళ్తుంది; ప్రీఇమేజ్‌ను మాత్రం నమోదు చేసినవారే తొలగించగలరు."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:30
+#: src/governance/VoteModal.tsx:229
+msgid "Aye"
+msgstr "అనుకూలం"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:31
+#: src/governance/VoteModal.tsx:230
+msgid "Nay"
+msgstr "వ్యతిరేకం"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:32
+#: src/governance/VoteModal.tsx:231
+msgid "Abstain"
+msgstr "తటస్థం"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:101
+#: src/governance/VoteModal.tsx:320
+msgid "Enter an amount within what this account holds"
+msgstr "ఈ ఖాతాలో ఉన్న బ్యాలెన్స్ పరిధిలో మొత్తాన్ని నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:333
+#: src/governance/VoteModal.tsx:103
+#: src/governance/VoteModal.tsx:322
+msgid "Enter an amount that leaves room for the fees"
+msgstr "ఫీజులకు సరిపడా బ్యాలెన్స్ మిగిలేలా మొత్తాన్ని నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:112
+#: src/governance/VoteModal.tsx:385
+msgid "Vote on referendum {index}"
+msgstr "ప్రజాభిప్రాయం {index} పై ఓటు వేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:136
+msgid "{track}. Your vote locks the amount you enter. Only winning votes at 1x or higher add a lock period after the referendum ends."
+msgstr "{track}. మీ ఓటు మీరు నమోదు చేసిన మొత్తాన్ని లాక్ చేస్తుంది. 1x లేదా అంతకంటే ఎక్కువ కన్విక్షన్‌తో గెలిచిన ఓట్లకు మాత్రమే ప్రజాభిప్రాయం ముగిశాక లాక్ వ్యవధి వర్తిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:369
+#: src/governance/VoteModal.tsx:147
+#: src/governance/VoteModal.tsx:359
+msgid "Estimating…"
+msgstr "అంచనా వేస్తోంది…"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:148
+#: src/governance/VoteModal.tsx:360
+msgid "{maxVote} {symbol} to vote"
+msgstr "ఓటు వేయడానికి {maxVote} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:203
+msgid "Take back the vote on {index}"
+msgstr "{index} పై ఓటు వెనక్కి తీసుకో"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:219
+msgid "Your vote stops counting without starting a new lock period. After signing, choose Release vote locks on your account card. Other locks may still apply."
+msgstr "కొత్త లాక్ వ్యవధి లేకుండా మీ ఓటు లెక్కింపు ఆగిపోతుంది. సంతకం తర్వాత, మీ ఖాతా కార్డులో ఓటు లాక్‌ల విడుదల ఎంచుకోండి. ఇతర లాక్‌లు ఇంకా వర్తించవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:228
+msgid "Skip"
+msgstr "దాటవేయి"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:315
+msgid "Say how at least one of these should go"
+msgstr "వీటిలో కనీసం ఒకదానిపైనైనా మీ అభిప్రాయం ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:348
+msgid "The same amount is locked once across all these votes. Only winning votes at 1x or higher add a lock period, starting when each referendum ends."
+msgstr "అన్ని ఓట్లకు ఒకే మొత్తం ఒకసారి లాక్ అవుతుంది. 1x లేదా అంతకంటే ఎక్కువ కన్విక్షన్‌తో గెలిచిన ఓట్లకు మాత్రమే ప్రతి ప్రజాభిప్రాయం ముగిసిన తర్వాత లాక్ వ్యవధి ప్రారంభమవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:128
+#: src/governance/Voter.tsx:13
+msgid "Connect an extension to sign"
+msgstr "సంతకం చేయడానికి ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి"
+
+#. js-lingui-explicit-id
+#: src/governance/Voter.tsx:70
+msgid "Voting as"
+msgstr "ఓటు వేస్తున్న ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:164
+#: src/evm/WalletControls.tsx:24
+#: src/evm/WalletControls.tsx:36
+msgid "Signer"
+msgstr "సంతకదారు"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:66
+#: src/evm/bridge.ts:99
+#: src/evm/bridge.ts:129
+msgid "Not a valid 0x address"
+msgstr "సరైన 0x చిరునామా కాదు"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:97
+#: src/evm/bridge.ts:119
+msgid "Enter a 0x recipient address"
+msgstr "గ్రహీత 0x చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:98
+#: src/evm/bridge.ts:125
+msgid "Enter a 0x address, not a Numen nu… address"
+msgstr "Numen nu… చిరునామా కాదు, 0x చిరునామా నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:100
+#: src/evm/bridge.ts:131
+msgid "Cannot bridge to the zero address"
+msgstr "జీరో చిరునామాకు బ్రిడ్జ్ చేయలేము"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:102
+#: src/evm/bridge.ts:133
+msgid "That is the bridge contract itself. Anything sent there is gone for good"
+msgstr "అది బ్రిడ్జ్ కాంట్రాక్ట్ చిరునామా. అక్కడికి పంపిన నిధులు శాశ్వతంగా పోతాయి"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:119
+msgid "Choose or enter a recipient address"
+msgstr "గ్రహీత చిరునామాను ఎంచుకోండి లేదా నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:549
+#: src/evm/bridge.ts:122
+msgid "Waiting for chain runtime to verify this address"
+msgstr "ఈ చిరునామాను ధ్రువీకరించడానికి చైన్ రన్‌టైమ్ కోసం వేచి ఉంది"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:129
+msgid "Not a valid Numen or 0x address"
+msgstr "సరైన Numen లేదా 0x చిరునామా కాదు"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:178
+msgid "Click Self or use a {baseName} wallet address."
+msgstr "స్వీయ నొక్కండి లేదా {baseName} వాలెట్ చిరునామా వాడండి."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:179
+msgid "Use a {baseName} wallet address."
+msgstr "{baseName} వాలెట్ చిరునామాను వాడండి."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:180
+msgid "This 0x belongs to your Numen account {name} ({address}) and has no key on {baseName}. {hint}"
+msgstr "ఈ 0x చిరునామా మీ Numen ఖాతా {name} ({address}) కు చెందినది, దీనికి {baseName} లో కీ లేదు. {hint}"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:182
+msgid "This 0x belongs to Numen account {address} and has no key on {baseName}. Use a {baseName3} wallet address."
+msgstr "ఈ 0x చిరునామా Numen ఖాతా {address} కు చెందినది, దీనికి {baseName} లో కీ లేదు. {baseName3} వాలెట్ చిరునామాను వాడండి."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1464
+#: src/evm/erc20.ts:62
+msgid "The token contract refused the transfer"
+msgstr "టోకెన్ కాంట్రాక్ట్ బదిలీని నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:127
+msgid "{name} refused {name2}. {detail}"
+msgstr "{name} {name2} ను నిరాకరించింది. {detail}"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:128
+msgid "{name} could not reach {httpRpc}"
+msgstr "{name} {httpRpc} ను చేరుకోలేకపోయింది"
+
+#. js-lingui-explicit-id
+#: src/components/ui/spinner.tsx:12
+msgid "Loading"
+msgstr "లోడ్ అవుతోంది"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:39
+msgid "That endpoint could not be added"
+msgstr "ఆ ఎండ్‌పాయింట్‌ను జోడించలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:43
+msgid "Endpoint added"
+msgstr "ఎండ్‌పాయింట్ జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:49
+msgid "A node of your own, for this chain. Point it somewhere else and the balances on screen will be that chain's, read with Numen's decimals."
+msgstr "ఈ చైన్ కోసం మీ స్వంత నోడ్. వేరే చైన్‌కు కనెక్ట్ చేస్తే స్క్రీన్‌పై ఆ చైన్ బ్యాలెన్స్‌లు Numen దశాంశాలతో కనిపిస్తాయి."
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:67
+msgid "From the address"
+msgstr "చిరునామా నుండి"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:89
+msgid "Forget {name}"
+msgstr "{name} ను తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:39
+msgid "proposed"
+msgstr "ప్రతిపాదించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:40
+#: src/chain/governance.ts:250
+msgid "approved"
+msgstr "ఆమోదించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:41
+#: src/chain/bounties.ts:68
+msgid "looking for a curator"
+msgstr "క్యూరేటర్ కోసం వేచి ఉంది"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:42
+#: src/chain/bounties.ts:69
+msgid "curator asked"
+msgstr "క్యూరేటర్‌ను అడిగారు"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:43
+#: src/chain/bounties.ts:70
+msgid "active"
+msgstr "క్రియాశీలం"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:44
+#: src/chain/bounties.ts:71
+msgid "awarded"
+msgstr "అవార్డు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:29
+msgid "Plain ws is only allowed to this machine. Use wss for anything else"
+msgstr "సాధారణ ws ఈ పరికరానికి మాత్రమే అనుమతి ఉంది. మరే ఇతరదానికైనా wss వాడండి"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:32
+msgid "An RPC endpoint is a websocket, so ws or wss"
+msgstr "RPC ఎండ్‌పాయింట్ వెబ్‌సాకెట్ అయి ఉండాలి, అంటే ws లేదా wss"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:68
+msgid "That endpoint is already in the list"
+msgstr "ఆ ఎండ్‌పాయింట్ ఇప్పటికే జాబితాలో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:207
+msgid "not yet"
+msgstr "ఇంకా సిద్ధం కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:208
+msgid "ready"
+msgstr "సిద్ధం"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:209
+msgid "paid"
+msgstr "చెల్లించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:210
+msgid "expired"
+msgstr "గడువు ముగిసింది"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:251
+msgid "rejected"
+msgstr "తిరస్కరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:252
+msgid "timed out"
+msgstr "సమయం ముగిసింది"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:253
+msgid "cancelled"
+msgstr "రద్దు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:435
+msgid "Called off in"
+msgstr "రద్దయ్యే సమయం"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:438
+msgid "Passes in"
+msgstr "ఆమోదం పొందే సమయం"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:443
+msgid "Decision ends in"
+msgstr "నిర్ణయం ముగిసే సమయం"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:156
+#: src/chain/governance.ts:467
+msgid "Track {id}"
+msgstr "ట్రాక్ {id}"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:492
+msgid "Vote byte {byte} names no conviction"
+msgstr "ఓటు బైట్ {byte} ఏ కన్విక్షన్‌ను సూచించదు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:122
+msgid "The data looks right. Nobody was met and no formal KYC was run"
+msgstr "డేటా సరైనదిగా కనిపిస్తోంది. ప్రత్యక్ష పరిచయం లేదా అధికారిక KYC జరగలేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:123
+msgid "The registrar knows this account directly and vouches for all of it"
+msgstr "రిజిస్ట్రార్‌కు ఈ ఖాతా ప్రత్యక్షంగా తెలుసు మరియు పూర్తిగా హామీ ఇస్తున్నారు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:124
+msgid "It was right once. Nothing malicious, and editing the identity lifts it"
+msgstr "ఒకప్పుడు సరైనదే. దురుద్దేశం ఏమీ లేదు; గుర్తింపును సవరిస్తే ఇది తొలగిపోతుంది"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:125
+msgid "Too vague to be worth anything. Editing the identity lifts it"
+msgstr "తగినంత స్పష్టత లేదు. గుర్తింపును సవరిస్తే ఇది తొలగిపోతుంది"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:126
+msgid "It is wrong, possibly on purpose. An edit will not lift this one"
+msgstr "ఇది తప్పుగా ఉంది, బహుశా ఉద్దేశపూర్వకంగా కావచ్చు. సవరించినా ఇది తొలగిపోదు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:127
+msgid "No opinion, which is where every identity starts"
+msgstr "అభిప్రాయం లేదు, ప్రతి గుర్తింపు ఇక్కడే ప్రారంభమవుతుంది"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:214
+msgid "Give it the suffix its usernames end in"
+msgstr "దీని యూజర్‌నేమ్‌లు ముగిసే సఫిక్స్‌ను ఇవ్వండి"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:215
+msgid "A suffix takes lowercase letters and digits only"
+msgstr "సఫిక్స్‌లో చిన్న ఇంగ్లీష్ అక్షరాలు మరియు అంకెలు మాత్రమే ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:216
+msgid "A suffix runs to {maxLength} characters at most"
+msgstr "సఫిక్స్ గరిష్టంగా {maxLength} అక్షరాలు మాత్రమే ఉండవచ్చు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:289
+msgid "Checked by a registrar"
+msgstr "రిజిస్ట్రార్ ధ్రువీకరించారు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:290
+msgid "A registrar marked this out of date"
+msgstr "ఇది పాతబడినట్లు రిజిస్ట్రార్ గుర్తించారు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:291
+msgid "A registrar is being paid to check this"
+msgstr "దీన్ని తనిఖీ చేయడానికి రిజిస్ట్రార్‌కు ఫీజు చెల్లించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:292
+msgid "No registrar has checked this"
+msgstr "ఏ రిజిస్ట్రార్ దీన్ని తనిఖీ చేయలేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:293
+msgid "A registrar rejected this"
+msgstr "రిజిస్ట్రార్ దీన్ని తిరస్కరించారు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:299
+msgid "This account has no on chain identity yet"
+msgstr "ఈ ఖాతాకు ఇంకా ఆన్‌చైన్ గుర్తింపు లేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:301
+msgid "Add an X, Telegram or Discord handle"
+msgstr "X, Telegram లేదా Discord హ్యాండిల్ జోడించండి"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:305
+msgid "Ask a registrar to check it"
+msgstr "తనిఖీ కోసం రిజిస్ట్రార్‌ను అభ్యర్థించండి"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:306
+msgid "A registrar is checking it"
+msgstr "రిజిస్ట్రార్ దీన్ని తనిఖీ చేస్తున్నారు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:360
+msgid "Display name"
+msgstr "ప్రదర్శన పేరు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:361
+msgid "Avatar"
+msgstr "అవతార్"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:362
+msgid "Bio"
+msgstr "బయో"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:363
+msgid "Website"
+msgstr "వెబ్‌సైట్"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:364
+msgid "Email"
+msgstr "ఇమెయిల్"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:373
+msgid "The name this account goes by"
+msgstr "ఈ ఖాతా వాడే పేరు"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:375
+msgid "The first line is the Short Bio; the rest is the Full Bio."
+msgstr "మొదటి వరుస సంక్షిప్త బయోగా, మిగిలినది పూర్తి బయోగా కనిపిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:563
+#: src/chain/papi.ts:462
+msgid "The chain refused it"
+msgstr "చైన్ దీన్ని నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:527
+msgid "{count} of them"
+msgstr "వాటిలో {count}"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:617
+msgid "a preimage the chain no longer holds"
+msgstr "చైన్‌లో ఇకపై లేని ప్రీఇమేజ్"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:628
+msgid "a call this build cannot read"
+msgstr "ఈ బిల్డ్ చదవలేని కాల్"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:793
+msgid "Chain uses address format {prefix}, this wallet is built for {expected}"
+msgstr "చైన్ చిరునామా ఫార్మాట్ {prefix} వాడుతోంది, ఈ వాలెట్ {expected} కోసం రూపొందించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:796
+msgid "Chain carries {decimals} decimals, this wallet is built for {expected}"
+msgstr "చైన్‌లో {decimals} దశాంశాలు ఉన్నాయి, ఈ వాలెట్ {expected} కోసం రూపొందించబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:799
+msgid "Chain names no token symbol in its spec"
+msgstr "చైన్ స్పెసిఫికేషన్‌లో టోకెన్ చిహ్నం లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:525
+#: src/chain/papi.ts:852
+msgid "Not the session keys this chain takes"
+msgstr "ఈ చైన్ అంగీకరించే సెషన్ కీలు ఇవి కావు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:876
+msgid "A proposal has to ask for something"
+msgstr "ప్రతిపాదనలో ఏదో ఒక అభ్యర్థన ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:910
+msgid "Track {track} takes no proposals"
+msgstr "ట్రాక్ {track} ప్రతిపాదనలను స్వీకరించదు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1011
+msgid "That call is no longer waiting on signatures"
+msgstr "ఆ కాల్ ఇకపై సంతకాల కోసం వేచి లేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1025
+msgid "Session keys changed. Register the new keys."
+msgstr "సెషన్ కీలు మారాయి. కొత్త కీలను నమోదు చేయండి."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1235
+msgid "Enter the amount to bond"
+msgstr "బాండ్ చేయాల్సిన మొత్తాన్ని నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1239
+msgid "This chain sets the stake amount"
+msgstr "స్టేక్ మొత్తాన్ని ఈ చైన్ నిర్ణయిస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1301
+msgid "No block available for validator data"
+msgstr "వాలిడేటర్ డేటా కోసం బ్లాక్ అందుబాటులో లేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1450
+msgid "Only an EVM wallet moves tokens on this chain"
+msgstr "ఈ చైన్‌లో EVM వాలెట్ మాత్రమే టోకెన్‌లను బదిలీ చేయగలదు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1793
+msgid "Call data is a 0x hex string"
+msgstr "కాల్ డేటా 0x హెక్స్ స్ట్రింగ్ అయి ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2032
+msgid "This runtime sets no weight limit for a transaction"
+msgstr "ఈ రన్‌టైమ్ లావాదేవీకి వెయిట్ పరిమితిని నిర్దేశించదు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2084
+msgid "This chain does not dispatch calls for EVM wallets"
+msgstr "ఈ చైన్ EVM వాలెట్‌ల కోసం కాల్‌లను అమలు చేయదు"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2120
+msgid "Transaction reverted on chain"
+msgstr "లావాదేవీ ఆన్‌చైన్‌లో రివర్ట్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:15
+msgid "This chain does not take that call"
+msgstr "ఈ చైన్ ఆ కాల్‌ను అంగీకరించదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:16
+msgid "This account cannot pay the fee"
+msgstr "ఈ ఖాతా ఫీజు చెల్లించలేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:17
+msgid "Something this account signed earlier has not landed yet"
+msgstr "ఈ ఖాతా ఇంతకుముందు సంతకం చేసిన లావాదేవీ ఇంకా ఖరారు కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:18
+msgid "This was already sent"
+msgstr "ఇది ఇప్పటికే పంపబడింది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:19
+msgid "The signature does not match what was signed"
+msgstr "సంతకం సంతకం చేసిన డేటాతో సరిపోలడం లేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:20
+msgid "This was signed too long ago and has expired"
+msgstr "దీనిపై సంతకం చేసి చాలా సమయం అయింది, గడువు ముగిసింది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:21
+msgid "The block is full, try again"
+msgstr "బ్లాక్ నిండిపోయింది, మళ్లీ ప్రయత్నించండి"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:22
+msgid "A call the block author owes this block failed"
+msgstr "బ్లాక్ నిర్మాతకు చెందిన తప్పనిసరి కాల్ విఫలమైంది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:23
+msgid "Only the block author may send that call"
+msgstr "బ్లాక్ నిర్మాత మాత్రమే ఆ కాల్ పంపగలరు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:24
+msgid "This account may not sign on this chain"
+msgstr "ఈ ఖాతా ఈ చైన్‌లో సంతకం చేయలేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:25
+msgid "The wallet and the chain disagree on what gets signed"
+msgstr "సంతకం చేయాల్సిన డేటాపై వాలెట్ మరియు చైన్ మధ్య తేడా ఉంది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:26
+msgid "Nothing authorised this call"
+msgstr "ఈ కాల్‌కు అనుమతి లేదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:30
+msgid "The chain could not resolve the address"
+msgstr "చైన్ ఈ చిరునామాను గుర్తించలేకపోయింది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:31
+msgid "Nothing on this chain checks an unsigned call like this"
+msgstr "ఇలాంటి సంతకం లేని కాల్‌ను ఈ చైన్ ధ్రువీకరించదు"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:36
+msgid "The chain turned this down"
+msgstr "చైన్ దీన్ని తిరస్కరించింది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:37
+msgid "The chain turned this down with code {value}"
+msgstr "చైన్ కోడ్ {value} తో దీన్ని తిరస్కరించింది"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:40
+msgid "The chain turned this down for {reason}"
+msgstr "{reason} కారణంగా చైన్ దీన్ని తిరస్కరించింది"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:119
+msgid "Any, the whole account"
+msgstr "ఏదైనా, పూర్తి ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:120
+msgid "Everything but moving funds"
+msgstr "నిధుల బదిలీ తప్ప మిగతావన్నీ"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:121
+msgid "Governance only"
+msgstr "పాలన మాత్రమే"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:108
+msgid "The browser blocked the sign in window"
+msgstr "బ్రౌజర్ సైన్-ఇన్ విండోను బ్లాక్ చేసింది"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:128
+msgid "{provider} said no"
+msgstr "{provider} నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:133
+msgid "That window closed with nothing proved"
+msgstr "ఏమీ ధ్రువీకరించబడకుండానే ఆ విండో మూసివేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:168
+msgid "Native"
+msgstr "అసలు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:188
+msgid "Copy {label} address"
+msgstr "{label} చిరునామా కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:189
+#: src/bridge/BridgeView.tsx:191
+msgid "View {label}"
+msgstr "{label} చూడు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:364
+#: src/bridge/BridgeView.tsx:590
+msgid "Could not verify whether this 0x belongs to a Numen account. Try again."
+msgstr "ఈ 0x చిరునామా Numen ఖాతాకు చెందినదో కాదో ధ్రువీకరించలేకపోయాము. మళ్లీ ప్రయత్నించండి."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:429
+msgid "Could not read {name} balance"
+msgstr "{name} బ్యాలెన్స్ చదవలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:453
+msgid "Could not connect {name}"
+msgstr "{name} ను కనెక్ట్ చేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:470
+msgid "Could not open {name} in {name2}"
+msgstr "{name2} లో {name} ను తెరవలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:306
+#: src/bridge/BridgeView.tsx:485
+msgid "{name} added to {name2}"
+msgstr "{name2} కు {name} జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:488
+msgid "{name} refused {name2}"
+msgstr "{name} {name2} ను నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:502
+msgid "{symbol} added to {name} on {name3}"
+msgstr "{name3} లోని {name} కు {symbol} జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:505
+msgid "Could not import token on {name}"
+msgstr "{name} లో టోకెన్‌ను దిగుమతి చేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:566
+msgid "Reading bridge fee from chain"
+msgstr "చైన్ నుండి బ్రిడ్జ్ ఫీజు చదువుతోంది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:570
+msgid "More than this account can bridge after the bridge fee"
+msgstr "బ్రిడ్జ్ ఫీజు తర్వాత ఈ ఖాతా బ్రిడ్జ్ చేయగల మొత్తం కంటే ఎక్కువ"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:578
+msgid "Leave enough {symbol} for Numen gas"
+msgstr "Numen గ్యాస్ కోసం తగినంత {symbol} ఉంచండి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:623
+#: src/bridge/BridgeView.tsx:670
+msgid "{name} sent it"
+msgstr "{name} దాన్ని పంపింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:152
+#: src/bridge/BridgeView.tsx:628
+#: src/bridge/BridgeView.tsx:674
+msgid "{name} turned it down"
+msgstr "{name} దాన్ని నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:640
+msgid "Reading {name} balance"
+msgstr "{name} బ్యాలెన్స్ చదువుతోంది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:644
+msgid "More than this account holds on {name}"
+msgstr "{name} లో ఈ ఖాతాలో ఉన్న దానికంటే ఎక్కువ"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:648
+msgid "Needs ETH on {name} for gas"
+msgstr "గ్యాస్ కోసం {name} లో ETH అవసరం"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:707
+msgid "EVM wallet"
+msgstr "EVM వాలెట్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:710
+msgid "Connect {walletName}"
+msgstr "{walletName} కనెక్ట్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:712
+msgid "Use {name}"
+msgstr "{name} వాడు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:714
+#: src/bridge/BridgeView.tsx:715
+msgid "Bridge to {name}"
+msgstr "{name} కు బ్రిడ్జ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:720
+#: src/bridge/BridgeView.tsx:741
+msgid "You receive"
+msgstr "మీకు అందేది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:721
+msgid "{value1} {baseSymbol} (ERC-20 on {name})"
+msgstr "{value1} {baseSymbol} ({name} లో ERC-20)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:724
+#: src/bridge/BridgeView.tsx:745
+#: src/bridge/BridgeView.tsx:782
+msgid "Bridge fee"
+msgstr "బ్రిడ్జ్ ఫీజు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:728
+#: src/bridge/BridgeView.tsx:735
+#: src/bridge/BridgeView.tsx:749
+msgid "Reading…"
+msgstr "చదువుతోంది…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:731
+#: src/bridge/BridgeView.tsx:753
+msgid "Total debited"
+msgstr "మొత్తం డెబిట్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:734
+msgid "{amount} {symbol} + Numen gas"
+msgstr "{amount} {symbol} + Numen గ్యాస్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+#: src/bridge/BridgeView.tsx:756
+msgid "Delivery"
+msgstr "డెలివరీ"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+msgid "Automatic after GRANDPA finality"
+msgstr "GRANDPA తుది నిర్ధారణ తర్వాత స్వయంచాలకంగా"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:742
+msgid "{value1} {symbol} (native on {name})"
+msgstr "{value1} {symbol} ({name} లో అసలు టోకెన్)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:747
+msgid "{amount} ETH"
+msgstr "{amount} ETH"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:750
+msgid "Needs {name}"
+msgstr "{name} అవసరం"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:754
+msgid "{value1} {baseSymbol} + {name} ETH gas"
+msgstr "{value1} {baseSymbol} + {name} ETH గ్యాస్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:756
+msgid "Automatic after {name} finality"
+msgstr "{name} తుది నిర్ధారణ తర్వాత స్వయంచాలకంగా"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:763
+msgid "holds {numenTransferable} {symbol}"
+msgstr "{numenTransferable} {symbol} నిల్వ ఉంది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:766
+msgid "Add {name} to view balance"
+msgstr "బ్యాలెన్స్ చూడటానికి {name} జోడించండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:78
+#: src/bridge/BridgeView.tsx:768
+msgid "reading…"
+msgstr "చదువుతోంది…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:770
+msgid "holds {amount} {symbol}"
+msgstr "{amount} {symbol} నిల్వ ఉంది"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:777
+#: src/bridge/BridgeView.tsx:777
+msgid "{walletName} on {name}"
+msgstr "{name} లో {walletName}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:790
+msgid "No EVM wallet on this browser."
+msgstr "ఈ బ్రౌజర్‌లో EVM వాలెట్ లేదు."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:792
+msgid "Bridge transfers require an EVM signature from a browser wallet so the Hyperlane relayer can index and deliver them."
+msgstr "Hyperlane రిలేయర్ ఇండెక్స్ చేసి డెలివరీ చేయడానికి, బ్రిడ్జ్ బదిలీలకు బ్రౌజర్ వాలెట్ నుండి EVM సంతకం అవసరం."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:800
+#: src/bridge/BridgeView.tsx:814
+msgid "Video tutorial"
+msgstr "వీడియో ట్యుటోరియల్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:801
+#: src/bridge/BridgeView.tsx:815
+msgid "Watch bridge video tutorial on docs.numen-network.org"
+msgstr "docs.numen-network.org లో బ్రిడ్జ్ వీడియో ట్యుటోరియల్ చూడండి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:809
+msgid "Bridge {symbol}"
+msgstr "{symbol} బ్రిడ్జ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:186
+#: src/accounts/SendManyModal.tsx:96
+#: src/accounts/SendModal.tsx:175
+#: src/accounts/TokenSendModal.tsx:130
+#: src/bridge/BridgeView.tsx:827
+msgid "From"
+msgstr "నుండి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:832
+#: src/bridge/BridgeView.tsx:837
+msgid "Swap direction"
+msgstr "దిశ మార్చు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:853
+#: src/bridge/BridgeView.tsx:875
+msgid "Sender"
+msgstr "పంపేవారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:106
+#: src/bridge/BridgeView.tsx:856
+msgid "Not connected"
+msgstr "కనెక్ట్ కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/SignerPicker.tsx:144
+#: src/accounts/SignerPicker.tsx:184
+#: src/bridge/BridgeView.tsx:864
+msgid "Connect"
+msgstr "కనెక్ట్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:899
+#: src/bridge/BridgeView.tsx:906
+#: src/bridge/BridgeView.tsx:945
+msgid "Recipient on {name}"
+msgstr "{name} లో గ్రహీత"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:900
+msgid "checking…"
+msgstr "తనిఖీ చేస్తోంది…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:928
+msgid "Self"
+msgstr "స్వీయ"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:938
+msgid "Self-custody {name} 0x address only. Exchange deposit addresses will lose funds."
+msgstr "స్వీయ-కస్టడీ {name} 0x చిరునామా మాత్రమే వాడండి. ఎక్స్ఛేంజ్ డిపాజిట్ చిరునామాలకు పంపితే నిధులు పోతాయి."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:963
+msgid "This account is not activated yet. Bridged {symbol} must be claimed once it holds {symbol2} for gas. Do not send to an exchange."
+msgstr "ఈ ఖాతా ఇంకా యాక్టివేట్ కాలేదు. గ్యాస్ కోసం {symbol2} ఉన్న తర్వాత బ్రిడ్జ్ చేసిన {symbol} ను క్లెయిమ్ చేయాలి. ఎక్స్ఛేంజ్‌కు పంపకండి."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:968
+msgid "Self-custody {name} address only. Exchange deposit addresses will lose funds."
+msgstr "స్వీయ-కస్టడీ {name} చిరునామా మాత్రమే వాడండి. ఎక్స్ఛేంజ్ డిపాజిట్ చిరునామాలకు పంపితే నిధులు పోతాయి."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:969
+msgid "{name} 0x address only. Do not enter a nu… or exchange address."
+msgstr "{name} 0x చిరునామా మాత్రమే. nu… లేదా ఎక్స్ఛేంజ్ చిరునామాను నమోదు చేయకండి."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:985
+msgid "max {maxSendable} {sourceSymbol}"
+msgstr "గరిష్టం {maxSendable} {sourceSymbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1023
+msgid "Route"
+msgstr "మార్గం"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Testnet"
+msgstr "టెస్ట్‌నెట్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Mainnet"
+msgstr "మెయిన్‌నెట్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1032
+#: src/bridge/BridgeView.tsx:1037
+msgid "Numen bridge"
+msgstr "Numen బ్రిడ్జ్"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "{name} asset"
+msgstr "{name} ఆస్తి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "ERC-20 ({value} decimals)"
+msgstr "ERC-20 ({value} దశాంశాలు)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1052
+msgid "Domains"
+msgstr "డొమైన్లు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1058
+msgid "Add {name} to {name2} to view balance on {name3}"
+msgstr "{name3} లో బ్యాలెన్స్ చూడటానికి {name2} కు {name} జోడించండి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1067
+msgid "Add {network}"
+msgstr "{network} జోడించు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1071
+msgid "Import {baseSymbol} into {name} so the balance shows on {name3}"
+msgstr "{name3} లో బ్యాలెన్స్ కనిపించడానికి {name} లోకి {baseSymbol} దిగుమతి చేయండి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1081
+msgid "Import {network} {baseSymbol}"
+msgstr "{network} {baseSymbol} దిగుమతి చేయి"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1090
+msgid "Session transfers"
+msgstr "సెషన్ బదిలీలు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1100
+msgid "No bridge transfers in this session."
+msgstr "ఈ సెషన్‌లో బ్రిడ్జ్ బదిలీలు ఏవీ లేవు."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1127
+msgid "To {recipient}"
+msgstr "{recipient} కు"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1133
+msgid "Tx"
+msgstr "లావాదేవీ"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:105
+msgid "watch"
+msgstr "పర్యవేక్షణ"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:108
+msgid "local"
+msgstr "స్థానికం"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:109
+#: src/accounts/AccountCard.tsx:283
+msgid "extension"
+msgstr "ఎక్స్‌టెన్షన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:110
+msgid "multisig"
+msgstr "మల్టీసిగ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:111
+msgid "proxied"
+msgstr "ప్రాక్సీడ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:176
+msgid "You have Frontier {symbol} to claim"
+msgstr "క్లెయిమ్ చేయడానికి మీ వద్ద Frontier {symbol} ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:177
+msgid "{amount} {symbol} from before the EVM upgrade"
+msgstr "EVM అప్‌గ్రేడ్‌కు ముందు నాటి {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:203
+msgid "Needs {symbol} at the Numen address for the fee"
+msgstr "ఫీజు కోసం Numen చిరునామాలో {symbol} అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:207
+msgid "You have {symbol} to claim"
+msgstr "క్లెయిమ్ చేయడానికి మీ వద్ద {symbol} ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:240
+msgid "Copy {kind} address"
+msgstr "{kind} చిరునామా కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:244
+#: src/accounts/AccountCard.tsx:246
+#: src/accounts/ManageTokensPage.tsx:117
+#: src/accounts/ManageTokensPage.tsx:123
+#: src/accounts/ManageTokensPage.tsx:177
+#: src/accounts/ManageTokensPage.tsx:183
+#: src/accounts/TokenBalancesModal.tsx:113
+#: src/accounts/TokenBalancesModal.tsx:119
+msgid "View on the explorer"
+msgstr "ఎక్స్‌ప్లోరర్‌లో చూడు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Edit the on chain identity"
+msgstr "ఆన్‌చైన్ గుర్తింపును సవరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Set an on chain identity"
+msgstr "ఆన్‌చైన్ గుర్తింపును నమోదు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:337
+#: src/accounts/JudgementModal.tsx:55
+msgid "Withdraw the request"
+msgstr "అభ్యర్థనను ఉపసంహరించుకో"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:320
+#: src/accounts/JudgementModal.tsx:55
+msgid "Ask a registrar"
+msgstr "రిజిస్ట్రార్‌ను అభ్యర్థించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:332
+#: src/accounts/SubsModal.tsx:98
+msgid "Sub accounts"
+msgstr "ఉపఖాతాలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:333
+#: src/accounts/IdentityModal.tsx:275
+msgid "Clear on chain identity"
+msgstr "ఆన్‌చైన్ గుర్తింపును తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:339
+#: src/accounts/activity.ts:315
+#: src/accounts/SubsModal.tsx:198
+msgid "Reject the parent identity"
+msgstr "మాతృ గుర్తింపును తిరస్కరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:347
+#: src/accounts/activity.ts:328
+#: src/accounts/JudgeModal.tsx:85
+msgid "Judge an identity"
+msgstr "గుర్తింపుపై తీర్పు ఇవ్వు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:348
+#: src/accounts/activity.ts:340
+#: src/accounts/JudgeModal.tsx:204
+msgid "Set the judgement fee"
+msgstr "తీర్పు ఫీజు నిర్ణయించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:355
+#: src/accounts/activity.ts:192
+#: src/accounts/DelegateModal.tsx:344
+#: src/accounts/DelegateModal.tsx:452
+msgid "Delegate votes"
+msgstr "ఓటు హక్కు అప్పగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:356
+#: src/accounts/activity.ts:201
+#: src/accounts/DelegateModal.tsx:537
+msgid "Take a delegation back"
+msgstr "డెలిగేషన్ వెనక్కి తీసుకో"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:361
+#: src/accounts/activity.ts:204
+#: src/accounts/ProxyModal.tsx:66
+msgid "Add proxy"
+msgstr "ప్రాక్సీ జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:362
+#: src/accounts/activity.ts:209
+#: src/accounts/ProxyModal.tsx:135
+msgid "Remove proxy"
+msgstr "ప్రాక్సీ తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:376
+msgid "Add {name} to {name2}"
+msgstr "{name2} కు {name} జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:385
+#: src/accounts/PasswordModal.tsx:44
+msgid "Change password"
+msgstr "పాస్‌వర్డ్ మార్చు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:389
+#: src/accounts/BackupModal.tsx:31
+msgid "Create a backup file"
+msgstr "బ్యాకప్ ఫైల్ సృష్టించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:390
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive an account"
+msgstr "ఉపఖాతాను డిరైవ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:396
+#: src/accounts/PendingModal.tsx:62
+msgid "Multisig approvals"
+msgstr "మల్టీసిగ్ ఆమోదాలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:405
+#: src/accounts/SignModal.tsx:123
+msgid "Sign a message"
+msgstr "సందేశంపై సంతకం చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:409
+#: src/accounts/VestingModal.tsx:140
+msgid "Vesting"
+msgstr "వెస్టింగ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:410
+#: src/accounts/UnlockModal.tsx:148
+msgid "Release vote locks"
+msgstr "ఓటు లాక్‌ల విడుదల"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:415
+msgid "Identity"
+msgstr "గుర్తింపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:416
+#: src/accounts/RegistrarField.tsx:28
+msgid "Registrar"
+msgstr "రిజిస్ట్రార్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:420
+msgid "Validator"
+msgstr "వాలిడేటర్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:422
+msgid "Seat and session keys"
+msgstr "సీటు మరియు సెషన్ కీలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:427
+msgid "Delegate"
+msgstr "డెలిగేట్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:430
+#: src/accounts/ForgetModal.tsx:39
+msgid "Forget this account"
+msgstr "ఈ ఖాతాను తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:487
+msgid "View Numen-only 0x address"
+msgstr "Numen-మాత్రమే 0x చిరునామా చూడు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:496
+msgid "Account menu"
+msgstr "ఖాతా మెను"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:522
+msgid "transferable {amount}"
+msgstr "బదిలీ చేయగలవి {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:523
+msgid "locked {amount}"
+msgstr "లాక్ చేసినవి {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:537
+msgid "Send"
+msgstr "పంపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:542
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+msgid "Receive"
+msgstr "స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:546
+msgid "Tokens"
+msgstr "టోకెన్‌లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Clear all"
+msgstr "అన్నీ క్లియర్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Select all"
+msgstr "అన్నీ ఎంచుకో"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:49
+msgid "call"
+msgstr "కాల్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:52
+msgid "refused"
+msgstr "నిరాకరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:55
+msgid "transaction"
+msgstr "లావాదేవీ"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:66
+msgid "Copy transaction hash"
+msgstr "లావాదేవీ హ్యాష్ కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:126
+msgid "{value1} of {value2} failed"
+msgstr "{value2} లో {value1} విఫలమయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:158
+msgid "Dismiss"
+msgstr "తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:162
+msgid "Edit and retry"
+msgstr "సరిచేసి మళ్లీ పంపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:199
+msgid "Gone when the tab closes"
+msgstr "ట్యాబ్ మూసేస్తే ఇవి తొలగిపోతాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:204
+#: src/accounts/ActivitySheet.tsx:205
+msgid "Needs attention"
+msgstr "శ్రద్ధ అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:212
+msgid "History"
+msgstr "చరిత్ర"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:215
+msgid "Nothing sent yet. Every call any account in this wallet signs shows up here, which is all the wallet keeps. The chain's own record belongs to the explorer."
+msgstr "ఇంకా ఏమీ పంపలేదు. ఈ వాలెట్‌లోని ఏ ఖాతా సంతకం చేసిన కాల్ అయినా ఇక్కడ కనిపిస్తుంది; వాలెట్ అంతే నిల్వ చేస్తుంది. చైన్ పూర్తి రికార్డు ఎక్స్‌ప్లోరర్‌లో ఉంటుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:218
+msgid "Sent from this tab"
+msgstr "ఈ ట్యాబ్ నుండి పంపినవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:58
+#: src/accounts/SignerPicker.tsx:121
+msgid "Browser extension"
+msgstr "బ్రౌజర్ ఎక్స్‌టెన్షన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:59
+msgid "New account"
+msgstr "కొత్త ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:60
+msgid "From seed"
+msgstr "సీడ్ నుండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:61
+msgid "Watch only"
+msgstr "పర్యవేక్షణ మాత్రమే"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:100
+msgid "Write this down"
+msgstr "దీన్ని రాసి భద్రపరుచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:109
+msgid "The secret seed value for this account. Ensure that you keep this in a safe place, with access to the seed you can re-create the account."
+msgstr "ఇది ఈ ఖాతా యొక్క రహస్య సీడ్. దీన్ని సురక్షిత స్థలంలో భద్రపరుచుకోండి; ఈ సీడ్ ఉంటే ఖాతాను మళ్లీ పునరుద్ధరించవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:113
+msgid "Mnemonic seed"
+msgstr "నెమోనిక్ సీడ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:127
+msgid "Raw seed"
+msgstr "రా సీడ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:135
+msgid "I have written the seed down somewhere safe"
+msgstr "నేను సీడ్‌ను సురక్షితమైన చోట రాసి పెట్టుకున్నాను"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:214
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} connected"
+msgstr "{count, plural, one {1 ఖాతా} other {{count} ఖాతాలు}} కనెక్ట్ అయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:215
+msgid "{name} shared no accounts"
+msgstr "{name} ఏ ఖాతాలను పంచుకోలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:223
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} imported"
+msgstr "{count, plural, one {1 ఖాతా} other {{count} ఖాతాలు}} దిగుమతి అయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:224
+msgid "{value} shared no accounts"
+msgstr "{value} ఏ ఖాతాలను పంచుకోలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:231
+msgid "{name} refused the connection"
+msgstr "{name} కనెక్షన్‌ను నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:238
+msgid "No signing extension found. Install one and reload the page."
+msgstr "సంతకం చేసే ఎక్స్‌టెన్షన్ కనుగొనబడలేదు. ఒకదాన్ని ఇన్‌స్టాల్ చేసి పేజీని రీలోడ్ చేయండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:239
+msgid "{value} refused the connection"
+msgstr "{value} కనెక్షన్‌ను నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:249
+#: src/accounts/JudgeModal.tsx:76
+#: src/accounts/payments.ts:21
+#: src/accounts/SendModal.tsx:119
+#: src/accounts/VestingModal.tsx:279
+msgid "Enter a Numen or EVM address"
+msgstr "Numen లేదా EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:257
+#: src/accounts/AddAccountModal.tsx:335
+msgid "Watched account"
+msgstr "పర్యవేక్షణ ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:259
+msgid "Watch account added"
+msgstr "పర్యవేక్షణ ఖాతా జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:269
+#: src/accounts/PasswordModal.tsx:25
+msgid "Set a password. An empty one stores the account unencrypted"
+msgstr "పాస్‌వర్డ్ సెట్ చేయండి. ఖాళీగా వదిలేస్తే ఖాతా ఎన్‌క్రిప్ట్ కాకుండానే నిల్వ అవుతుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:270
+#: src/accounts/DeriveModal.tsx:38
+msgid "The two passwords do not match"
+msgstr "రెండు పాస్‌వర్డ్‌లు సరిపోలడం లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:289
+msgid "That account could not be stored"
+msgstr "ఆ ఖాతాను నిల్వ చేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:292
+msgid "Account created"
+msgstr "ఖాతా సృష్టించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:304
+#: src/accounts/FromJsonModal.tsx:38
+msgid "Account imported"
+msgstr "ఖాతా దిగుమతి అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:343
+msgid "Password"
+msgstr "పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:351
+msgid "Repeat password"
+msgstr "పాస్‌వర్డ్ మళ్లీ నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:372
+msgid "Source"
+msgstr "మూలం"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:393
+msgid "No wallet extension found"
+msgstr "వాలెట్ ఎక్స్‌టెన్షన్ కనుగొనబడలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:396
+msgid "Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this page inside MetaMask's browser."
+msgstr "MetaMask, Rabby లేదా Substrate ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ చేసి రీలోడ్ చేయండి. మొబైల్‌లో, ఈ పేజీని MetaMask బ్రౌజర్‌లో తెరవండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:403
+#: src/accounts/AddAccountModal.tsx:413
+msgid "Extension"
+msgstr "ఎక్స్‌టెన్షన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:440
+msgid "Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account."
+msgstr "మీ EVM వాలెట్ కీలను ఉంచుకుంటుంది మరియు ఉపసంహరణలు, టోకెన్ బదిలీలు, పాలన ఓట్లు, వెస్టింగ్‌లపై సంతకం చేస్తుంది. గుర్తింపు మరియు స్టేకింగ్‌కు Numen ఖాతా అవసరం."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:441
+msgid "Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account."
+msgstr "మీ EVM వాలెట్ కీలను ఉంచుకుంటుంది మరియు ఉపసంహరణలు, టోకెన్ బదిలీలపై సంతకం చేస్తుంది. పాలన, గుర్తింపు మరియు స్టేకింగ్‌కు Numen ఖాతా అవసరం."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:442
+msgid "Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over."
+msgstr "మీ ఎక్స్‌టెన్షన్ కీలను ఉంచుకుంటుంది మరియు ప్రతి బదిలీపై సంతకం చేస్తుంది. Numen వాలెట్ అది అందించే చిరునామాలను మాత్రమే చూస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:460
+msgid "Reroll"
+msgstr "మళ్లీ రూపొందించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:467
+msgid "The account is kept in this browser, encrypted with this password. Losing both the password and the seed loses it."
+msgstr "ఈ ఖాతా ఈ పాస్‌వర్డ్‌తో ఎన్‌క్రిప్ట్ చేయబడి ఈ బ్రౌజర్‌లో నిల్వ అవుతుంది. పాస్‌వర్డ్, సీడ్ రెండూ కోల్పోతే ఖాతా పోతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:479
+msgid "Numen (nu…) seeds only"
+msgstr "Numen (nu…) సీడ్‌లు మాత్రమే"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:481
+msgid "MetaMask and EVM seeds do not work here. Connect your extension instead."
+msgstr "MetaMask మరియు EVM సీడ్‌లు ఇక్కడ పనిచేయవు. బదులుగా మీ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:486
+msgid "Use extension"
+msgstr "ఎక్స్‌టెన్షన్ వాడు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:490
+msgid "Seed"
+msgstr "సీడ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:494
+msgid "twelve words, or a seed and //path"
+msgstr "పన్నెండు పదాలు, లేదా సీడ్ మరియు //path"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:506
+msgid "Numen address"
+msgstr "Numen చిరునామా"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not an EVM address"
+msgstr "EVM చిరునామా కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not a Numen or EVM address"
+msgstr "Numen లేదా EVM చిరునామా కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:301
+msgid "Use this address"
+msgstr "ఈ చిరునామా వాడు"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Numen account"
+msgstr "Numen ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Resolving…"
+msgstr "గుర్తిస్తోంది…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:385
+msgid "nu… or 0x…"
+msgstr "nu… లేదా 0x…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:444
+msgid "transferable {amount} {symbol}"
+msgstr "బదిలీ చేయగలవి {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:477
+msgid "Numen account {resolved}"
+msgstr "Numen ఖాతా {resolved}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:479
+msgid "EVM address {matchedTypedEvm}"
+msgstr "EVM చిరునామా {matchedTypedEvm}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AmountField.tsx:70
+msgid "MAX"
+msgstr "గరిష్టం"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:51
+msgid "Account password"
+msgstr "ఖాతా పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:104
+#: src/accounts/SignModal.tsx:136
+msgid "Unlocks this account for one signature"
+msgstr "ఒక సంతకం కోసం ఈ ఖాతాను అన్‌లాక్ చేస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:170
+msgid "Estimating fee…"
+msgstr "ఫీజు అంచనా వేస్తోంది…"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol} for {payers} accounts"
+msgstr "{payers} ఖాతాలకు అంచనా ఫీజు {fee} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol}"
+msgstr "అంచనా ఫీజు {fee} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:175
+msgid "{payer} has only {payable} {symbol} spendable, not enough for the fee"
+msgstr "{payer} వద్ద ఖర్చు చేయగల {payable} {symbol} మాత్రమే ఉంది, ఫీజుకు సరిపోదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:268
+msgid "Nothing was sent"
+msgstr "ఏమీ పంపబడలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:352
+msgid "One of {threshold} signatures. Nothing runs until the rest are in, and starting it holds a small deposit from this account until it does."
+msgstr "{threshold} సంతకాలలో ఒకటి. మిగిలినవి పూర్తయ్యేవరకు ఏమీ అమలు కాదు, అప్పటివరకు దీన్ని ప్రారంభించినందుకు ఈ ఖాతా నుండి చిన్న డిపాజిట్ లాక్ అవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:353
+msgid "This account registered the one above as a proxy, so the chain runs the call as this account."
+msgstr "ఈ ఖాతా పైన ఉన్న ఖాతాను ప్రాక్సీగా నమోదు చేసింది, కాబట్టి చైన్ ఈ కాల్‌ను ఈ ఖాతా పేరుతోనే అమలు చేస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:358
+msgid "Signing as"
+msgstr "సంతకం చేస్తున్న ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:464
+#: src/accounts/SignModal.tsx:104
+msgid "Connect the EVM wallet for this account first"
+msgstr "ముందుగా ఈ ఖాతా కోసం EVM వాలెట్‌ను కనెక్ట్ చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:488
+msgid "That account could not be opened"
+msgstr "ఆ ఖాతాను తెరవలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:560
+msgid "Cancelled in wallet"
+msgstr "వాలెట్‌లో రద్దు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:22
+#: src/accounts/ForgetModal.tsx:28
+#: src/accounts/FromJsonModal.tsx:41
+msgid "That account could not be read"
+msgstr "ఆ ఖాతాను చదవలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:26
+msgid "Backup file saved"
+msgstr "బ్యాకప్ ఫైల్ సేవ్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:33
+msgid "Save file"
+msgstr "ఫైల్ సేవ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:44
+msgid "The file carries this account under the same password, so it restores {name} into any wallet that reads the polkadot-js format."
+msgstr "ఈ ఫైల్ అదే పాస్‌వర్డ్‌తో ఈ ఖాతాను భద్రపరుస్తుంది; polkadot-js ఫార్మాట్ చదివే ఏ వాలెట్‌లోనైనా {name} ను దీనితో పునరుద్ధరించవచ్చు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:36
+msgid "Nothing is waiting at this account's EVM address"
+msgstr "ఈ ఖాతా యొక్క EVM చిరునామాలో ఏమీ వేచి లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:44
+msgid "Sign and claim"
+msgstr "సంతకం చేసి క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:56
+msgid "Someone paid this account's EVM address before the account existed. Claiming moves the funds here."
+msgstr "ఈ ఖాతా యాక్టివేట్ కాకముందే ఎవరో దీని EVM చిరునామాకు నిధులు పంపారు. క్లెయిమ్ చేయడం ద్వారా అవి ఇక్కడికి వస్తాయి."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:60
+#: src/accounts/TokenFields.tsx:106
+#: src/accounts/VestingModal.tsx:309
+msgid "To"
+msgstr "గ్రహీత"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:72
+msgid "EVM address"
+msgstr "EVM చిరునామా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:73
+msgid "held at"
+msgstr "నిల్వ ఉన్న చోటు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:75
+msgid "amount"
+msgstr "మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:23
+msgid "{weight}, locked {value2}"
+msgstr "{weight}, {value2} లాక్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:25
+msgid "while it stands"
+msgstr "కొనసాగేంత వరకు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:26
+msgid "{weight}, no lock"
+msgstr "{weight}, లాక్ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:30
+#: src/accounts/ConvictionField.tsx:35
+msgid "Conviction"
+msgstr "కన్విక్షన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:76
+msgid "Tracks"
+msgstr "ట్రాక్‌లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:111
+#: src/accounts/SendModal.tsx:34
+msgid "Single"
+msgstr "ఒకటి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:112
+msgid "Multiple"
+msgstr "అనేకం"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:253
+msgid "Enter the Numen or EVM address to delegate to"
+msgstr "ఓటు హక్కు అప్పగించాల్సిన Numen లేదా EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:256
+msgid "Enter an address other than the delegating accounts"
+msgstr "అప్పగిస్తున్న ఖాతాలు కాకుండా వేరే చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:258
+#: src/accounts/DelegateModal.tsx:526
+msgid "Pick at least one track"
+msgstr "కనీసం ఒక ట్రాక్ ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:297
+msgid "Delegate to"
+msgstr "వీరికి అప్పగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:334
+#: src/accounts/DelegateModal.tsx:434
+msgid "Nothing to send for the tracks picked"
+msgstr "ఎంచుకున్న ట్రాక్‌లకు పంపడానికి ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:361
+#: src/accounts/DelegateModal.tsx:472
+#: src/accounts/DelegateModal.tsx:480
+msgid "Delegating as"
+msgstr "అప్పగిస్తున్న ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:370
+msgid "{lockable} {symbol} to delegate"
+msgstr "అప్పగించడానికి {lockable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:461
+msgid "Unlocks each account for its signatures"
+msgstr "ప్రతి ఖాతాను దాని సంతకాల కోసం అన్‌లాక్ చేస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:500
+msgid "All each account holds, less fees"
+msgstr "ఫీజులు పోను ప్రతి ఖాతాలో ఉన్న మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:552
+msgid "The votes come back to {name}. The balance behind them stays locked for as long as the conviction it was delegated under."
+msgstr "ఓట్లు తిరిగి {name} కు వస్తాయి. వాటి వెనుక ఉన్న బ్యాలెన్స్ అప్పగించిన కన్విక్షన్ వ్యవధి పూర్తయ్యేవరకు లాక్ అయి ఉంటుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:34
+msgid "Set a password. An empty one stores the key unencrypted"
+msgstr "పాస్‌వర్డ్ సెట్ చేయండి. ఖాళీగా వదిలేస్తే కీ ఎన్‌క్రిప్ట్ కాకుండానే నిల్వ అవుతుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:52
+msgid "That path could not be derived"
+msgstr "ఆ పాత్‌ను డిరైవ్ చేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:56
+msgid "Account derived"
+msgstr "ఖాతా డిరైవ్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive"
+msgstr "డిరైవ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:62
+msgid "The new account comes out of {name} and the path below. Both are needed to restore it, so keep the path with the seed."
+msgstr "కొత్త ఖాతా {name} మరియు దిగువ పాత్ నుండి రూపొందుతుంది. పునరుద్ధరించడానికి రెండూ అవసరం కాబట్టి సీడ్‌తో పాటు పాత్‌ను భద్రపరచండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:65
+msgid "Derivation path"
+msgstr "డిరైవేషన్ పాత్"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:86
+msgid "Password for {name}"
+msgstr "{name} కోసం పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:95
+msgid "New account password"
+msgstr "కొత్త ఖాతా పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:104
+msgid "Repeat"
+msgstr "మళ్లీ నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:76
+msgid "{name} would not say which accounts it holds"
+msgstr "{name} తన వద్ద ఉన్న ఖాతాలను చూపించలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:134
+msgid "More than that address can send"
+msgstr "ఆ చిరునామా పంపగల మొత్తం కంటే ఎక్కువ"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:146
+msgid "{name} is sending it"
+msgstr "{name} దీన్ని పంపుతోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:161
+#: src/accounts/EvmSendModal.tsx:176
+msgid "Send from EVM"
+msgstr "EVM నుండి పంపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:168
+msgid "No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here can move those funds without it."
+msgstr "ఈ బ్రౌజర్‌లో EVM వాలెట్ లేదు. ఈ EVM చిరునామా కీ దానిలో ఉంటుంది కాబట్టి, అది లేకుండా ఈ నిధులను కదపలేము."
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:178
+msgid "Ask {name}"
+msgstr "{name} ను అభ్యర్థించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:190
+msgid "holds {there} {value2}"
+msgstr "{there} {value2} నిల్వ ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:195
+msgid "{name} has not been let into this address, so nothing here can move what sits there"
+msgstr "ఈ చిరునామాకు {name} కు అనుమతి ఇవ్వలేదు, కాబట్టి ఇక్కడి నుండి ఆ నిధులను కదపలేము"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:216
+msgid "Into"
+msgstr "ఇక్కడికి"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:219
+msgid "This account is that EVM address, so its balance is already here"
+msgstr "ఈ ఖాతాయే ఆ EVM చిరునామా, కాబట్టి దాని బ్యాలెన్స్ ఇప్పటికే ఇక్కడే ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:236
+msgid "MAX keeps {amount} {symbol} back for gas."
+msgstr "గ్యాస్ కోసం గరిష్టం {amount} {symbol} పక్కన ఉంచుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:34
+msgid "Account forgotten"
+msgstr "ఖాతా తొలగించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:40
+msgid "Forget"
+msgstr "తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:55
+msgid "This browser holds the only copy of {name}. Without the seed or a backup file, the funds go with it."
+msgstr "{name} యొక్క ఏకైక కాపీ ఈ బ్రౌజర్‌లోనే ఉంది. సీడ్ లేదా బ్యాకప్ ఫైల్ లేకపోతే నిధులు కూడా పోతాయి."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:56
+msgid "This removes {name} from the wallet view. Funds on chain are not affected."
+msgstr "ఇది వాలెట్ జాబితా నుండి {name} ను మాత్రమే తొలగిస్తుంది. చైన్‌లోని నిధులకు ఏమీ కాదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:24
+msgid "Choose a keystore file"
+msgstr "కీస్టోర్ ఫైల్‌ను ఎంచుకోండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:25
+msgid "Enter the password for this file"
+msgstr "ఈ ఫైల్ కోసం పాస్‌వర్డ్ నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:31
+msgid "{name} is not a JSON file"
+msgstr "{name} JSON ఫైల్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:49
+msgid "Import from JSON"
+msgstr "JSON నుండి దిగుమతి చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:51
+msgid "Import"
+msgstr "దిగుమతి చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:60
+msgid "Keystore file"
+msgstr "కీస్టోర్ ఫైల్"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:70
+msgid "File password"
+msgstr "ఫైల్ పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Expand group"
+msgstr "గ్రూప్ విస్తరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Collapse group"
+msgstr "గ్రూప్ కుదించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:125
+msgid "Group menu"
+msgstr "గ్రూప్ మెను"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "New accounts land here"
+msgstr "కొత్త ఖాతాలు ఇక్కడ చేరుతాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "Drop accounts here"
+msgstr "ఖాతాలను ఇక్కడ వదలండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityLine.tsx:36
+msgid "{bytes} bytes, {value2} is the most the chain holds"
+msgstr "{bytes} బైట్లు, చైన్ గరిష్టంగా {value2} మాత్రమే తీసుకుంటుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:44
+msgid "Automatic"
+msgstr "స్వయంచాలకం"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:45
+msgid "Manual"
+msgstr "మాన్యువల్"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:157
+msgid "Fill in at least one field, or clear the identity instead"
+msgstr "కనీసం ఒక ఫీల్డ్ పూరించండి, లేదా బదులుగా గుర్తింపును తొలగించండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:159
+#: src/accounts/VerifyIdentity.tsx:311
+msgid "The record needs a display name"
+msgstr "రికార్డుకు ప్రదర్శన పేరు అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:162
+msgid "{value1} is longer than {value2} bytes"
+msgstr "{value1} పరిమాణం {value2} బైట్ల కంటే ఎక్కువగా ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:178
+#: src/accounts/VerifyIdentity.tsx:267
+msgid "On chain identity"
+msgstr "ఆన్‌చైన్ గుర్తింపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:185
+msgid "{amount} {symbol} deposit, returned when the identity is cleared"
+msgstr "{amount} {symbol} డిపాజిట్, గుర్తింపును తొలగించినప్పుడు తిరిగి వస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:198
+msgid "Changing any field drops the judgement this identity already has. It has to be checked again."
+msgstr "ఏ ఫీల్డ్ మార్చినా ఈ గుర్తింపుకు ఇప్పటికే ఉన్న తీర్పు రద్దవుతుంది. మళ్లీ తనిఖీ చేయించుకోవాలి."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:202
+msgid "Anyone can read this."
+msgstr "దీన్ని ఎవరైనా చదవగలరు."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:210
+msgid "No registrar takes a manual request on this chain. What goes on here is still public and still costs the deposit, there is simply nobody to ask about it from this tab."
+msgstr "ఈ చైన్‌లో మాన్యువల్ అభ్యర్థనలు తీసుకునే రిజిస్ట్రార్ ఎవరూ లేరు. ఇక్కడ నమోదు చేసేది పబ్లిక్‌గా ఉంటుంది, డిపాజిట్ పడుతుంది; ఈ ట్యాబ్ నుండి అడగడానికి ఎవరూ లేరు అంతే."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:215
+msgid "Checking"
+msgstr "తనిఖీ చేస్తోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:228
+msgid "Ask this registrar to check it in the same signature"
+msgstr "అదే సంతకంలో తనిఖీ చేయమని ఈ రిజిస్ట్రార్‌ను అభ్యర్థించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:235
+msgid "The request goes on chain beside it, and the {amount} {symbol} is paid whatever the registrar decides. Both calls land together or neither does."
+msgstr "అభ్యర్థన కూడా దీనితో పాటే చైన్‌కు వెళ్తుంది; రిజిస్ట్రార్ ఏం నిర్ణయించినా {amount} {symbol} చెల్లించబడుతుంది. రెండు కాల్‌లు కలిసే అమలవుతాయి లేదా రెండూ కావు."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:239
+msgid "Registrar {pending} was already asked, and a paid request outlives an edit, so what you write here is what it looks at."
+msgstr "రిజిస్ట్రార్ {pending} ను ఇప్పటికే అడిగారు; చెల్లించిన అభ్యర్థన సవరణ తర్వాత కూడా ఉంటుంది కాబట్టి మీరు ఇక్కడ రాసిందే వారు చూస్తారు."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:243
+msgid "No request goes on chain. Asking later is another signature, at whatever the registrar charges then."
+msgstr "చైన్‌కు అభ్యర్థన ఏదీ వెళ్లదు. తర్వాత అడగాలంటే మళ్లీ సంతకం చేయాలి, అప్పుడు రిజిస్ట్రార్ నిర్ణయించిన ఫీజు వర్తిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:290
+msgid "{name} goes back to being an address with nothing attached, and the {amount} {symbol} deposit is released. Anything that gates on a checked identity stops letting this account through."
+msgstr "{name} తిరిగి ఏ సమాచారం లేని సాధారణ చిరునామాగా మారుతుంది, {amount} {symbol} డిపాజిట్ విడుదల అవుతుంది. ధ్రువీకృత గుర్తింపు అవసరమయ్యే చర్యలు ఈ ఖాతాకు ఆగిపోతాయి."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityVerdict.tsx:25
+msgid "{value}, so this account clears the identity standard"
+msgstr "{value}, కాబట్టి ఈ ఖాతా గుర్తింపు ప్రమాణాన్ని పూర్తి చేస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:26
+msgid "{over} of {total} done, {value3}"
+msgstr "{total} లో {over} పూర్తయ్యాయి, {value3}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed, {going} still going"
+msgstr "{total} లో {failed} విఫలమయ్యాయి, {going} ఇంకా కొనసాగుతున్నాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed"
+msgstr "{total} లో {failed} విఫలమయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:75
+#: src/accounts/JudgeModal.tsx:193
+msgid "This account is not a registrar on this chain"
+msgstr "ఈ ఖాతా ఈ చైన్‌లో రిజిస్ట్రార్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:77
+msgid "That account has no identity to judge"
+msgstr "ఆ ఖాతాకు తీర్పు ఇవ్వడానికి గుర్తింపు లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "Signing as registrar {index}"
+msgstr "రిజిస్ట్రార్ {index} గా సంతకం చేస్తోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "This account is not a registrar"
+msgstr "ఈ ఖాతా రిజిస్ట్రార్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:108
+msgid "Nothing on chain for this account, so there is nothing to judge."
+msgstr "ఈ ఖాతాకు చైన్‌లో ఏమీ లేదు కాబట్టి తీర్పు ఇవ్వడానికి ఏమీ లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:112
+msgid "An identity with every field empty. There is nothing here to check."
+msgstr "అన్ని ఫీల్డ్‌లు ఖాళీగా ఉన్న గుర్తింపు. ఇక్కడ తనిఖీ చేయడానికి ఏమీ లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:129
+msgid "Your fee"
+msgstr "మీ ఫీజు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Not paid"
+msgstr "చెల్లించలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Paid"
+msgstr "చెల్లించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:146
+#: src/accounts/JudgeModal.tsx:151
+#: src/accounts/VerifyIdentity.tsx:186
+msgid "Judgement"
+msgstr "తీర్పు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:218
+msgid "Fee"
+msgstr "ఫీజు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:221
+msgid "charges {amount} {symbol} today"
+msgstr "ప్రస్తుతం {amount} {symbol} వసూలు చేస్తున్నారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:224
+msgid "Whoever asks this registrar reserves the fee with the request, and it is handed over when the judgement lands. Zero makes the work free."
+msgstr "ఈ రిజిస్ట్రార్‌ను అభ్యర్థించేవారు ఫీజును రిజర్వ్ చేస్తారు, తీర్పు నమోదైనప్పుడు అది అందుతుంది. సున్నా పెడితే సేవ ఉచితం అవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:47
+msgid "Set an identity first, there is nothing to check yet"
+msgstr "ముందుగా గుర్తింపును నమోదు చేయండి, ఇంకా తనిఖీ చేయడానికి ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:48
+msgid "This chain has no registrar to ask"
+msgstr "ఈ చైన్‌లో అభ్యర్థించడానికి రిజిస్ట్రార్ ఎవరూ లేరు"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:57
+msgid "Withdraw it"
+msgstr "ఉపసంహరించుకో"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:71
+msgid "Registrar {pending} is being paid to check this identity. Withdrawing takes the fee back and leaves the identity as it is."
+msgstr "ఈ గుర్తింపును తనిఖీ చేయడానికి రిజిస్ట్రార్ {pending} కు ఫీజు చెల్లించబడింది. ఉపసంహరించుకుంటే ఫీజు తిరిగి వస్తుంది, గుర్తింపు అలాగే ఉంటుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:76
+msgid "The registrar checks that the handles on this identity are yours, then records that on chain. The fee is reserved with this signature and only handed over when the judgement lands."
+msgstr "ఈ గుర్తింపులోని హ్యాండిల్స్ మీవేనని రిజిస్ట్రార్ తనిఖీ చేసి ఆన్‌చైన్‌లో నమోదు చేస్తారు. ఈ సంతకంతో ఫీజు రిజర్వ్ అవుతుంది, తీర్పు నమోదైన తర్వాతే చెల్లించబడుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:81
+msgid "This identity claims no X, Telegram or Discord handle, so there is nothing to check."
+msgstr "ఈ గుర్తింపులో X, Telegram లేదా Discord హ్యాండిల్ ఏదీ లేదు, కాబట్టి తనిఖీ చేయడానికి ఏమీ లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:85
+msgid "Claiming {channels}."
+msgstr "{channels} ను ధ్రువీకరణకు ఇస్తున్నారు."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:91
+msgid "Registrar {registrar} has already checked this one."
+msgstr "రిజిస్ట్రార్ {registrar} దీన్ని ఇప్పటికే తనిఖీ చేశారు."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:99
+msgid "No registrar takes a manual request on this chain, so there is nobody to ask here."
+msgstr "ఈ చైన్‌లో మాన్యువల్ అభ్యర్థనలు తీసుకునే రిజిస్ట్రార్ ఎవరూ లేరు, కాబట్టి ఇక్కడ ఎవరినీ అడగలేరు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:52
+msgid "Enter a 0x contract address"
+msgstr "0x కాంట్రాక్ట్ చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:54
+msgid "Already listed. It appears once an account holds a balance."
+msgstr "ఇప్పటికే జాబితాలో ఉంది. ఏదైనా ఖాతాలో బ్యాలెన్స్ ఉన్నప్పుడు కనిపిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:56
+msgid "Already added"
+msgstr "ఇప్పటికే జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:58
+msgid "No ERC-20 token at this address"
+msgstr "ఈ చిరునామాలో ERC-20 టోకెన్ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:71
+#: src/accounts/TokenBalancesModal.tsx:72
+msgid "Manage tokens"
+msgstr "టోకెన్‌లను నిర్వహించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:82
+msgid "Add any ERC-20 token by contract address. Tokens you add show on all your accounts."
+msgstr "కాంట్రాక్ట్ చిరునామా ద్వారా ఏ ERC-20 టోకెన్‌నైనా జోడించండి. మీరు జోడించిన టోకెన్‌లు మీ అన్ని ఖాతాలలో కనిపిస్తాయి."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:86
+msgid "Contract address"
+msgstr "కాంట్రాక్ట్ చిరునామా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:116
+msgid "{count} decimals"
+msgstr "{count} దశాంశాలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:141
+msgid "Anyone can deploy a token under any name. Only add contracts you trust."
+msgstr "ఎవరైనా ఏ పేరుతోనైనా టోకెన్‌ను డిప్లాయ్ చేయవచ్చు. మీరు నమ్మే కాంట్రాక్ట్‌లను మాత్రమే జోడించండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:145
+msgid "Added tokens"
+msgstr "జోడించిన టోకెన్‌లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:147
+msgid "No custom tokens added."
+msgstr "కస్టమ్ టోకెన్‌లు ఏవీ జోడించలేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:171
+msgid "Unavailable contract"
+msgstr "అందుబాటులో లేని కాంట్రాక్ట్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:176
+#: src/accounts/TokenBalancesModal.tsx:112
+msgid "Copy contract address"
+msgstr "కాంట్రాక్ట్ చిరునామా కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:192
+#: src/accounts/ManageTokensPage.tsx:197
+msgid "Remove {label}"
+msgstr "{label} తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:41
+msgid "Enter at least two different signatory addresses and a threshold within their count"
+msgstr "కనీసం ఇద్దరు వేర్వేరు సంతకదారుల చిరునామాలు మరియు వారి సంఖ్యకు మించని పరిమితిని నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:45
+msgid "That multisig is already in the wallet"
+msgstr "ఆ మల్టీసిగ్ ఇప్పటికే వాలెట్‌లో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:56
+msgid "Multisig added"
+msgstr "మల్టీసిగ్ జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:60
+msgid "Add multisig"
+msgstr "మల్టీసిగ్ జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:73
+msgid "Signatories"
+msgstr "సంతకదారులు"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:78
+msgid "Signatory {value}"
+msgstr "సంతకదారు {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:89
+msgid "Remove signatory {value}"
+msgstr "సంతకదారు {value} తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:101
+msgid "Add signatory"
+msgstr "సంతకదారుని జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:106
+msgid "Threshold"
+msgstr "కనీస సంతకాలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:123
+msgid "The address appears once the signatories and threshold add up"
+msgstr "సంతకదారులు మరియు కనీస సంతకాలు సరైనవిగా ఉన్నప్పుడు చిరునామా కనిపిస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:127
+msgid "Sending starts with one signatory here and runs once enough of the others have signed. A multisig with no signatory here only holds and receives."
+msgstr "ఇక్కడ ఒక సంతకదారు పంపడం ప్రారంభిస్తే, తగినంత మంది ఇతరులు సంతకం చేసిన తర్వాత అమలవుతుంది. ఇక్కడ సంతకదారు లేని మల్టీసిగ్ నిల్వ, స్వీకరణకు మాత్రమే పనిచేస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:29
+msgid "The two new passwords do not match"
+msgstr "రెండు కొత్త పాస్‌వర్డ్‌లు సరిపోలడం లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:36
+msgid "That password could not be changed"
+msgstr "ఆ పాస్‌వర్డ్‌ను మార్చలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:40
+msgid "Password changed"
+msgstr "పాస్‌వర్డ్ మార్చబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:45
+msgid "Current password"
+msgstr "ప్రస్తుత పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:53
+msgid "New password"
+msgstr "కొత్త పాస్‌వర్డ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:61
+msgid "Repeat new password"
+msgstr "కొత్త పాస్‌వర్డ్ మళ్లీ నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:58
+msgid "Not in this wallet"
+msgstr "ఈ వాలెట్‌లో లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:78
+msgid "Nothing is waiting. A call this multisig starts shows up here until enough signatories have put their name to it."
+msgstr "ఏమీ వేచి లేదు. ఈ మల్టీసిగ్ ప్రారంభించే కాల్ తగినంత మంది సంతకదారులు సంతకం చేసేవరకు ఇక్కడ కనిపిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:182
+msgid "Those bytes are not a call"
+msgstr "ఆ బైట్లు సరైన కాల్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:205
+msgid "{value1} of {threshold} signed"
+msgstr "{threshold} లో {value1} సంతకం చేశారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:210
+msgid "Copy the call hash"
+msgstr "కాల్ హ్యాష్ కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:225
+msgid "Nobody has shown this wallet what that hash stands for. Whoever started it can copy the call data across."
+msgstr "ఆ హ్యాష్ దేనికి సంబంధించినదో ఈ వాలెట్‌కు తెలియదు. దాన్ని ప్రారంభించినవారు కాల్ డేటాను ఇక్కడికి కాపీ చేసి ఇవ్వగలరు."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:243
+msgid "started it"
+msgstr "ప్రారంభించారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:250
+msgid "Holding {amount} {symbol} from whoever started it, until it lands or is called off"
+msgstr "ఇది అమలయ్యేవరకు లేదా రద్దయ్యేవరకు ప్రారంభించినవారి నుండి {amount} {symbol} లాక్ అయి ఉంటుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:255
+msgid "Call data"
+msgstr "కాల్ డేటా"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:271
+msgid "Read it"
+msgstr "చదువు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Run it"
+msgstr "అమలు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Sign and run it"
+msgstr "సంతకం చేసి అమలు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Add my signature"
+msgstr "నా సంతకం చేర్చు"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:289
+msgid "You have signed this one. It runs once the rest have."
+msgstr "మీరు దీనిపై సంతకం చేశారు. మిగిలినవారు సంతకం చేసిన తర్వాత ఇది అమలవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:293
+msgid "Copy the call data"
+msgstr "కాల్ డేటా కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:297
+msgid "Call it off"
+msgstr "రద్దు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:35
+msgid "Enter the Numen address being acted for"
+msgstr "ప్రాతినిధ్యం వహించే Numen చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:39
+msgid "The wallet holds no account that could act as the proxy"
+msgstr "ప్రాక్సీగా పనిచేయగల ఖాతా ఏదీ ఈ వాలెట్‌లో లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:45
+msgid "An account cannot be its own proxy"
+msgstr "ఒక ఖాతా తనకు తానే ప్రాక్సీ కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:55
+msgid "Proxied account added"
+msgstr "ప్రాక్సీడ్ ఖాతా జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:59
+msgid "Add proxied account"
+msgstr "ప్రాక్సీడ్ ఖాతా జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:70
+msgid "Acting for"
+msgstr "ప్రాతినిధ్యం వహించే ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:77
+msgid "Acting through"
+msgstr "ఈ ఖాతా ద్వారా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:87
+msgid "The proxy has to have been granted on chain already. Nothing here checks that, and the chain rejects calls from a pairing it never saw."
+msgstr "ప్రాక్సీ అనుమతి ఇప్పటికే ఆన్‌చైన్‌లో ఇచ్చి ఉండాలి. ఇక్కడ అది తనిఖీ చేయబడదు; నమోదు కాని జత నుండి వచ్చే కాల్‌లను చైన్ తిరస్కరిస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:55
+msgid "Enter the Numen or EVM address to act for this account"
+msgstr "ఈ ఖాతా తరపున పనిచేసే Numen లేదా EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:57
+msgid "This account already has {maxProxies} proxies"
+msgstr "ఈ ఖాతాకు ఇప్పటికే {maxProxies} ప్రాక్సీలు ఉన్నాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:72
+msgid "{deposit} {symbol} held on deposit"
+msgstr "{deposit} {symbol} డిపాజిట్‌గా లాక్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:84
+msgid "Proxy account"
+msgstr "ప్రాక్సీ ఖాతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:90
+msgid "Allowed to do"
+msgstr "అనుమతించబడిన చర్యలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:95
+msgid "Proxy type"
+msgstr "ప్రాక్సీ రకం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:103
+msgid "{amount} {symbol} is reserved while this proxy stands, and returns when it is removed."
+msgstr "ఈ ప్రాక్సీ ఉన్నంతకాలం {amount} {symbol} రిజర్వ్ అవుతుంది, దీన్ని తొలగించినప్పుడు తిరిగి వస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:151
+msgid "Nothing acts for {name}."
+msgstr "{name} తరపున ఏ ప్రాక్సీ పనిచేయడం లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:156
+msgid "Proxy"
+msgstr "ప్రాక్సీ"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:48
+msgid "{kind} address"
+msgstr "{kind} చిరునామా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:71
+msgid "Copy"
+msgstr "కాపీ"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Show the {kind} QR code"
+msgstr "{kind} QR కోడ్ చూపించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Hide the {kind} QR code"
+msgstr "{kind} QR కోడ్ దాచు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Show QR code"
+msgstr "QR కోడ్ చూపించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Hide QR code"
+msgstr "QR కోడ్ దాచు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+#: src/accounts/TokenBalancesModal.tsx:152
+#: src/accounts/TokenBalancesModal.tsx:157
+msgid "Receive {symbol}"
+msgstr "{symbol} స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:179
+msgid "Receive from MetaMask or an EVM app"
+msgstr "MetaMask లేదా EVM యాప్ నుండి స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:180
+msgid "For senders that only accept 0x addresses"
+msgstr "0x చిరునామాలు మాత్రమే అంగీకరించే పంపేవారి కోసం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:191
+msgid "Check sender's network"
+msgstr "పంపేవారి నెట్‌వర్క్ తనిఖీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/accounts/ReceiveModal.tsx:221
+#: src/accounts/ReceiveModal.tsx:248
+msgid "Back"
+msgstr "వెనక్కి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:198
+msgid "Choose where the transfer comes from."
+msgstr "బదిలీ ఎక్కడి నుండి వస్తుందో ఎంచుకోండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:202
+msgid "Numen network"
+msgstr "Numen నెట్‌వర్క్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:203
+msgid "MetaMask on Numen, Numen ERC-20 tokens, or bridge back from Base"
+msgstr "Numen పై MetaMask, Numen ERC-20 టోకెన్‌లు లేదా Base నుండి తిరిగి బ్రిడ్జ్ చేయడం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:208
+msgid "Ethereum, Base, other chains, or an exchange"
+msgstr "Ethereum, Base, ఇతర చైన్లు లేదా ఎక్స్ఛేంజ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:209
+msgid "ETH, USDC, exchange withdrawals, or any network outside Numen"
+msgstr "ETH, USDC, ఎక్స్ఛేంజ్ ఉపసంహరణలు లేదా Numen బయటి ఏ నెట్‌వర్క్ అయినా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:218
+msgid "Numen-only 0x address"
+msgstr "Numen-మాత్రమే 0x చిరునామా"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:233
+msgid "Numen only"
+msgstr "Numen మాత్రమే"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:234
+msgid "Valid on Numen network only. Funds sent on Ethereum, Base, or from exchanges are lost."
+msgstr "Numen నెట్‌వర్క్‌లో మాత్రమే చెల్లుతుంది. Ethereum, Base లేదా ఎక్స్ఛేంజ్‌ల నుండి పంపిన నిధులు పోతాయి."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:236
+msgid "Not activated"
+msgstr "యాక్టివేట్ కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:245
+msgid "Cannot receive from other networks"
+msgstr "ఇతర నెట్‌వర్క్‌ల నుండి స్వీకరించలేరు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:257
+msgid "Do not use this account outside Numen"
+msgstr "ఈ ఖాతాను Numen బయట వాడకండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:260
+msgid "{name} is a native Numen account and has no key on Ethereum, Base, or other EVM chains."
+msgstr "{name} అనేది అసలు Numen ఖాతా, దీనికి Ethereum, Base లేదా ఇతర EVM చైన్లలో కీ లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:269
+msgid "Permanent loss on other chains"
+msgstr "ఇతర చైన్లలో శాశ్వత నష్టం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:271
+msgid "Transfers sent to its derived 0x on Base, Ethereum, or from an exchange cannot be recovered."
+msgstr "Base, Ethereum లేదా ఎక్స్ఛేంజ్ నుండి దీని ఉత్పన్న 0x చిరునామాకు పంపిన నిధులను తిరిగి పొందలేరు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:278
+msgid "Use a standard EVM wallet instead"
+msgstr "బదులుగా సాధారణ EVM వాలెట్ వాడండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:280
+msgid "Connect MetaMask or Rabby and receive with its 0x address."
+msgstr "MetaMask లేదా Rabby కనెక్ట్ చేసి దాని 0x చిరునామాతో స్వీకరించండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:67
+msgid "The rows come to more than this account can send, fee included"
+msgstr "ఫీజుతో కలిపి ఈ వరుసల మొత్తం ఈ ఖాతా పంపగల దానికంటే ఎక్కువ"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:75
+msgid "Batch send"
+msgstr "బ్యాచ్ పంపడం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:82
+#: src/accounts/SendModal.tsx:160
+#: src/accounts/TokenSendModal.tsx:109
+msgid "Needs any {threshold} of {value2} signatures"
+msgstr "{value2} లో ఏ {threshold} సంతకాలైనా అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:100
+#: src/accounts/SendModal.tsx:179
+msgid "transferable {transferable} {symbol}"
+msgstr "బదిలీ చేయగలవి {transferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:145
+msgid "Remove row {value}"
+msgstr "వరుస {value} తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:167
+msgid "{count, plural, =1 {1 payment} other {{count} payments}}, adding up to"
+msgstr "{count, plural, one {1 చెల్లింపు} other {{count} చెల్లింపులు}}, మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:35
+msgid "Batch"
+msgstr "బ్యాచ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:133
+msgid "Enter an amount within the transferable balance, fee included"
+msgstr "ఫీజుతో కలిపి బదిలీ చేయగల బ్యాలెన్స్ పరిధిలో మొత్తాన్ని నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:138
+msgid "A new account needs {amount} {symbol} to exist"
+msgstr "కొత్త ఖాతా యాక్టివేట్ కావడానికి కనీసం {amount} {symbol} అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:183
+#: src/accounts/SendModal.tsx:153
+#: src/accounts/TokenBalancesModal.tsx:135
+#: src/accounts/TokenBalancesModal.tsx:144
+msgid "Send {symbol}"
+msgstr "{symbol} పంపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:168
+#: src/accounts/TokenSendModal.tsx:125
+msgid "Unlocks this account for one transfer"
+msgstr "ఒక బదిలీ కోసం ఈ ఖాతాను అన్‌లాక్ చేస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:191
+msgid "needs {amount} to start"
+msgstr "ప్రారంభించడానికి {amount} అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:211
+msgid "Send the full balance, closing this account"
+msgstr "ఈ ఖాతాను మూసివేస్తూ పూర్తి బ్యాలెన్స్ పంపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:22
+msgid "Sign"
+msgstr "సంతకం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:23
+msgid "Verify"
+msgstr "ధ్రువీకరణ"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:90
+msgid "This wallet holds no key that could sign it"
+msgstr "దీనిపై సంతకం చేయగల కీ ఏదీ ఈ వాలెట్‌లో లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:94
+msgid "Write the message this account is putting its name to"
+msgstr "ఈ ఖాతా సంతకం చేయబోయే సందేశాన్ని రాయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:113
+msgid "That account would not sign it"
+msgstr "ఆ ఖాతా దీనిపై సంతకం చేయలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:125
+msgid "Sign it"
+msgstr "సంతకం చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:147
+#: src/accounts/SignModal.tsx:232
+msgid "Signed by"
+msgstr "సంతకదారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:157
+#: src/accounts/SignModal.tsx:242
+msgid "Message"
+msgstr "సందేశం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:161
+msgid "Whatever this account is saying"
+msgstr "ఈ ఖాతా చెబుతున్న సందేశం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:172
+#: src/accounts/SignModal.tsx:256
+msgid "Signature"
+msgstr "సంతకం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:173
+msgid "Copy the signature"
+msgstr "సంతకం కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:178
+msgid "Whoever you hand this to needs the message and {address} as well, since a signature on its own says nothing."
+msgstr "కేవలం సంతకం ఒక్కటే దేన్నీ నిరూపించదు కాబట్టి మీరు దీన్ని ఇచ్చేవారికి సందేశం మరియు {address} కూడా ఇవ్వాలి."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:216
+msgid "That signature could not be read"
+msgstr "ఆ సంతకాన్ని చదవలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:223
+msgid "Verify a message"
+msgstr "సందేశాన్ని ధ్రువీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:225
+msgid "Check it"
+msgstr "తనిఖీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:246
+msgid "The message, exactly as it was signed"
+msgstr "సంతకం చేసినప్పుడు ఉన్నట్లే ఖచ్చితమైన సందేశం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:275
+msgid "That address signed that message, over {crypto}"
+msgstr "{crypto} ద్వారా ఆ చిరునామా ఆ సందేశంపై సంతకం చేసింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:276
+msgid "That address did not sign that message"
+msgstr "ఆ చిరునామా ఆ సందేశంపై సంతకం చేయలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:71
+#: src/accounts/SignerPicker.tsx:80
+msgid "{label} shared no accounts"
+msgstr "{label} ఏ ఖాతాలను పంచుకోలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:87
+#: src/accounts/SignerPicker.tsx:91
+msgid "{label} refused the connection"
+msgstr "{label} కనెక్షన్‌ను నిరాకరించింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:101
+msgid "No signing account or browser extension found"
+msgstr "సంతకం చేసే ఖాతా లేదా బ్రౌజర్ ఎక్స్‌టెన్షన్ కనుగొనబడలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:102
+msgid "Needs a Numen account or Substrate extension"
+msgstr "Numen ఖాతా లేదా Substrate ఎక్స్‌టెన్షన్ అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:166
+msgid "Browser extensions"
+msgstr "బ్రౌజర్ ఎక్స్‌టెన్షన్లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:63
+msgid "Enter a Numen address"
+msgstr "Numen చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:68
+msgid "That account is already on the list"
+msgstr "ఆ ఖాతా ఇప్పటికే జాబితాలో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:72
+msgid "A name is at most {value} bytes"
+msgstr "పేరు గరిష్టంగా {value} బైట్లు మాత్రమే ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:86
+msgid "Add the account to the list before signing"
+msgstr "సంతకం చేసే ముందు ఖాతాను జాబితాలో చేర్చండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:90
+msgid "This account has no identity of its own for a sub to hang off"
+msgstr "ఉపఖాతాను జోడించడానికి ఈ ఖాతాకు స్వంత గుర్తింపు లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:104
+msgid "{holding} {symbol} held while the list stands"
+msgstr "జాబితా ఉన్నంతకాలం {holding} {symbol} లాక్ అయి ఉంటుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:116
+msgid "Each of these reads as this account's name over its own, and passes the identity standard on this account's record. The whole list goes up in one call, so nothing changes until it is signed."
+msgstr "వీటిలో ప్రతి ఒక్కటి ఈ ఖాతా గుర్తింపు కింద కనిపిస్తుంది మరియు దీని గుర్తింపు ప్రమాణాన్ని పంచుకుంటుంది. మొత్తం జాబితా ఒకే కాల్‌లో నమోదవుతుంది, కాబట్టి సంతకం చేసేవరకు ఏమీ మారదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:121
+msgid "This account has no identity of its own yet, and a sub has nothing to hang off without one."
+msgstr "ఈ ఖాతాకు ఇంకా స్వంత గుర్తింపు లేదు; అది లేకుండా ఉపఖాతాను జోడించలేరు."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:136
+msgid "Remove {value}"
+msgstr "{value} తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:147
+msgid "Add an account"
+msgstr "ఖాతా జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:149
+msgid "Called"
+msgstr "ఉప పేరు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:153
+msgid "Payouts"
+msgstr "చెల్లింపులు"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:200
+msgid "Reject it"
+msgstr "తిరస్కరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:64
+msgid "Token balances"
+msgstr "టోకెన్ బ్యాలెన్స్‌లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:88
+msgid "{name} holds none of the tokens the wallet shows."
+msgstr "వాలెట్ చూపించే ఏ టోకెన్‌లూ {name} వద్ద లేవు."
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:125
+msgid "Imported"
+msgstr "దిగుమతి చేసినవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:136
+#: src/accounts/types.ts:9
+msgid "Watch only account"
+msgstr "పర్యవేక్షణ ఖాతా మాత్రమే"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+#: src/accounts/TokenFields.tsx:50
+msgid "Token"
+msgstr "టోకెన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+msgid "holds {tokenAmount} {symbol}"
+msgstr "{tokenAmount} {symbol} నిల్వ ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:114
+msgid "That is the address sending it"
+msgstr "అది పంపుతున్న చిరునామాయే"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:118
+msgid "That is the token's own contract. Anything sent there is gone for good"
+msgstr "అది ఆ టోకెన్ కాంట్రాక్ట్ చిరునామా. అక్కడికి పంపినవి శాశ్వతంగా పోతాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:78
+msgid "Enter a Numen or EVM address other than the sender and the token"
+msgstr "పంపేవారు మరియు టోకెన్ కాంట్రాక్ట్ కాకుండా వేరే Numen లేదా EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:79
+msgid "Enter an EVM address other than the sender and the token"
+msgstr "పంపేవారు మరియు టోకెన్ కాంట్రాక్ట్ కాకుండా వేరే EVM చిరునామాను నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:89
+msgid "More than this account holds"
+msgstr "ఈ ఖాతాలో ఉన్న దానికంటే ఎక్కువ"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:107
+msgid "{amount} {symbol} storage deposit"
+msgstr "{amount} {symbol} స్టోరేజ్ డిపాజిట్"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:114
+msgid "Send {value}"
+msgstr "{value} పంపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:31
+msgid "free, cancelled"
+msgstr "విడుదలైంది, రద్దు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:32
+msgid "free, losing side"
+msgstr "విడుదలైంది, ఓడిన వైపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "{daySpan} left"
+msgstr "{daySpan} మిగిలింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "held by the conviction"
+msgstr "కన్విక్షన్ వల్ల లాక్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:91
+msgid "{count} running"
+msgstr "{count} కొనసాగుతున్నాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:103
+msgid "still running"
+msgstr "ఇంకా కొనసాగుతోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:135
+msgid "Nothing is free to unlock yet"
+msgstr "ఇంకా అన్‌లాక్ చేయడానికి ఏమీ సిద్ధంగా లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:162
+#: src/accounts/VestingModal.tsx:157
+msgid "For"
+msgstr "కోసం"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:171
+msgid "No vote is locking anything here."
+msgstr "ఇక్కడ ఏ ఓటూ బ్యాలెన్స్‌ను లాక్ చేయడం లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:174
+msgid "Each track locks its largest vote, not the sum."
+msgstr "ప్రతి ట్రాక్ మొత్తం కాకుండా తన అత్యధిక ఓటు మొత్తాన్ని మాత్రమే లాక్ చేస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:204
+msgid "votes taken back"
+msgstr "వెనక్కి తీసుకున్న ఓట్లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:221
+msgid "Unlocks {amount} {symbol} by taking back {takes, plural, =1 {1 vote} other {{takes} votes}}."
+msgstr "{takes, plural, one {1 ఓటును} other {{takes} ఓట్లను}} వెనక్కి తీసుకోవడం ద్వారా {amount} {symbol} అన్‌లాక్ అవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:225
+msgid "{after} {symbol} stays locked."
+msgstr "{after} {symbol} ఇంకా లాక్‌లోనే ఉంటుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:71
+msgid "Seat"
+msgstr "సీటు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:72
+#: src/accounts/ValidatorModal.tsx:478
+msgid "Session keys"
+msgstr "సెషన్ కీలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:76
+msgid "membership"
+msgstr "సభ్యత్వం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:77
+msgid "seats"
+msgstr "సీట్లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:78
+msgid "session keys"
+msgstr "సెషన్ కీలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:79
+msgid "identity"
+msgstr "గుర్తింపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:80
+msgid "cooldown"
+msgstr "విరామ గడువు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:81
+msgid "balance"
+msgstr "బ్యాలెన్స్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:89
+#: src/accounts/VestingModal.tsx:276
+msgid "block {value1}{value2}"
+msgstr "బ్లాక్ {value1}{value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:136
+#: src/accounts/ValidatorModal.tsx:156
+msgid "Validator seat"
+msgstr "వాలిడేటర్ సీటు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:195
+msgid "not in the set"
+msgstr "సమూహంలో లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already queued"
+msgstr "ఇప్పటికే క్యూలో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already in the set"
+msgstr "ఇప్పటికే సమూహంలో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:197
+msgid "{value1} of {value2} taken"
+msgstr "{value2} లో {value1} నిండాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "replace under Session keys"
+msgstr "సెషన్ కీల కింద మార్చండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "none, set them under Session keys"
+msgstr "లేవు, సెషన్ కీల కింద నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:200
+msgid "clears the standard"
+msgstr "ప్రమాణాన్ని పూర్తి చేస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:201
+msgid "does not clear the standard"
+msgstr "ప్రమాణాన్ని పూర్తి చేయదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:204
+msgid "through {blockAt}"
+msgstr "{blockAt} వరకు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:205
+msgid "{balance}, {coins} needed"
+msgstr "{balance}, {coins} అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Leave the set"
+msgstr "సమూహం నుండి నిష్క్రమించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Join the set"
+msgstr "సమూహంలో చేరు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+#: src/accounts/ValidatorModal.tsx:276
+msgid "stake"
+msgstr "స్టేక్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "exempt"
+msgstr "మినహాయింపు ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "non-exempt"
+msgstr "మినహాయింపు లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:247
+msgid "locked until"
+msgstr "లాక్ ముగింపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:248
+msgid "votes from"
+msgstr "ఓటింగ్ ప్రారంభం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid "Have the node online with its session keys by "
+msgstr "సెషన్ కీలతో నోడ్‌ను ఆన్‌లైన్‌లో ఉంచాల్సిన గడువు "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid ". Missing one session's heartbeat gets this account kicked."
+msgstr ". ఒక సెషన్ హార్ట్‌బీట్ మిస్ అయితే ఈ ఖాతా తొలగించబడుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "{coins} locked"
+msgstr "{coins} లాక్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "none locked"
+msgstr "ఏమీ లాక్ కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:278
+msgid "heartbeat"
+msgstr "హార్ట్‌బీట్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "received this session"
+msgstr "ఈ సెషన్‌లో అందింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "none yet this session"
+msgstr "ఈ సెషన్‌లో ఇంకా అందలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "leaving takes effect"
+msgstr "నిష్క్రమణ అమలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "at once"
+msgstr "వెంటనే"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:283
+#: src/accounts/VestingModal.tsx:211
+#: src/accounts/VestingModal.tsx:357
+msgid "unlocks"
+msgstr "అన్‌లాక్ సమయం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:288
+msgid "Nothing unlocks the stake before {until}. Joining again before then locks it for {duration} from that day."
+msgstr "{until} కంటే ముందు స్టేక్ అన్‌లాక్ కాదు. అంతకుముందే మళ్లీ చేరితే ఆ రోజు నుండి {duration} పాటు లాక్ అవుతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:302
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Add stake"
+msgstr "స్టేక్ పెంచు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:303
+msgid "Exit"
+msgstr "నిష్క్రమించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:330
+msgid "Add at least {coins}"
+msgstr "కనీసం {coins} జోడించండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:331
+msgid "Leave enough for the fee and account deposit"
+msgstr "ఫీజు మరియు ఖాతా డిపాజిట్ కోసం తగినంత ఉంచండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:356
+msgid "Target stake"
+msgstr "లక్ష్య స్టేక్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Amount to add"
+msgstr "జోడించాల్సిన మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Stake amount"
+msgstr "స్టేక్ మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:366
+msgid "Could not estimate the fee"
+msgstr "ఫీజును అంచనా వేయలేకపోయాము"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum addition"
+msgstr "కనీస అదనపు మొత్తం"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum stake"
+msgstr "కనీస స్టేక్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:370
+msgid "per weight unit"
+msgstr "ఒక్కో వెయిట్ యూనిట్‌కు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:371
+msgid "available"
+msgstr "అందుబాటులో ఉన్నవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:376
+msgid "Rejoining cancels the pending refund. "
+msgstr "తిరిగి చేరడం వల్ల పెండింగ్‌లో ఉన్న రీఫండ్ రద్దవుతుంది. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:377
+msgid "Your stake goes into escrow. Refunds become eligible {delay} after duties end."
+msgstr "మీ స్టేక్ ఎస్క్రోలోకి వెళ్తుంది. విధులు ముగిసిన {delay} తర్వాత రీఫండ్‌కు అర్హత వస్తుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:392
+msgid "earliest session"
+msgstr "అత్యంత త్వరగా చేరే సెషన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:395
+msgid "exit requested"
+msgstr "నిష్క్రమణ కోరబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "seat"
+msgstr "సీటు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "in escrow"
+msgstr "ఎస్క్రోలో ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "refund"
+msgstr "రీఫండ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "waiting for duties to end"
+msgstr "విధులు ముగియడానికి వేచి ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "awaiting automatic payout"
+msgstr "స్వయంచాలక చెల్లింపు కోసం వేచి ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "eligible from {at}"
+msgstr "{at} నుండి అర్హత"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "GRANDPA vote"
+msgstr "GRANDPA ఓటు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "recorded this session"
+msgstr "ఈ సెషన్‌లో నమోదైంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "none recorded yet"
+msgstr "ఇంకా నమోదు కాలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "state proofs"
+msgstr "స్టేట్ ప్రూఫ్‌లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}, challenged"
+msgstr "{total} లో {submitted}, ఛాలెంజ్ చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}"
+msgstr "{total} లో {submitted}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:409
+msgid "voting weight"
+msgstr "ఓటింగ్ వెయిట్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:410
+msgid "reward weight"
+msgstr "రివార్డు వెయిట్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "missed sessions"
+msgstr "మిస్ అయిన సెషన్లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "{offlineSessions} of {offlineThreshold}"
+msgstr "{offlineThreshold} లో {offlineSessions}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "estimated end"
+msgstr "అంచనా ముగింపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "on exit"
+msgstr "నిష్క్రమణపై"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:427
+msgid "rejoin cooldown"
+msgstr "తిరిగి చేరే విరామ గడువు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "earliest refund"
+msgstr "త్వరగా అందే రీఫండ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "nothing to refund"
+msgstr "రీఫండ్ చేయడానికి ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:432
+msgid "Keep your node online until all duties end. "
+msgstr "అన్ని విధులు ముగిసేవరకు మీ నోడ్‌ను ఆన్‌లైన్‌లో ఉంచండి. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:433
+msgid "Refunds are automatic. Finality and the payout queue can delay payment."
+msgstr "రీఫండ్‌లు స్వయంచాలకంగా అందుతాయి. తుది నిర్ధారణ మరియు చెల్లింపు క్యూ వల్ల కొంత ఆలస్యం కావచ్చు."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:470
+msgid "Paste the keys the node answered with"
+msgstr "నోడ్ అందించిన కీలను పేస్ట్ చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:471
+msgid "Paste the proof the node answered with"
+msgstr "నోడ్ అందించిన ప్రూఫ్‌ను పేస్ట్ చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:493
+msgid "Registered now"
+msgstr "ప్రస్తుతం నమోదైనవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+#: src/accounts/ValidatorModal.tsx:500
+msgid "keys"
+msgstr "కీలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+msgid "reading the chain…"
+msgstr "చైన్ చదువుతోంది…"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:506
+msgid "Run on the validator node"
+msgstr "వాలిడేటర్ నోడ్‌లో దీన్ని అమలు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:511
+msgid "Copy the command"
+msgstr "కమాండ్ కాపీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:515
+msgid "Keys"
+msgstr "కీలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:527
+msgid "Proof"
+msgstr "ప్రూఫ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:537
+msgid "Not a 0x hex string"
+msgstr "0x హెక్స్ స్ట్రింగ్ కాదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:541
+msgid "Pasted"
+msgstr "పేస్ట్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid "The keys in use keep voting until "
+msgstr "ప్రస్తుత కీలు ఓటింగ్ కొనసాగించే గడువు "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid ". Keep the node holding them running until then."
+msgstr ". అప్పటివరకు ఆ కీలు ఉన్న నోడ్‌ను నడుపుతూ ఉండండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:56
+msgid "Your sign-in lasts an hour. Sign too late and the registrar rejects your identity."
+msgstr "మీ సైన్-ఇన్ ఒక గంట పాటు చెల్లుతుంది. ఆలస్యంగా సంతకం చేస్తే రిజిస్ట్రార్ మీ గుర్తింపును తిరస్కరిస్తారు."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:180
+msgid "Sign fee"
+msgstr "సంతకం ఫీజు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:194
+msgid "Reserve"
+msgstr "రిజర్వ్"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:212
+msgid "The site proved nothing for this channel"
+msgstr "ఈ ఛానెల్ కోసం ఆ సైట్ ఏమీ ధ్రువీకరించలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:221
+msgid "Nothing was proved"
+msgstr "ఏమీ ధ్రువీకరించబడలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:244
+msgid "A sign in expired, verify that channel again"
+msgstr "ఒక సైన్-ఇన్ గడువు ముగిసింది, ఆ ఛానెల్‌ను మళ్లీ ధ్రువీకరించండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:254
+msgid "The identity was refused"
+msgstr "గుర్తింపు నిరాకరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:285
+msgid "Sign ins here only work with the {network} endpoint."
+msgstr "ఇక్కడి సైన్-ఇన్‌లు {network} ఎండ్‌పాయింట్‌తో మాత్రమే పనిచేస్తాయి."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:297
+msgid "The last check hasn't been judged yet. Wait for its verdict before you change anything. Whatever you sign until then never gets checked."
+msgstr "గత తనిఖీపై ఇంకా తీర్పు రాలేదు. ఏదైనా మార్చే ముందు దాని ఫలితం కోసం వేచి ఉండండి. అంతకుముందు మీరు సంతకం చేసేవి తనిఖీ చేయబడవు."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:302
+msgid "This replaces what is on chain now, so {fields} {count, plural, =1 {goes} other {go}} with it."
+msgstr "ఇది ప్రస్తుతం చైన్‌లో ఉన్నదాన్ని భర్తీ చేస్తుంది, కాబట్టి {fields} కూడా {count, plural, one {దానితో పాటు పోతుంది} other {దానితో పాటు పోతాయి}}."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:319
+msgid "The avatar needs an https address ending in .png, .jpg, .jpeg, .gif or .webp"
+msgstr "అవతార్ చిరునామా https తో ప్రారంభమై .png, .jpg, .jpeg, .gif లేదా .webp తో ముగియాలి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:336
+msgid "Not verified"
+msgstr "ధ్రువీకరించబడలేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:338
+msgid "Removed when you sign"
+msgstr "సంతకం చేసినప్పుడు తొలగించబడుతుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:339
+msgid "Verified as {stood}"
+msgstr "{stood} గా ధ్రువీకరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:341
+msgid "Needs this account's key"
+msgstr "ఈ ఖాతా కీ అవసరం"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:345
+msgid "Expired"
+msgstr "గడువు ముగిసింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:346
+msgid "None"
+msgstr "ఏదీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Waiting for {name}…"
+msgstr "{name} కోసం వేచి ఉంది…"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Verify with {name}"
+msgstr "{name} తో ధ్రువీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:360
+msgid "On chain"
+msgstr "ఆన్‌చైన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:362
+msgid "Sign-in"
+msgstr "సైన్-ఇన్"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:366
+msgid "Sign within"
+msgstr "సంతకం గడువు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:368
+msgid "{minutes} min"
+msgstr "{minutes} నిమి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:384
+msgid "Remove {name}"
+msgstr "{name} తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:398
+msgid "Your {providers} {count, plural, =1 {sign in runs} other {sign ins run}} out within {minutes} min. If the identity lands after that, it's rejected in a way an edit won't undo. Verify again before you sign."
+msgstr "మీ {providers} {count, plural, one {సైన్-ఇన్ గడువు} other {సైన్-ఇన్‌ల గడువు}} {minutes} నిమి లో ముగుస్తుంది. ఆ తర్వాత గుర్తింపు నమోదైతే, సవరించినా తొలగని విధంగా తిరస్కరించబడుతుంది. సంతకం చేసే ముందు మళ్లీ ధ్రువీకరించండి."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:404
+msgid "Nobody on this chain checks sign ins automatically yet."
+msgstr "ఈ చైన్‌లో సైన్-ఇన్‌లను స్వయంచాలకంగా తనిఖీ చేసేవారు ఇంకా ఎవరూ లేరు."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:408
+msgid "Every channel is off this record, so there is nothing left to sign. Clear on chain identity in the account menu takes the whole identity down."
+msgstr "ప్రతి ఛానెల్ ఈ రికార్డు నుండి తొలగించబడింది కాబట్టి సంతకం చేయడానికి ఏమీ లేదు. ఖాతా మెనులో ఆన్‌చైన్ గుర్తింపును తొలగించు ఎంచుకుంటే మొత్తం గుర్తింపు తొలగిపోతుంది."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:383
+#: src/accounts/VestingModal.tsx:47
+msgid "Unlock"
+msgstr "అన్‌లాక్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:48
+msgid "Grant"
+msgstr "కేటాయించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:52
+msgid "unlocked"
+msgstr "అన్‌లాక్ అయినవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:53
+msgid "unlockable"
+msgstr "అన్‌లాక్ చేయగలవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:54
+msgid "still vesting"
+msgstr "ఇంకా వెస్టింగ్‌లో"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:130
+msgid "block {value}"
+msgstr "బ్లాక్ {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:134
+msgid "{block}, fully vested"
+msgstr "{block}, పూర్తిగా వెస్ట్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:146
+msgid "Nothing new to unlock"
+msgstr "అన్‌లాక్ చేయడానికి కొత్తగా ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:164
+msgid "Nothing is vesting on this account."
+msgstr "ఈ ఖాతాలో ఏమీ వెస్టింగ్‌లో లేదు."
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:170
+msgid "Unlockable"
+msgstr "అన్‌లాక్ చేయగలవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:171
+msgid "Still vesting"
+msgstr "ఇంకా వెస్టింగ్‌లో"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:185
+msgid "{done} vested"
+msgstr "{done} వెస్ట్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:212
+msgid "{amount} a day"
+msgstr "రోజుకు {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:216
+#: src/accounts/VestingModal.tsx:359
+msgid "ends"
+msgstr "ముగింపు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:282
+msgid "A grant has to be at least {shown}"
+msgstr "కేటాయింపు కనీసం {shown} ఉండాలి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:284
+msgid "More than this account can send"
+msgstr "ఈ ఖాతా పంపగల మొత్తం కంటే ఎక్కువ"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:285
+msgid "Say how many days it unlocks over"
+msgstr "ఎన్ని రోజుల్లో అన్‌లాక్ కావాలో నమోదు చేయండి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:307
+#: src/accounts/VestingModal.tsx:294
+msgid "Grant a vesting schedule"
+msgstr "వెస్టింగ్ షెడ్యూల్ కేటాయించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:313
+msgid "this account, locking its own balance"
+msgstr "ఈ ఖాతా, తన స్వంత బ్యాలెన్స్‌ను లాక్ చేస్తోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:320
+msgid "{shown} to send"
+msgstr "పంపడానికి {shown}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:326
+msgid "Unlocks over"
+msgstr "అన్‌లాక్ వ్యవధి"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:327
+msgid "ends at block {value}"
+msgstr "బ్లాక్ {value} వద్ద ముగుస్తుంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:332
+msgid "days"
+msgstr "రోజులు"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "Starts at block"
+msgstr "ప్రారంభ బ్లాక్"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "now is {value}"
+msgstr "ప్రస్తుతం {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:355
+msgid "starts"
+msgstr "ప్రారంభం"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:357
+msgid "{shown} a day"
+msgstr "రోజుకు {shown}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:12
+msgid "signed"
+msgstr "సంతకం అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:13
+msgid "sent to the network"
+msgstr "నెట్‌వర్క్‌కు పంపబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:14
+msgid "in a block"
+msgstr "బ్లాక్‌లో చేర్చబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:15
+msgid "final"
+msgstr "తుది నిర్ధారితం"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:20
+msgid "Signing"
+msgstr "సంతకం చేస్తోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:21
+msgid "Broadcasting"
+msgstr "ప్రసారం చేస్తోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:22
+msgid "Being included"
+msgstr "బ్లాక్‌లో చేరుతోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:28
+#: src/accounts/activity.ts:29
+msgid "Transfer confirmed"
+msgstr "బదిలీ నిర్ధారించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:30
+msgid "EVM balance claimed"
+msgstr "EVM బ్యాలెన్స్ క్లెయిమ్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:31
+msgid "Funds claimed"
+msgstr "నిధులు క్లెయిమ్ అయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:32
+msgid "Token transfer confirmed"
+msgstr "టోకెన్ బదిలీ నిర్ధారించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:33
+msgid "Votes delegated"
+msgstr "ఓట్లు అప్పగించబడ్డాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:34
+msgid "Delegation ended"
+msgstr "డెలిగేషన్ ముగిసింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:35
+msgid "Proxy added"
+msgstr "ప్రాక్సీ జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:36
+msgid "Proxy removed"
+msgstr "ప్రాక్సీ తొలగించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:37
+msgid "Identity registered"
+msgstr "గుర్తింపు నమోదైంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:38
+msgid "Identity cleared"
+msgstr "గుర్తింపు తొలగించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:39
+msgid "Registrar asked"
+msgstr "రిజిస్ట్రార్‌ను అభ్యర్థించారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:40
+msgid "Judgement recorded"
+msgstr "తీర్పు నమోదైంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:41
+msgid "Request withdrawn"
+msgstr "అభ్యర్థన ఉపసంహరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:42
+msgid "Judgement fee set"
+msgstr "తీర్పు ఫీజు నిర్ణయించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:43
+msgid "Session keys registered"
+msgstr "సెషన్ కీలు నమోదయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:44
+#: src/accounts/activity.ts:45
+msgid "Queued for the validator set"
+msgstr "వాలిడేటర్ సమూహం క్యూలో చేరింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:46
+msgid "Validator bond increased"
+msgstr "వాలిడేటర్ బాండ్ పెరిగింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:47
+msgid "Leaving the validator set"
+msgstr "వాలిడేటర్ సమూహం నుండి నిష్క్రమిస్తోంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:48
+msgid "Vote counted"
+msgstr "ఓటు లెక్కించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:49
+#: src/accounts/activity.ts:50
+msgid "Vote taken back"
+msgstr "ఓటు వెనక్కి తీసుకోబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:51
+msgid "Balance unlocked"
+msgstr "బ్యాలెన్స్ అన్‌లాక్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:52
+msgid "Decision deposit placed"
+msgstr "నిర్ణయ డిపాజిట్ ఉంచబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:53
+msgid "Treasury spend paid"
+msgstr "ఖజానా ఖర్చు చెల్లించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:54
+msgid "Submission deposit returned"
+msgstr "సమర్పణ డిపాజిట్ తిరిగి అందింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:55
+msgid "Decision deposit returned"
+msgstr "నిర్ణయ డిపాజిట్ తిరిగి అందింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:56
+msgid "Preimage cleared"
+msgstr "ప్రీఇమేజ్ తొలగించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:57
+#: src/accounts/activity.ts:58
+msgid "Signature added"
+msgstr "సంతకం చేర్చబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:59
+msgid "Multisig call called off"
+msgstr "మల్టీసిగ్ కాల్ రద్దు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:60
+msgid "Sent as the proxied account"
+msgstr "ప్రాక్సీడ్ ఖాతాగా పంపబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:61
+msgid "Sub accounts saved"
+msgstr "ఉపఖాతాలు సేవ్ అయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:62
+msgid "Parent identity rejected"
+msgstr "మాతృ గుర్తింపు తిరస్కరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:63
+#: src/accounts/activity.ts:64
+msgid "Vested balance unlocked"
+msgstr "వెస్టెడ్ బ్యాలెన్స్ అన్‌లాక్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:65
+msgid "Vesting schedule granted"
+msgstr "వెస్టింగ్ షెడ్యూల్ కేటాయించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:66
+msgid "Bounty proposed"
+msgstr "బౌంటీ ప్రతిపాదించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:67
+msgid "Curator role accepted"
+msgstr "క్యూరేటర్ పాత్ర అంగీకరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:68
+msgid "Bounty awarded"
+msgstr "బౌంటీ అవార్డు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:69
+msgid "Bounty paid out"
+msgstr "బౌంటీ చెల్లించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:70
+msgid "Curator stood down"
+msgstr "క్యూరేటర్ వైదొలిగారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:71
+msgid "Bounty expiry extended"
+msgstr "బౌంటీ గడువు పొడిగించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:72
+msgid "Child bounty added"
+msgstr "ఉప బౌంటీ జోడించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:73
+msgid "Child curator asked"
+msgstr "ఉప క్యూరేటర్‌ను అడిగారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:74
+msgid "Child curator role accepted"
+msgstr "ఉప క్యూరేటర్ పాత్ర అంగీకరించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:75
+msgid "Child bounty awarded"
+msgstr "ఉప బౌంటీ అవార్డు చేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:76
+msgid "Child bounty paid out"
+msgstr "ఉప బౌంటీ చెల్లించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:77
+msgid "Child curator stood down"
+msgstr "ఉప క్యూరేటర్ వైదొలిగారు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:78
+msgid "Child bounty closed"
+msgstr "ఉప బౌంటీ మూసివేయబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:79
+msgid "Referendum opened"
+msgstr "ప్రజాభిప్రాయం ప్రారంభించబడింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:80
+msgid "Referendum text updated"
+msgstr "ప్రజాభిప్రాయం పాఠ్యం అప్‌డేట్ అయింది"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:81
+msgid "All of it went through"
+msgstr "అన్నీ విజయవంతంగా పూర్తయ్యాయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:163
+msgid "any {threshold} of {value2}"
+msgstr "{value2} లో ఏ {threshold} అయినా"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:168
+msgid "Transfer"
+msgstr "బదిలీ"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:173
+msgid "Transfer all"
+msgstr "అన్నీ బదిలీ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:174
+msgid "everything"
+msgstr "అంతా"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:177
+msgid "Claim an EVM balance"
+msgstr "EVM బ్యాలెన్స్ క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:179
+msgid "Claim from the EVM address"
+msgstr "EVM చిరునామా నుండి క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:214
+msgid "Set identity"
+msgstr "గుర్తింపు నమోదు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:235
+msgid "Set the sub accounts"
+msgstr "ఉపఖాతాలను సెట్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:238
+msgid "none"
+msgstr "ఏదీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:239
+msgid "no name"
+msgstr "పేరు లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:247
+msgid "Take on a bounty"
+msgstr "బౌంటీ బాధ్యత స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:250
+msgid "Award a bounty"
+msgstr "బౌంటీని అవార్డు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:254
+msgid "Claim a bounty"
+msgstr "బౌంటీని క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:258
+msgid "Extend a bounty"
+msgstr "బౌంటీ గడువు పొడిగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:261
+msgid "Add a child bounty"
+msgstr "ఉప బౌంటీ జోడించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:266
+msgid "Ask somebody to curate a child bounty"
+msgstr "ఉప బౌంటీ క్యూరేటర్‌ను అభ్యర్థించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:275
+msgid "Take on a child bounty"
+msgstr "ఉప బౌంటీ బాధ్యత స్వీకరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:280
+msgid "Award a child bounty"
+msgstr "ఉప బౌంటీని అవార్డు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:288
+msgid "Claim a child bounty"
+msgstr "ఉప బౌంటీని క్లెయిమ్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:293
+msgid "Stand down from a child bounty"
+msgstr "ఉప బౌంటీ నుండి వైదొలుగు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:298
+msgid "Close a child bounty"
+msgstr "ఉప బౌంటీని మూసివేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:302
+#: src/accounts/activity.ts:304
+msgid "Unlock vested balance"
+msgstr "వెస్టెడ్ బ్యాలెన్స్ అన్‌లాక్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:311
+msgid "block {end}"
+msgstr "బ్లాక్ {end}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:317
+msgid "Clear identity"
+msgstr "గుర్తింపు తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:345
+msgid "Set session keys"
+msgstr "సెషన్ కీలను సెట్ చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:349
+#: src/accounts/activity.ts:353
+msgid "Join the validator set"
+msgstr "వాలిడేటర్ సమూహంలో చేరు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:353
+msgid "Increase validator bond"
+msgstr "వాలిడేటర్ బాండ్ పెంచు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:357
+msgid "Leave the validator set"
+msgstr "వాలిడేటర్ సమూహం నుండి నిష్క్రమించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:360
+msgid "Vote on referendum {poll}"
+msgstr "ప్రజాభిప్రాయం {poll} పై ఓటు వేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:363
+msgid "abstain"
+msgstr "తటస్థం"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:373
+#: src/accounts/activity.ts:378
+msgid "Take back the vote on {poll}"
+msgstr "{poll} పై ఓటు వెనక్కి తీసుకో"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:387
+msgid "Place the decision deposit"
+msgstr "నిర్ణయ డిపాజిట్ ఉంచు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:389
+msgid "Pay out a treasury spend"
+msgstr "ఖజానా ఖర్చు చెల్లించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:392
+msgid "Return the submission deposit"
+msgstr "సమర్పణ డిపాజిట్ తిరిగి పొందు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:397
+msgid "Return the decision deposit"
+msgstr "నిర్ణయ డిపాజిట్ తిరిగి పొందు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:401
+msgid "Clear a preimage"
+msgstr "ప్రీఇమేజ్ తొలగించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:405
+msgid "Sign {value}"
+msgstr "{value} పై సంతకం చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:408
+msgid "signatures"
+msgstr "సంతకాలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:414
+msgid "Sign a call this multisig has waiting"
+msgstr "ఈ మల్టీసిగ్‌లో వేచి ఉన్న కాల్‌పై సంతకం చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:422
+msgid "Call off a multisig call"
+msgstr "మల్టీసిగ్ కాల్ రద్దు చేయి"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:427
+msgid "as"
+msgstr "గా"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:436
+msgid "Edit the text of referendum {poll}"
+msgstr "ప్రజాభిప్రాయం {poll} పాఠ్యం సవరించు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:446
+msgid "Nothing"
+msgstr "ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:451
+msgid "{value} calls"
+msgstr "{value} కాల్‌లు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:469
+msgid "over {count} payouts"
+msgstr "{count} చెల్లింపుల్లో"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:476
+msgid "{size} accounts"
+msgstr "{size} ఖాతాలు"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:503
+msgid "nothing"
+msgstr "ఏమీ లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/bond.ts:23
+msgid "Target stake is below the current stake"
+msgstr "లక్ష్య స్టేక్ ప్రస్తుత స్టేక్ కంటే తక్కువగా ఉంది"
+
+#. js-lingui-explicit-id
+#: src/accounts/calls.ts:20
+msgid "Those bytes are some other call, not the one waiting here"
+msgstr "ఆ బైట్లు ఇక్కడ వేచి ఉన్న కాల్ కాదు, వేరే కాల్‌కు చెందినవి"
+
+#. js-lingui-explicit-id
+#: src/accounts/extensions.ts:79
+msgid "That signing extension is no longer available"
+msgstr "ఆ సంతకం ఎక్స్‌టెన్షన్ ఇకపై అందుబాటులో లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:7
+msgid "No signatory of this multisig is in this wallet"
+msgstr "ఈ మల్టీసిగ్ సంతకదారులు ఎవరూ ఈ వాలెట్‌లో లేరు"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:8
+msgid "The account it acts through is not in this wallet"
+msgstr "ఇది పనిచేసే ఖాతా ఈ వాలెట్‌లో లేదు"
+
+#. js-lingui-explicit-id
+#: src/accounts/useAccounts.ts:194
+msgid "No signing extension found"
+msgstr "సంతకం ఎక్స్‌టెన్షన్ కనుగొనబడలేదు"
+
+#. placeholder {0}: formatAmount(spend.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:75
+msgid "<0>{0} {symbol}</0> to <1/>"
+msgstr "<1/> కు <0>{0} {symbol}</0>"
+
+#. placeholder {0}: account.name
+#. placeholder {1}: named || shorten(parent?.parent ?? '')
+#. placeholder {2}: facts && formatAmount(facts.subAccountDeposit, { precision: 2 })
+#: src/accounts/SubsModal.tsx:213
+msgid "<0>{0}</0> rejects <1>{1}</1>'s identity and takes their {2} {symbol} deposit as the penalty for it."
+msgstr "<0>{0}</0> ఖాతా <1>{1}</1> గుర్తింపును తిరస్కరించి, జరిమానాగా వారి {2} {symbol} డిపాజిట్‌ను తీసుకుంటుంది."
+
+#: src/accounts/activity.ts:120
+msgid "added"
+msgstr "జోడించబడింది"
+
+#. placeholder {0}: shorten(derived.address)
+#. placeholder {1}: derived.signatories.length
+#: src/accounts/MultisigModal.tsx:119
+msgid "Address <0>{0}</0>, spendable by any {threshold} of {1}"
+msgstr "చిరునామా <0>{0}</0>, {1} లో ఏ {threshold} సంతకాలతోనైనా ఖర్చు చేయవచ్చు"
+
+#: src/accounts/activity.ts:133
+msgid "adds authority"
+msgstr "అధికారిని చేరుస్తుంది"
+
+#: src/accounts/activity.ts:131
+msgid "adds registrar"
+msgstr "రిజిస్ట్రార్‌ను చేరుస్తుంది"
+
+#: src/accounts/activity.ts:135
+msgid "allocation"
+msgstr "కేటాయింపు"
+
+#: src/accounts/activity.ts:100
+msgid "amount"
+msgstr "మొత్తం"
+
+#: src/accounts/activity.ts:113
+msgid "bounty"
+msgstr "బౌంటీ"
+
+#: src/accounts/activity.ts:125
+msgid "call"
+msgstr "కాల్"
+
+#. placeholder {0}: shorten(call.callHash)
+#: src/accounts/PendingModal.tsx:208
+msgid "call hash <0>{0}</0>"
+msgstr "కాల్ హ్యాష్ <0>{0}</0>"
+
+#: src/accounts/activity.ts:129
+msgid "cancels"
+msgstr "రద్దు చేస్తుంది"
+
+#: src/accounts/activity.ts:108
+msgid "checked for"
+msgstr "తనిఖీ చేసినది"
+
+#: src/accounts/activity.ts:105
+msgid "conviction"
+msgstr "కన్విక్షన్"
+
+#: src/accounts/activity.ts:115
+msgid "curator"
+msgstr "క్యూరేటర్"
+
+#: src/accounts/activity.ts:117
+msgid "ends"
+msgstr "ముగింపు"
+
+#: src/accounts/activity.ts:116
+msgid "fee"
+msgstr "ఫీజు"
+
+#: src/accounts/activity.ts:107
+msgid "filled in"
+msgstr "పూరించినవి"
+
+#: src/accounts/activity.ts:103
+msgid "for"
+msgstr "కోసం"
+
+#: src/accounts/activity.ts:119
+msgid "judgement"
+msgstr "తీర్పు"
+
+#: src/accounts/activity.ts:101
+msgid "keys"
+msgstr "కీలు"
+
+#: src/accounts/activity.ts:130
+msgid "kills"
+msgstr "జప్తు చేసి ఆపుతుంది"
+
+#: src/accounts/activity.ts:111
+msgid "max fee"
+msgstr "గరిష్ట ఫీజు"
+
+#: src/accounts/activity.ts:114
+msgid "out of bounty"
+msgstr "మాతృ బౌంటీ నుండి"
+
+#: src/accounts/activity.ts:128
+msgid "paid"
+msgstr "చెల్లించబడింది"
+
+#: src/accounts/activity.ts:109
+msgid "paid to"
+msgstr "గ్రహీత"
+
+#. placeholder {0}: formatAmount(total, { precision: 2 })
+#. placeholder {1}: spends.length
+#: src/governance/ReferendumCard.tsx:70
+msgid "Pay <0>{0} {symbol}</0> over {1} payouts"
+msgstr "{1} చెల్లింపుల్లో <0>{0} {symbol}</0> చెల్లించు"
+
+#. placeholder {0}: formatAmount(first.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:61
+msgid "Pay <0>{0} {symbol}</0> to <1/>"
+msgstr "<1/> కు <0>{0} {symbol}</0> చెల్లించు"
+
+#. placeholder {0}: amount(bounty.value)
+#. placeholder {1}: amount(bounty.fee)
+#: src/governance/BountyCard.tsx:144
+msgid "Pays <0>{0}</0>, of which <1>{1}</1> goes to the curator"
+msgstr "<0>{0}</0> చెల్లిస్తుంది, ఇందులో <1>{1}</1> క్యూరేటర్‌కు వెళ్తుంది"
+
+#: src/accounts/activity.ts:124
+msgid "preimage"
+msgstr "ప్రీఇమేజ్"
+
+#: src/accounts/activity.ts:122
+msgid "referendum"
+msgstr "ప్రజాభిప్రాయం"
+
+#: src/accounts/activity.ts:110
+msgid "registrar"
+msgstr "రిజిస్ట్రార్"
+
+#: src/accounts/activity.ts:136
+msgid "removes authority"
+msgstr "అధికారిని తొలగిస్తుంది"
+
+#: src/accounts/activity.ts:132
+msgid "removes registrar"
+msgstr "రిజిస్ట్రార్‌ను తొలగిస్తుంది"
+
+#: src/accounts/activity.ts:126
+msgid "signatures"
+msgstr "సంతకాలు"
+
+#: src/accounts/activity.ts:123
+msgid "spend"
+msgstr "ఖర్చు"
+
+#: src/accounts/activity.ts:112
+msgid "subs"
+msgstr "ఉపఖాతాలు"
+
+#: src/accounts/activity.ts:134
+msgid "suffix"
+msgstr "సఫిక్స్"
+
+#: src/accounts/activity.ts:118
+msgid "target"
+msgstr "లక్ష్యం"
+
+#: src/accounts/activity.ts:127
+msgid "title"
+msgstr "శీర్షిక"
+
+#: src/accounts/activity.ts:102
+msgid "to"
+msgstr "గ్రహీత"
+
+#: src/governance/SpendCard.tsx:44
+msgid "To <0/>"
+msgstr "<0/> కు"
+
+#. placeholder {0}: SITE_NAMES[elsewhere.id]
+#. placeholder {1}: elsewhere.host
+#: src/accounts/VerifyIdentity.tsx:289
+msgid "To verify on {0}, go to <0>{1}</0>"
+msgstr "{0} లో ధ్రువీకరించడానికి, <0>{1}</0> కు వెళ్ళండి"
+
+#: src/accounts/activity.ts:104
+msgid "track"
+msgstr "ట్రాక్"
+
+#: src/accounts/activity.ts:106
+msgid "type"
+msgstr "రకం"
+
+#: src/accounts/activity.ts:121
+msgid "vote"
+msgstr "ఓటు"

@@ -1,0 +1,6032 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31 18:28+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: sw\n"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:96
+msgid "good link"
+msgstr "muunganisho mzuri"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:97
+msgid "a slow link"
+msgstr "muunganisho wa polepole"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:98
+msgid "a bad link"
+msgstr "muunganisho mbaya"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:130
+msgid "{peers, plural, =1 {1 peer} other {{peers} peers}}"
+msgstr "{peers, plural, one {nodi jirani 1} other {nodi jirani {peers}}}"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:131
+msgid ", still catching up"
+msgstr ", bado inasawazisha"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:141
+msgid "RPC endpoint"
+msgstr "Anwani ya RPC"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:142
+msgid "Nothing is connected, balances are invented"
+msgstr "Hakuna kilichounganishwa, salio ni la kubuni"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:149
+msgid "{latency} ms"
+msgstr "{latency} ms"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:152
+#: src/App.tsx:153
+#: src/chain/EndpointModal.tsx:47
+msgid "Add an endpoint"
+msgstr "Ongeza anwani ya RPC"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:159
+msgid "No node is attached. Every balance on this page is made up"
+msgstr "Hakuna nodi iliyounganishwa. Kila salio kwenye ukurasa huu ni la majaribio"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:161
+msgid "mock data"
+msgstr "data ya majaribio"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:197
+#: src/App.tsx:180
+msgid "Activity"
+msgstr "Shughuli"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:203
+msgid "Accounts"
+msgstr "Akaunti"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:204
+msgid "Governance"
+msgstr "Utawala"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:248
+msgid "Bridge"
+msgstr "Daraja"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:287
+msgid "That link doesn't name this chain"
+msgstr "Kiungo hicho hakitaji mnyororo huu"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:302
+msgid "Group deleted"
+msgstr "Kikundi kimefutwa"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:335
+#: src/ui/Footer.tsx:32
+msgid "Docs"
+msgstr "Miongozo"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:349
+msgid "This endpoint answers for a different chain."
+msgstr "Anwani hii ya RPC inajibu kwa mnyororo tofauti."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:351
+msgid "Pick another endpoint from the header."
+msgstr "Chagua anwani nyingine kutoka sehemu ya juu."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:374
+msgid "Total balance"
+msgstr "Jumla ya salio"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:375
+msgid "Transferable"
+msgstr "Kinachohamishika"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:376
+msgid "Locked"
+msgstr "Kilichofungwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:369
+#: src/accounts/JudgeModal.tsx:100
+#: src/accounts/TokenBalancesModal.tsx:77
+#: src/App.tsx:381
+#: src/governance/MotionFields.tsx:130
+msgid "Account"
+msgstr "Akaunti"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:386
+msgid "From JSON"
+msgstr "Kutoka JSON"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:51
+#: src/accounts/MultisigModal.tsx:65
+#: src/App.tsx:391
+msgid "Multisig"
+msgstr "Sahihi nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:53
+#: src/accounts/ProxiedModal.tsx:64
+#: src/App.tsx:396
+msgid "Proxied"
+msgstr "Inayowakilishwa"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:401
+msgid "Sign/Verify"
+msgstr "Saini/Thibitisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupField.tsx:11
+#: src/accounts/GroupField.tsx:16
+#: src/App.tsx:406
+msgid "Group"
+msgstr "Kikundi"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:417
+msgid "No accounts yet."
+msgstr "Bado hakuna akaunti."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:419
+msgid "Create a key here, import one you already have, connect a browser extension, or just watch an address without holding its key."
+msgstr "Unda ufunguo hapa, ingiza ulio nao tayari, unganisha kiendelezi cha kivinjari, au fuatilia anwani tu bila kushikilia ufunguo wake."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:364
+#: src/App.tsx:425
+msgid "Add account"
+msgstr "Ongeza akaunti"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:372
+#: src/App.tsx:589
+msgid "Rename this account"
+msgstr "Badilisha jina la akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:331
+#: src/accounts/DeriveModal.tsx:76
+#: src/accounts/MultisigModal.tsx:61
+#: src/accounts/ProxiedModal.tsx:60
+#: src/App.tsx:590
+#: src/App.tsx:701
+#: src/App.tsx:711
+#: src/chain/EndpointModal.tsx:63
+msgid "Name"
+msgstr "Jina"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:592
+#: src/App.tsx:713
+#: src/ui/Modal.tsx:80
+msgid "Save"
+msgstr "Hifadhi"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:700
+msgid "New group"
+msgstr "Kikundi kipya"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/App.tsx:702
+msgid "Create"
+msgstr "Unda"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:67
+#: src/App.tsx:710
+msgid "Rename group"
+msgstr "Badilisha jina la kikundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:73
+#: src/App.tsx:721
+msgid "Delete group"
+msgstr "Futa kikundi"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:722
+msgid "Delete"
+msgstr "Futa"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:726
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} will move to {name}."
+msgstr "{count, plural, one {Akaunti 1 itahamia} other {Akaunti {count} zitahamia}} {name}."
+
+#. js-lingui-explicit-id
+#: src/main.tsx:38
+#: src/ui/LanguageMenu.tsx:54
+msgid "Could not load this language"
+msgstr "Imeshindwa kupakia lugha hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:42
+#: src/ui/ClaimNotice.tsx:32
+msgid "Claim"
+msgstr "Dai"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:16
+#: src/ui/CopyButton.tsx:44
+msgid "Copied"
+msgstr "Imenakiliwa"
+
+#. js-lingui-explicit-id
+#: src/ui/DateField.tsx:29
+msgid "Pick a date"
+msgstr "Chagua tarehe"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:20
+msgid "Guide"
+msgstr "Mwongozo"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:23
+msgid "Open guide on docs.numen-network.org"
+msgstr "Fungua mwongozo kwenye docs.numen-network.org"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:23
+msgid "© 2026 Numen Network"
+msgstr "© 2026 Mtandao wa Numen"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:24
+msgid "Build "
+msgstr "Toleo "
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:38
+msgid "Search languages"
+msgstr "Tafuta lugha"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:39
+msgid "Select language"
+msgstr "Chagua lugha"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:65
+#: src/accounts/SignModal.tsx:129
+#: src/accounts/SignModal.tsx:226
+#: src/accounts/VerifyIdentity.tsx:271
+#: src/components/ui/dialog.tsx:70
+#: src/components/ui/sheet.tsx:62
+#: src/ui/LanguageMenu.tsx:187
+msgid "Close"
+msgstr "Funga"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:227
+msgid "Current language"
+msgstr "Lugha ya sasa"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:238
+msgid "No languages found"
+msgstr "Hakuna lugha iliyopatikana"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:258
+msgid "AI translations may contain errors."
+msgstr "Tafsiri za AI zinaweza kuwa na makosa."
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:266
+msgid "Report an issue"
+msgstr "Ripoti tatizo"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:273
+msgid "Contributors"
+msgstr "Wachangiaji"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:16
+msgid "Write"
+msgstr "Andika"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:17
+msgid "Preview"
+msgstr "Hakiki"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:32
+msgid "Nothing to preview"
+msgstr "Hakuna cha kuhakiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:23
+#: src/accounts/AddAccountModal.tsx:102
+#: src/accounts/EvmSendModal.tsx:163
+#: src/accounts/ManageTokensPage.tsx:73
+#: src/accounts/ReceiveModal.tsx:142
+#: src/accounts/ReceiveModal.tsx:166
+#: src/accounts/ReceiveModal.tsx:220
+#: src/accounts/ReceiveModal.tsx:247
+#: src/accounts/TokenBalancesModal.tsx:66
+#: src/ui/MarkdownField.tsx:47
+msgid "Done"
+msgstr "Imekamilika"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:106
+msgid "Expand editor"
+msgstr "Panua kihariri"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/ui/Modal.tsx:81
+msgid "Cancel"
+msgstr "Ghairi"
+
+#. js-lingui-explicit-id
+#: src/ui/Qr.tsx:30
+msgid "QR code for {text}"
+msgstr "Msimbo wa QR wa {text}"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:11
+msgid "Copying needs a page served over https"
+msgstr "Kunakili kunahitaji ukurasa unaotumia https"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:17
+msgid "Could not reach the clipboard"
+msgstr "Haikuweza kufikia ubao wa kunakili"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:37
+msgid "A signature is a 0x hex string"
+msgstr "Sahihi ni mfuatano wa hex unaoanza na 0x"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:44
+msgid "A signature is 65 bytes, this one is {length}"
+msgstr "Sahihi ina baiti 65, hii ina {length}"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:55
+msgid "A signature is 64 bytes, this one is {length}"
+msgstr "Sahihi ina baiti 64, hii ina {length}"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:62
+msgid "That is not an address this chain can read"
+msgstr "Hiyo si anwani ambayo mnyororo huu unaweza kuisoma"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:287
+#: src/accounts/AddAccountModal.tsx:303
+#: src/accounts/AddAccountModal.tsx:335
+#: src/signing/vault.ts:66
+msgid "Local account"
+msgstr "Akaunti ya ndani"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:79
+msgid "No such account"
+msgstr "Hakuna akaunti kama hiyo"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:84
+msgid "Wrong password"
+msgstr "Nenosiri si sahihi"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:85
+msgid "Enter the password for this account"
+msgstr "Weka nenosiri la akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:96
+#: src/signing/vault.ts:255
+msgid "A password is required"
+msgstr "Nenosiri linahitajika"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:49
+#: src/signing/vault.ts:102
+msgid "That account is already in the wallet"
+msgstr "Akaunti hiyo tayari ipo kwenye pochi"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:162
+msgid "Enter a seed"
+msgstr "Weka maneno ya urejeshaji au mbegu"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:165
+msgid "That is not a valid seed"
+msgstr "Hiyo si mbegu halali"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:307
+#: src/signing/vault.ts:171
+msgid "That seed could not be read"
+msgstr "Mbegu hiyo haikuweza kusomeka"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:198
+msgid "Enter a derivation path, such as //0 or //stash"
+msgstr "Weka njia ya uzalishaji, kama //0 au //stash"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:215
+msgid "That file backs up a whole keyring. Export the one account and try again"
+msgstr "Faili hilo lina nakala ya mkusanyiko mzima wa funguo. Hamisha akaunti moja tu kisha jaribu tena"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:217
+msgid "That file is not a keystore"
+msgstr "Faili hilo si faili la hifadhi ya funguo"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:219
+msgid "Wrong password for this file"
+msgstr "Nenosiri la faili hii si sahihi"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:227
+msgid "That file names an address this chain cannot use, {address}"
+msgstr "Faili hilo lina anwani ambayo mnyororo huu hauwezi kuitumia, {address}"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:232
+msgid "That file has been altered. Its address does not match the key inside"
+msgstr "Faili hilo limebadilishwa. Anwani yake hailingani na ufunguo uliomo ndani"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:19
+msgid "Not a number: {input}"
+msgstr "Si namba: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:24
+msgid "More than {decimals, plural, =1 {1 decimal} other {{decimals} decimals}}: {input}"
+msgstr "Zaidi ya {decimals, plural, one {desimali 1} other {desimali {decimals}}}: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:46
+#: src/lib/balance.ts:48
+msgid "Enter an amount"
+msgstr "Weka kiasi"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:5
+msgid "a moment"
+msgstr "muda mfupi"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:7
+msgid "about {hours, plural, =1 {1 hour} other {{hours} hours}}"
+msgstr "takriban {hours, plural, one {saa 1} other {saa {hours}}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:9
+msgid "about {days, plural, =1 {1 day} other {{days} days}}"
+msgstr "takriban {days, plural, one {siku 1} other {siku {days}}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:16
+msgid "about {minutes, plural, =1 {1 minute} other {{minutes} minutes}}"
+msgstr "takriban {minutes, plural, one {dakika 1} other {dakika {minutes}}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y {months}mo"
+msgstr "miaka {years} miezi {months}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y"
+msgstr "miaka {years}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo {rest}d"
+msgstr "miezi {months} siku {rest}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo"
+msgstr "miezi {months}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:39
+msgid "{days}d"
+msgstr "siku {days}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:82
+#: src/governance/BountyCard.tsx:174
+msgid "Take it on"
+msgstr "Kubali jukumu"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:87
+#: src/governance/BountyCard.tsx:180
+msgid "Award it"
+msgstr "Toa tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:92
+#: src/governance/BountyModal.tsx:59
+msgid "Name a curator"
+msgstr "Teua msimamizi"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:97
+#: src/governance/BountyCard.tsx:189
+msgid "Stand down"
+msgstr "Jiuzulu"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:102
+msgid "Close it"
+msgstr "Funga tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:107
+#: src/governance/BountyCard.tsx:199
+msgid "Pay it out"
+msgstr "Lipa tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:150
+#: src/governance/BountyModal.tsx:221
+msgid "Curated by"
+msgstr "Inasimamiwa na"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:157
+msgid "Awarded to"
+msgstr "Imetolewa kwa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:165
+msgid "The delay is up, so anybody may hand it over"
+msgstr "Muda wa kusubiri umeisha, mtu yeyote anaweza kuilipa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:166
+#: src/governance/SpendCard.tsx:49
+msgid "Claimable from block {value}"
+msgstr "Inaweza kudaiwa kuanzia kitalu {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:183
+msgid "Extend it"
+msgstr "Ongeza muda"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:194
+#: src/governance/BountyModal.tsx:54
+msgid "Split off a piece"
+msgstr "Gawa kipande"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:29
+msgid "Take on the bounty"
+msgstr "Kubali kusimamia tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:30
+msgid "Taking it on holds a deposit worked out from the fee, and it comes back when the bounty is awarded or you stand down before anybody complains."
+msgstr "Kukubali jukumu hili kunashikilia amana inayokokotolewa kutokana na ada, na inarudi tuzo ikitolewa au ukijiuzulu kabla mtu yeyote hajalalamika."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:34
+msgid "Award the bounty"
+msgstr "Toa tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:35
+msgid "The beneficiary is paid after a delay, and the curator fee comes out of the total rather than on top of it."
+msgstr "Mnufaika analipwa baada ya muda wa kusubiri, na ada ya msimamizi inakatwa kutoka jumla badala ya kuongezwa juu yake."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:39
+msgid "Pay out the bounty"
+msgstr "Lipa tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:40
+msgid "The delay is up. Anybody may sign this, and the money goes to the beneficiary either way."
+msgstr "Muda wa kusubiri umeisha. Mtu yeyote anaweza kusaini hili, na fedha bado zitaenda kwa mnufaika."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:256
+#: src/governance/BountyModal.tsx:44
+msgid "Stand down as curator"
+msgstr "Jiuzulu usimamizi"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:45
+msgid "The bounty goes back to looking for a curator. Standing down after the update was due costs the deposit."
+msgstr "Tuzo inarudi kutafuta msimamizi. Kujiuzulu baada ya muda wa sasisho kupita kunapoteza amana."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:49
+msgid "Extend the bounty"
+msgstr "Ongeza muda wa tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:50
+msgid "Puts the next update off, which is what keeps a bounty from looking abandoned."
+msgstr "Inasogeza mbele muda wa sasisho lijalo, ili tuzo isionekane kama imetelekezwa."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:55
+msgid "A child bounty comes out of what the parent holds, and the parent curator names who runs it. Nothing here waits on governance."
+msgstr "Tuzo ndogo inatoka kwenye kiasi cha tuzo kuu, na msimamizi mkuu huteua nani ataisimamia. Hakuna kinachosubiri utawala hapa."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:60
+msgid "The fee comes out of what the child bounty pays, and the account named has to accept before it is theirs."
+msgstr "Ada inakatwa kutoka kiasi kinacholipwa na tuzo ndogo, na akaunti iliyoteuliwa lazima ikubali kabla haijawa yake."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:64
+msgid "Close the child bounty"
+msgstr "Funga tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:65
+msgid "What it holds goes back to the parent bounty. One already awarded cannot be closed."
+msgstr "Kiasi inachoshikilia kinarudi kwenye tuzo kuu. Tuzo ambayo tayari imetolewa haiwezi kufungwa."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:147
+msgid "Enter the Numen or EVM address it would go to"
+msgstr "Weka anwani ya Numen au EVM itakayopokea"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:153
+msgid "Say what the piece is for, since that is all the list shows"
+msgstr "Eleza kipande hiki ni cha nini, kwani hilo pekee ndilo linaonekana kwenye orodha"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:162
+msgid "Enter the Numen or EVM address that would run it"
+msgstr "Weka anwani ya Numen au EVM itakayosimamia"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:346
+#: src/accounts/DelegateModal.tsx:454
+#: src/accounts/DelegateModal.tsx:539
+#: src/accounts/IdentityModal.tsx:180
+#: src/accounts/JudgementModal.tsx:57
+#: src/accounts/JudgeModal.tsx:86
+#: src/accounts/JudgeModal.tsx:205
+#: src/accounts/ProxyModal.tsx:68
+#: src/accounts/ProxyModal.tsx:137
+#: src/accounts/SendManyModal.tsx:77
+#: src/accounts/SendModal.tsx:155
+#: src/accounts/SubsModal.tsx:100
+#: src/accounts/TokenSendModal.tsx:116
+#: src/accounts/UnlockModal.tsx:150
+#: src/accounts/ValidatorModal.tsx:480
+#: src/accounts/VerifyIdentity.tsx:269
+#: src/accounts/VestingModal.tsx:142
+#: src/accounts/VestingModal.tsx:296
+#: src/governance/BountyModal.tsx:174
+#: src/governance/BountyModal.tsx:265
+#: src/governance/ProposeModal.tsx:313
+#: src/governance/ProposeModal.tsx:566
+#: src/governance/ProposeModal.tsx:651
+#: src/governance/ProposeModal.tsx:721
+#: src/governance/ProposeModal.tsx:773
+#: src/governance/ProposeModal.tsx:828
+#: src/governance/SweepModal.tsx:60
+#: src/governance/VoteModal.tsx:114
+#: src/governance/VoteModal.tsx:205
+#: src/governance/VoteModal.tsx:331
+msgid "Sign and send"
+msgstr "Saini na tuma"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}.{index}"
+msgstr "Tuzo {bounty}.{index}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}"
+msgstr "Tuzo {bounty}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:197
+msgid "Paid to"
+msgstr "Inalipwa kwa"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:206
+#: src/governance/BountyModal.tsx:284
+msgid "What it is for"
+msgstr "Ni ya nini"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:209
+msgid "Write the faucet a status page"
+msgstr "Andika ukurasa wa hali ya bomba la majaribio"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:378
+#: src/accounts/DelegateModal.tsx:500
+#: src/accounts/EvmSendModal.tsx:226
+#: src/accounts/SendManyModal.tsx:110
+#: src/accounts/SendModal.tsx:197
+#: src/accounts/TokenSendModal.tsx:152
+#: src/accounts/VestingModal.tsx:317
+#: src/bridge/BridgeView.tsx:976
+#: src/governance/BountyModal.tsx:214
+#: src/governance/BountyModal.tsx:293
+#: src/governance/ProposeModal.tsx:400
+#: src/governance/VoteModal.tsx:173
+#: src/governance/VoteModal.tsx:400
+msgid "Amount"
+msgstr "Kiasi"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:226
+msgid "Their fee"
+msgstr "Ada yake"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:253
+msgid "Say what the bounty is for, since that is all the list shows"
+msgstr "Eleza tuzo hii ni ya nini, kwani hilo pekee ndilo linaonekana kwenye orodha"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:243
+#: src/governance/BountyModal.tsx:264
+msgid "Propose a bounty"
+msgstr "Pendekeza tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:279
+msgid "A bounty is work the treasury pays for once somebody has done it. Proposing one holds a bond until governance funds it or throws it out, and governance puts the curator on it."
+msgstr "Tuzo ni kazi ambayo hazina hulipia mara tu inapokamilika. Kupendekeza tuzo kunashikilia dhamana hadi utawala uiidhinishe au kuikataa, na utawala huteua msimamizi wake."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:287
+msgid "Port the explorer to mobile"
+msgstr "Boresha kivinjari cha vitalu kwa simu"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:75
+msgid "Referenda"
+msgstr "Kura za maoni"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:76
+#: src/governance/GovernanceView.tsx:253
+msgid "Approved spends"
+msgstr "Matumizi yaliyoidhinishwa"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:77
+#: src/governance/GovernanceView.tsx:273
+msgid "Bounties"
+msgstr "Tuzo"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:78
+#: src/governance/GovernanceView.tsx:298
+msgid "Deposits to return"
+msgstr "Amana za kurejeshwa"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:122
+msgid "Referendum #{vote} is not running"
+msgstr "Kura ya maoni #{vote} haiendelei"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:166
+#: src/governance/GovernanceView.tsx:191
+msgid "No account here can sign"
+msgstr "Hakuna akaunti hapa inayoweza kusaini"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:186
+#: src/governance/MotionFields.tsx:30
+#: src/governance/MotionFields.tsx:35
+msgid "Referendum"
+msgstr "Kura ya maoni"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:191
+msgid "Opening a referendum needs a Numen account"
+msgstr "Kuanzisha kura ya maoni kunahitaji akaunti ya Numen"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:194
+#: src/governance/VoteModal.tsx:329
+msgid "Batch vote"
+msgstr "Piga kura kwa pamoja"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:197
+msgid "Too few running to vote at once"
+msgstr "Kura za maoni zinazoendelea ni chache mno kupiga kwa pamoja"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:200
+#: src/governance/SweepModal.tsx:96
+msgid "Claim every ready spend"
+msgstr "Dai matumizi yote yaliyo tayari"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:203
+msgid "No spend is ready to claim"
+msgstr "Hakuna matumizi yaliyo tayari kudaiwa"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:206
+#: src/governance/SweepModal.tsx:142
+msgid "Return every deposit"
+msgstr "Rejesha amana zote"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:209
+msgid "Nothing to hand back"
+msgstr "Hakuna cha kurejesha"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:216
+msgid "Browse every referendum"
+msgstr "Vinjari kura zote za maoni"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:87
+#: src/accounts/ManageTokensPage.tsx:171
+#: src/accounts/PendingModal.tsx:75
+#: src/accounts/ProxyModal.tsx:151
+#: src/accounts/TokenBalancesModal.tsx:89
+#: src/accounts/UnlockModal.tsx:169
+#: src/accounts/ValidatorModal.tsx:137
+#: src/accounts/ValidatorModal.tsx:256
+#: src/governance/GovernanceView.tsx:224
+msgid "Reading the chain…"
+msgstr "Inasoma mnyororo…"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:227
+msgid "Nothing is running. Any account whose identity a registrar has checked may open a referendum."
+msgstr "Hakuna kinachoendelea. Akaunti yoyote ambayo utambulisho wake umekaguliwa na msajili inaweza kuanzisha kura ya maoni."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:230
+msgid "Running referenda"
+msgstr "Kura za maoni zinazoendelea"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:250
+msgid "Nothing to claim. A referendum that passed books its payment here, and somebody has to claim it before the window shuts."
+msgstr "Hakuna cha kudai. Kura ya maoni iliyopita huweka malipo yake hapa, na mtu lazima ayadai kabla ya dirisha kufungwa."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:270
+msgid "No bounties. A bounty sets treasury money aside for a job, and a curator hands it over once the job is done."
+msgstr "Hakuna tuzo. Tuzo hutenga fedha za hazina kwa ajili ya kazi, na msimamizi huzikabidhi mara kazi inapokamilika."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:295
+msgid "Nothing to hand back. A referendum that is over, or a preimage nobody points at any more, still holds its deposit until somebody frees it."
+msgstr "Hakuna cha kurejesha. Kura ya maoni iliyoisha, au data awali ambayo hairejelewi tena, bado hushikilia amana yake hadi mtu aifungue."
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:56
+msgid "Add a registrar"
+msgstr "Ongeza msajili"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:57
+msgid "Remove a registrar"
+msgstr "Ondoa msajili"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:58
+msgid "Add a username authority"
+msgstr "Ongeza mamlaka ya majina ya watumiaji"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:59
+msgid "Remove a username authority"
+msgstr "Ondoa mamlaka ya majina ya watumiaji"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:75
+#: src/governance/MotionFields.tsx:81
+msgid "Give it the account to add"
+msgstr "Weka akaunti ya kuongeza"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:78
+msgid "Pick the registrar to remove"
+msgstr "Chagua msajili wa kuondoa"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:86
+msgid "Give it a whole number of usernames it may hand out"
+msgstr "Weka namba kamili ya majina ya watumiaji inayoweza kutoa"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:94
+msgid "Pick the authority to remove"
+msgstr "Chagua mamlaka ya kuondoa"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:44
+#: src/governance/MotionFields.tsx:118
+#: src/governance/MotionFields.tsx:123
+msgid "Change"
+msgstr "Badilisha"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:148
+msgid "Suffix"
+msgstr "Kiambishi tamati"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:149
+msgid "up to {maxSuffixLength} characters"
+msgstr "hadi herufi {maxSuffixLength}"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:158
+msgid "Allocation"
+msgstr "Mgawo"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:162
+msgid "Usernames it may hand out"
+msgstr "Majina ya watumiaji inayoweza kutoa"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:171
+#: src/governance/MotionFields.tsx:179
+msgid "Authority"
+msgstr "Mamlaka"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:31
+msgid "{value} bytes"
+msgstr "baiti {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:35
+msgid "Preimage deposit"
+msgstr "Amana ya data awali"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:39
+msgid "from"
+msgstr "kutoka"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:277
+#: src/governance/PreimageCard.tsx:43
+msgid "Clear it"
+msgstr "Futa"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:88
+msgid "A referendum here asks the treasury to pay somebody, in one go or against milestones. Which track it runs on follows from the whole ask, and the bigger the ask the longer it runs and the more it costs to start deciding."
+msgstr "Kura ya maoni hapa inaomba hazina imlipe mtu, kwa mkupuo mmoja au kwa hatua. Mkondo itakaopitia unategemea jumla ya ombi, na kadri ombi lilivyo kubwa ndivyo inavyochukua muda mrefu zaidi na kugharimu zaidi kuanza kuamuliwa."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:89
+msgid "Nothing runs if this passes, so the title and description are the whole proposal. Any question for the network goes here."
+msgstr "Hakuna kinachotekelezwa hii ikipita, kwa hivyo kichwa na maelezo ndiyo pendekezo lote. Swali lolote kwa mtandao linakwenda hapa."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:90
+msgid "Registrars check identities and username authorities hand out usernames. Passing this adds or removes one of them."
+msgstr "Wasajili hukagua vitambulisho na mamlaka za majina hutoa majina ya watumiaji. Hii ikipita inaongeza au kuondoa mmoja wao."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:91
+msgid "If this passes, the referendum picked below stops and both of its deposits can be claimed back."
+msgstr "Hii ikipita, kura ya maoni iliyochaguliwa hapa chini inasimama na amana zake zote mbili zinaweza kurejeshwa."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:92
+msgid "If this passes, the referendum picked below stops and both of its deposits are slashed."
+msgstr "Hii ikipita, kura ya maoni iliyochaguliwa hapa chini inasimama na amana zake zote mbili zinataifishwa."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:164
+msgid "Spender"
+msgstr "Mtumiaji"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:176
+#: src/governance/ProposeModal.tsx:180
+msgid "Pick the referendum to stop"
+msgstr "Chagua kura ya maoni ya kusimamisha"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:184
+#: src/governance/ProposeModal.tsx:265
+msgid "Still reading the chain, so give it a moment"
+msgstr "Bado inasoma mnyororo, subiri kidogo"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:203
+msgid "in {daySpan} · #{value2}"
+msgstr "baada ya {daySpan} · #{value2}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:223
+msgid "Over every cap"
+msgstr "Zaidi ya vikomo vyote"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:233
+#: src/governance/ProposeModal.tsx:540
+msgid "{value1} bytes · holds {amount} {symbol}"
+msgstr "baiti {value1} · inashikilia {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:266
+msgid "This account does not clear the identity standard"
+msgstr "Akaunti hii haikidhi kiwango cha utambulisho"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:269
+#: src/governance/ProposeModal.tsx:550
+msgid "Give it a title, since that is what the list shows"
+msgstr "Ipe kichwa, kwani hicho ndicho kinaonekana kwenye orodha"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:285
+msgid "Every payout needs an amount and an address to pay it to"
+msgstr "Kila malipo yanahitaji kiasi na anwani ya kulipia"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:293
+msgid "One referendum can ask for at most {biggest}"
+msgstr "Kura moja ya maoni inaweza kuomba upeo wa {biggest}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:303
+msgid "A payout has to be dated at least {least} out, or its claim window shuts before the referendum enacts"
+msgstr "Tarehe ya malipo lazima iwe angalau {least} mbele, la sivyo dirisha la kudai litafungwa kabla kura ya maoni haijatekelezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:431
+#: src/governance/ProposeModal.tsx:311
+msgid "Open a referendum"
+msgstr "Anzisha kura ya maoni"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:335
+#: src/governance/ProposeModal.tsx:340
+#: src/governance/ProposeModal.tsx:481
+msgid "Track"
+msgstr "Mkondo"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:347
+msgid "The title and description also go into the System.remark call, where they can't be edited. Check for missing details and typos before you sign."
+msgstr "Kichwa na maelezo pia huwekwa kwenye mwito wa System.remark, ambako hayawezi kuhaririwa. Kagua taarifa zilizokosekana na makosa ya tahajia kabla ya kusaini."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:351
+#: src/governance/ProposeModal.tsx:589
+msgid "Title"
+msgstr "Kichwa"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:360
+#: src/governance/ProposeModal.tsx:595
+msgid "What it asks for"
+msgstr "Inaomba nini"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:367
+#: src/governance/ProposeModal.tsx:602
+msgid "Description"
+msgstr "Maelezo"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:371
+#: src/governance/ProposeModal.tsx:606
+msgid "A short summary of the case"
+msgstr "Muhtasari mfupi wa pendekezo"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:391
+msgid "Only an account whose identity a registrar has checked may open one."
+msgstr "Akaunti ambayo utambulisho wake umekaguliwa na msajili pekee ndiyo inaweza kuanzisha moja."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:522
+#: src/accounts/SendManyModal.tsx:109
+#: src/accounts/SendModal.tsx:186
+#: src/chain/EndpointModal.tsx:52
+#: src/governance/ProposeModal.tsx:399
+msgid "Address"
+msgstr "Anwani"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:401
+msgid "Release"
+msgstr "Tarehe ya kutolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:124
+#: src/governance/ProposeModal.tsx:408
+msgid "Address {value}"
+msgstr "Anwani {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:135
+#: src/governance/ProposeModal.tsx:417
+msgid "Amount {value}"
+msgstr "Kiasi {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:424
+msgid "Release date for payout {value}"
+msgstr "Tarehe ya kutolewa kwa malipo {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:434
+msgid "Remove payout {value}"
+msgstr "Ondoa malipo {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/ManageTokensPage.tsx:133
+#: src/accounts/MultisigModal.tsx:60
+#: src/accounts/ProxiedModal.tsx:59
+#: src/accounts/SendManyModal.tsx:164
+#: src/accounts/SubsModal.tsx:161
+#: src/chain/EndpointModal.tsx:47
+#: src/governance/ProposeModal.tsx:459
+msgid "Add"
+msgstr "Ongeza"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:482
+#: src/governance/SettledCard.tsx:89
+msgid "Submission deposit"
+msgstr "Amana ya uwasilishaji"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:486
+msgid "Opening it holds a submission deposit, and putting the text on chain holds a smaller one that grows with its length. Nothing starts deciding until somebody also places the decision deposit, which can be you or anybody else."
+msgstr "Kuianzisha kunashikilia amana ya uwasilishaji, na kuweka maandishi kwenye mnyororo kunashikilia amana ndogo zaidi inayoongezeka kulingana na urefu wake. Hakuna uamuzi unaoanza hadi mtu aweke amana ya uamuzi, ambaye anaweza kuwa wewe au mtu mwingine yeyote."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:491
+msgid "A date is read against today, not against the day the referendum passes, and this track can take {waitFor} to get there. Each payout is then claimable for {waitFor2}, and whatever nobody claims stays in the treasury."
+msgstr "Tarehe inahesabiwa kuanzia leo, si siku kura ya maoni itakapopita, na mkondo huu unaweza kuchukua {waitFor} kufika hapo. Kisha kila malipo yanaweza kudaiwa kwa {waitFor2}, na yasiyodaiwa yanabaki kwenye hazina."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:543
+msgid "The old bytes come off in the same signature and their deposit comes back."
+msgstr "Baiti za zamani zinaondolewa katika sahihi hiyohiyo na amana yake inarudi."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:545
+msgid "The old bytes stay up, since only the account that noted them may clear them."
+msgstr "Baiti za zamani zinabaki, kwani akaunti iliyozirekodi pekee ndiyo inaweza kuzifuta."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:556
+msgid "It already says exactly that"
+msgstr "Tayari inasema hivyo haswa"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:564
+msgid "Edit the text of referendum {index}"
+msgstr "Hariri maandishi ya kura ya maoni {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:580
+msgid "This referendum is still running, so the account that opened it may swap what it says. What it runs is settled and stays settled. This rewrites the pitch and nothing else."
+msgstr "Kura hii ya maoni bado inaendelea, kwa hivyo akaunti iliyoianzisha inaweza kubadilisha maandishi yake. Kinachotekelezwa kimekwisha kuwekwa na hakibadiliki. Hii inabadilisha maelezo pekee."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:584
+msgid "The new text holds its own deposit by the byte."
+msgstr "Maandishi mapya yanashikilia amana yake kulingana na idadi ya baiti."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:649
+msgid "Clear the preimage"
+msgstr "Futa data awali"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:657
+msgid "{amount} {symbol} back to {address}"
+msgstr "{amount} {symbol} kurudi kwa {address}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:669
+msgid "{value} bytes are on chain at this account's expense. Clearing them takes the bytes off and gives the deposit back, and only the account that put them there may ask, so this one signs."
+msgstr "Baiti {value} zipo kwenye mnyororo kwa gharama ya akaunti hii. Kuzifuta kunaondoa baiti hizo na kurejesha amana, na akaunti iliyoziweka pekee ndiyo inaweza kuomba, kwa hivyo akaunti hii ndiyo inasaini."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:673
+msgid "Anything still pointing at these bytes loses what they hold. Wait if you noted them for a referendum you have not opened yet."
+msgstr "Chochote ambacho bado kinarejelea baiti hizi kitapoteza kilichomo ndani yake. Subiri ikiwa ulizirekodi kwa ajili ya kura ya maoni ambayo bado hujaianzisha."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:719
+msgid "Return the {what} deposit"
+msgstr "Rejesha amana ya {what}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:727
+#: src/governance/ProposeModal.tsx:779
+msgid "{amount} {symbol} to {address}"
+msgstr "{amount} {symbol} kwa {address}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:739
+msgid "Referendum {poll} is over and the chain is still holding this. It goes back to the account that put it down whoever asks for it, so signing costs the fee and nothing else."
+msgstr "Kura ya maoni {poll} imeisha na mnyororo bado unashikilia amana hii. Inarudi kwa akaunti iliyoiweka bila kujali nani anaiomba, kwa hivyo kusaini kunagharimu ada pekee."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:771
+msgid "Pay out spend {index}"
+msgstr "Lipa matumizi {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:791
+msgid "The referendum booked this and left the money where it was. Whoever signs pays only the fee, the amount comes out of the treasury and goes to the beneficiary either way."
+msgstr "Kura ya maoni ilitenga hili na kuacha fedha zilipokuwa. Anayesaini analipa ada pekee, kiasi kinatoka hazina na kwenda kwa mnufaika vyovyote vile."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:826
+msgid "Start referendum {index} deciding"
+msgstr "Anzisha uamuzi wa kura ya maoni {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:836
+msgid "{trackLabel}, decision deposit {deposit} {symbol}"
+msgstr "{trackLabel}, amana ya uamuzi {deposit} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:848
+msgid "Nothing is counted until the decision deposit is down. The track sets what it costs, so there is no amount to pick here. It is held for the length of the referendum and returned afterwards, and it need not come from whoever opened it."
+msgstr "Hakuna kinachohesabiwa hadi amana ya uamuzi iwekwe. Mkondo unaweka gharama yake, kwa hivyo hakuna kiasi cha kuchagua hapa. Inashikiliwa kwa muda wote wa kura ya maoni na kurejeshwa baadaye, na si lazima itoke kwa aliyeianzisha."
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "immediately"
+msgstr "mara moja"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "in {daySpan}"
+msgstr "baada ya {daySpan}"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:131
+msgid "View on explorer"
+msgstr "Tazama kwenye kivinjari"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:150
+msgid "Approval"
+msgstr "Idhini"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:154
+msgid "Support"
+msgstr "Uungwaji mkono"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:166
+#: src/governance/VoteModal.tsx:153
+msgid "Vote"
+msgstr "Piga kura"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:169
+msgid "Take back"
+msgstr "Ondoa kura"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:173
+msgid "Place decision deposit"
+msgstr "Weka amana ya uamuzi"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:178
+msgid "Edit the text"
+msgstr "Hariri maandishi"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:39
+msgid "to"
+msgstr "kwa"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:75
+msgid "Decision deposit"
+msgstr "Amana ya uamuzi"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:80
+#: src/governance/SettledCard.tsx:95
+msgid "Return it"
+msgstr "Rejesha"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:100
+msgid "kept, which is what {outcome} costs"
+msgstr "imechukuliwa, ndiyo gharama ya {outcome}"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:51
+msgid "Claimable until block {value}, after which the treasury keeps it"
+msgstr "Inaweza kudaiwa hadi kitalu {value}, baada ya hapo hazina huichukua"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:53
+msgid "Nobody claimed it in time, so the treasury kept it"
+msgstr "Hakuna aliyeidai kwa wakati, kwa hivyo hazina iliichukua"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:54
+msgid "The money has moved, and the record clears itself"
+msgstr "Fedha zimehamishwa, na rekodi inajifuta yenyewe"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:60
+msgid "Pay out"
+msgstr "Lipa"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:66
+msgid "{worth} {symbol} over {count, plural, =1 {1 call} other {{count} calls}}"
+msgstr "{worth} {symbol} kupitia {count, plural, one {mwito 1} other {miito {count}}}"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:103
+msgid "The treasury has booked {count, plural, =1 {1 payment} other {{count} payments}} nobody has claimed yet. Anybody may claim one and the money still goes only where the referendum sent it, so this costs whoever signs the fee and nothing else."
+msgstr "Hazina imetenga {count, plural, one {malipo 1 ambayo bado hayajadaiwa} other {malipo {count} ambayo bado hayajadaiwa}}. Mtu yeyote anaweza kuyadai na fedha bado zitaenda tu pale kura ya maoni ilipoelekeza, kwa hivyo anayesaini analipa ada pekee."
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:158
+msgid "{count, plural, =1 {1 deposit} other {{count} deposits}} from finished referenda, and {count2, plural, =1 {1 preimage} other {{count2} preimages}} this account noted. Each one goes back to whoever put it down, and only its own noter may clear a preimage."
+msgstr "{count, plural, one {Amana 1} other {Amana {count}}} kutoka kura za maoni zilizokamilika, na {count2, plural, one {data awali 1 iliyorekodiwa} other {data awali {count2} zilizorekodiwa}} na akaunti hii. Kila moja inarudi kwa aliyoiweka, na aliyerekodi data awali pekee ndiye anayeweza kuifuta."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:30
+#: src/governance/VoteModal.tsx:229
+msgid "Aye"
+msgstr "Ndiyo"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:31
+#: src/governance/VoteModal.tsx:230
+msgid "Nay"
+msgstr "Hapana"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:32
+#: src/governance/VoteModal.tsx:231
+msgid "Abstain"
+msgstr "Kujizuia"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:101
+#: src/governance/VoteModal.tsx:320
+msgid "Enter an amount within what this account holds"
+msgstr "Weka kiasi ndani ya salio la akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:333
+#: src/governance/VoteModal.tsx:103
+#: src/governance/VoteModal.tsx:322
+msgid "Enter an amount that leaves room for the fees"
+msgstr "Weka kiasi kinachoacha nafasi kwa ada"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:112
+#: src/governance/VoteModal.tsx:385
+msgid "Vote on referendum {index}"
+msgstr "Piga kura kwenye kura ya maoni {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:136
+msgid "{track}. Your vote locks the amount you enter. Only winning votes at 1x or higher add a lock period after the referendum ends."
+msgstr "{track}. Kura yako inafunga kiasi unachoweka. Kura zinazoshinda zenye msimamo wa 1x au zaidi pekee ndizo huongeza muda wa kifungo baada ya kura ya maoni kuisha."
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:369
+#: src/governance/VoteModal.tsx:147
+#: src/governance/VoteModal.tsx:359
+msgid "Estimating…"
+msgstr "Inakadiria…"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:148
+#: src/governance/VoteModal.tsx:360
+msgid "{maxVote} {symbol} to vote"
+msgstr "{maxVote} {symbol} za kupiga kura"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:203
+msgid "Take back the vote on {index}"
+msgstr "Ondoa kura kwenye {index}"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:219
+msgid "Your vote stops counting without starting a new lock period. After signing, choose Release vote locks on your account card. Other locks may still apply."
+msgstr "Kura yako inaacha kuhesabiwa bila kuanzisha muda mpya wa kifungo. Baada ya kusaini, chagua Fungua vifungo vya kura kwenye kadi ya akaunti yako. Vifungo vingine vinaweza kuendelea kutumika."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:228
+msgid "Skip"
+msgstr "Ruka"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:315
+msgid "Say how at least one of these should go"
+msgstr "Chagua msimamo kwa angalau mojawapo ya hizi"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:348
+msgid "The same amount is locked once across all these votes. Only winning votes at 1x or higher add a lock period, starting when each referendum ends."
+msgstr "Kiasi hichohicho kinafungwa mara moja kwa kura hizi zote. Kura zinazoshinda zenye msimamo wa 1x au zaidi pekee ndizo huongeza muda wa kifungo, kuanzia kila kura ya maoni inapoisha."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:128
+#: src/governance/Voter.tsx:13
+msgid "Connect an extension to sign"
+msgstr "Unganisha kiendelezi ili kusaini"
+
+#. js-lingui-explicit-id
+#: src/governance/Voter.tsx:70
+msgid "Voting as"
+msgstr "Unapiga kura kama"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:164
+#: src/evm/WalletControls.tsx:24
+#: src/evm/WalletControls.tsx:36
+msgid "Signer"
+msgstr "Mtiaji sahihi"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:66
+#: src/evm/bridge.ts:99
+#: src/evm/bridge.ts:129
+msgid "Not a valid 0x address"
+msgstr "Si anwani halali ya 0x"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:97
+#: src/evm/bridge.ts:119
+msgid "Enter a 0x recipient address"
+msgstr "Weka anwani ya 0x ya mpokeaji"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:98
+#: src/evm/bridge.ts:125
+msgid "Enter a 0x address, not a Numen nu… address"
+msgstr "Weka anwani ya 0x, si anwani ya nu… ya Numen"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:100
+#: src/evm/bridge.ts:131
+msgid "Cannot bridge to the zero address"
+msgstr "Haiwezi kutuma kupitia daraja kwenda anwani sifuri"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:102
+#: src/evm/bridge.ts:133
+msgid "That is the bridge contract itself. Anything sent there is gone for good"
+msgstr "Huo ni mkataba wa daraja lenyewe. Chochote kitakachotumwa hapo kitapotea milele"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:119
+msgid "Choose or enter a recipient address"
+msgstr "Chagua au weka anwani ya mpokeaji"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:549
+#: src/evm/bridge.ts:122
+msgid "Waiting for chain runtime to verify this address"
+msgstr "Inasubiri mfumo endeshi wa mnyororo kuthibitisha anwani hii"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:129
+msgid "Not a valid Numen or 0x address"
+msgstr "Si anwani halali ya Numen au 0x"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:178
+msgid "Click Self or use a {baseName} wallet address."
+msgstr "Bofya Binafsi au tumia anwani ya pochi ya {baseName}."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:179
+msgid "Use a {baseName} wallet address."
+msgstr "Tumia anwani ya pochi ya {baseName}."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:180
+msgid "This 0x belongs to your Numen account {name} ({address}) and has no key on {baseName}. {hint}"
+msgstr "Anwani hii ya 0x ni ya akaunti yako ya Numen {name} ({address}) na haina ufunguo kwenye {baseName}. {hint}"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:182
+msgid "This 0x belongs to Numen account {address} and has no key on {baseName}. Use a {baseName3} wallet address."
+msgstr "Anwani hii ya 0x ni ya akaunti ya Numen {address} na haina ufunguo kwenye {baseName}. Tumia anwani ya pochi ya {baseName3}."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1464
+#: src/evm/erc20.ts:62
+msgid "The token contract refused the transfer"
+msgstr "Mkataba wa tokeni ulikataa uhamisho"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:127
+msgid "{name} refused {name2}. {detail}"
+msgstr "{name} ilikataa {name2}. {detail}"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:128
+msgid "{name} could not reach {httpRpc}"
+msgstr "{name} haikuweza kufikia {httpRpc}"
+
+#. js-lingui-explicit-id
+#: src/components/ui/spinner.tsx:12
+msgid "Loading"
+msgstr "Inapakia"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:39
+msgid "That endpoint could not be added"
+msgstr "Anwani hiyo ya RPC haikuweza kuongezwa"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:43
+msgid "Endpoint added"
+msgstr "Anwani ya RPC imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:49
+msgid "A node of your own, for this chain. Point it somewhere else and the balances on screen will be that chain's, read with Numen's decimals."
+msgstr "Nodi yako mwenyewe kwa mnyororo huu. Ukiiunganisha kwingine, salio kwenye skrini litakuwa la mnyororo huo likisomwa kwa desimali za Numen."
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:67
+msgid "From the address"
+msgstr "Kutoka kwenye anwani"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:89
+msgid "Forget {name}"
+msgstr "Sahau {name}"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:39
+msgid "proposed"
+msgstr "imependekezwa"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:40
+#: src/chain/governance.ts:250
+msgid "approved"
+msgstr "imeidhinishwa"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:41
+#: src/chain/bounties.ts:68
+msgid "looking for a curator"
+msgstr "inatafuta msimamizi"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:42
+#: src/chain/bounties.ts:69
+msgid "curator asked"
+msgstr "msimamizi ameombwa"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:43
+#: src/chain/bounties.ts:70
+msgid "active"
+msgstr "hai"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:44
+#: src/chain/bounties.ts:71
+msgid "awarded"
+msgstr "imetolewa"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:29
+msgid "Plain ws is only allowed to this machine. Use wss for anything else"
+msgstr "ws ya kawaida inaruhusiwa kwa kompyuta hii pekee. Tumia wss kwa kitu kingine chochote"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:32
+msgid "An RPC endpoint is a websocket, so ws or wss"
+msgstr "Anwani ya RPC ni websocket, kwa hivyo tumia ws au wss"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:68
+msgid "That endpoint is already in the list"
+msgstr "Anwani hiyo ya RPC tayari ipo kwenye orodha"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:207
+msgid "not yet"
+msgstr "bado"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:208
+msgid "ready"
+msgstr "tayari"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:209
+msgid "paid"
+msgstr "imelipwa"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:210
+msgid "expired"
+msgstr "imepitwa na muda"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:251
+msgid "rejected"
+msgstr "imekataliwa"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:252
+msgid "timed out"
+msgstr "muda umeisha"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:253
+msgid "cancelled"
+msgstr "imeghairiwa"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:435
+msgid "Called off in"
+msgstr "Itasimamishwa baada ya"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:438
+msgid "Passes in"
+msgstr "Itapita baada ya"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:443
+msgid "Decision ends in"
+msgstr "Uamuzi unaisha baada ya"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:156
+#: src/chain/governance.ts:467
+msgid "Track {id}"
+msgstr "Mkondo {id}"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:492
+msgid "Vote byte {byte} names no conviction"
+msgstr "Baiti ya kura {byte} haitaji msimamo wowote"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:122
+msgid "The data looks right. Nobody was met and no formal KYC was run"
+msgstr "Taarifa zinaonekana kuwa sahihi. Hakuna mkutano wa ana kwa ana wala KYC rasmi iliyofanyika"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:123
+msgid "The registrar knows this account directly and vouches for all of it"
+msgstr "Msajili anaijua akaunti hii moja kwa moja na anadhamini taarifa zake zote"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:124
+msgid "It was right once. Nothing malicious, and editing the identity lifts it"
+msgstr "Ilikuwa sahihi awali. Hakuna nia mbaya, na kuhariri utambulisho kunaondoa alama hii"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:125
+msgid "Too vague to be worth anything. Editing the identity lifts it"
+msgstr "Haiko wazi vya kutosha kuwa na manufaa. Kuhariri utambulisho kunaondoa alama hii"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:126
+msgid "It is wrong, possibly on purpose. An edit will not lift this one"
+msgstr "Si sahihi, huenda kwa makusudi. Kuhariri hakutaondoa alama hii"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:127
+msgid "No opinion, which is where every identity starts"
+msgstr "Hakuna maoni, hapa ndipo kila utambulisho unapoanzia"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:214
+msgid "Give it the suffix its usernames end in"
+msgstr "Weka kiambishi tamati ambacho majina yake ya watumiaji yanaishia nacho"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:215
+msgid "A suffix takes lowercase letters and digits only"
+msgstr "Kiambishi tamati kinakubali herufi ndogo na tarakimu pekee"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:216
+msgid "A suffix runs to {maxLength} characters at most"
+msgstr "Kiambishi tamati kinaweza kuwa na upeo wa herufi {maxLength}"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:289
+msgid "Checked by a registrar"
+msgstr "Imekaguliwa na msajili"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:290
+msgid "A registrar marked this out of date"
+msgstr "Msajili aliweka alama kuwa hii imepitwa na wakati"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:291
+msgid "A registrar is being paid to check this"
+msgstr "Msajili analipwa kukagua hii"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:292
+msgid "No registrar has checked this"
+msgstr "Hakuna msajili aliyekagua hii"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:293
+msgid "A registrar rejected this"
+msgstr "Msajili alikataa hii"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:299
+msgid "This account has no on chain identity yet"
+msgstr "Akaunti hii bado haina utambulisho kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:301
+msgid "Add an X, Telegram or Discord handle"
+msgstr "Ongeza akaunti ya X, Telegram au Discord"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:305
+msgid "Ask a registrar to check it"
+msgstr "Omba msajili akague"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:306
+msgid "A registrar is checking it"
+msgstr "Msajili anaikagua"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:360
+msgid "Display name"
+msgstr "Jina la kuonyesha"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:361
+msgid "Avatar"
+msgstr "Picha ya wasifu"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:362
+msgid "Bio"
+msgstr "Wasifu"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:363
+msgid "Website"
+msgstr "Tovuti"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:364
+msgid "Email"
+msgstr "Barua pepe"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:373
+msgid "The name this account goes by"
+msgstr "Jina ambalo akaunti hii inajulikana kwalo"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:375
+msgid "The first line is the Short Bio; the rest is the Full Bio."
+msgstr "Mstari wa kwanza ni Wasifu Mfupi; sehemu inayobaki ni Wasifu Kamili."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:563
+#: src/chain/papi.ts:462
+msgid "The chain refused it"
+msgstr "Mnyororo uliikataa"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:527
+msgid "{count} of them"
+msgstr "{count} kati yao"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:617
+msgid "a preimage the chain no longer holds"
+msgstr "data awali ambayo mnyororo hauishikilii tena"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:628
+msgid "a call this build cannot read"
+msgstr "mwito ambao toleo hili haliwezi kuusoma"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:793
+msgid "Chain uses address format {prefix}, this wallet is built for {expected}"
+msgstr "Mnyororo unatumia muundo wa anwani {prefix}, pochi hii imejengwa kwa {expected}"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:796
+msgid "Chain carries {decimals} decimals, this wallet is built for {expected}"
+msgstr "Mnyororo una desimali {decimals}, pochi hii imejengwa kwa {expected}"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:799
+msgid "Chain names no token symbol in its spec"
+msgstr "Mnyororo hautaji alama ya tokeni kwenye vipimo vyake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:525
+#: src/chain/papi.ts:852
+msgid "Not the session keys this chain takes"
+msgstr "Hizi si funguo za kipindi ambazo mnyororo huu unakubali"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:876
+msgid "A proposal has to ask for something"
+msgstr "Pendekezo lazima liombe kitu"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:910
+msgid "Track {track} takes no proposals"
+msgstr "Mkondo {track} haupokei mapendekezo"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1011
+msgid "That call is no longer waiting on signatures"
+msgstr "Mwito huo hausubiri tena sahihi"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1025
+msgid "Session keys changed. Register the new keys."
+msgstr "Funguo za kipindi zimebadilika. Sajili funguo mpya."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1235
+msgid "Enter the amount to bond"
+msgstr "Weka kiasi cha kuweka dhamana"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1239
+msgid "This chain sets the stake amount"
+msgstr "Mnyororo huu unaweka kiasi cha dhamana"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1301
+msgid "No block available for validator data"
+msgstr "Hakuna kitalu kinachopatikana kwa data ya mthibitishaji"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1450
+msgid "Only an EVM wallet moves tokens on this chain"
+msgstr "Pochi ya EVM pekee ndiyo inahamisha tokeni kwenye mnyororo huu"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1793
+msgid "Call data is a 0x hex string"
+msgstr "Data ya mwito ni mfuatano wa hex unaoanza na 0x"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2032
+msgid "This runtime sets no weight limit for a transaction"
+msgstr "Mfumo endeshi huu hauweki kikomo cha uzito kwa muamala"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2084
+msgid "This chain does not dispatch calls for EVM wallets"
+msgstr "Mnyororo huu hautekelezi miito kwa pochi za EVM"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2120
+msgid "Transaction reverted on chain"
+msgstr "Muamala ulirudishwa nyuma kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:15
+msgid "This chain does not take that call"
+msgstr "Mnyororo huu haupokei mwito huo"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:16
+msgid "This account cannot pay the fee"
+msgstr "Akaunti hii haiwezi kulipa ada"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:17
+msgid "Something this account signed earlier has not landed yet"
+msgstr "Kitu ambacho akaunti hii ilisaini awali bado hakijafika kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:18
+msgid "This was already sent"
+msgstr "Hii tayari ilishatumwa"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:19
+msgid "The signature does not match what was signed"
+msgstr "Sahihi hailingani na kilichosainiwa"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:20
+msgid "This was signed too long ago and has expired"
+msgstr "Hii ilisainiwa zamani sana na muda wake umeisha"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:21
+msgid "The block is full, try again"
+msgstr "Kitalu kimejaa, jaribu tena"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:22
+msgid "A call the block author owes this block failed"
+msgstr "Mwito ambao mzalishaji wa kitalu anadaiwa kwa kitalu hiki umeshindwa"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:23
+msgid "Only the block author may send that call"
+msgstr "Mzalishaji wa kitalu pekee ndiye anayeweza kutuma mwito huo"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:24
+msgid "This account may not sign on this chain"
+msgstr "Akaunti hii hairuhusiwi kusaini kwenye mnyororo huu"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:25
+msgid "The wallet and the chain disagree on what gets signed"
+msgstr "Pochi na mnyororo havikubaliani kuhusu kinachosainiwa"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:26
+msgid "Nothing authorised this call"
+msgstr "Hakuna kilichoidhinisha mwito huu"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:30
+msgid "The chain could not resolve the address"
+msgstr "Mnyororo haukuweza kutambua anwani"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:31
+msgid "Nothing on this chain checks an unsigned call like this"
+msgstr "Hakuna chochote kwenye mnyororo huu kinachokagua mwito usiosainiwa kama huu"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:36
+msgid "The chain turned this down"
+msgstr "Mnyororo uliikataa"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:37
+msgid "The chain turned this down with code {value}"
+msgstr "Mnyororo uliikataa kwa msimbo {value}"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:40
+msgid "The chain turned this down for {reason}"
+msgstr "Mnyororo uliikataa kwa sababu ya {reason}"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:119
+msgid "Any, the whole account"
+msgstr "Yoyote, akaunti nzima"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:120
+msgid "Everything but moving funds"
+msgstr "Kila kitu isipokuwa kuhamisha fedha"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:121
+msgid "Governance only"
+msgstr "Utawala pekee"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:108
+msgid "The browser blocked the sign in window"
+msgstr "Kivinjari kilizuia dirisha la kuingia"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:128
+msgid "{provider} said no"
+msgstr "{provider} ilikataa"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:133
+msgid "That window closed with nothing proved"
+msgstr "Dirisha hilo lilifungwa bila chochote kuthibitishwa"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:168
+msgid "Native"
+msgstr "Asilia"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:188
+msgid "Copy {label} address"
+msgstr "Nakili anwani ya {label}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:189
+#: src/bridge/BridgeView.tsx:191
+msgid "View {label}"
+msgstr "Tazama {label}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:364
+#: src/bridge/BridgeView.tsx:590
+msgid "Could not verify whether this 0x belongs to a Numen account. Try again."
+msgstr "Haikuweza kuthibitisha ikiwa anwani hii ya 0x ni ya akaunti ya Numen. Jaribu tena."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:429
+msgid "Could not read {name} balance"
+msgstr "Haikuweza kusoma salio la {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:453
+msgid "Could not connect {name}"
+msgstr "Haikuweza kuunganisha {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:470
+msgid "Could not open {name} in {name2}"
+msgstr "Haikuweza kufungua {name} kwenye {name2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:306
+#: src/bridge/BridgeView.tsx:485
+msgid "{name} added to {name2}"
+msgstr "{name} imeongezwa kwenye {name2}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:488
+msgid "{name} refused {name2}"
+msgstr "{name} ilikataa {name2}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:502
+msgid "{symbol} added to {name} on {name3}"
+msgstr "{symbol} imeongezwa kwenye {name} katika {name3}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:505
+msgid "Could not import token on {name}"
+msgstr "Haikuweza kuingiza tokeni kwenye {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:566
+msgid "Reading bridge fee from chain"
+msgstr "Inasoma ada ya daraja kutoka kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:570
+msgid "More than this account can bridge after the bridge fee"
+msgstr "Zaidi ya kiasi ambacho akaunti hii inaweza kutuma kupitia daraja baada ya ada ya daraja"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:578
+msgid "Leave enough {symbol} for Numen gas"
+msgstr "Acha {symbol} za kutosha kwa gesi ya Numen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:623
+#: src/bridge/BridgeView.tsx:670
+msgid "{name} sent it"
+msgstr "{name} imeituma"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:152
+#: src/bridge/BridgeView.tsx:628
+#: src/bridge/BridgeView.tsx:674
+msgid "{name} turned it down"
+msgstr "{name} ilikataa"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:640
+msgid "Reading {name} balance"
+msgstr "Inasoma salio la {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:644
+msgid "More than this account holds on {name}"
+msgstr "Zaidi ya kiasi ambacho akaunti hii inashikilia kwenye {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:648
+msgid "Needs ETH on {name} for gas"
+msgstr "Inahitaji ETH kwenye {name} kwa gesi"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:707
+msgid "EVM wallet"
+msgstr "Pochi ya EVM"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:710
+msgid "Connect {walletName}"
+msgstr "Unganisha {walletName}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:712
+msgid "Use {name}"
+msgstr "Tumia {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:714
+#: src/bridge/BridgeView.tsx:715
+msgid "Bridge to {name}"
+msgstr "Tuma kwenda {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:720
+#: src/bridge/BridgeView.tsx:741
+msgid "You receive"
+msgstr "Utapokea"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:721
+msgid "{value1} {baseSymbol} (ERC-20 on {name})"
+msgstr "{value1} {baseSymbol} (ERC-20 kwenye {name})"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:724
+#: src/bridge/BridgeView.tsx:745
+#: src/bridge/BridgeView.tsx:782
+msgid "Bridge fee"
+msgstr "Ada ya daraja"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:728
+#: src/bridge/BridgeView.tsx:735
+#: src/bridge/BridgeView.tsx:749
+msgid "Reading…"
+msgstr "Inasoma…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:731
+#: src/bridge/BridgeView.tsx:753
+msgid "Total debited"
+msgstr "Jumla itakayokatwa"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:734
+msgid "{amount} {symbol} + Numen gas"
+msgstr "{amount} {symbol} + gesi ya Numen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+#: src/bridge/BridgeView.tsx:756
+msgid "Delivery"
+msgstr "Uwasilishaji"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+msgid "Automatic after GRANDPA finality"
+msgstr "Otomatiki baada ya uthibitisho wa mwisho wa GRANDPA"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:742
+msgid "{value1} {symbol} (native on {name})"
+msgstr "{value1} {symbol} (asilia kwenye {name})"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:747
+msgid "{amount} ETH"
+msgstr "{amount} ETH"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:750
+msgid "Needs {name}"
+msgstr "Inahitaji {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:754
+msgid "{value1} {baseSymbol} + {name} ETH gas"
+msgstr "{value1} {baseSymbol} + gesi ya ETH ya {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:756
+msgid "Automatic after {name} finality"
+msgstr "Otomatiki baada ya uthibitisho wa mwisho wa {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:763
+msgid "holds {numenTransferable} {symbol}"
+msgstr "ina {numenTransferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:766
+msgid "Add {name} to view balance"
+msgstr "Ongeza {name} ili kuona salio"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:78
+#: src/bridge/BridgeView.tsx:768
+msgid "reading…"
+msgstr "inasoma…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:770
+msgid "holds {amount} {symbol}"
+msgstr "ina {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:777
+#: src/bridge/BridgeView.tsx:777
+msgid "{walletName} on {name}"
+msgstr "{walletName} kwenye {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:790
+msgid "No EVM wallet on this browser."
+msgstr "Hakuna pochi ya EVM kwenye kivinjari hiki."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:792
+msgid "Bridge transfers require an EVM signature from a browser wallet so the Hyperlane relayer can index and deliver them."
+msgstr "Uhamisho wa daraja unahitaji sahihi ya EVM kutoka kwenye pochi ya kivinjari ili mpitishaji wa Hyperlane aweze kuuweka faharasa na kuuwasilisha."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:800
+#: src/bridge/BridgeView.tsx:814
+msgid "Video tutorial"
+msgstr "Video ya mafunzo"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:801
+#: src/bridge/BridgeView.tsx:815
+msgid "Watch bridge video tutorial on docs.numen-network.org"
+msgstr "Tazama video ya mafunzo ya daraja kwenye docs.numen-network.org"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:809
+msgid "Bridge {symbol}"
+msgstr "Daraja la {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:186
+#: src/accounts/SendManyModal.tsx:96
+#: src/accounts/SendModal.tsx:175
+#: src/accounts/TokenSendModal.tsx:130
+#: src/bridge/BridgeView.tsx:827
+msgid "From"
+msgstr "Kutoka"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:832
+#: src/bridge/BridgeView.tsx:837
+msgid "Swap direction"
+msgstr "Badilisha mwelekeo"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:853
+#: src/bridge/BridgeView.tsx:875
+msgid "Sender"
+msgstr "Mtumaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:106
+#: src/bridge/BridgeView.tsx:856
+msgid "Not connected"
+msgstr "Haijaunganishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/SignerPicker.tsx:144
+#: src/accounts/SignerPicker.tsx:184
+#: src/bridge/BridgeView.tsx:864
+msgid "Connect"
+msgstr "Unganisha"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:899
+#: src/bridge/BridgeView.tsx:906
+#: src/bridge/BridgeView.tsx:945
+msgid "Recipient on {name}"
+msgstr "Mpokeaji kwenye {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:900
+msgid "checking…"
+msgstr "inakagua…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:928
+msgid "Self"
+msgstr "Binafsi"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:938
+msgid "Self-custody {name} 0x address only. Exchange deposit addresses will lose funds."
+msgstr "Anwani ya 0x ya kujitunzia ya {name} pekee. Anwani za amana za masoko ya ubadilishaji zitapoteza fedha."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:963
+msgid "This account is not activated yet. Bridged {symbol} must be claimed once it holds {symbol2} for gas. Do not send to an exchange."
+msgstr "Akaunti hii bado haijawashwa. {symbol} zilizopitishwa kwenye daraja lazima zidaiwe mara itakapokuwa na {symbol2} kwa gesi. Usitume kwenda soko la ubadilishaji."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:968
+msgid "Self-custody {name} address only. Exchange deposit addresses will lose funds."
+msgstr "Anwani ya kujitunzia ya {name} pekee. Anwani za amana za masoko ya ubadilishaji zitapoteza fedha."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:969
+msgid "{name} 0x address only. Do not enter a nu… or exchange address."
+msgstr "Anwani ya 0x ya {name} pekee. Usiweke anwani ya nu… au ya soko la ubadilishaji."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:985
+msgid "max {maxSendable} {sourceSymbol}"
+msgstr "upeo {maxSendable} {sourceSymbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1023
+msgid "Route"
+msgstr "Njia"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Testnet"
+msgstr "Mtandao wa majaribio"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Mainnet"
+msgstr "Mtandao mkuu"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1032
+#: src/bridge/BridgeView.tsx:1037
+msgid "Numen bridge"
+msgstr "Daraja la Numen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "{name} asset"
+msgstr "Mali ya {name}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "ERC-20 ({value} decimals)"
+msgstr "ERC-20 (desimali {value})"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1052
+msgid "Domains"
+msgstr "Vikoa"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1058
+msgid "Add {name} to {name2} to view balance on {name3}"
+msgstr "Ongeza {name} kwenye {name2} ili kuona salio kwenye {name3}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1067
+msgid "Add {network}"
+msgstr "Ongeza {network}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1071
+msgid "Import {baseSymbol} into {name} so the balance shows on {name3}"
+msgstr "Ingiza {baseSymbol} kwenye {name} ili salio lionekane kwenye {name3}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1081
+msgid "Import {network} {baseSymbol}"
+msgstr "Ingiza {baseSymbol} ya {network}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1090
+msgid "Session transfers"
+msgstr "Uhamisho wa kipindi hiki"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1100
+msgid "No bridge transfers in this session."
+msgstr "Hakuna uhamisho wa daraja katika kipindi hiki."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1127
+msgid "To {recipient}"
+msgstr "Kwa {recipient}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1133
+msgid "Tx"
+msgstr "Muamala"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:105
+msgid "watch"
+msgstr "kutazama"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:108
+msgid "local"
+msgstr "ya ndani"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:109
+#: src/accounts/AccountCard.tsx:283
+msgid "extension"
+msgstr "kiendelezi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:110
+msgid "multisig"
+msgstr "sahihi nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:111
+msgid "proxied"
+msgstr "inayowakilishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:176
+msgid "You have Frontier {symbol} to claim"
+msgstr "Una {symbol} za Frontier za kudai"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:177
+msgid "{amount} {symbol} from before the EVM upgrade"
+msgstr "{amount} {symbol} kutoka kabla ya uboreshaji wa EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:203
+msgid "Needs {symbol} at the Numen address for the fee"
+msgstr "Inahitaji {symbol} kwenye anwani ya Numen kwa ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:207
+msgid "You have {symbol} to claim"
+msgstr "Una {symbol} za kudai"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:240
+msgid "Copy {kind} address"
+msgstr "Nakili anwani ya {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:244
+#: src/accounts/AccountCard.tsx:246
+#: src/accounts/ManageTokensPage.tsx:117
+#: src/accounts/ManageTokensPage.tsx:123
+#: src/accounts/ManageTokensPage.tsx:177
+#: src/accounts/ManageTokensPage.tsx:183
+#: src/accounts/TokenBalancesModal.tsx:113
+#: src/accounts/TokenBalancesModal.tsx:119
+msgid "View on the explorer"
+msgstr "Tazama kwenye kivinjari"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Edit the on chain identity"
+msgstr "Hariri utambulisho kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Set an on chain identity"
+msgstr "Weka utambulisho kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:337
+#: src/accounts/JudgementModal.tsx:55
+msgid "Withdraw the request"
+msgstr "Ondoa ombi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:320
+#: src/accounts/JudgementModal.tsx:55
+msgid "Ask a registrar"
+msgstr "Omba msajili"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:332
+#: src/accounts/SubsModal.tsx:98
+msgid "Sub accounts"
+msgstr "Akaunti ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:333
+#: src/accounts/IdentityModal.tsx:275
+msgid "Clear on chain identity"
+msgstr "Futa utambulisho kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:339
+#: src/accounts/activity.ts:315
+#: src/accounts/SubsModal.tsx:198
+msgid "Reject the parent identity"
+msgstr "Kataa utambulisho wa akaunti kuu"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:347
+#: src/accounts/activity.ts:328
+#: src/accounts/JudgeModal.tsx:85
+msgid "Judge an identity"
+msgstr "Tathmini utambulisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:348
+#: src/accounts/activity.ts:340
+#: src/accounts/JudgeModal.tsx:204
+msgid "Set the judgement fee"
+msgstr "Weka ada ya tathmini"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:355
+#: src/accounts/activity.ts:192
+#: src/accounts/DelegateModal.tsx:344
+#: src/accounts/DelegateModal.tsx:452
+msgid "Delegate votes"
+msgstr "Kukasimu kura"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:356
+#: src/accounts/activity.ts:201
+#: src/accounts/DelegateModal.tsx:537
+msgid "Take a delegation back"
+msgstr "Kurudisha mamlaka ya kura"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:361
+#: src/accounts/activity.ts:204
+#: src/accounts/ProxyModal.tsx:66
+msgid "Add proxy"
+msgstr "Ongeza mwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:362
+#: src/accounts/activity.ts:209
+#: src/accounts/ProxyModal.tsx:135
+msgid "Remove proxy"
+msgstr "Ondoa mwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:376
+msgid "Add {name} to {name2}"
+msgstr "Ongeza {name} kwenye {name2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:385
+#: src/accounts/PasswordModal.tsx:44
+msgid "Change password"
+msgstr "Badilisha nenosiri"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:389
+#: src/accounts/BackupModal.tsx:31
+msgid "Create a backup file"
+msgstr "Unda faili ya nakala"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:390
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive an account"
+msgstr "Unda akaunti ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:396
+#: src/accounts/PendingModal.tsx:62
+msgid "Multisig approvals"
+msgstr "Idhini za sahihi nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:405
+#: src/accounts/SignModal.tsx:123
+msgid "Sign a message"
+msgstr "Saini ujumbe"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:409
+#: src/accounts/VestingModal.tsx:140
+msgid "Vesting"
+msgstr "Utoaji kwa awamu"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:410
+#: src/accounts/UnlockModal.tsx:148
+msgid "Release vote locks"
+msgstr "Fungua vifungo vya kura"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:415
+msgid "Identity"
+msgstr "Utambulisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:416
+#: src/accounts/RegistrarField.tsx:28
+msgid "Registrar"
+msgstr "Msajili"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:420
+msgid "Validator"
+msgstr "Mthibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:422
+msgid "Seat and session keys"
+msgstr "Kiti na funguo za kipindi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:427
+msgid "Delegate"
+msgstr "Mwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:430
+#: src/accounts/ForgetModal.tsx:39
+msgid "Forget this account"
+msgstr "Sahau akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:487
+msgid "View Numen-only 0x address"
+msgstr "Tazama anwani ya 0x ya Numen pekee"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:496
+msgid "Account menu"
+msgstr "Menyu ya akaunti"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:522
+msgid "transferable {amount}"
+msgstr "kinachohamishika {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:523
+msgid "locked {amount}"
+msgstr "kilichofungwa {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:537
+msgid "Send"
+msgstr "Tuma"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:542
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+msgid "Receive"
+msgstr "Pokea"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:546
+msgid "Tokens"
+msgstr "Tokeni"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Clear all"
+msgstr "Futa zote"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Select all"
+msgstr "Chagua zote"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:49
+msgid "call"
+msgstr "mwito"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:52
+msgid "refused"
+msgstr "imekataliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:55
+msgid "transaction"
+msgstr "muamala"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:66
+msgid "Copy transaction hash"
+msgstr "Nakili hashi ya muamala"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:126
+msgid "{value1} of {value2} failed"
+msgstr "{value1} kati ya {value2} zimeshindwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:158
+msgid "Dismiss"
+msgstr "Puuza"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:162
+msgid "Edit and retry"
+msgstr "Rekebisha na jaribu tena"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:199
+msgid "Gone when the tab closes"
+msgstr "Inafutika kichupo kikifungwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:204
+#: src/accounts/ActivitySheet.tsx:205
+msgid "Needs attention"
+msgstr "Inahitaji uangalizi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:212
+msgid "History"
+msgstr "Historia"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:215
+msgid "Nothing sent yet. Every call any account in this wallet signs shows up here, which is all the wallet keeps. The chain's own record belongs to the explorer."
+msgstr "Hakuna kilichotumwa bado. Kila mwito unaosainiwa na akaunti yoyote kwenye pochi hii unaonekana hapa, na hayo pekee ndiyo pochi huhifadhi. Rekodi kamili ya mnyororo ipo kwenye kivinjari."
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:218
+msgid "Sent from this tab"
+msgstr "Zilizotumwa kutoka kichupo hiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:58
+#: src/accounts/SignerPicker.tsx:121
+msgid "Browser extension"
+msgstr "Kiendelezi cha kivinjari"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:59
+msgid "New account"
+msgstr "Akaunti mpya"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:60
+msgid "From seed"
+msgstr "Kutoka maneno ya siri"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:61
+msgid "Watch only"
+msgstr "Ya kuangalia tu"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:100
+msgid "Write this down"
+msgstr "Andika hili chini"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:109
+msgid "The secret seed value for this account. Ensure that you keep this in a safe place, with access to the seed you can re-create the account."
+msgstr "Mbegu ya siri ya akaunti hii. Hakikisha unaihifadhi mahali salama, ukiwa na mbegu hii unaweza kuirejesha akaunti tena."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:113
+msgid "Mnemonic seed"
+msgstr "Maneno ya urejeshaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:127
+msgid "Raw seed"
+msgstr "Mbegu ghafi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:135
+msgid "I have written the seed down somewhere safe"
+msgstr "Nimeandika mbegu hii mahali salama"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:214
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} connected"
+msgstr "{count, plural, one {Akaunti 1 imeunganishwa} other {Akaunti {count} zimeunganishwa}}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:215
+msgid "{name} shared no accounts"
+msgstr "{name} haikushiriki akaunti yoyote"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:223
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} imported"
+msgstr "{count, plural, one {Akaunti 1 imeingizwa} other {Akaunti {count} zimeingizwa}}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:224
+msgid "{value} shared no accounts"
+msgstr "{value} haikushiriki akaunti yoyote"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:231
+msgid "{name} refused the connection"
+msgstr "{name} ilikataa muunganisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:238
+msgid "No signing extension found. Install one and reload the page."
+msgstr "Hakuna kiendelezi cha kusaini kilichopatikana. Sakinisha kimoja kisha upakie upya ukurasa."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:239
+msgid "{value} refused the connection"
+msgstr "{value} ilikataa muunganisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:249
+#: src/accounts/JudgeModal.tsx:76
+#: src/accounts/payments.ts:21
+#: src/accounts/SendModal.tsx:119
+#: src/accounts/VestingModal.tsx:279
+msgid "Enter a Numen or EVM address"
+msgstr "Weka anwani ya Numen au EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:257
+#: src/accounts/AddAccountModal.tsx:335
+msgid "Watched account"
+msgstr "Akaunti ya kuangalia"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:259
+msgid "Watch account added"
+msgstr "Akaunti ya kuangalia imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:269
+#: src/accounts/PasswordModal.tsx:25
+msgid "Set a password. An empty one stores the account unencrypted"
+msgstr "Weka nenosiri. Kuliacha tupu kunahifadhi akaunti bila usimbaji fiche"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:270
+#: src/accounts/DeriveModal.tsx:38
+msgid "The two passwords do not match"
+msgstr "Manenosiri mawili hayalingani"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:289
+msgid "That account could not be stored"
+msgstr "Akaunti hiyo haikuweza kuhifadhiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:292
+msgid "Account created"
+msgstr "Akaunti imeundwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:304
+#: src/accounts/FromJsonModal.tsx:38
+msgid "Account imported"
+msgstr "Akaunti imeingizwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:343
+msgid "Password"
+msgstr "Nenosiri"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:351
+msgid "Repeat password"
+msgstr "Rudia nenosiri"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:372
+msgid "Source"
+msgstr "Chanzo"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:393
+msgid "No wallet extension found"
+msgstr "Hakuna kiendelezi cha pochi kilichopatikana"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:396
+msgid "Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this page inside MetaMask's browser."
+msgstr "Sakinisha MetaMask, Rabby, au kiendelezi cha Substrate kisha pakia upya. Kwenye simu, fungua ukurasa huu ndani ya kivinjari cha MetaMask."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:403
+#: src/accounts/AddAccountModal.tsx:413
+msgid "Extension"
+msgstr "Kiendelezi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:440
+msgid "Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account."
+msgstr "Pochi yako ya EVM inashikilia funguo na kusaini uondoaji, uhamisho wa tokeni, kura za utawala, na utoaji kwa awamu. Utambulisho na uthibitishaji vinahitaji akaunti ya Numen."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:441
+msgid "Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account."
+msgstr "Pochi yako ya EVM inashikilia funguo na kusaini uondoaji na uhamisho wa tokeni. Utawala, utambulisho, na uthibitishaji vinahitaji akaunti ya Numen."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:442
+msgid "Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over."
+msgstr "Kiendelezi chako kinashikilia funguo na kusaini kila uhamisho. Pochi ya Numen huona anwani zinazotolewa na kiendelezi pekee."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:460
+msgid "Reroll"
+msgstr "Tengeneza upya"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:467
+msgid "The account is kept in this browser, encrypted with this password. Losing both the password and the seed loses it."
+msgstr "Akaunti inahifadhiwa kwenye kivinjari hiki ikiwa imesimbwa kwa nenosiri hili. Kupoteza nenosiri na mbegu zote mbili kunapoteza akaunti."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:479
+msgid "Numen (nu…) seeds only"
+msgstr "Mbegu za Numen (nu…) pekee"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:481
+msgid "MetaMask and EVM seeds do not work here. Connect your extension instead."
+msgstr "Mbegu za MetaMask na EVM hazifanyi kazi hapa. Unganisha kiendelezi chako badala yake."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:486
+msgid "Use extension"
+msgstr "Tumia kiendelezi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:490
+msgid "Seed"
+msgstr "Mbegu"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:494
+msgid "twelve words, or a seed and //path"
+msgstr "maneno kumi na mawili, au mbegu na //njia"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:506
+msgid "Numen address"
+msgstr "Anwani ya Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not an EVM address"
+msgstr "Si anwani ya EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not a Numen or EVM address"
+msgstr "Si anwani ya Numen au EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:301
+msgid "Use this address"
+msgstr "Tumia anwani hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Numen account"
+msgstr "Akaunti ya Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Resolving…"
+msgstr "Inatambua…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:385
+msgid "nu… or 0x…"
+msgstr "nu… au 0x…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:444
+msgid "transferable {amount} {symbol}"
+msgstr "kinachohamishika {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:477
+msgid "Numen account {resolved}"
+msgstr "Akaunti ya Numen {resolved}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:479
+msgid "EVM address {matchedTypedEvm}"
+msgstr "Anwani ya EVM {matchedTypedEvm}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AmountField.tsx:70
+msgid "MAX"
+msgstr "MAX"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:51
+msgid "Account password"
+msgstr "Nenosiri la akaunti"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:104
+#: src/accounts/SignModal.tsx:136
+msgid "Unlocks this account for one signature"
+msgstr "Inafungua akaunti hii kwa sahihi moja"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:170
+msgid "Estimating fee…"
+msgstr "Inakadiria ada…"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol} for {payers} accounts"
+msgstr "Kadirio la ada {fee} {symbol} kwa akaunti {payers}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol}"
+msgstr "Kadirio la ada {fee} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:175
+msgid "{payer} has only {payable} {symbol} spendable, not enough for the fee"
+msgstr "{payer} ina {payable} {symbol} pekee zinazoweza kutumika, hazitoshi kulipa ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:268
+msgid "Nothing was sent"
+msgstr "Hakuna kilichotumwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:352
+msgid "One of {threshold} signatures. Nothing runs until the rest are in, and starting it holds a small deposit from this account until it does."
+msgstr "Moja kati ya sahihi {threshold}. Hakuna kinachotekelezwa hadi zilizobaki ziingie, na kuanzisha kunashikilia amana ndogo kutoka akaunti hii hadi itakapokamilika."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:353
+msgid "This account registered the one above as a proxy, so the chain runs the call as this account."
+msgstr "Akaunti hii ilisajili akaunti ya juu kama mwakilishi, kwa hivyo mnyororo unatekeleza mwito kama akaunti hii."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:358
+msgid "Signing as"
+msgstr "Unasaini kama"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:464
+#: src/accounts/SignModal.tsx:104
+msgid "Connect the EVM wallet for this account first"
+msgstr "Unganisha pochi ya EVM ya akaunti hii kwanza"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:488
+msgid "That account could not be opened"
+msgstr "Akaunti hiyo haikuweza kufunguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:560
+msgid "Cancelled in wallet"
+msgstr "Imeghairiwa kwenye pochi"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:22
+#: src/accounts/ForgetModal.tsx:28
+#: src/accounts/FromJsonModal.tsx:41
+msgid "That account could not be read"
+msgstr "Akaunti hiyo haikuweza kusomeka"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:26
+msgid "Backup file saved"
+msgstr "Faili ya nakala imehifadhiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:33
+msgid "Save file"
+msgstr "Hifadhi faili"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:44
+msgid "The file carries this account under the same password, so it restores {name} into any wallet that reads the polkadot-js format."
+msgstr "Faili hili lina akaunti hii chini ya nenosiri lilelile, kwa hivyo linarejesha {name} kwenye pochi yoyote inayotambua muundo wa polkadot-js."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:36
+msgid "Nothing is waiting at this account's EVM address"
+msgstr "Hakuna kinachosubiri kwenye anwani ya EVM ya akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:44
+msgid "Sign and claim"
+msgstr "Saini na dai"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:56
+msgid "Someone paid this account's EVM address before the account existed. Claiming moves the funds here."
+msgstr "Mtu alilipa anwani ya EVM ya akaunti hii kabla akaunti haijawepo. Kudai kunahamisha fedha hizo hapa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:60
+#: src/accounts/TokenFields.tsx:106
+#: src/accounts/VestingModal.tsx:309
+msgid "To"
+msgstr "Kwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:72
+msgid "EVM address"
+msgstr "Anwani ya EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:73
+msgid "held at"
+msgstr "inashikiliwa kwenye"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:75
+msgid "amount"
+msgstr "kiasi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:23
+msgid "{weight}, locked {value2}"
+msgstr "{weight}, imefungwa {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:25
+msgid "while it stands"
+msgstr "wakati kura ipo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:26
+msgid "{weight}, no lock"
+msgstr "{weight}, bila kifungo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:30
+#: src/accounts/ConvictionField.tsx:35
+msgid "Conviction"
+msgstr "Msimamo"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:76
+msgid "Tracks"
+msgstr "Mikondo"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:111
+#: src/accounts/SendModal.tsx:34
+msgid "Single"
+msgstr "Moja"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:112
+msgid "Multiple"
+msgstr "Nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:253
+msgid "Enter the Numen or EVM address to delegate to"
+msgstr "Weka anwani ya Numen au EVM ya kukasimu kwake"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:256
+msgid "Enter an address other than the delegating accounts"
+msgstr "Weka anwani tofauti na akaunti zinazokasimu"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:258
+#: src/accounts/DelegateModal.tsx:526
+msgid "Pick at least one track"
+msgstr "Chagua angalau mkondo mmoja"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:297
+msgid "Delegate to"
+msgstr "Kasimu kwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:334
+#: src/accounts/DelegateModal.tsx:434
+msgid "Nothing to send for the tracks picked"
+msgstr "Hakuna cha kutuma kwa mikondo iliyochaguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:361
+#: src/accounts/DelegateModal.tsx:472
+#: src/accounts/DelegateModal.tsx:480
+msgid "Delegating as"
+msgstr "Unakasimu kama"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:370
+msgid "{lockable} {symbol} to delegate"
+msgstr "{lockable} {symbol} za kukasimu"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:461
+msgid "Unlocks each account for its signatures"
+msgstr "Inafungua kila akaunti kwa sahihi zake"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:500
+msgid "All each account holds, less fees"
+msgstr "Salio lote la kila akaunti, ukitoa ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:552
+msgid "The votes come back to {name}. The balance behind them stays locked for as long as the conviction it was delegated under."
+msgstr "Kura zinarudi kwa {name}. Salio lililo nyuma yake linabaki limefungwa kwa muda wa msimamo ambao lilikasimiwa nao."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:34
+msgid "Set a password. An empty one stores the key unencrypted"
+msgstr "Weka nenosiri. Kuliacha tupu kunahifadhi ufunguo bila usimbaji fiche"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:52
+msgid "That path could not be derived"
+msgstr "Njia hiyo haikuweza kuzalishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:56
+msgid "Account derived"
+msgstr "Akaunti ndogo imeundwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive"
+msgstr "Unda"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:62
+msgid "The new account comes out of {name} and the path below. Both are needed to restore it, so keep the path with the seed."
+msgstr "Akaunti mpya inatokana na {name} na njia iliyo hapa chini. Zote mbili zinahitajika kuirejesha, kwa hivyo hifadhi njia pamoja na mbegu."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:65
+msgid "Derivation path"
+msgstr "Njia ya uzalishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:86
+msgid "Password for {name}"
+msgstr "Nenosiri la {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:95
+msgid "New account password"
+msgstr "Nenosiri la akaunti mpya"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:104
+msgid "Repeat"
+msgstr "Rudia"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:76
+msgid "{name} would not say which accounts it holds"
+msgstr "{name} haikutaja akaunti ilizo nazo"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:134
+msgid "More than that address can send"
+msgstr "Zaidi ya kiasi ambacho anwani hiyo inaweza kutuma"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:146
+msgid "{name} is sending it"
+msgstr "{name} inaituma"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:161
+#: src/accounts/EvmSendModal.tsx:176
+msgid "Send from EVM"
+msgstr "Tuma kutoka EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:168
+msgid "No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here can move those funds without it."
+msgstr "Hakuna pochi ya EVM kwenye kivinjari hiki. Ufunguo wa anwani ya EVM upo kwenye pochi ya EVM, kwa hivyo hakuna kinachoweza kuhamisha fedha hizo bila hiyo."
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:178
+msgid "Ask {name}"
+msgstr "Omba {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:190
+msgid "holds {there} {value2}"
+msgstr "ina {there} {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:195
+msgid "{name} has not been let into this address, so nothing here can move what sits there"
+msgstr "{name} haijapewa ruhusa kwenye anwani hii, kwa hivyo hakuna hapa kinachoweza kuhamisha kilichomo"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:216
+msgid "Into"
+msgstr "Kwenda"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:219
+msgid "This account is that EVM address, so its balance is already here"
+msgstr "Akaunti hii ndiyo anwani hiyo ya EVM, kwa hivyo salio lake tayari lipo hapa"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:236
+msgid "MAX keeps {amount} {symbol} back for gas."
+msgstr "MAX inabakiza {amount} {symbol} kwa ajili ya gesi."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:34
+msgid "Account forgotten"
+msgstr "Akaunti imesahaulika"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:40
+msgid "Forget"
+msgstr "Sahau"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:55
+msgid "This browser holds the only copy of {name}. Without the seed or a backup file, the funds go with it."
+msgstr "Kivinjari hiki kinashikilia nakala pekee ya {name}. Bila mbegu au faili ya nakala, fedha zitapotea pamoja nayo."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:56
+msgid "This removes {name} from the wallet view. Funds on chain are not affected."
+msgstr "Hii inaondoa {name} kutoka kwenye pochi. Fedha zilizo kwenye mnyororo haziathiriki."
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:24
+msgid "Choose a keystore file"
+msgstr "Chagua faili ya hifadhi ya funguo"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:25
+msgid "Enter the password for this file"
+msgstr "Weka nenosiri la faili hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:31
+msgid "{name} is not a JSON file"
+msgstr "{name} si faili ya JSON"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:49
+msgid "Import from JSON"
+msgstr "Ingiza kutoka JSON"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:51
+msgid "Import"
+msgstr "Ingiza"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:60
+msgid "Keystore file"
+msgstr "Faili ya hifadhi ya funguo"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:70
+msgid "File password"
+msgstr "Nenosiri la faili"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Expand group"
+msgstr "Panua kikundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Collapse group"
+msgstr "Kunja kikundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:125
+msgid "Group menu"
+msgstr "Menyu ya kikundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "New accounts land here"
+msgstr "Akaunti mpya zinawekwa hapa"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "Drop accounts here"
+msgstr "Dondosha akaunti hapa"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityLine.tsx:36
+msgid "{bytes} bytes, {value2} is the most the chain holds"
+msgstr "baiti {bytes}, {value2} ndiyo upeo unaohifadhiwa na mnyororo"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:44
+msgid "Automatic"
+msgstr "Otomatiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:45
+msgid "Manual"
+msgstr "Ya mkono"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:157
+msgid "Fill in at least one field, or clear the identity instead"
+msgstr "Jaza angalau sehemu moja, au futa utambulisho badala yake"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:159
+#: src/accounts/VerifyIdentity.tsx:311
+msgid "The record needs a display name"
+msgstr "Rekodi inahitaji jina la kuonyesha"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:162
+msgid "{value1} is longer than {value2} bytes"
+msgstr "{value1} ina urefu wa zaidi ya baiti {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:178
+#: src/accounts/VerifyIdentity.tsx:267
+msgid "On chain identity"
+msgstr "Utambulisho kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:185
+msgid "{amount} {symbol} deposit, returned when the identity is cleared"
+msgstr "Amana ya {amount} {symbol}, inarejeshwa utambulisho ukifutwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:198
+msgid "Changing any field drops the judgement this identity already has. It has to be checked again."
+msgstr "Kubadilisha sehemu yoyote kunafuta tathmini ambayo utambulisho huu tayari unayo. Itabidi ukaguliwe tena."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:202
+msgid "Anyone can read this."
+msgstr "Mtu yeyote anaweza kusoma hii."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:210
+msgid "No registrar takes a manual request on this chain. What goes on here is still public and still costs the deposit, there is simply nobody to ask about it from this tab."
+msgstr "Hakuna msajili anayepokea maombi ya mkono kwenye mnyororo huu. Kinachoandikwa hapa bado ni cha umma na bado kinagharimu amana, ila hakuna wa kumuomba kutoka kichupo hiki."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:215
+msgid "Checking"
+msgstr "Ukaguzi"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:228
+msgid "Ask this registrar to check it in the same signature"
+msgstr "Omba msajili huyu aukague katika sahihi hiyohiyo"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:235
+msgid "The request goes on chain beside it, and the {amount} {symbol} is paid whatever the registrar decides. Both calls land together or neither does."
+msgstr "Ombi linaenda kwenye mnyororo pamoja nalo, na {amount} {symbol} zinalipwa bila kujali uamuzi wa msajili. Miito yote miwili inafaulu pamoja au haifaulu kabisa."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:239
+msgid "Registrar {pending} was already asked, and a paid request outlives an edit, so what you write here is what it looks at."
+msgstr "Msajili {pending} tayari aliombwa, na ombi lililolipiwa linadumu hata baada ya hariri, kwa hivyo utakachoandika hapa ndicho atakachokagua."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:243
+msgid "No request goes on chain. Asking later is another signature, at whatever the registrar charges then."
+msgstr "Hakuna ombi linaloenda kwenye mnyororo. Kuomba baadaye kutahitaji sahihi nyingine, kwa ada atakayotoza msajili wakati huo."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:290
+msgid "{name} goes back to being an address with nothing attached, and the {amount} {symbol} deposit is released. Anything that gates on a checked identity stops letting this account through."
+msgstr "{name} inarudi kuwa anwani isiyo na utambulisho, na amana ya {amount} {symbol} inaachiliwa. Chochote kinachohitaji utambulisho uliokaguliwa kitaacha kuruhusu akaunti hii."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityVerdict.tsx:25
+msgid "{value}, so this account clears the identity standard"
+msgstr "{value}, kwa hivyo akaunti hii inakidhi kiwango cha utambulisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:26
+msgid "{over} of {total} done, {value3}"
+msgstr "{over} kati ya {total} zimekamilika, {value3}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed, {going} still going"
+msgstr "{failed} kati ya {total} zimeshindwa, {going} bado zinaendelea"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed"
+msgstr "{failed} kati ya {total} zimeshindwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:75
+#: src/accounts/JudgeModal.tsx:193
+msgid "This account is not a registrar on this chain"
+msgstr "Akaunti hii si msajili kwenye mnyororo huu"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:77
+msgid "That account has no identity to judge"
+msgstr "Akaunti hiyo haina utambulisho wa kutathmini"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "Signing as registrar {index}"
+msgstr "Unasaini kama msajili {index}"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "This account is not a registrar"
+msgstr "Akaunti hii si msajili"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:108
+msgid "Nothing on chain for this account, so there is nothing to judge."
+msgstr "Hakuna chochote kwenye mnyororo kwa akaunti hii, kwa hivyo hakuna cha kutathmini."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:112
+msgid "An identity with every field empty. There is nothing here to check."
+msgstr "Utambulisho ambao kila sehemu ni tupu. Hakuna cha kukagua hapa."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:129
+msgid "Your fee"
+msgstr "Ada yako"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Not paid"
+msgstr "Haijalipwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Paid"
+msgstr "Imelipwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:146
+#: src/accounts/JudgeModal.tsx:151
+#: src/accounts/VerifyIdentity.tsx:186
+msgid "Judgement"
+msgstr "Tathmini"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:218
+msgid "Fee"
+msgstr "Ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:221
+msgid "charges {amount} {symbol} today"
+msgstr "anatoza {amount} {symbol} leo"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:224
+msgid "Whoever asks this registrar reserves the fee with the request, and it is handed over when the judgement lands. Zero makes the work free."
+msgstr "Yeyote anayemuomba msajili huyu anahifadhi ada pamoja na ombi, na inakabidhiwa tathmini inapowasilishwa. Sifuri hufanya huduma kuwa bure."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:47
+msgid "Set an identity first, there is nothing to check yet"
+msgstr "Weka utambulisho kwanza, bado hakuna cha kukagua"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:48
+msgid "This chain has no registrar to ask"
+msgstr "Mnyororo huu hauna msajili wa kuomba"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:57
+msgid "Withdraw it"
+msgstr "Ondoa ombi"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:71
+msgid "Registrar {pending} is being paid to check this identity. Withdrawing takes the fee back and leaves the identity as it is."
+msgstr "Msajili {pending} analipwa kukagua utambulisho huu. Kuondoa ombi kunarejesha ada na kuacha utambulisho ulivyo."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:76
+msgid "The registrar checks that the handles on this identity are yours, then records that on chain. The fee is reserved with this signature and only handed over when the judgement lands."
+msgstr "Msajili anakagua kuwa akaunti za mitandao kwenye utambulisho huu ni zako, kisha anarekodi hilo kwenye mnyororo. Ada inahifadhiwa kwa sahihi hii na inalipwa tu tathmini inapowasilishwa."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:81
+msgid "This identity claims no X, Telegram or Discord handle, so there is nothing to check."
+msgstr "Utambulisho huu haudai akaunti yoyote ya X, Telegram au Discord, kwa hivyo hakuna cha kukagua."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:85
+msgid "Claiming {channels}."
+msgstr "Inadai {channels}."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:91
+msgid "Registrar {registrar} has already checked this one."
+msgstr "Msajili {registrar} tayari amekagua hii."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:99
+msgid "No registrar takes a manual request on this chain, so there is nobody to ask here."
+msgstr "Hakuna msajili anayepokea maombi ya mkono kwenye mnyororo huu, kwa hivyo hakuna wa kuomba hapa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:52
+msgid "Enter a 0x contract address"
+msgstr "Weka anwani ya mkataba ya 0x"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:54
+msgid "Already listed. It appears once an account holds a balance."
+msgstr "Tayari imeorodheshwa. Inaonekana mara akaunti inapokuwa na salio."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:56
+msgid "Already added"
+msgstr "Tayari imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:58
+msgid "No ERC-20 token at this address"
+msgstr "Hakuna tokeni ya ERC-20 kwenye anwani hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:71
+#: src/accounts/TokenBalancesModal.tsx:72
+msgid "Manage tokens"
+msgstr "Dhibiti tokeni"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:82
+msgid "Add any ERC-20 token by contract address. Tokens you add show on all your accounts."
+msgstr "Ongeza tokeni yoyote ya ERC-20 kwa anwani ya mkataba. Tokeni unazoongeza zinaonekana kwenye akaunti zako zote."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:86
+msgid "Contract address"
+msgstr "Anwani ya mkataba"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:116
+msgid "{count} decimals"
+msgstr "desimali {count}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:141
+msgid "Anyone can deploy a token under any name. Only add contracts you trust."
+msgstr "Mtu yeyote anaweza kuchapisha tokeni kwa jina lolote. Ongeza mikataba unayoiamini pekee."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:145
+msgid "Added tokens"
+msgstr "Tokeni zilizoongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:147
+msgid "No custom tokens added."
+msgstr "Hakuna tokeni maalum zilizoongezwa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:171
+msgid "Unavailable contract"
+msgstr "Mkataba haupatikani"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:176
+#: src/accounts/TokenBalancesModal.tsx:112
+msgid "Copy contract address"
+msgstr "Nakili anwani ya mkataba"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:192
+#: src/accounts/ManageTokensPage.tsx:197
+msgid "Remove {label}"
+msgstr "Ondoa {label}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:41
+msgid "Enter at least two different signatory addresses and a threshold within their count"
+msgstr "Weka angalau anwani mbili tofauti za watiaji sahihi na kizingiti kisichozidi idadi yao"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:45
+msgid "That multisig is already in the wallet"
+msgstr "Akaunti hiyo ya sahihi nyingi tayari ipo kwenye pochi"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:56
+msgid "Multisig added"
+msgstr "Akaunti ya sahihi nyingi imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:60
+msgid "Add multisig"
+msgstr "Ongeza akaunti ya sahihi nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:73
+msgid "Signatories"
+msgstr "Watiaji sahihi"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:78
+msgid "Signatory {value}"
+msgstr "Mtiaji sahihi {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:89
+msgid "Remove signatory {value}"
+msgstr "Ondoa mtiaji sahihi {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:101
+msgid "Add signatory"
+msgstr "Ongeza mtiaji sahihi"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:106
+msgid "Threshold"
+msgstr "Kizingiti"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:123
+msgid "The address appears once the signatories and threshold add up"
+msgstr "Anwani inaonekana mara watiaji sahihi na kizingiti vinapokamilika"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:127
+msgid "Sending starts with one signatory here and runs once enough of the others have signed. A multisig with no signatory here only holds and receives."
+msgstr "Kutuma huanza na mtiaji sahihi mmoja hapa na kutekelezwa mara idadi ya kutosha ya wengine wanaposaini. Akaunti ya sahihi nyingi isiyo na mtiaji sahihi hapa hushikilia na kupokea pekee."
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:29
+msgid "The two new passwords do not match"
+msgstr "Manenosiri mawili mapya hayalingani"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:36
+msgid "That password could not be changed"
+msgstr "Nenosiri hilo halikuweza kubadilishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:40
+msgid "Password changed"
+msgstr "Nenosiri limebadilishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:45
+msgid "Current password"
+msgstr "Nenosiri la sasa"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:53
+msgid "New password"
+msgstr "Nenosiri jipya"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:61
+msgid "Repeat new password"
+msgstr "Rudia nenosiri jipya"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:58
+msgid "Not in this wallet"
+msgstr "Haipo kwenye pochi hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:78
+msgid "Nothing is waiting. A call this multisig starts shows up here until enough signatories have put their name to it."
+msgstr "Hakuna kinachosubiri. Mwito unaoanzishwa na akaunti hii ya sahihi nyingi huonekana hapa hadi watiaji sahihi wa kutosha waweke sahihi zao."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:182
+msgid "Those bytes are not a call"
+msgstr "Baiti hizo si mwito"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:205
+msgid "{value1} of {threshold} signed"
+msgstr "{value1} kati ya {threshold} wamesaini"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:210
+msgid "Copy the call hash"
+msgstr "Nakili hashi ya mwito"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:225
+msgid "Nobody has shown this wallet what that hash stands for. Whoever started it can copy the call data across."
+msgstr "Hakuna aliyeionyesha pochi hii hashi hiyo inamaanisha nini. Aliyeanzisha mwito anaweza kunakili data ya mwito."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:243
+msgid "started it"
+msgstr "alianzisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:250
+msgid "Holding {amount} {symbol} from whoever started it, until it lands or is called off"
+msgstr "Inashikilia {amount} {symbol} kutoka kwa aliyeanzisha, hadi itekelezwe au ifutwe"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:255
+msgid "Call data"
+msgstr "Data ya mwito"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:271
+msgid "Read it"
+msgstr "Soma"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Run it"
+msgstr "Tekeleza"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Sign and run it"
+msgstr "Saini na tekeleza"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Add my signature"
+msgstr "Ongeza sahihi yangu"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:289
+msgid "You have signed this one. It runs once the rest have."
+msgstr "Umesaini hili. Litatekelezwa mara wengine watakaposaini."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:293
+msgid "Copy the call data"
+msgstr "Nakili data ya mwito"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:297
+msgid "Call it off"
+msgstr "Simamisha mwito"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:35
+msgid "Enter the Numen address being acted for"
+msgstr "Weka anwani ya Numen inayowakilishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:39
+msgid "The wallet holds no account that could act as the proxy"
+msgstr "Pochi haina akaunti inayoweza kutenda kama mwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:45
+msgid "An account cannot be its own proxy"
+msgstr "Akaunti haiwezi kuwa mwakilishi wake yenyewe"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:55
+msgid "Proxied account added"
+msgstr "Akaunti inayowakilishwa imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:59
+msgid "Add proxied account"
+msgstr "Ongeza akaunti inayowakilishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:70
+msgid "Acting for"
+msgstr "Inawakilisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:77
+msgid "Acting through"
+msgstr "Kupitia"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:87
+msgid "The proxy has to have been granted on chain already. Nothing here checks that, and the chain rejects calls from a pairing it never saw."
+msgstr "Uwakilishi lazima uwe tayari umetolewa kwenye mnyororo. Hakuna kinachokagua hilo hapa, na mnyororo hukataa miito kutoka jozi isiyoitambua."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:55
+msgid "Enter the Numen or EVM address to act for this account"
+msgstr "Weka anwani ya Numen au EVM ya kuiwakilisha akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:57
+msgid "This account already has {maxProxies} proxies"
+msgstr "Akaunti hii tayari ina wawakilishi {maxProxies}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:72
+msgid "{deposit} {symbol} held on deposit"
+msgstr "{deposit} {symbol} zinashikiliwa kama amana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:84
+msgid "Proxy account"
+msgstr "Akaunti ya mwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:90
+msgid "Allowed to do"
+msgstr "Inaruhusiwa kufanya"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:95
+msgid "Proxy type"
+msgstr "Aina ya uwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:103
+msgid "{amount} {symbol} is reserved while this proxy stands, and returns when it is removed."
+msgstr "{amount} {symbol} zinahifadhiwa wakati uwakilishi huu upo, na zinarudi ukiondolewa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:151
+msgid "Nothing acts for {name}."
+msgstr "Hakuna kinachoiwakilisha {name}."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:156
+msgid "Proxy"
+msgstr "Mwakilishi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:48
+msgid "{kind} address"
+msgstr "Anwani ya {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:71
+msgid "Copy"
+msgstr "Nakili"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Show the {kind} QR code"
+msgstr "Onyesha msimbo wa QR wa {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Hide the {kind} QR code"
+msgstr "Ficha msimbo wa QR wa {kind}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Show QR code"
+msgstr "Onyesha msimbo wa QR"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Hide QR code"
+msgstr "Ficha msimbo wa QR"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+#: src/accounts/TokenBalancesModal.tsx:152
+#: src/accounts/TokenBalancesModal.tsx:157
+msgid "Receive {symbol}"
+msgstr "Pokea {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:179
+msgid "Receive from MetaMask or an EVM app"
+msgstr "Pokea kutoka MetaMask au programu ya EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:180
+msgid "For senders that only accept 0x addresses"
+msgstr "Kwa watumaji wanaokubali anwani za 0x pekee"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:191
+msgid "Check sender's network"
+msgstr "Kagua mtandao wa mtumaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/accounts/ReceiveModal.tsx:221
+#: src/accounts/ReceiveModal.tsx:248
+msgid "Back"
+msgstr "Rudi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:198
+msgid "Choose where the transfer comes from."
+msgstr "Chagua uhamisho unatoka wapi."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:202
+msgid "Numen network"
+msgstr "Mtandao wa Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:203
+msgid "MetaMask on Numen, Numen ERC-20 tokens, or bridge back from Base"
+msgstr "MetaMask kwenye Numen, tokeni za ERC-20 za Numen, au kurudisha kupitia daraja kutoka Base"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:208
+msgid "Ethereum, Base, other chains, or an exchange"
+msgstr "Ethereum, Base, minyororo mingine, au soko la ubadilishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:209
+msgid "ETH, USDC, exchange withdrawals, or any network outside Numen"
+msgstr "ETH, USDC, uondoaji kutoka masoko ya ubadilishaji, au mtandao wowote nje ya Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:218
+msgid "Numen-only 0x address"
+msgstr "Anwani ya 0x ya Numen pekee"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:233
+msgid "Numen only"
+msgstr "Numen pekee"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:234
+msgid "Valid on Numen network only. Funds sent on Ethereum, Base, or from exchanges are lost."
+msgstr "Halali kwenye mtandao wa Numen pekee. Fedha zinazotumwa kwenye Ethereum, Base, au kutoka masoko ya ubadilishaji zitapotea."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:236
+msgid "Not activated"
+msgstr "Haijawashwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:245
+msgid "Cannot receive from other networks"
+msgstr "Haiwezi kupokea kutoka mitandao mingine"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:257
+msgid "Do not use this account outside Numen"
+msgstr "Usitumie akaunti hii nje ya Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:260
+msgid "{name} is a native Numen account and has no key on Ethereum, Base, or other EVM chains."
+msgstr "{name} ni akaunti asilia ya Numen na haina ufunguo kwenye Ethereum, Base, au minyororo mingine ya EVM."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:269
+msgid "Permanent loss on other chains"
+msgstr "Upotevu wa kudumu kwenye minyororo mingine"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:271
+msgid "Transfers sent to its derived 0x on Base, Ethereum, or from an exchange cannot be recovered."
+msgstr "Uhamisho unaotumwa kwenye anwani yake ya 0x inayotokana nayo kwenye Base, Ethereum, au kutoka soko la ubadilishaji hauwezi kurejeshwa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:278
+msgid "Use a standard EVM wallet instead"
+msgstr "Tumia pochi ya kawaida ya EVM badala yake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:280
+msgid "Connect MetaMask or Rabby and receive with its 0x address."
+msgstr "Unganisha MetaMask au Rabby kisha upokee kwa anwani yake ya 0x."
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:67
+msgid "The rows come to more than this account can send, fee included"
+msgstr "Jumla ya mistari inazidi kiasi ambacho akaunti hii inaweza kutuma, ikiwemo ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:75
+msgid "Batch send"
+msgstr "Tuma kwa pamoja"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:82
+#: src/accounts/SendModal.tsx:160
+#: src/accounts/TokenSendModal.tsx:109
+msgid "Needs any {threshold} of {value2} signatures"
+msgstr "Inahitaji sahihi {threshold} zozote kati ya {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:100
+#: src/accounts/SendModal.tsx:179
+msgid "transferable {transferable} {symbol}"
+msgstr "kinachohamishika {transferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:145
+msgid "Remove row {value}"
+msgstr "Ondoa mstari {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:167
+msgid "{count, plural, =1 {1 payment} other {{count} payments}}, adding up to"
+msgstr "{count, plural, one {Malipo 1} other {Malipo {count}}}, yenye jumla ya"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:35
+msgid "Batch"
+msgstr "Kwa pamoja"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:133
+msgid "Enter an amount within the transferable balance, fee included"
+msgstr "Weka kiasi ndani ya salio linaloweza kuhamishwa, ikiwemo ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:138
+msgid "A new account needs {amount} {symbol} to exist"
+msgstr "Akaunti mpya inahitaji {amount} {symbol} ili kuwepo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:183
+#: src/accounts/SendModal.tsx:153
+#: src/accounts/TokenBalancesModal.tsx:135
+#: src/accounts/TokenBalancesModal.tsx:144
+msgid "Send {symbol}"
+msgstr "Tuma {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:168
+#: src/accounts/TokenSendModal.tsx:125
+msgid "Unlocks this account for one transfer"
+msgstr "Inafungua akaunti hii kwa uhamisho mmoja"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:191
+msgid "needs {amount} to start"
+msgstr "inahitaji {amount} kuanza"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:211
+msgid "Send the full balance, closing this account"
+msgstr "Tuma salio lote na ufunge akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:22
+msgid "Sign"
+msgstr "Saini"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:23
+msgid "Verify"
+msgstr "Thibitisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:90
+msgid "This wallet holds no key that could sign it"
+msgstr "Pochi hii haina ufunguo unaoweza kusaini hili"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:94
+msgid "Write the message this account is putting its name to"
+msgstr "Andika ujumbe ambao akaunti hii inatia sahihi"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:113
+msgid "That account would not sign it"
+msgstr "Akaunti hiyo haikusaini"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:125
+msgid "Sign it"
+msgstr "Saini"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:147
+#: src/accounts/SignModal.tsx:232
+msgid "Signed by"
+msgstr "Imesainiwa na"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:157
+#: src/accounts/SignModal.tsx:242
+msgid "Message"
+msgstr "Ujumbe"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:161
+msgid "Whatever this account is saying"
+msgstr "Chochote ambacho akaunti hii inasema"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:172
+#: src/accounts/SignModal.tsx:256
+msgid "Signature"
+msgstr "Sahihi"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:173
+msgid "Copy the signature"
+msgstr "Nakili sahihi"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:178
+msgid "Whoever you hand this to needs the message and {address} as well, since a signature on its own says nothing."
+msgstr "Mtu unayempa hii anahitaji ujumbe na {address} pia, kwani sahihi peke yake haisemi chochote."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:216
+msgid "That signature could not be read"
+msgstr "Sahihi hiyo haikuweza kusomeka"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:223
+msgid "Verify a message"
+msgstr "Thibitisha ujumbe"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:225
+msgid "Check it"
+msgstr "Kagua"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:246
+msgid "The message, exactly as it was signed"
+msgstr "Ujumbe, haswa jinsi ulivyosainiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:275
+msgid "That address signed that message, over {crypto}"
+msgstr "Anwani hiyo ilisaini ujumbe huo, kupitia {crypto}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:276
+msgid "That address did not sign that message"
+msgstr "Anwani hiyo haikusaini ujumbe huo"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:71
+#: src/accounts/SignerPicker.tsx:80
+msgid "{label} shared no accounts"
+msgstr "{label} haikushiriki akaunti yoyote"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:87
+#: src/accounts/SignerPicker.tsx:91
+msgid "{label} refused the connection"
+msgstr "{label} ilikataa muunganisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:101
+msgid "No signing account or browser extension found"
+msgstr "Hakuna akaunti ya kusaini au kiendelezi cha kivinjari kilichopatikana"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:102
+msgid "Needs a Numen account or Substrate extension"
+msgstr "Inahitaji akaunti ya Numen au kiendelezi cha Substrate"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:166
+msgid "Browser extensions"
+msgstr "Viendelezi vya kivinjari"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:63
+msgid "Enter a Numen address"
+msgstr "Weka anwani ya Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:68
+msgid "That account is already on the list"
+msgstr "Akaunti hiyo tayari ipo kwenye orodha"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:72
+msgid "A name is at most {value} bytes"
+msgstr "Jina lina upeo wa baiti {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:86
+msgid "Add the account to the list before signing"
+msgstr "Ongeza akaunti kwenye orodha kabla ya kusaini"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:90
+msgid "This account has no identity of its own for a sub to hang off"
+msgstr "Akaunti hii haina utambulisho wake yenyewe wa kuunganisha akaunti ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:104
+msgid "{holding} {symbol} held while the list stands"
+msgstr "{holding} {symbol} zinashikiliwa wakati orodha ipo"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:116
+msgid "Each of these reads as this account's name over its own, and passes the identity standard on this account's record. The whole list goes up in one call, so nothing changes until it is signed."
+msgstr "Kila mojawapo ya hizi inasomeka kwa jina la akaunti hii juu ya jina lake, na inakidhi kiwango cha utambulisho kupitia rekodi ya akaunti hii. Orodha nzima inawasilishwa kwa mwito mmoja, kwa hivyo hakuna kinachobadilika hadi isainiwe."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:121
+msgid "This account has no identity of its own yet, and a sub has nothing to hang off without one."
+msgstr "Akaunti hii bado haina utambulisho wake, na akaunti ndogo haiwezi kuunganishwa bila huo."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:136
+msgid "Remove {value}"
+msgstr "Ondoa {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:147
+msgid "Add an account"
+msgstr "Ongeza akaunti"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:149
+msgid "Called"
+msgstr "Inaitwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:153
+msgid "Payouts"
+msgstr "Malipo"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:200
+msgid "Reject it"
+msgstr "Kataa"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:64
+msgid "Token balances"
+msgstr "Salio la tokeni"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:88
+msgid "{name} holds none of the tokens the wallet shows."
+msgstr "{name} haina yoyote kati ya tokeni zinazoonyeshwa na pochi."
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:125
+msgid "Imported"
+msgstr "Imeingizwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:136
+#: src/accounts/types.ts:9
+msgid "Watch only account"
+msgstr "Akaunti ya kuangalia tu"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+#: src/accounts/TokenFields.tsx:50
+msgid "Token"
+msgstr "Tokeni"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+msgid "holds {tokenAmount} {symbol}"
+msgstr "ina {tokenAmount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:114
+msgid "That is the address sending it"
+msgstr "Hiyo ndiyo anwani inayotuma"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:118
+msgid "That is the token's own contract. Anything sent there is gone for good"
+msgstr "Huo ni mkataba wa tokeni yenyewe. Chochote kitakachotumwa hapo kitapotea milele"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:78
+msgid "Enter a Numen or EVM address other than the sender and the token"
+msgstr "Weka anwani ya Numen au EVM tofauti na mtumaji na tokeni"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:79
+msgid "Enter an EVM address other than the sender and the token"
+msgstr "Weka anwani ya EVM tofauti na mtumaji na tokeni"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:89
+msgid "More than this account holds"
+msgstr "Zaidi ya kiasi ambacho akaunti hii inashikilia"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:107
+msgid "{amount} {symbol} storage deposit"
+msgstr "Amana ya hifadhi ya {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:114
+msgid "Send {value}"
+msgstr "Tuma {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:31
+msgid "free, cancelled"
+msgstr "huru, imeghairiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:32
+msgid "free, losing side"
+msgstr "huru, upande ulioshindwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "{daySpan} left"
+msgstr "{daySpan} zimebaki"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "held by the conviction"
+msgstr "inashikiliwa na msimamo"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:91
+msgid "{count} running"
+msgstr "{count} zinaendelea"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:103
+msgid "still running"
+msgstr "bado inaendelea"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:135
+msgid "Nothing is free to unlock yet"
+msgstr "Bado hakuna kipya cha kufungua"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:162
+#: src/accounts/VestingModal.tsx:157
+msgid "For"
+msgstr "Kwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:171
+msgid "No vote is locking anything here."
+msgstr "Hakuna kura inayofunga chochote hapa."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:174
+msgid "Each track locks its largest vote, not the sum."
+msgstr "Kila mkondo unafunga kura yake kubwa zaidi, si jumla yote."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:204
+msgid "votes taken back"
+msgstr "kura zimeondolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:221
+msgid "Unlocks {amount} {symbol} by taking back {takes, plural, =1 {1 vote} other {{takes} votes}}."
+msgstr "Inafungua {amount} {symbol} kwa kurudisha {takes, plural, one {kura 1} other {kura {takes}}}."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:225
+msgid "{after} {symbol} stays locked."
+msgstr "{after} {symbol} zinabaki zimefungwa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:71
+msgid "Seat"
+msgstr "Kiti"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:72
+#: src/accounts/ValidatorModal.tsx:478
+msgid "Session keys"
+msgstr "Funguo za kipindi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:76
+msgid "membership"
+msgstr "uanachama"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:77
+msgid "seats"
+msgstr "viti"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:78
+msgid "session keys"
+msgstr "funguo za kipindi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:79
+msgid "identity"
+msgstr "utambulisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:80
+msgid "cooldown"
+msgstr "muda wa kusubiri"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:81
+msgid "balance"
+msgstr "salio"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:89
+#: src/accounts/VestingModal.tsx:276
+msgid "block {value1}{value2}"
+msgstr "kitalu {value1}{value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:136
+#: src/accounts/ValidatorModal.tsx:156
+msgid "Validator seat"
+msgstr "Kiti cha mthibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:195
+msgid "not in the set"
+msgstr "haipo kwenye kundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already queued"
+msgstr "tayari ipo kwenye foleni"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already in the set"
+msgstr "tayari ipo kwenye kundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:197
+msgid "{value1} of {value2} taken"
+msgstr "{value1} kati ya {value2} vimechukuliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "replace under Session keys"
+msgstr "badilisha chini ya Funguo za kipindi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "none, set them under Session keys"
+msgstr "hakuna, ziweke chini ya Funguo za kipindi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:200
+msgid "clears the standard"
+msgstr "inakidhi kiwango"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:201
+msgid "does not clear the standard"
+msgstr "haikidhi kiwango"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:204
+msgid "through {blockAt}"
+msgstr "hadi {blockAt}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:205
+msgid "{balance}, {coins} needed"
+msgstr "{balance}, {coins} zinahitajika"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Leave the set"
+msgstr "Ondoka kwenye kundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Join the set"
+msgstr "Jiunge na kundi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+#: src/accounts/ValidatorModal.tsx:276
+msgid "stake"
+msgstr "dhamana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "exempt"
+msgstr "imesamehewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "non-exempt"
+msgstr "haijasamehewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:247
+msgid "locked until"
+msgstr "imefungwa hadi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:248
+msgid "votes from"
+msgstr "inapiga kura kuanzia"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid "Have the node online with its session keys by "
+msgstr "Hakikisha nodi ipo mtandaoni na funguo zake za kipindi kufikia "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid ". Missing one session's heartbeat gets this account kicked."
+msgstr ". Kukosa ishara ya uhai ya kipindi kimoja kutasababisha akaunti hii kuondolewa."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "{coins} locked"
+msgstr "{coins} zimefungwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "none locked"
+msgstr "hakuna zilizofungwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:278
+msgid "heartbeat"
+msgstr "ishara ya uhai"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "received this session"
+msgstr "imepokelewa kipindi hiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "none yet this session"
+msgstr "bado hakuna kipindi hiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "leaving takes effect"
+msgstr "kuondoka kunaanza kutumika"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "at once"
+msgstr "mara moja"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:283
+#: src/accounts/VestingModal.tsx:211
+#: src/accounts/VestingModal.tsx:357
+msgid "unlocks"
+msgstr "inafunguka"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:288
+msgid "Nothing unlocks the stake before {until}. Joining again before then locks it for {duration} from that day."
+msgstr "Hakuna kinachofungua dhamana kabla ya {until}. Kujiunga tena kabla ya hapo kunaifunga kwa {duration} kuanzia siku hiyo."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:302
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Add stake"
+msgstr "Ongeza dhamana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:303
+msgid "Exit"
+msgstr "Ondoka"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:330
+msgid "Add at least {coins}"
+msgstr "Ongeza angalau {coins}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:331
+msgid "Leave enough for the fee and account deposit"
+msgstr "Acha kiasi cha kutosha kwa ada na amana ya akaunti"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:356
+msgid "Target stake"
+msgstr "Dhamana lengwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Amount to add"
+msgstr "Kiasi cha kuongeza"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Stake amount"
+msgstr "Kiasi cha dhamana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:366
+msgid "Could not estimate the fee"
+msgstr "Haikuweza kukadiria ada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum addition"
+msgstr "nyongeza ya chini"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum stake"
+msgstr "dhamana ya chini"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:370
+msgid "per weight unit"
+msgstr "kwa kipimo cha uzito"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:371
+msgid "available"
+msgstr "inayopatikana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:376
+msgid "Rejoining cancels the pending refund. "
+msgstr "Kujiunga tena kunafuta urejeshaji unaosubiri. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:377
+msgid "Your stake goes into escrow. Refunds become eligible {delay} after duties end."
+msgstr "Dhamana yako inawekwa kwenye hifadhi ya dhamana. Urejeshaji unastahili {delay} baada ya majukumu kuisha."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:392
+msgid "earliest session"
+msgstr "kipindi cha mapema zaidi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:395
+msgid "exit requested"
+msgstr "ombi la kuondoka"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "seat"
+msgstr "kiti"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "in escrow"
+msgstr "kwenye hifadhi ya dhamana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "refund"
+msgstr "urejeshaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "waiting for duties to end"
+msgstr "inasubiri majukumu yaishe"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "awaiting automatic payout"
+msgstr "inasubiri malipo otomatiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "eligible from {at}"
+msgstr "inastahili kuanzia {at}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "GRANDPA vote"
+msgstr "kura ya GRANDPA"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "recorded this session"
+msgstr "imerekodiwa kipindi hiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "none recorded yet"
+msgstr "bado hakuna iliyorekodiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "state proofs"
+msgstr "uthibitisho wa hali"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}, challenged"
+msgstr "{submitted} kati ya {total}, ina pingamizi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}"
+msgstr "{submitted} kati ya {total}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:409
+msgid "voting weight"
+msgstr "uzito wa kura"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:410
+msgid "reward weight"
+msgstr "uzito wa zawadi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "missed sessions"
+msgstr "vipindi vilivyokosekana"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "{offlineSessions} of {offlineThreshold}"
+msgstr "{offlineSessions} kati ya {offlineThreshold}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "estimated end"
+msgstr "kadirio la mwisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "on exit"
+msgstr "wakati wa kuondoka"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:427
+msgid "rejoin cooldown"
+msgstr "muda wa kusubiri kujiunga tena"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "earliest refund"
+msgstr "urejeshaji wa mapema zaidi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "nothing to refund"
+msgstr "hakuna cha kurejesha"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:432
+msgid "Keep your node online until all duties end. "
+msgstr "Weka nodi yako mtandaoni hadi majukumu yote yaishe. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:433
+msgid "Refunds are automatic. Finality and the payout queue can delay payment."
+msgstr "Urejeshaji ni otomatiki. Uthibitisho wa mwisho na foleni ya malipo vinaweza kuchelewesha malipo."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:470
+msgid "Paste the keys the node answered with"
+msgstr "Bandika funguo ambazo nodi ilijibu nazo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:471
+msgid "Paste the proof the node answered with"
+msgstr "Bandika uthibitisho ambao nodi ilijibu nao"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:493
+msgid "Registered now"
+msgstr "Zilizosajiliwa sasa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+#: src/accounts/ValidatorModal.tsx:500
+msgid "keys"
+msgstr "funguo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+msgid "reading the chain…"
+msgstr "inasoma mnyororo…"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:506
+msgid "Run on the validator node"
+msgstr "Tekeleza kwenye nodi ya mthibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:511
+msgid "Copy the command"
+msgstr "Nakili amri"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:515
+msgid "Keys"
+msgstr "Funguo"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:527
+msgid "Proof"
+msgstr "Uthibitisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:537
+msgid "Not a 0x hex string"
+msgstr "Si mfuatano wa hex unaoanza na 0x"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:541
+msgid "Pasted"
+msgstr "Imebandikwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid "The keys in use keep voting until "
+msgstr "Funguo zinazotumika zitaendelea kupiga kura hadi "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid ". Keep the node holding them running until then."
+msgstr ". Weka nodi yenye funguo hizo ikiendelea kufanya kazi hadi wakati huo."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:56
+msgid "Your sign-in lasts an hour. Sign too late and the registrar rejects your identity."
+msgstr "Kuingia kwako kunadumu kwa saa moja. Ukisaini kwa kuchelewa msajili anakataa utambulisho wako."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:180
+msgid "Sign fee"
+msgstr "Ada ya kusaini"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:194
+msgid "Reserve"
+msgstr "Hifadhi"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:212
+msgid "The site proved nothing for this channel"
+msgstr "Tovuti haikuthibitisha chochote kwa kituo hiki"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:221
+msgid "Nothing was proved"
+msgstr "Hakuna kilichothibitishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:244
+msgid "A sign in expired, verify that channel again"
+msgstr "Muda wa kuingia umeisha, thibitisha kituo hicho tena"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:254
+msgid "The identity was refused"
+msgstr "Utambulisho ulikataliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:285
+msgid "Sign ins here only work with the {network} endpoint."
+msgstr "Kuingia hapa kunafanya kazi na anwani ya {network} pekee."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:297
+msgid "The last check hasn't been judged yet. Wait for its verdict before you change anything. Whatever you sign until then never gets checked."
+msgstr "Ukaguzi wa mwisho bado haujatolewa uamuzi. Subiri uamuzi wake kabla ya kubadilisha chochote. Chochote utakachosaini kabla ya hapo hakitakaguliwa."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:302
+msgid "This replaces what is on chain now, so {fields} {count, plural, =1 {goes} other {go}} with it."
+msgstr "Hii inachukua nafasi ya kilichopo kwenye mnyororo sasa, kwa hivyo {fields} {count, plural, one {itaondoka} other {zitaondoka}} pamoja nacho."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:319
+msgid "The avatar needs an https address ending in .png, .jpg, .jpeg, .gif or .webp"
+msgstr "Picha ya wasifu inahitaji anwani ya https inayoishia na .png, .jpg, .jpeg, .gif au .webp"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:336
+msgid "Not verified"
+msgstr "Haijathibitishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:338
+msgid "Removed when you sign"
+msgstr "Itaondolewa ukisaini"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:339
+msgid "Verified as {stood}"
+msgstr "Imethibitishwa kama {stood}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:341
+msgid "Needs this account's key"
+msgstr "Inahitaji ufunguo wa akaunti hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:345
+msgid "Expired"
+msgstr "Muda umeisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:346
+msgid "None"
+msgstr "Hakuna"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Waiting for {name}…"
+msgstr "Inasubiri {name}…"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Verify with {name}"
+msgstr "Thibitisha kwa {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:360
+msgid "On chain"
+msgstr "Kwenye mnyororo"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:362
+msgid "Sign-in"
+msgstr "Kuingia"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:366
+msgid "Sign within"
+msgstr "Saini ndani ya"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:368
+msgid "{minutes} min"
+msgstr "dakika {minutes}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:384
+msgid "Remove {name}"
+msgstr "Ondoa {name}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:398
+msgid "Your {providers} {count, plural, =1 {sign in runs} other {sign ins run}} out within {minutes} min. If the identity lands after that, it's rejected in a way an edit won't undo. Verify again before you sign."
+msgstr "Kwa {providers}, {count, plural, one {kipindi cha kuingia kinaisha} other {vipindi vya kuingia vinaisha}} ndani ya dakika {minutes}. Utambulisho ukiwasilishwa baada ya hapo, utakataliwa na mabadiliko hayataweza kuurekebisha. Thibitisha tena kabla ya kusaini."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:404
+msgid "Nobody on this chain checks sign ins automatically yet."
+msgstr "Bado hakuna anayekagua uingiaji otomatiki kwenye mnyororo huu."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:408
+msgid "Every channel is off this record, so there is nothing left to sign. Clear on chain identity in the account menu takes the whole identity down."
+msgstr "Kila kituo kimeondolewa kwenye rekodi hii, kwa hivyo hakuna kilichobaki kusaini. Futa utambulisho kwenye mnyororo kwenye menyu ya akaunti huondoa utambulisho wote."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:383
+#: src/accounts/VestingModal.tsx:47
+msgid "Unlock"
+msgstr "Fungua"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:48
+msgid "Grant"
+msgstr "Panga"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:52
+msgid "unlocked"
+msgstr "imefunguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:53
+msgid "unlockable"
+msgstr "inaweza kufunguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:54
+msgid "still vesting"
+msgstr "bado kwa awamu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:130
+msgid "block {value}"
+msgstr "kitalu {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:134
+msgid "{block}, fully vested"
+msgstr "{block}, imekomaa kikamilifu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:146
+msgid "Nothing new to unlock"
+msgstr "Hakuna kipya cha kufungua"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:164
+msgid "Nothing is vesting on this account."
+msgstr "Hakuna utoaji kwa awamu kwenye akaunti hii."
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:170
+msgid "Unlockable"
+msgstr "Kinachoweza kufunguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:171
+msgid "Still vesting"
+msgstr "Bado kwa awamu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:185
+msgid "{done} vested"
+msgstr "{done} imekomaa"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:212
+msgid "{amount} a day"
+msgstr "{amount} kwa siku"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:216
+#: src/accounts/VestingModal.tsx:359
+msgid "ends"
+msgstr "inaisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:282
+msgid "A grant has to be at least {shown}"
+msgstr "Ruzuku ya awamu lazima iwe angalau {shown}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:284
+msgid "More than this account can send"
+msgstr "Zaidi ya kiasi ambacho akaunti hii inaweza kutuma"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:285
+msgid "Say how many days it unlocks over"
+msgstr "Taja siku ngapi itachukua kufunguka"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:307
+#: src/accounts/VestingModal.tsx:294
+msgid "Grant a vesting schedule"
+msgstr "Panga ratiba ya utoaji kwa awamu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:313
+msgid "this account, locking its own balance"
+msgstr "akaunti hii, ikifunga salio lake yenyewe"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:320
+msgid "{shown} to send"
+msgstr "{shown} za kutuma"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:326
+msgid "Unlocks over"
+msgstr "Inafunguka ndani ya"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:327
+msgid "ends at block {value}"
+msgstr "inaisha kwenye kitalu {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:332
+msgid "days"
+msgstr "siku"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "Starts at block"
+msgstr "Inaanza kwenye kitalu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "now is {value}"
+msgstr "sasa ni {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:355
+msgid "starts"
+msgstr "inaanza"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:357
+msgid "{shown} a day"
+msgstr "{shown} kwa siku"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:12
+msgid "signed"
+msgstr "imesainiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:13
+msgid "sent to the network"
+msgstr "imetumwa kwenye mtandao"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:14
+msgid "in a block"
+msgstr "kwenye kitalu"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:15
+msgid "final"
+msgstr "mwisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:20
+msgid "Signing"
+msgstr "Inasaini"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:21
+msgid "Broadcasting"
+msgstr "Inasambaza"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:22
+msgid "Being included"
+msgstr "Inajumuishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:28
+#: src/accounts/activity.ts:29
+msgid "Transfer confirmed"
+msgstr "Uhamisho umethibitishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:30
+msgid "EVM balance claimed"
+msgstr "Salio la EVM limedaiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:31
+msgid "Funds claimed"
+msgstr "Fedha zimedaiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:32
+msgid "Token transfer confirmed"
+msgstr "Uhamisho wa tokeni umethibitishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:33
+msgid "Votes delegated"
+msgstr "Kura zimekasimiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:34
+msgid "Delegation ended"
+msgstr "Ukasimishaji umeisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:35
+msgid "Proxy added"
+msgstr "Mwakilishi ameongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:36
+msgid "Proxy removed"
+msgstr "Mwakilishi ameondolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:37
+msgid "Identity registered"
+msgstr "Utambulisho umesajiliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:38
+msgid "Identity cleared"
+msgstr "Utambulisho umefutwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:39
+msgid "Registrar asked"
+msgstr "Msajili ameombwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:40
+msgid "Judgement recorded"
+msgstr "Tathmini imerekodiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:41
+msgid "Request withdrawn"
+msgstr "Ombi limeondolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:42
+msgid "Judgement fee set"
+msgstr "Ada ya tathmini imewekwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:43
+msgid "Session keys registered"
+msgstr "Funguo za kipindi zimesajiliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:44
+#: src/accounts/activity.ts:45
+msgid "Queued for the validator set"
+msgstr "Ipo kwenye foleni ya kundi la wathibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:46
+msgid "Validator bond increased"
+msgstr "Dhamana ya mthibitishaji imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:47
+msgid "Leaving the validator set"
+msgstr "Inaondoka kwenye kundi la wathibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:48
+msgid "Vote counted"
+msgstr "Kura imehesabiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:49
+#: src/accounts/activity.ts:50
+msgid "Vote taken back"
+msgstr "Kura imeondolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:51
+msgid "Balance unlocked"
+msgstr "Salio limefunguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:52
+msgid "Decision deposit placed"
+msgstr "Amana ya uamuzi imewekwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:53
+msgid "Treasury spend paid"
+msgstr "Matumizi ya hazina yamelipwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:54
+msgid "Submission deposit returned"
+msgstr "Amana ya uwasilishaji imerejeshwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:55
+msgid "Decision deposit returned"
+msgstr "Amana ya uamuzi imerejeshwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:56
+msgid "Preimage cleared"
+msgstr "Data awali imefutwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:57
+#: src/accounts/activity.ts:58
+msgid "Signature added"
+msgstr "Sahihi imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:59
+msgid "Multisig call called off"
+msgstr "Mwito wa sahihi nyingi umesimamishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:60
+msgid "Sent as the proxied account"
+msgstr "Imetumwa kama akaunti inayowakilishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:61
+msgid "Sub accounts saved"
+msgstr "Akaunti ndogo zimehifadhiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:62
+msgid "Parent identity rejected"
+msgstr "Utambulisho wa akaunti kuu umekataliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:63
+#: src/accounts/activity.ts:64
+msgid "Vested balance unlocked"
+msgstr "Salio lililokomaa limefunguliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:65
+msgid "Vesting schedule granted"
+msgstr "Ratiba ya utoaji kwa awamu imepangwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:66
+msgid "Bounty proposed"
+msgstr "Tuzo imependekezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:67
+msgid "Curator role accepted"
+msgstr "Jukumu la msimamizi limekubaliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:68
+msgid "Bounty awarded"
+msgstr "Tuzo imetolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:69
+msgid "Bounty paid out"
+msgstr "Tuzo imelipwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:70
+msgid "Curator stood down"
+msgstr "Msimamizi amejiuzulu"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:71
+msgid "Bounty expiry extended"
+msgstr "Muda wa tuzo umeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:72
+msgid "Child bounty added"
+msgstr "Tuzo ndogo imeongezwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:73
+msgid "Child curator asked"
+msgstr "Msimamizi wa tuzo ndogo ameombwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:74
+msgid "Child curator role accepted"
+msgstr "Jukumu la msimamizi wa tuzo ndogo limekubaliwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:75
+msgid "Child bounty awarded"
+msgstr "Tuzo ndogo imetolewa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:76
+msgid "Child bounty paid out"
+msgstr "Tuzo ndogo imelipwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:77
+msgid "Child curator stood down"
+msgstr "Msimamizi wa tuzo ndogo amejiuzulu"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:78
+msgid "Child bounty closed"
+msgstr "Tuzo ndogo imefungwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:79
+msgid "Referendum opened"
+msgstr "Kura ya maoni imeanzishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:80
+msgid "Referendum text updated"
+msgstr "Maandishi ya kura ya maoni yamesasishwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:81
+msgid "All of it went through"
+msgstr "Yote yamefanikiwa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:163
+msgid "any {threshold} of {value2}"
+msgstr "{threshold} zozote kati ya {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:168
+msgid "Transfer"
+msgstr "Hamisha"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:173
+msgid "Transfer all"
+msgstr "Hamisha zote"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:174
+msgid "everything"
+msgstr "vyote"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:177
+msgid "Claim an EVM balance"
+msgstr "Dai salio la EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:179
+msgid "Claim from the EVM address"
+msgstr "Dai kutoka anwani ya EVM"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:214
+msgid "Set identity"
+msgstr "Weka utambulisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:235
+msgid "Set the sub accounts"
+msgstr "Weka akaunti ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:238
+msgid "none"
+msgstr "hakuna"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:239
+msgid "no name"
+msgstr "bila jina"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:247
+msgid "Take on a bounty"
+msgstr "Kubali kusimamia tuzo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:250
+msgid "Award a bounty"
+msgstr "Toa tuzo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:254
+msgid "Claim a bounty"
+msgstr "Dai tuzo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:258
+msgid "Extend a bounty"
+msgstr "Ongeza muda wa tuzo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:261
+msgid "Add a child bounty"
+msgstr "Ongeza tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:266
+msgid "Ask somebody to curate a child bounty"
+msgstr "Omba mtu kusimamia tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:275
+msgid "Take on a child bounty"
+msgstr "Kubali kusimamia tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:280
+msgid "Award a child bounty"
+msgstr "Toa tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:288
+msgid "Claim a child bounty"
+msgstr "Dai tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:293
+msgid "Stand down from a child bounty"
+msgstr "Jiuzulu kwenye tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:298
+msgid "Close a child bounty"
+msgstr "Funga tuzo ndogo"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:302
+#: src/accounts/activity.ts:304
+msgid "Unlock vested balance"
+msgstr "Fungua salio lililokomaa"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:311
+msgid "block {end}"
+msgstr "kitalu {end}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:317
+msgid "Clear identity"
+msgstr "Futa utambulisho"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:345
+msgid "Set session keys"
+msgstr "Weka funguo za kipindi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:349
+#: src/accounts/activity.ts:353
+msgid "Join the validator set"
+msgstr "Jiunge na kundi la wathibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:353
+msgid "Increase validator bond"
+msgstr "Ongeza dhamana ya mthibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:357
+msgid "Leave the validator set"
+msgstr "Ondoka kwenye kundi la wathibitishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:360
+msgid "Vote on referendum {poll}"
+msgstr "Piga kura kwenye kura ya maoni {poll}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:363
+msgid "abstain"
+msgstr "kujizuia"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:373
+#: src/accounts/activity.ts:378
+msgid "Take back the vote on {poll}"
+msgstr "Ondoa kura kwenye {poll}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:387
+msgid "Place the decision deposit"
+msgstr "Weka amana ya uamuzi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:389
+msgid "Pay out a treasury spend"
+msgstr "Lipa matumizi ya hazina"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:392
+msgid "Return the submission deposit"
+msgstr "Rejesha amana ya uwasilishaji"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:397
+msgid "Return the decision deposit"
+msgstr "Rejesha amana ya uamuzi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:401
+msgid "Clear a preimage"
+msgstr "Futa data awali"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:405
+msgid "Sign {value}"
+msgstr "Saini {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:408
+msgid "signatures"
+msgstr "sahihi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:414
+msgid "Sign a call this multisig has waiting"
+msgstr "Saini mwito unaosubiri wa akaunti hii ya sahihi nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:422
+msgid "Call off a multisig call"
+msgstr "Simamisha mwito wa sahihi nyingi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:427
+msgid "as"
+msgstr "kama"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:436
+msgid "Edit the text of referendum {poll}"
+msgstr "Hariri maandishi ya kura ya maoni {poll}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:446
+msgid "Nothing"
+msgstr "Hakuna"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:451
+msgid "{value} calls"
+msgstr "miito {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:469
+msgid "over {count} payouts"
+msgstr "kupitia malipo {count}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:476
+msgid "{size} accounts"
+msgstr "akaunti {size}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:503
+msgid "nothing"
+msgstr "hakuna"
+
+#. js-lingui-explicit-id
+#: src/accounts/bond.ts:23
+msgid "Target stake is below the current stake"
+msgstr "Dhamana lengwa iko chini ya dhamana ya sasa"
+
+#. js-lingui-explicit-id
+#: src/accounts/calls.ts:20
+msgid "Those bytes are some other call, not the one waiting here"
+msgstr "Baiti hizo ni mwito mwingine, si ule unaosubiri hapa"
+
+#. js-lingui-explicit-id
+#: src/accounts/extensions.ts:79
+msgid "That signing extension is no longer available"
+msgstr "Kiendelezi hicho cha kusaini hakipatikani tena"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:7
+msgid "No signatory of this multisig is in this wallet"
+msgstr "Hakuna mtiaji sahihi wa akaunti hii ya sahihi nyingi kwenye pochi hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:8
+msgid "The account it acts through is not in this wallet"
+msgstr "Akaunti inayotumiwa kuwakilisha haipo kwenye pochi hii"
+
+#. js-lingui-explicit-id
+#: src/accounts/useAccounts.ts:194
+msgid "No signing extension found"
+msgstr "Hakuna kiendelezi cha kusaini kilichopatikana"
+
+#. placeholder {0}: formatAmount(spend.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:75
+msgid "<0>{0} {symbol}</0> to <1/>"
+msgstr "<0>{0} {symbol}</0> kwa <1/>"
+
+#. placeholder {0}: account.name
+#. placeholder {1}: named || shorten(parent?.parent ?? '')
+#. placeholder {2}: facts && formatAmount(facts.subAccountDeposit, { precision: 2 })
+#: src/accounts/SubsModal.tsx:213
+msgid "<0>{0}</0> rejects <1>{1}</1>'s identity and takes their {2} {symbol} deposit as the penalty for it."
+msgstr "<0>{0}</0> inakataa utambulisho wa <1>{1}</1> na kuchukua amana yake ya {2} {symbol} kama adhabu."
+
+#: src/accounts/activity.ts:120
+msgid "added"
+msgstr "imeongezwa"
+
+#. placeholder {0}: shorten(derived.address)
+#. placeholder {1}: derived.signatories.length
+#: src/accounts/MultisigModal.tsx:119
+msgid "Address <0>{0}</0>, spendable by any {threshold} of {1}"
+msgstr "Anwani <0>{0}</0>, inayoweza kutumiwa na watiaji sahihi {threshold} wowote kati ya {1}"
+
+#: src/accounts/activity.ts:133
+msgid "adds authority"
+msgstr "inaongeza mamlaka"
+
+#: src/accounts/activity.ts:131
+msgid "adds registrar"
+msgstr "inaongeza msajili"
+
+#: src/accounts/activity.ts:135
+msgid "allocation"
+msgstr "mgawo"
+
+#: src/accounts/activity.ts:100
+msgid "amount"
+msgstr "kiasi"
+
+#: src/accounts/activity.ts:113
+msgid "bounty"
+msgstr "tuzo"
+
+#: src/accounts/activity.ts:125
+msgid "call"
+msgstr "mwito"
+
+#. placeholder {0}: shorten(call.callHash)
+#: src/accounts/PendingModal.tsx:208
+msgid "call hash <0>{0}</0>"
+msgstr "hashi ya mwito <0>{0}</0>"
+
+#: src/accounts/activity.ts:129
+msgid "cancels"
+msgstr "inaghairi"
+
+#: src/accounts/activity.ts:108
+msgid "checked for"
+msgstr "imekaguliwa kwa"
+
+#: src/accounts/activity.ts:105
+msgid "conviction"
+msgstr "msimamo"
+
+#: src/accounts/activity.ts:115
+msgid "curator"
+msgstr "msimamizi"
+
+#: src/accounts/activity.ts:117
+msgid "ends"
+msgstr "inaisha"
+
+#: src/accounts/activity.ts:116
+msgid "fee"
+msgstr "ada"
+
+#: src/accounts/activity.ts:107
+msgid "filled in"
+msgstr "imejazwa"
+
+#: src/accounts/activity.ts:103
+msgid "for"
+msgstr "kwa"
+
+#: src/accounts/activity.ts:119
+msgid "judgement"
+msgstr "tathmini"
+
+#: src/accounts/activity.ts:101
+msgid "keys"
+msgstr "funguo"
+
+#: src/accounts/activity.ts:130
+msgid "kills"
+msgstr "inafuta na kutaifisha"
+
+#: src/accounts/activity.ts:111
+msgid "max fee"
+msgstr "ada ya juu"
+
+#: src/accounts/activity.ts:114
+msgid "out of bounty"
+msgstr "kutoka tuzo"
+
+#: src/accounts/activity.ts:128
+msgid "paid"
+msgstr "imelipwa"
+
+#: src/accounts/activity.ts:109
+msgid "paid to"
+msgstr "imelipwa kwa"
+
+#. placeholder {0}: formatAmount(total, { precision: 2 })
+#. placeholder {1}: spends.length
+#: src/governance/ReferendumCard.tsx:70
+msgid "Pay <0>{0} {symbol}</0> over {1} payouts"
+msgstr "Lipa <0>{0} {symbol}</0> kwa awamu {1} za malipo"
+
+#. placeholder {0}: formatAmount(first.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:61
+msgid "Pay <0>{0} {symbol}</0> to <1/>"
+msgstr "Lipa <0>{0} {symbol}</0> kwa <1/>"
+
+#. placeholder {0}: amount(bounty.value)
+#. placeholder {1}: amount(bounty.fee)
+#: src/governance/BountyCard.tsx:144
+msgid "Pays <0>{0}</0>, of which <1>{1}</1> goes to the curator"
+msgstr "Inalipa <0>{0}</0>, ambapo <1>{1}</1> inaenda kwa msimamizi"
+
+#: src/accounts/activity.ts:124
+msgid "preimage"
+msgstr "data awali"
+
+#: src/accounts/activity.ts:122
+msgid "referendum"
+msgstr "kura ya maoni"
+
+#: src/accounts/activity.ts:110
+msgid "registrar"
+msgstr "msajili"
+
+#: src/accounts/activity.ts:136
+msgid "removes authority"
+msgstr "inaondoa mamlaka"
+
+#: src/accounts/activity.ts:132
+msgid "removes registrar"
+msgstr "inaondoa msajili"
+
+#: src/accounts/activity.ts:126
+msgid "signatures"
+msgstr "sahihi"
+
+#: src/accounts/activity.ts:123
+msgid "spend"
+msgstr "matumizi"
+
+#: src/accounts/activity.ts:112
+msgid "subs"
+msgstr "akaunti ndogo"
+
+#: src/accounts/activity.ts:134
+msgid "suffix"
+msgstr "kiambishi tamati"
+
+#: src/accounts/activity.ts:118
+msgid "target"
+msgstr "lengo"
+
+#: src/accounts/activity.ts:127
+msgid "title"
+msgstr "kichwa"
+
+#: src/accounts/activity.ts:102
+msgid "to"
+msgstr "kwa"
+
+#: src/governance/SpendCard.tsx:44
+msgid "To <0/>"
+msgstr "Kwa <0/>"
+
+#. placeholder {0}: SITE_NAMES[elsewhere.id]
+#. placeholder {1}: elsewhere.host
+#: src/accounts/VerifyIdentity.tsx:289
+msgid "To verify on {0}, go to <0>{1}</0>"
+msgstr "Ili kuthibitisha kwenye {0}, nenda <0>{1}</0>"
+
+#: src/accounts/activity.ts:104
+msgid "track"
+msgstr "mkondo"
+
+#: src/accounts/activity.ts:106
+msgid "type"
+msgstr "aina"
+
+#: src/accounts/activity.ts:121
+msgid "vote"
+msgstr "kura"

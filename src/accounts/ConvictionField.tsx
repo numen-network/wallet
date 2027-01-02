@@ -22,7 +22,7 @@ export function ConvictionField({
     label: conviction.periods
       ? i18n._('{weight}, locked {value2}', { weight: conviction.weight, value2: facts
             ? waitFor(conviction.periods * facts.voteLockingPeriod, facts.blockSeconds)
-            : 'while it stands' })
+            : i18n._('while it stands') })
       : i18n._('{weight}, no lock', { weight: conviction.weight }),
   }))
 

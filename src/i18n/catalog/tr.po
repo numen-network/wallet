@@ -1,0 +1,6032 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31 18:28+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: tr\n"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:96
+msgid "good link"
+msgstr "iyi bağlantı"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:97
+msgid "a slow link"
+msgstr "yavaş bağlantı"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:98
+msgid "a bad link"
+msgstr "kötü bağlantı"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:130
+msgid "{peers, plural, =1 {1 peer} other {{peers} peers}}"
+msgstr "{peers, plural, one {1 eş} other {{peers} eş}}"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:131
+msgid ", still catching up"
+msgstr ", senkronizasyon sürüyor"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:141
+msgid "RPC endpoint"
+msgstr "RPC uç noktası"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:142
+msgid "Nothing is connected, balances are invented"
+msgstr "Bağlı düğüm yok, bakiyeler yapay olarak üretildi"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:149
+msgid "{latency} ms"
+msgstr "{latency} ms"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:152
+#: src/App.tsx:153
+#: src/chain/EndpointModal.tsx:47
+msgid "Add an endpoint"
+msgstr "Uç nokta ekle"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:159
+msgid "No node is attached. Every balance on this page is made up"
+msgstr "Bağlı düğüm yok. Bu sayfadaki tüm bakiyeler yapaydır"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:161
+msgid "mock data"
+msgstr "örnek veri"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:197
+#: src/App.tsx:180
+msgid "Activity"
+msgstr "Etkinlik"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:203
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:204
+msgid "Governance"
+msgstr "Yönetişim"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:248
+msgid "Bridge"
+msgstr "Köprü"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:287
+msgid "That link doesn't name this chain"
+msgstr "Bu bağlantı bu zinciri belirtmiyor"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:302
+msgid "Group deleted"
+msgstr "Grup silindi"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:335
+#: src/ui/Footer.tsx:32
+msgid "Docs"
+msgstr "Belgeler"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:349
+msgid "This endpoint answers for a different chain."
+msgstr "Bu uç nokta farklı bir zincire yanıt veriyor."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:351
+msgid "Pick another endpoint from the header."
+msgstr "Üst menüden başka bir uç nokta seçin."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:374
+msgid "Total balance"
+msgstr "Toplam bakiye"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:375
+msgid "Transferable"
+msgstr "Aktarılabilir"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:376
+msgid "Locked"
+msgstr "Kilitli"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:369
+#: src/accounts/JudgeModal.tsx:100
+#: src/accounts/TokenBalancesModal.tsx:77
+#: src/App.tsx:381
+#: src/governance/MotionFields.tsx:130
+msgid "Account"
+msgstr "Hesap"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:386
+msgid "From JSON"
+msgstr "JSON'dan aktar"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:51
+#: src/accounts/MultisigModal.tsx:65
+#: src/App.tsx:391
+msgid "Multisig"
+msgstr "Çoklu imza"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:53
+#: src/accounts/ProxiedModal.tsx:64
+#: src/App.tsx:396
+msgid "Proxied"
+msgstr "Vekaletli"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:401
+msgid "Sign/Verify"
+msgstr "İmzala/Doğrula"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupField.tsx:11
+#: src/accounts/GroupField.tsx:16
+#: src/App.tsx:406
+msgid "Group"
+msgstr "Grup"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:417
+msgid "No accounts yet."
+msgstr "Henüz hesap yok."
+
+#. js-lingui-explicit-id
+#: src/App.tsx:419
+msgid "Create a key here, import one you already have, connect a browser extension, or just watch an address without holding its key."
+msgstr "Burada yeni bir anahtar oluşturun, mevcut bir anahtarı içe aktarın, tarayıcı uzantısı bağlayın veya anahtarını tutmadan bir adresi yalnızca izleyin."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:364
+#: src/App.tsx:425
+msgid "Add account"
+msgstr "Hesap ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:372
+#: src/App.tsx:589
+msgid "Rename this account"
+msgstr "Bu hesabı yeniden adlandır"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:331
+#: src/accounts/DeriveModal.tsx:76
+#: src/accounts/MultisigModal.tsx:61
+#: src/accounts/ProxiedModal.tsx:60
+#: src/App.tsx:590
+#: src/App.tsx:701
+#: src/App.tsx:711
+#: src/chain/EndpointModal.tsx:63
+msgid "Name"
+msgstr "Ad"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:592
+#: src/App.tsx:713
+#: src/ui/Modal.tsx:80
+msgid "Save"
+msgstr "Kaydet"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:700
+msgid "New group"
+msgstr "Yeni grup"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/App.tsx:702
+msgid "Create"
+msgstr "Oluştur"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:67
+#: src/App.tsx:710
+msgid "Rename group"
+msgstr "Grubu yeniden adlandır"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:73
+#: src/App.tsx:721
+msgid "Delete group"
+msgstr "Grubu sil"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:722
+msgid "Delete"
+msgstr "Sil"
+
+#. js-lingui-explicit-id
+#: src/App.tsx:726
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} will move to {name}."
+msgstr "{count, plural, one {1 hesap} other {{count} hesap}} {name} grubuna taşınacak."
+
+#. js-lingui-explicit-id
+#: src/main.tsx:38
+#: src/ui/LanguageMenu.tsx:54
+msgid "Could not load this language"
+msgstr "Bu dil yüklenemedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:42
+#: src/ui/ClaimNotice.tsx:32
+msgid "Claim"
+msgstr "Talep et"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:16
+#: src/ui/CopyButton.tsx:44
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#. js-lingui-explicit-id
+#: src/ui/DateField.tsx:29
+msgid "Pick a date"
+msgstr "Tarih seçin"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:20
+msgid "Guide"
+msgstr "Rehber"
+
+#. js-lingui-explicit-id
+#: src/ui/DocLink.tsx:23
+msgid "Open guide on docs.numen-network.org"
+msgstr "Rehberi docs.numen-network.org üzerinde aç"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:23
+msgid "© 2026 Numen Network"
+msgstr "© 2026 Numen Ağı"
+
+#. js-lingui-explicit-id
+#: src/ui/Footer.tsx:24
+msgid "Build "
+msgstr "Derleme "
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:38
+msgid "Search languages"
+msgstr "Dil ara"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:39
+msgid "Select language"
+msgstr "Dil seç"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:65
+#: src/accounts/SignModal.tsx:129
+#: src/accounts/SignModal.tsx:226
+#: src/accounts/VerifyIdentity.tsx:271
+#: src/components/ui/dialog.tsx:70
+#: src/components/ui/sheet.tsx:62
+#: src/ui/LanguageMenu.tsx:187
+msgid "Close"
+msgstr "Kapat"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:227
+msgid "Current language"
+msgstr "Geçerli dil"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:238
+msgid "No languages found"
+msgstr "Dil bulunamadı"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:258
+msgid "AI translations may contain errors."
+msgstr "Yapay zekâ çevirileri hata içerebilir."
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:266
+msgid "Report an issue"
+msgstr "Sorun bildir"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:273
+msgid "Contributors"
+msgstr "Katkıda bulunanlar"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:16
+msgid "Write"
+msgstr "Yaz"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:17
+msgid "Preview"
+msgstr "Ön izleme"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:32
+msgid "Nothing to preview"
+msgstr "Ön izlenecek içerik yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:23
+#: src/accounts/AddAccountModal.tsx:102
+#: src/accounts/EvmSendModal.tsx:163
+#: src/accounts/ManageTokensPage.tsx:73
+#: src/accounts/ReceiveModal.tsx:142
+#: src/accounts/ReceiveModal.tsx:166
+#: src/accounts/ReceiveModal.tsx:220
+#: src/accounts/ReceiveModal.tsx:247
+#: src/accounts/TokenBalancesModal.tsx:66
+#: src/ui/MarkdownField.tsx:47
+msgid "Done"
+msgstr "Tamam"
+
+#. js-lingui-explicit-id
+#: src/ui/MarkdownField.tsx:106
+msgid "Expand editor"
+msgstr "Düzenleyiciyi genişlet"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/ui/Modal.tsx:81
+msgid "Cancel"
+msgstr "İptal"
+
+#. js-lingui-explicit-id
+#: src/ui/Qr.tsx:30
+msgid "QR code for {text}"
+msgstr "{text} için QR kod"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:11
+msgid "Copying needs a page served over https"
+msgstr "Kopyalamak için sayfanın https üzerinden sunulması gerekir"
+
+#. js-lingui-explicit-id
+#: src/ui/clipboard.ts:17
+msgid "Could not reach the clipboard"
+msgstr "Panoya erişilemedi"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:37
+msgid "A signature is a 0x hex string"
+msgstr "İmza bir 0x hex dizisi olmalıdır"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:44
+msgid "A signature is 65 bytes, this one is {length}"
+msgstr "İmza 65 bayt olmalıdır, bu {length} bayt"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:55
+msgid "A signature is 64 bytes, this one is {length}"
+msgstr "İmza 64 bayt olmalıdır, bu {length} bayt"
+
+#. js-lingui-explicit-id
+#: src/signing/message.ts:62
+msgid "That is not an address this chain can read"
+msgstr "Bu zincirin okuyabildiği geçerli bir adres değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:287
+#: src/accounts/AddAccountModal.tsx:303
+#: src/accounts/AddAccountModal.tsx:335
+#: src/signing/vault.ts:66
+msgid "Local account"
+msgstr "Yerel hesap"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:79
+msgid "No such account"
+msgstr "Böyle bir hesap yok"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:84
+msgid "Wrong password"
+msgstr "Yanlış parola"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:85
+msgid "Enter the password for this account"
+msgstr "Bu hesap için parolayı girin"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:96
+#: src/signing/vault.ts:255
+msgid "A password is required"
+msgstr "Parola gereklidir"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:49
+#: src/signing/vault.ts:102
+msgid "That account is already in the wallet"
+msgstr "Bu hesap zaten cüzdanda mevcut"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:162
+msgid "Enter a seed"
+msgstr "Bir tohum girin"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:165
+msgid "That is not a valid seed"
+msgstr "Geçerli bir tohum değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:307
+#: src/signing/vault.ts:171
+msgid "That seed could not be read"
+msgstr "Bu tohum okunamadı"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:198
+msgid "Enter a derivation path, such as //0 or //stash"
+msgstr "//0 veya //stash gibi bir türetme yolu girin"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:215
+msgid "That file backs up a whole keyring. Export the one account and try again"
+msgstr "Bu dosya tüm anahtarlığı yedekliyor. Tek hesabı dışa aktarıp tekrar deneyin"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:217
+msgid "That file is not a keystore"
+msgstr "Bu dosya bir anahtar deposu değil"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:219
+msgid "Wrong password for this file"
+msgstr "Bu dosya için parola yanlış"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:227
+msgid "That file names an address this chain cannot use, {address}"
+msgstr "Bu dosya bu zincirin kullanamadığı bir adres içeriyor: {address}"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:232
+msgid "That file has been altered. Its address does not match the key inside"
+msgstr "Bu dosya değiştirilmiş. Adresi içindeki anahtarla eşleşmiyor"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:19
+msgid "Not a number: {input}"
+msgstr "Geçerli bir sayı değil: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:24
+msgid "More than {decimals, plural, =1 {1 decimal} other {{decimals} decimals}}: {input}"
+msgstr "{decimals, plural, one {1 ondalık basamaktan} other {{decimals} ondalık basamaktan}} fazla: {input}"
+
+#. js-lingui-explicit-id
+#: src/lib/balance.ts:46
+#: src/lib/balance.ts:48
+msgid "Enter an amount"
+msgstr "Bir tutar girin"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:5
+msgid "a moment"
+msgstr "bir an"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:7
+msgid "about {hours, plural, =1 {1 hour} other {{hours} hours}}"
+msgstr "yaklaşık {hours, plural, one {1 saat} other {{hours} saat}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:9
+msgid "about {days, plural, =1 {1 day} other {{days} days}}"
+msgstr "yaklaşık {days, plural, one {1 gün} other {{days} gün}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:16
+msgid "about {minutes, plural, =1 {1 minute} other {{minutes} minutes}}"
+msgstr "yaklaşık {minutes, plural, one {1 dakika} other {{minutes} dakika}}"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y {months}mo"
+msgstr "{years}y {months}ay"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:32
+msgid "{years}y"
+msgstr "{years}y"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo {rest}d"
+msgstr "{months}ay {rest}g"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:37
+msgid "{months}mo"
+msgstr "{months}ay"
+
+#. js-lingui-explicit-id
+#: src/lib/blocks.ts:39
+msgid "{days}d"
+msgstr "{days}g"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:82
+#: src/governance/BountyCard.tsx:174
+msgid "Take it on"
+msgstr "Üstlen"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:87
+#: src/governance/BountyCard.tsx:180
+msgid "Award it"
+msgstr "Ödülü tahsis et"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:92
+#: src/governance/BountyModal.tsx:59
+msgid "Name a curator"
+msgstr "Küratör ata"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:97
+#: src/governance/BountyCard.tsx:189
+msgid "Stand down"
+msgstr "Görevi bırak"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:102
+msgid "Close it"
+msgstr "Kapat"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:107
+#: src/governance/BountyCard.tsx:199
+msgid "Pay it out"
+msgstr "Ödemeyi yap"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:150
+#: src/governance/BountyModal.tsx:221
+msgid "Curated by"
+msgstr "Küratör"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:157
+msgid "Awarded to"
+msgstr "Tahsis edilen"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:165
+msgid "The delay is up, so anybody may hand it over"
+msgstr "Bekleme süresi doldu, herkes ödemeyi aktarabilir"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:166
+#: src/governance/SpendCard.tsx:49
+msgid "Claimable from block {value}"
+msgstr "Blok {value} itibarıyla talep edilebilir"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:183
+msgid "Extend it"
+msgstr "Süreyi uzat"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyCard.tsx:194
+#: src/governance/BountyModal.tsx:54
+msgid "Split off a piece"
+msgstr "Alt görev ayır"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:29
+msgid "Take on the bounty"
+msgstr "Ödül görevini üstlen"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:30
+msgid "Taking it on holds a deposit worked out from the fee, and it comes back when the bounty is awarded or you stand down before anybody complains."
+msgstr "Görevi üstlenmek ücrete göre hesaplanan bir depozitoyu kilitler; ödül tahsis edildiğinde veya kimse itiraz etmeden görevi bıraktığınızda depozito iade edilir."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:34
+msgid "Award the bounty"
+msgstr "Ödül görevini tahsis et"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:35
+msgid "The beneficiary is paid after a delay, and the curator fee comes out of the total rather than on top of it."
+msgstr "Alıcıya ödeme bir gecikme süresinin ardından yapılır ve küratör ücreti ek olarak değil toplam tutarın içinden kesilir."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:39
+msgid "Pay out the bounty"
+msgstr "Ödül görevini öde"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:40
+msgid "The delay is up. Anybody may sign this, and the money goes to the beneficiary either way."
+msgstr "Bekleme süresi doldu. Bunu herkes imzalayabilir; tutar her durumda alıcıya gider."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:256
+#: src/governance/BountyModal.tsx:44
+msgid "Stand down as curator"
+msgstr "Küratörlükten ayrıl"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:45
+msgid "The bounty goes back to looking for a curator. Standing down after the update was due costs the deposit."
+msgstr "Ödül görevi yeniden küratör aramaya başlar. Güncelleme süresi geçtikten sonra ayrılmak depozitoya mal olur."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:49
+msgid "Extend the bounty"
+msgstr "Ödül görevi süresini uzat"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:50
+msgid "Puts the next update off, which is what keeps a bounty from looking abandoned."
+msgstr "Sonraki güncelleme tarihini erteler; böylece ödül görevi terk edilmiş sayılmaz."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:55
+msgid "A child bounty comes out of what the parent holds, and the parent curator names who runs it. Nothing here waits on governance."
+msgstr "Alt ödül görevi üst görevin bütçesinden karşılanır ve yürütecek kişiyi üst küratör belirler. Burada yönetişim onayı beklenmez."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:60
+msgid "The fee comes out of what the child bounty pays, and the account named has to accept before it is theirs."
+msgstr "Ücret alt ödül görevinin ödemesinden düşülür ve atanan hesabın görevi alması için kabul etmesi gerekir."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:64
+msgid "Close the child bounty"
+msgstr "Alt ödül görevini kapat"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:65
+msgid "What it holds goes back to the parent bounty. One already awarded cannot be closed."
+msgstr "Ayrılan tutar üst ödül görevine iade edilir. Halihazırda tahsis edilmiş bir görev kapatılamaz."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:147
+msgid "Enter the Numen or EVM address it would go to"
+msgstr "Ödemenin gideceği Numen veya EVM adresini girin"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:153
+msgid "Say what the piece is for, since that is all the list shows"
+msgstr "Listede yalnızca bu metin görüneceği için bu parçanın ne amaçla ayrıldığını yazın"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:162
+msgid "Enter the Numen or EVM address that would run it"
+msgstr "Görevi yürütecek Numen veya EVM adresini girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:346
+#: src/accounts/DelegateModal.tsx:454
+#: src/accounts/DelegateModal.tsx:539
+#: src/accounts/IdentityModal.tsx:180
+#: src/accounts/JudgementModal.tsx:57
+#: src/accounts/JudgeModal.tsx:86
+#: src/accounts/JudgeModal.tsx:205
+#: src/accounts/ProxyModal.tsx:68
+#: src/accounts/ProxyModal.tsx:137
+#: src/accounts/SendManyModal.tsx:77
+#: src/accounts/SendModal.tsx:155
+#: src/accounts/SubsModal.tsx:100
+#: src/accounts/TokenSendModal.tsx:116
+#: src/accounts/UnlockModal.tsx:150
+#: src/accounts/ValidatorModal.tsx:480
+#: src/accounts/VerifyIdentity.tsx:269
+#: src/accounts/VestingModal.tsx:142
+#: src/accounts/VestingModal.tsx:296
+#: src/governance/BountyModal.tsx:174
+#: src/governance/BountyModal.tsx:265
+#: src/governance/ProposeModal.tsx:313
+#: src/governance/ProposeModal.tsx:566
+#: src/governance/ProposeModal.tsx:651
+#: src/governance/ProposeModal.tsx:721
+#: src/governance/ProposeModal.tsx:773
+#: src/governance/ProposeModal.tsx:828
+#: src/governance/SweepModal.tsx:60
+#: src/governance/VoteModal.tsx:114
+#: src/governance/VoteModal.tsx:205
+#: src/governance/VoteModal.tsx:331
+msgid "Sign and send"
+msgstr "İmzala ve gönder"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}.{index}"
+msgstr "Ödül görevi {bounty}.{index}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:180
+msgid "Bounty {bounty}"
+msgstr "Ödül görevi {bounty}"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:197
+msgid "Paid to"
+msgstr "Ödenecek hesap"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:206
+#: src/governance/BountyModal.tsx:284
+msgid "What it is for"
+msgstr "Amaç"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:209
+msgid "Write the faucet a status page"
+msgstr "Musluk için durum sayfası yaz"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:378
+#: src/accounts/DelegateModal.tsx:500
+#: src/accounts/EvmSendModal.tsx:226
+#: src/accounts/SendManyModal.tsx:110
+#: src/accounts/SendModal.tsx:197
+#: src/accounts/TokenSendModal.tsx:152
+#: src/accounts/VestingModal.tsx:317
+#: src/bridge/BridgeView.tsx:976
+#: src/governance/BountyModal.tsx:214
+#: src/governance/BountyModal.tsx:293
+#: src/governance/ProposeModal.tsx:400
+#: src/governance/VoteModal.tsx:173
+#: src/governance/VoteModal.tsx:400
+msgid "Amount"
+msgstr "Tutar"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:226
+msgid "Their fee"
+msgstr "Küratör ücreti"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:253
+msgid "Say what the bounty is for, since that is all the list shows"
+msgstr "Listede yalnızca bu metin görüneceği için ödül görevinin ne için olduğunu yazın"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:243
+#: src/governance/BountyModal.tsx:264
+msgid "Propose a bounty"
+msgstr "Ödül görevi öner"
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:279
+msgid "A bounty is work the treasury pays for once somebody has done it. Proposing one holds a bond until governance funds it or throws it out, and governance puts the curator on it."
+msgstr "Ödül görevi, bir iş tamamlandığında hazinenin ödeme yaptığı bir görevdir. Öneri sunmak, yönetişim görevi fonlayana veya reddedene kadar bir teminat kilitler; küratörü yönetişim atar."
+
+#. js-lingui-explicit-id
+#: src/governance/BountyModal.tsx:287
+msgid "Port the explorer to mobile"
+msgstr "Gezgini mobile uyarla"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:75
+msgid "Referenda"
+msgstr "Referandumlar"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:76
+#: src/governance/GovernanceView.tsx:253
+msgid "Approved spends"
+msgstr "Onaylı harcamalar"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:77
+#: src/governance/GovernanceView.tsx:273
+msgid "Bounties"
+msgstr "Ödül görevleri"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:78
+#: src/governance/GovernanceView.tsx:298
+msgid "Deposits to return"
+msgstr "İade edilecek depozitolar"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:122
+msgid "Referendum #{vote} is not running"
+msgstr "Referandum #{vote} şu anda yürürlükte değil"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:166
+#: src/governance/GovernanceView.tsx:191
+msgid "No account here can sign"
+msgstr "Burada imzalayabilecek hesap yok"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:186
+#: src/governance/MotionFields.tsx:30
+#: src/governance/MotionFields.tsx:35
+msgid "Referendum"
+msgstr "Referandum"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:191
+msgid "Opening a referendum needs a Numen account"
+msgstr "Referandum açmak için bir Numen hesabı gerekir"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:194
+#: src/governance/VoteModal.tsx:329
+msgid "Batch vote"
+msgstr "Toplu oy kullan"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:197
+msgid "Too few running to vote at once"
+msgstr "Toplu oy kullanmak için yeterli sayıda açık referandum yok"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:200
+#: src/governance/SweepModal.tsx:96
+msgid "Claim every ready spend"
+msgstr "Hazır harcamaların tümünü talep et"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:203
+msgid "No spend is ready to claim"
+msgstr "Talep edilmeye hazır harcama yok"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:206
+#: src/governance/SweepModal.tsx:142
+msgid "Return every deposit"
+msgstr "Tüm depozitoları iade et"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:209
+msgid "Nothing to hand back"
+msgstr "İade edilecek bir şey yok"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:216
+msgid "Browse every referendum"
+msgstr "Tüm referandumlara göz at"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:87
+#: src/accounts/ManageTokensPage.tsx:171
+#: src/accounts/PendingModal.tsx:75
+#: src/accounts/ProxyModal.tsx:151
+#: src/accounts/TokenBalancesModal.tsx:89
+#: src/accounts/UnlockModal.tsx:169
+#: src/accounts/ValidatorModal.tsx:137
+#: src/accounts/ValidatorModal.tsx:256
+#: src/governance/GovernanceView.tsx:224
+msgid "Reading the chain…"
+msgstr "Zincir okunuyor…"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:227
+msgid "Nothing is running. Any account whose identity a registrar has checked may open a referendum."
+msgstr "Açık referandum yok. Kimliği bir kayıt kuruluşu tarafından doğrulanmış her hesap referandum açabilir."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:230
+msgid "Running referenda"
+msgstr "Devam eden referandumlar"
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:250
+msgid "Nothing to claim. A referendum that passed books its payment here, and somebody has to claim it before the window shuts."
+msgstr "Talep edilecek bir şey yok. Kabul edilen bir referandum ödemesini burada kaydeder ve süre dolmadan birinin talep etmesi gerekir."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:270
+msgid "No bounties. A bounty sets treasury money aside for a job, and a curator hands it over once the job is done."
+msgstr "Ödül görevi yok. Bir ödül görevi belirli bir iş için hazine fonu ayırır ve iş bittiğinde küratör ödemeyi aktarır."
+
+#. js-lingui-explicit-id
+#: src/governance/GovernanceView.tsx:295
+msgid "Nothing to hand back. A referendum that is over, or a preimage nobody points at any more, still holds its deposit until somebody frees it."
+msgstr "İade edilecek bir şey yok. Sona eren bir referandum veya artık hiçbir şeyin işaret etmediği bir ön görüntü, biri serbest bırakana kadar depozitosunu tutmaya devam eder."
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:56
+msgid "Add a registrar"
+msgstr "Kayıt kuruluşu ekle"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:57
+msgid "Remove a registrar"
+msgstr "Kayıt kuruluşu kaldır"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:58
+msgid "Add a username authority"
+msgstr "Kullanıcı adı yetkilisi ekle"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:59
+msgid "Remove a username authority"
+msgstr "Kullanıcı adı yetkilisi kaldır"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:75
+#: src/governance/MotionFields.tsx:81
+msgid "Give it the account to add"
+msgstr "Eklenecek hesabı girin"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:78
+msgid "Pick the registrar to remove"
+msgstr "Kaldırılacak kayıt kuruluşunu seçin"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:86
+msgid "Give it a whole number of usernames it may hand out"
+msgstr "Dağıtabileceği kullanıcı adı sayısı için tam sayı girin"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:94
+msgid "Pick the authority to remove"
+msgstr "Kaldırılacak yetkiliyi seçin"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:44
+#: src/governance/MotionFields.tsx:118
+#: src/governance/MotionFields.tsx:123
+msgid "Change"
+msgstr "Değiştir"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:148
+msgid "Suffix"
+msgstr "Sonek"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:149
+msgid "up to {maxSuffixLength} characters"
+msgstr "en fazla {maxSuffixLength} karakter"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:158
+msgid "Allocation"
+msgstr "Kota"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:162
+msgid "Usernames it may hand out"
+msgstr "Dağıtabileceği kullanıcı adı sayısı"
+
+#. js-lingui-explicit-id
+#: src/governance/MotionFields.tsx:171
+#: src/governance/MotionFields.tsx:179
+msgid "Authority"
+msgstr "Yetkili"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:31
+msgid "{value} bytes"
+msgstr "{value} bayt"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:35
+msgid "Preimage deposit"
+msgstr "Ön görüntü depozitosu"
+
+#. js-lingui-explicit-id
+#: src/governance/PreimageCard.tsx:39
+msgid "from"
+msgstr "yatıran"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:277
+#: src/governance/PreimageCard.tsx:43
+msgid "Clear it"
+msgstr "Temizle"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:88
+msgid "A referendum here asks the treasury to pay somebody, in one go or against milestones. Which track it runs on follows from the whole ask, and the bigger the ask the longer it runs and the more it costs to start deciding."
+msgstr "Bu referandum hazineden birine tek seferde veya aşamalı ödeme yapılmasını talep eder. Hangi kulvarda işleneceği toplam tutara bağlıdır; tutar arttıkça süre uzar ve karar aşamasını başlatma maliyeti artar."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:89
+msgid "Nothing runs if this passes, so the title and description are the whole proposal. Any question for the network goes here."
+msgstr "Bu kabul edilirse zincirde hiçbir çağrı çalışmaz; başlık ve açıklama önerinin tamamını oluşturur. Ağa yöneltilen her türlü soru buraya girilir."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:90
+msgid "Registrars check identities and username authorities hand out usernames. Passing this adds or removes one of them."
+msgstr "Kayıt kuruluşları kimlikleri doğrular, kullanıcı adı yetkilileri ise kullanıcı adı dağıtır. Bu öneri kabul edilirse bunlardan birini ekler veya kaldırır."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:91
+msgid "If this passes, the referendum picked below stops and both of its deposits can be claimed back."
+msgstr "Bu kabul edilirse aşağıda seçilen referandum durdurulur ve her iki depozitosu da geri talep edilebilir."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:92
+msgid "If this passes, the referendum picked below stops and both of its deposits are slashed."
+msgstr "Bu kabul edilirse aşağıda seçilen referandum durdurulur ve her iki depozitosu da kesilir."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:164
+msgid "Spender"
+msgstr "Harcayan"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:176
+#: src/governance/ProposeModal.tsx:180
+msgid "Pick the referendum to stop"
+msgstr "Durdurulacak referandumu seçin"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:184
+#: src/governance/ProposeModal.tsx:265
+msgid "Still reading the chain, so give it a moment"
+msgstr "Zincir hâlâ okunuyor, lütfen biraz bekleyin"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:203
+msgid "in {daySpan} · #{value2}"
+msgstr "{daySpan} içinde · #{value2}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:223
+msgid "Over every cap"
+msgstr "Tüm üst sınırların üzerinde"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:233
+#: src/governance/ProposeModal.tsx:540
+msgid "{value1} bytes · holds {amount} {symbol}"
+msgstr "{value1} bayt · {amount} {symbol} kilitler"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:266
+msgid "This account does not clear the identity standard"
+msgstr "Bu hesap kimlik standardını karşılamıyor"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:269
+#: src/governance/ProposeModal.tsx:550
+msgid "Give it a title, since that is what the list shows"
+msgstr "Listede görüneceği için bir başlık girin"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:285
+msgid "Every payout needs an amount and an address to pay it to"
+msgstr "Her ödeme için bir tutar ve alıcı adresi gerekir"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:293
+msgid "One referendum can ask for at most {biggest}"
+msgstr "Tek bir referandum en fazla {biggest} talep edebilir"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:303
+msgid "A payout has to be dated at least {least} out, or its claim window shuts before the referendum enacts"
+msgstr "Bir ödemenin tarihi en az {least} sonrası olmalıdır, aksi halde talep penceresi referandum yürürlüğe girmeden kapanır"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:431
+#: src/governance/ProposeModal.tsx:311
+msgid "Open a referendum"
+msgstr "Referandum aç"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:335
+#: src/governance/ProposeModal.tsx:340
+#: src/governance/ProposeModal.tsx:481
+msgid "Track"
+msgstr "Kulvar"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:347
+msgid "The title and description also go into the System.remark call, where they can't be edited. Check for missing details and typos before you sign."
+msgstr "Başlık ve açıklama, sonradan düzenlenemeyen System.remark çağrısına da yazılır. İmzalamadan önce eksik bilgileri ve yazım hatalarını kontrol edin."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:351
+#: src/governance/ProposeModal.tsx:589
+msgid "Title"
+msgstr "Başlık"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:360
+#: src/governance/ProposeModal.tsx:595
+msgid "What it asks for"
+msgstr "Ne talep ediyor"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:367
+#: src/governance/ProposeModal.tsx:602
+msgid "Description"
+msgstr "Açıklama"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:371
+#: src/governance/ProposeModal.tsx:606
+msgid "A short summary of the case"
+msgstr "Gerekçenin kısa bir özeti"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:391
+msgid "Only an account whose identity a registrar has checked may open one."
+msgstr "Yalnızca kimliği bir kayıt kuruluşu tarafından doğrulanmış bir hesap referandum açabilir."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:522
+#: src/accounts/SendManyModal.tsx:109
+#: src/accounts/SendModal.tsx:186
+#: src/chain/EndpointModal.tsx:52
+#: src/governance/ProposeModal.tsx:399
+msgid "Address"
+msgstr "Adres"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:401
+msgid "Release"
+msgstr "Serbest bırakma"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:124
+#: src/governance/ProposeModal.tsx:408
+msgid "Address {value}"
+msgstr "Adres {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:135
+#: src/governance/ProposeModal.tsx:417
+msgid "Amount {value}"
+msgstr "Tutar {value}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:424
+msgid "Release date for payout {value}"
+msgstr "{value} numaralı ödeme için serbest bırakma tarihi"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:434
+msgid "Remove payout {value}"
+msgstr "{value} numaralı ödemeyi kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/ManageTokensPage.tsx:133
+#: src/accounts/MultisigModal.tsx:60
+#: src/accounts/ProxiedModal.tsx:59
+#: src/accounts/SendManyModal.tsx:164
+#: src/accounts/SubsModal.tsx:161
+#: src/chain/EndpointModal.tsx:47
+#: src/governance/ProposeModal.tsx:459
+msgid "Add"
+msgstr "Ekle"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:482
+#: src/governance/SettledCard.tsx:89
+msgid "Submission deposit"
+msgstr "Başvuru depozitosu"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:486
+msgid "Opening it holds a submission deposit, and putting the text on chain holds a smaller one that grows with its length. Nothing starts deciding until somebody also places the decision deposit, which can be you or anybody else."
+msgstr "Referandum açmak başvuru depozitosu kilitler; metni zincire kaydetmek ise uzunlukla artan daha küçük bir depozito gerektirir. Siz veya başka biri karar depozitosunu yatırana kadar karar aşaması başlamaz."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:491
+msgid "A date is read against today, not against the day the referendum passes, and this track can take {waitFor} to get there. Each payout is then claimable for {waitFor2}, and whatever nobody claims stays in the treasury."
+msgstr "Tarih, referandumun kabul edildiği güne değil bugüne göre hesaplanır ve bu kulvarın tamamlanması {waitFor} sürebilir. Ardından her ödeme {waitFor2} boyunca talep edilebilir; talep edilmeyen tutar hazinede kalır."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:543
+msgid "The old bytes come off in the same signature and their deposit comes back."
+msgstr "Eski baytlar aynı imzayla kaldırılır ve depozitoları iade edilir."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:545
+msgid "The old bytes stay up, since only the account that noted them may clear them."
+msgstr "Eski baytlar zincirde kalır; çünkü bunları yalnızca kaydeden hesap temizleyebilir."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:556
+msgid "It already says exactly that"
+msgstr "Zaten birebir aynı metin kayıtlı"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:564
+msgid "Edit the text of referendum {index}"
+msgstr "Referandum {index} metnini düzenle"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:580
+msgid "This referendum is still running, so the account that opened it may swap what it says. What it runs is settled and stays settled. This rewrites the pitch and nothing else."
+msgstr "Bu referandum hâlâ devam ediyor, bu yüzden açan hesap metnini değiştirebilir. Yürüteceği çağrı kesinleşmiştir ve değişmez. Bu işlem yalnızca açıklamayı günceller."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:584
+msgid "The new text holds its own deposit by the byte."
+msgstr "Yeni metin, bayt uzunluğuna göre kendi depozitosunu kilitler."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:649
+msgid "Clear the preimage"
+msgstr "Ön görüntüyü temizle"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:657
+msgid "{amount} {symbol} back to {address}"
+msgstr "{amount} {symbol} iade: {address}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:669
+msgid "{value} bytes are on chain at this account's expense. Clearing them takes the bytes off and gives the deposit back, and only the account that put them there may ask, so this one signs."
+msgstr "Bu hesabın masrafıyla zincirde {value} bayt tutuluyor. Temizlemek bu baytları kaldırır ve depozitoyu iade eder; bunu yalnızca kaydeden hesap isteyebileceğinden bu hesap imzalar."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:673
+msgid "Anything still pointing at these bytes loses what they hold. Wait if you noted them for a referendum you have not opened yet."
+msgstr "Bu baytlara işaret eden herhangi bir öğe içeriğini kaybeder. Bunları henüz açmadığınız bir referandum için kaydettiyseniz bekleyin."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:719
+msgid "Return the {what} deposit"
+msgstr "{what} depozitosunu iade et"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:727
+#: src/governance/ProposeModal.tsx:779
+msgid "{amount} {symbol} to {address}"
+msgstr "{address} adresine {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:739
+msgid "Referendum {poll} is over and the chain is still holding this. It goes back to the account that put it down whoever asks for it, so signing costs the fee and nothing else."
+msgstr "Referandum {poll} sona erdi ve zincir hâlâ bu depozitoyu tutuyor. Kim talep ederse etsin tutar yatıran hesaba geri döner, dolayısıyla imzalamak yalnızca işlem ücretine mal olur."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:771
+msgid "Pay out spend {index}"
+msgstr "Harcama {index} ödemesini yap"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:791
+msgid "The referendum booked this and left the money where it was. Whoever signs pays only the fee, the amount comes out of the treasury and goes to the beneficiary either way."
+msgstr "Referandum bu ödemeyi ayırdı ancak fonları hazinede bıraktı. İmzalayan kişi yalnızca işlem ücretini öder; tutar hazineden çıkıp her durumda alıcıya gider."
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:826
+msgid "Start referendum {index} deciding"
+msgstr "Referandum {index} karar aşamasını başlat"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:836
+msgid "{trackLabel}, decision deposit {deposit} {symbol}"
+msgstr "{trackLabel}, karar depozitosu {deposit} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/ProposeModal.tsx:848
+msgid "Nothing is counted until the decision deposit is down. The track sets what it costs, so there is no amount to pick here. It is held for the length of the referendum and returned afterwards, and it need not come from whoever opened it."
+msgstr "Karar depozitosu yatırılana kadar oylar sayılmaz. Tutarı kulvar belirler, bu yüzden burada seçilecek bir miktar yoktur. Referandum süresince tutulur ve sonrasında iade edilir; referandumu açan kişi tarafından yatırılması gerekmez."
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "immediately"
+msgstr "hemen"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:39
+msgid "in {daySpan}"
+msgstr "{daySpan} içinde"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:131
+msgid "View on explorer"
+msgstr "Gezginde gör"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:150
+msgid "Approval"
+msgstr "Onay"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:154
+msgid "Support"
+msgstr "Destek"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:166
+#: src/governance/VoteModal.tsx:153
+msgid "Vote"
+msgstr "Oy ver"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:169
+msgid "Take back"
+msgstr "Geri çek"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:173
+msgid "Place decision deposit"
+msgstr "Karar depozitosu yatır"
+
+#. js-lingui-explicit-id
+#: src/governance/ReferendumCard.tsx:178
+msgid "Edit the text"
+msgstr "Metni düzenle"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:39
+msgid "to"
+msgstr "alıcı"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:75
+msgid "Decision deposit"
+msgstr "Karar depozitosu"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:80
+#: src/governance/SettledCard.tsx:95
+msgid "Return it"
+msgstr "İade et"
+
+#. js-lingui-explicit-id
+#: src/governance/SettledCard.tsx:100
+msgid "kept, which is what {outcome} costs"
+msgstr "iade edilmez ({outcome} sonucunun bedelidir)"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:51
+msgid "Claimable until block {value}, after which the treasury keeps it"
+msgstr "Blok {value} tarihine kadar talep edilebilir, sonrasında hazinede kalır"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:53
+msgid "Nobody claimed it in time, so the treasury kept it"
+msgstr "Kimse zamanında talep etmediği için hazinede kaldı"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:54
+msgid "The money has moved, and the record clears itself"
+msgstr "Tutar aktarıldı ve kayıt kendiliğinden temizlenir"
+
+#. js-lingui-explicit-id
+#: src/governance/SpendCard.tsx:60
+msgid "Pay out"
+msgstr "Ödemeyi al"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:66
+msgid "{worth} {symbol} over {count, plural, =1 {1 call} other {{count} calls}}"
+msgstr "{count, plural, one {1 çağrıda} other {{count} çağrıda}} {worth} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:103
+msgid "The treasury has booked {count, plural, =1 {1 payment} other {{count} payments}} nobody has claimed yet. Anybody may claim one and the money still goes only where the referendum sent it, so this costs whoever signs the fee and nothing else."
+msgstr "Hazine henüz kimsenin talep etmediği {count, plural, one {1 ödeme} other {{count} ödeme}} ayırdı. Herhangi biri talep edebilir; tutar yine de yalnızca referandumun belirlediği yere gider. Yani imzalayan yalnızca işlem ücretini öder."
+
+#. js-lingui-explicit-id
+#: src/governance/SweepModal.tsx:158
+msgid "{count, plural, =1 {1 deposit} other {{count} deposits}} from finished referenda, and {count2, plural, =1 {1 preimage} other {{count2} preimages}} this account noted. Each one goes back to whoever put it down, and only its own noter may clear a preimage."
+msgstr "Sonuçlanan referandumlardan {count, plural, one {1 depozito} other {{count} depozito}} ve bu hesabın kaydettiği {count2, plural, one {1 ön görüntü} other {{count2} ön görüntü}}. Her biri yatıran hesaba iade edilir ve bir ön görüntüyü yalnızca onu kaydeden hesap temizleyebilir."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:30
+#: src/governance/VoteModal.tsx:229
+msgid "Aye"
+msgstr "Evet"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:31
+#: src/governance/VoteModal.tsx:230
+msgid "Nay"
+msgstr "Hayır"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:32
+#: src/governance/VoteModal.tsx:231
+msgid "Abstain"
+msgstr "Çekimser"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:101
+#: src/governance/VoteModal.tsx:320
+msgid "Enter an amount within what this account holds"
+msgstr "Bu hesabın bakiyesi dahilinde bir tutar girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:333
+#: src/governance/VoteModal.tsx:103
+#: src/governance/VoteModal.tsx:322
+msgid "Enter an amount that leaves room for the fees"
+msgstr "İşlem ücretlerine pay bırakacak bir tutar girin"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:112
+#: src/governance/VoteModal.tsx:385
+msgid "Vote on referendum {index}"
+msgstr "Referandum {index} için oy ver"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:136
+msgid "{track}. Your vote locks the amount you enter. Only winning votes at 1x or higher add a lock period after the referendum ends."
+msgstr "{track}. Oyunuz girdiğiniz tutarı kilitler. Yalnızca 1x veya üzeri kararlılıkla kazanan oylar referandum bittikten sonra ek kilit süresi başlatır."
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:369
+#: src/governance/VoteModal.tsx:147
+#: src/governance/VoteModal.tsx:359
+msgid "Estimating…"
+msgstr "Tahmin ediliyor…"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:148
+#: src/governance/VoteModal.tsx:360
+msgid "{maxVote} {symbol} to vote"
+msgstr "Oy için {maxVote} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:203
+msgid "Take back the vote on {index}"
+msgstr "Referandum {index} oyunu geri çek"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:219
+msgid "Your vote stops counting without starting a new lock period. After signing, choose Release vote locks on your account card. Other locks may still apply."
+msgstr "Oyunuz yeni bir kilit süresi başlatmadan sayılmayı bırakır. İmzaladıktan sonra hesap kartınızdan Oy kilitlerini aç seçeneğini kullanın. Diğer kilitler geçerli kalabilir."
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:228
+msgid "Skip"
+msgstr "Atla"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:315
+msgid "Say how at least one of these should go"
+msgstr "En az biri için bir oy tercihi seçin"
+
+#. js-lingui-explicit-id
+#: src/governance/VoteModal.tsx:348
+msgid "The same amount is locked once across all these votes. Only winning votes at 1x or higher add a lock period, starting when each referendum ends."
+msgstr "Aynı tutar tüm bu oylar için tek seferde kilitlenir. Yalnızca 1x veya üzeri kararlılıkla kazanan oylar, ilgili referandum bittiğinde başlayan bir kilit süresi ekler."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:128
+#: src/governance/Voter.tsx:13
+msgid "Connect an extension to sign"
+msgstr "İmzalamak için bir uzantı bağlayın"
+
+#. js-lingui-explicit-id
+#: src/governance/Voter.tsx:70
+msgid "Voting as"
+msgstr "Oy kullanan"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:164
+#: src/evm/WalletControls.tsx:24
+#: src/evm/WalletControls.tsx:36
+msgid "Signer"
+msgstr "İmzalayan"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:66
+#: src/evm/bridge.ts:99
+#: src/evm/bridge.ts:129
+msgid "Not a valid 0x address"
+msgstr "Geçerli bir 0x adresi değil"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:97
+#: src/evm/bridge.ts:119
+msgid "Enter a 0x recipient address"
+msgstr "Bir 0x alıcı adresi girin"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:98
+#: src/evm/bridge.ts:125
+msgid "Enter a 0x address, not a Numen nu… address"
+msgstr "Numen nu… adresi değil, 0x adresi girin"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:100
+#: src/evm/bridge.ts:131
+msgid "Cannot bridge to the zero address"
+msgstr "Sıfır adresine köprüleme yapılamaz"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:102
+#: src/evm/bridge.ts:133
+msgid "That is the bridge contract itself. Anything sent there is gone for good"
+msgstr "Bu, köprü sözleşmesinin kendi adresidir. Oraya gönderilen her şey kalıcı olarak kaybolur"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:119
+msgid "Choose or enter a recipient address"
+msgstr "Bir alıcı adresi seçin veya girin"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:549
+#: src/evm/bridge.ts:122
+msgid "Waiting for chain runtime to verify this address"
+msgstr "Bu adresi doğrulamak için zincir çalışma zamanı bekleniyor"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:129
+msgid "Not a valid Numen or 0x address"
+msgstr "Geçerli bir Numen veya 0x adresi değil"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:178
+msgid "Click Self or use a {baseName} wallet address."
+msgstr "Kendim seçeneğine tıklayın veya bir {baseName} cüzdan adresi kullanın."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:179
+msgid "Use a {baseName} wallet address."
+msgstr "Bir {baseName} cüzdan adresi kullanın."
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:180
+msgid "This 0x belongs to your Numen account {name} ({address}) and has no key on {baseName}. {hint}"
+msgstr "Bu 0x adresi Numen hesabınız {name} ({address}) için türetilmiştir ve {baseName} üzerinde anahtarı yoktur. {hint}"
+
+#. js-lingui-explicit-id
+#: src/evm/bridge.ts:182
+msgid "This 0x belongs to Numen account {address} and has no key on {baseName}. Use a {baseName3} wallet address."
+msgstr "Bu 0x adresi {address} Numen hesabına aittir ve {baseName} üzerinde anahtarı yoktur. Bir {baseName3} cüzdan adresi kullanın."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1464
+#: src/evm/erc20.ts:62
+msgid "The token contract refused the transfer"
+msgstr "Token sözleşmesi transferi reddetti"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:127
+msgid "{name} refused {name2}. {detail}"
+msgstr "{name}, {name2} isteğini reddetti. {detail}"
+
+#. js-lingui-explicit-id
+#: src/evm/wallet.ts:128
+msgid "{name} could not reach {httpRpc}"
+msgstr "{name}, {httpRpc} adresine ulaşamadı"
+
+#. js-lingui-explicit-id
+#: src/components/ui/spinner.tsx:12
+msgid "Loading"
+msgstr "Yükleniyor"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:39
+msgid "That endpoint could not be added"
+msgstr "Bu uç nokta eklenemedi"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:43
+msgid "Endpoint added"
+msgstr "Uç nokta eklendi"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:49
+msgid "A node of your own, for this chain. Point it somewhere else and the balances on screen will be that chain's, read with Numen's decimals."
+msgstr "Bu zincir için kendi düğümünüz. Başka bir ağa yönlendirirseniz ekrandaki bakiyeler o zincire ait olur ve Numen ondalıklarıyla okunur."
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:67
+msgid "From the address"
+msgstr "Adresten"
+
+#. js-lingui-explicit-id
+#: src/chain/EndpointModal.tsx:89
+msgid "Forget {name}"
+msgstr "{name} uç noktasını unut"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:39
+msgid "proposed"
+msgstr "önerildi"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:40
+#: src/chain/governance.ts:250
+msgid "approved"
+msgstr "onaylandı"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:41
+#: src/chain/bounties.ts:68
+msgid "looking for a curator"
+msgstr "küratör aranıyor"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:42
+#: src/chain/bounties.ts:69
+msgid "curator asked"
+msgstr "küratöre teklif edildi"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:43
+#: src/chain/bounties.ts:70
+msgid "active"
+msgstr "etkin"
+
+#. js-lingui-explicit-id
+#: src/chain/bounties.ts:44
+#: src/chain/bounties.ts:71
+msgid "awarded"
+msgstr "tahsis edildi"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:29
+msgid "Plain ws is only allowed to this machine. Use wss for anything else"
+msgstr "Düz ws bağlantısına yalnızca bu makine için izin verilir. Diğer tüm adresler için wss kullanın"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:32
+msgid "An RPC endpoint is a websocket, so ws or wss"
+msgstr "RPC uç noktası bir websocket adresidir; ws veya wss ile başlamalıdır"
+
+#. js-lingui-explicit-id
+#: src/chain/custom.ts:68
+msgid "That endpoint is already in the list"
+msgstr "Bu uç nokta zaten listede"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:207
+msgid "not yet"
+msgstr "henüz değil"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:208
+msgid "ready"
+msgstr "hazır"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:209
+msgid "paid"
+msgstr "ödendi"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:210
+msgid "expired"
+msgstr "süresi doldu"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:251
+msgid "rejected"
+msgstr "reddedildi"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:252
+msgid "timed out"
+msgstr "zaman aşımına uğradı"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:253
+msgid "cancelled"
+msgstr "iptal edildi"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:435
+msgid "Called off in"
+msgstr "İptal süresi"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:438
+msgid "Passes in"
+msgstr "Kabul süresi"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:443
+msgid "Decision ends in"
+msgstr "Karar bitişi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:156
+#: src/chain/governance.ts:467
+msgid "Track {id}"
+msgstr "Kulvar {id}"
+
+#. js-lingui-explicit-id
+#: src/chain/governance.ts:492
+msgid "Vote byte {byte} names no conviction"
+msgstr "Oy baytı {byte} geçerli bir kararlılık belirtmiyor"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:122
+msgid "The data looks right. Nobody was met and no formal KYC was run"
+msgstr "Veriler doğru görünüyor. Yüz yüze görüşme veya resmi KYC yapılmadı"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:123
+msgid "The registrar knows this account directly and vouches for all of it"
+msgstr "Kayıt kuruluşu bu hesabı doğrudan tanıyor ve tüm bilgilerine kefil oluyor"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:124
+msgid "It was right once. Nothing malicious, and editing the identity lifts it"
+msgstr "Bir zamanlar doğruydu. Kötü niyetli bir durum yok; kimliği düzenlemek bu işareti kaldırır"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:125
+msgid "Too vague to be worth anything. Editing the identity lifts it"
+msgstr "Anlamlı olmak için fazla belirsiz. Kimliği düzenlemek bu işareti kaldırır"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:126
+msgid "It is wrong, possibly on purpose. An edit will not lift this one"
+msgstr "Bilgiler hatalı, muhtemelen kasıtlı. Düzenleme yapmak bu işareti kaldırmaz"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:127
+msgid "No opinion, which is where every identity starts"
+msgstr "Görüş bildirilmedi; her kimliğin başlangıç durumu"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:214
+msgid "Give it the suffix its usernames end in"
+msgstr "Kullanıcı adlarının biteceği soneki girin"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:215
+msgid "A suffix takes lowercase letters and digits only"
+msgstr "Sonek yalnızca küçük harfler ve rakamlar içerebilir"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:216
+msgid "A suffix runs to {maxLength} characters at most"
+msgstr "Sonek en fazla {maxLength} karakter olabilir"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:289
+msgid "Checked by a registrar"
+msgstr "Kayıt kuruluşu tarafından doğrulandı"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:290
+msgid "A registrar marked this out of date"
+msgstr "Bir kayıt kuruluşu bunu güncel değil olarak işaretledi"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:291
+msgid "A registrar is being paid to check this"
+msgstr "Bunu incelemesi için bir kayıt kuruluşuna ödeme yapılıyor"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:292
+msgid "No registrar has checked this"
+msgstr "Hiçbir kayıt kuruluşu bunu doğrulamadı"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:293
+msgid "A registrar rejected this"
+msgstr "Bir kayıt kuruluşu bunu reddetti"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:299
+msgid "This account has no on chain identity yet"
+msgstr "Bu hesabın henüz zincir üstü kimliği yok"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:301
+msgid "Add an X, Telegram or Discord handle"
+msgstr "Bir X, Telegram veya Discord kullanıcı adı ekleyin"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:305
+msgid "Ask a registrar to check it"
+msgstr "Bir kayıt kuruluşundan inceleme isteyin"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:306
+msgid "A registrar is checking it"
+msgstr "Bir kayıt kuruluşu bunu inceliyor"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:360
+msgid "Display name"
+msgstr "Görünen ad"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:361
+msgid "Avatar"
+msgstr "Avatar"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:362
+msgid "Bio"
+msgstr "Bio"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:363
+msgid "Website"
+msgstr "Web sitesi"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:364
+msgid "Email"
+msgstr "E-posta"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:373
+msgid "The name this account goes by"
+msgstr "Bu hesabın tanındığı ad"
+
+#. js-lingui-explicit-id
+#: src/chain/identity.ts:375
+msgid "The first line is the Short Bio; the rest is the Full Bio."
+msgstr "İlk satır Kısa Bio, geri kalanı Tam Bio olarak kullanılır."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:563
+#: src/chain/papi.ts:462
+msgid "The chain refused it"
+msgstr "Zincir bunu reddetti"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:527
+msgid "{count} of them"
+msgstr "{count} adet"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:617
+msgid "a preimage the chain no longer holds"
+msgstr "zincirin artık tutmadığı bir ön görüntü"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:628
+msgid "a call this build cannot read"
+msgstr "bu derlemenin okuyamadığı bir çağrı"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:793
+msgid "Chain uses address format {prefix}, this wallet is built for {expected}"
+msgstr "Zincir {prefix} adres biçimini kullanıyor, bu cüzdan {expected} için derlendi"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:796
+msgid "Chain carries {decimals} decimals, this wallet is built for {expected}"
+msgstr "Zincir {decimals} ondalık basamak kullanıyor, bu cüzdan {expected} için derlendi"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:799
+msgid "Chain names no token symbol in its spec"
+msgstr "Zincir spesifikasyonunda token sembolü tanımlı değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:525
+#: src/chain/papi.ts:852
+msgid "Not the session keys this chain takes"
+msgstr "Bu zincirin kabul ettiği oturum anahtarları değil"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:876
+msgid "A proposal has to ask for something"
+msgstr "Bir öneri bir talepte bulunmalıdır"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:910
+msgid "Track {track} takes no proposals"
+msgstr "Kulvar {track} öneri kabul etmiyor"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1011
+msgid "That call is no longer waiting on signatures"
+msgstr "Bu çağrı artık imza beklemiyor"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1025
+msgid "Session keys changed. Register the new keys."
+msgstr "Oturum anahtarları değişti. Yeni anahtarları kaydedin."
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1235
+msgid "Enter the amount to bond"
+msgstr "Teminat tutarını girin"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1239
+msgid "This chain sets the stake amount"
+msgstr "Bu zincir stake tutarını kendisi belirler"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1301
+msgid "No block available for validator data"
+msgstr "Doğrulayıcı verileri için kullanılabilir blok yok"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1450
+msgid "Only an EVM wallet moves tokens on this chain"
+msgstr "Bu zincirde tokenları yalnızca bir EVM cüzdanı taşıyabilir"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:1793
+msgid "Call data is a 0x hex string"
+msgstr "Çağrı verisi bir 0x hex dizisi olmalıdır"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2032
+msgid "This runtime sets no weight limit for a transaction"
+msgstr "Bu çalışma zamanı işlem için ağırlık sınırı tanımlamıyor"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2084
+msgid "This chain does not dispatch calls for EVM wallets"
+msgstr "Bu zincir EVM cüzdanları için çağrı yürütmüyor"
+
+#. js-lingui-explicit-id
+#: src/chain/papi.ts:2120
+msgid "Transaction reverted on chain"
+msgstr "İşlem zincirde geri alındı"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:15
+msgid "This chain does not take that call"
+msgstr "Bu zincir bu çağrıyı kabul etmiyor"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:16
+msgid "This account cannot pay the fee"
+msgstr "Bu hesap işlem ücretini ödeyemiyor"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:17
+msgid "Something this account signed earlier has not landed yet"
+msgstr "Bu hesabın daha önce imzaladığı bir işlem henüz zincire işlemedi"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:18
+msgid "This was already sent"
+msgstr "Bu zaten gönderildi"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:19
+msgid "The signature does not match what was signed"
+msgstr "İmza imzalanan veriyle eşleşmiyor"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:20
+msgid "This was signed too long ago and has expired"
+msgstr "Bu işlem çok uzun süre önce imzalandı ve süresi doldu"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:21
+msgid "The block is full, try again"
+msgstr "Blok dolu, tekrar deneyin"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:22
+msgid "A call the block author owes this block failed"
+msgstr "Blok üreticisinin bu blokta çalıştırması gereken yerleşik çağrı başarısız oldu"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:23
+msgid "Only the block author may send that call"
+msgstr "Bu çağrıyı yalnızca blok üreticisi gönderebilir"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:24
+msgid "This account may not sign on this chain"
+msgstr "Bu hesap bu zincirde imza atamaz"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:25
+msgid "The wallet and the chain disagree on what gets signed"
+msgstr "Cüzdan ve zincir neyin imzalandığı konusunda uyuşmuyor"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:26
+msgid "Nothing authorised this call"
+msgstr "Bu çağrı için yetki verilmedi"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:30
+msgid "The chain could not resolve the address"
+msgstr "Zincir adresi çözümleyemedi"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:31
+msgid "Nothing on this chain checks an unsigned call like this"
+msgstr "Bu zincirde bunun gibi imzasız bir çağrıyı doğrulayan bir kural yok"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:36
+msgid "The chain turned this down"
+msgstr "Zincir bunu geri çevirdi"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:37
+msgid "The chain turned this down with code {value}"
+msgstr "Zincir bunu {value} koduyla geri çevirdi"
+
+#. js-lingui-explicit-id
+#: src/chain/refusal.ts:40
+msgid "The chain turned this down for {reason}"
+msgstr "Zincir bunu şu nedenle geri çevirdi: {reason}"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:119
+msgid "Any, the whole account"
+msgstr "Tümü, hesabın tamamı"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:120
+msgid "Everything but moving funds"
+msgstr "Fon aktarımı dışında her şey"
+
+#. js-lingui-explicit-id
+#: src/chain/types.ts:121
+msgid "Governance only"
+msgstr "Yalnızca yönetişim"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:108
+msgid "The browser blocked the sign in window"
+msgstr "Tarayıcı oturum açma penceresini engelledi"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:128
+msgid "{provider} said no"
+msgstr "{provider} reddetti"
+
+#. js-lingui-explicit-id
+#: src/chain/verify.ts:133
+msgid "That window closed with nothing proved"
+msgstr "Pencere hiçbir şey doğrulanmadan kapandı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:168
+msgid "Native"
+msgstr "Yerel"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:188
+msgid "Copy {label} address"
+msgstr "{label} adresini kopyala"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:189
+#: src/bridge/BridgeView.tsx:191
+msgid "View {label}"
+msgstr "{label} görüntüle"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:364
+#: src/bridge/BridgeView.tsx:590
+msgid "Could not verify whether this 0x belongs to a Numen account. Try again."
+msgstr "Bu 0x adresinin bir Numen hesabına ait olup olmadığı doğrulanamadı. Tekrar deneyin."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:429
+msgid "Could not read {name} balance"
+msgstr "{name} bakiyesi okunamadı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:453
+msgid "Could not connect {name}"
+msgstr "{name} bağlanamadı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:470
+msgid "Could not open {name} in {name2}"
+msgstr "{name2} içinde {name} açılamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:306
+#: src/bridge/BridgeView.tsx:485
+msgid "{name} added to {name2}"
+msgstr "{name}, {name2} cüzdanına eklendi"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:488
+msgid "{name} refused {name2}"
+msgstr "{name}, {name2} isteğini reddetti"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:502
+msgid "{symbol} added to {name} on {name3}"
+msgstr "{symbol}, {name3} üzerinde {name} cüzdanına eklendi"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:505
+msgid "Could not import token on {name}"
+msgstr "{name} üzerinde token içe aktarılamadı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:566
+msgid "Reading bridge fee from chain"
+msgstr "Köprü ücreti zincirden okunuyor"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:570
+msgid "More than this account can bridge after the bridge fee"
+msgstr "Köprü ücretinden sonra bu hesabın köprüleyebileceğinden fazla"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:578
+msgid "Leave enough {symbol} for Numen gas"
+msgstr "Numen gas ücreti için yeterli {symbol} bırakın"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:623
+#: src/bridge/BridgeView.tsx:670
+msgid "{name} sent it"
+msgstr "{name} gönderdi"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:152
+#: src/bridge/BridgeView.tsx:628
+#: src/bridge/BridgeView.tsx:674
+msgid "{name} turned it down"
+msgstr "{name} reddetti"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:640
+msgid "Reading {name} balance"
+msgstr "{name} bakiyesi okunuyor"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:644
+msgid "More than this account holds on {name}"
+msgstr "Bu hesabın {name} üzerindeki bakiyesinden fazla"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:648
+msgid "Needs ETH on {name} for gas"
+msgstr "Gas için {name} üzerinde ETH gerekir"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:707
+msgid "EVM wallet"
+msgstr "EVM cüzdanı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:710
+msgid "Connect {walletName}"
+msgstr "{walletName} bağla"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:712
+msgid "Use {name}"
+msgstr "{name} kullan"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:714
+#: src/bridge/BridgeView.tsx:715
+msgid "Bridge to {name}"
+msgstr "{name} ağına köprüle"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:720
+#: src/bridge/BridgeView.tsx:741
+msgid "You receive"
+msgstr "Alacağınız tutar"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:721
+msgid "{value1} {baseSymbol} (ERC-20 on {name})"
+msgstr "{value1} {baseSymbol} ({name} üzerinde ERC-20)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:724
+#: src/bridge/BridgeView.tsx:745
+#: src/bridge/BridgeView.tsx:782
+msgid "Bridge fee"
+msgstr "Köprü ücreti"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:728
+#: src/bridge/BridgeView.tsx:735
+#: src/bridge/BridgeView.tsx:749
+msgid "Reading…"
+msgstr "Okunuyor…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:731
+#: src/bridge/BridgeView.tsx:753
+msgid "Total debited"
+msgstr "Toplam kesinti"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:734
+msgid "{amount} {symbol} + Numen gas"
+msgstr "{amount} {symbol} + Numen gas"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+#: src/bridge/BridgeView.tsx:756
+msgid "Delivery"
+msgstr "Teslimat"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:737
+msgid "Automatic after GRANDPA finality"
+msgstr "GRANDPA kesinliğinden sonra otomatik"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:742
+msgid "{value1} {symbol} (native on {name})"
+msgstr "{value1} {symbol} ({name} üzerinde yerel)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:747
+msgid "{amount} ETH"
+msgstr "{amount} ETH"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:750
+msgid "Needs {name}"
+msgstr "{name} gerekir"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:754
+msgid "{value1} {baseSymbol} + {name} ETH gas"
+msgstr "{value1} {baseSymbol} + {name} ETH gas"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:756
+msgid "Automatic after {name} finality"
+msgstr "{name} kesinliğinden sonra otomatik"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:763
+msgid "holds {numenTransferable} {symbol}"
+msgstr "bakiye {numenTransferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:766
+msgid "Add {name} to view balance"
+msgstr "Bakiyeyi görmek için {name} ekleyin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:78
+#: src/bridge/BridgeView.tsx:768
+msgid "reading…"
+msgstr "okunuyor…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:770
+msgid "holds {amount} {symbol}"
+msgstr "bakiye {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:777
+#: src/bridge/BridgeView.tsx:777
+msgid "{walletName} on {name}"
+msgstr "{name} üzerinde {walletName}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:790
+msgid "No EVM wallet on this browser."
+msgstr "Bu tarayıcıda EVM cüzdanı yok."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:792
+msgid "Bridge transfers require an EVM signature from a browser wallet so the Hyperlane relayer can index and deliver them."
+msgstr "Hyperlane aktarıcısının işlemleri indeksleyip teslim edebilmesi için köprü transferleri tarayıcı cüzdanından EVM imzası gerektirir."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:800
+#: src/bridge/BridgeView.tsx:814
+msgid "Video tutorial"
+msgstr "Video rehber"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:801
+#: src/bridge/BridgeView.tsx:815
+msgid "Watch bridge video tutorial on docs.numen-network.org"
+msgstr "Köprü video rehberini docs.numen-network.org üzerinde izle"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:809
+msgid "Bridge {symbol}"
+msgstr "{symbol} köprüle"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:186
+#: src/accounts/SendManyModal.tsx:96
+#: src/accounts/SendModal.tsx:175
+#: src/accounts/TokenSendModal.tsx:130
+#: src/bridge/BridgeView.tsx:827
+msgid "From"
+msgstr "Gönderen"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:832
+#: src/bridge/BridgeView.tsx:837
+msgid "Swap direction"
+msgstr "Yönü değiştir"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:853
+#: src/bridge/BridgeView.tsx:875
+msgid "Sender"
+msgstr "Gönderen"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:106
+#: src/bridge/BridgeView.tsx:856
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:366
+#: src/accounts/SignerPicker.tsx:144
+#: src/accounts/SignerPicker.tsx:184
+#: src/bridge/BridgeView.tsx:864
+msgid "Connect"
+msgstr "Bağlan"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:899
+#: src/bridge/BridgeView.tsx:906
+#: src/bridge/BridgeView.tsx:945
+msgid "Recipient on {name}"
+msgstr "{name} üzerindeki alıcı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:900
+msgid "checking…"
+msgstr "kontrol ediliyor…"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:928
+msgid "Self"
+msgstr "Kendim"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:938
+msgid "Self-custody {name} 0x address only. Exchange deposit addresses will lose funds."
+msgstr "Yalnızca kişisel saklamalı {name} 0x adresi kullanın. Borsa yatırma adreslerine gönderilen fonlar kaybolur."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:963
+msgid "This account is not activated yet. Bridged {symbol} must be claimed once it holds {symbol2} for gas. Do not send to an exchange."
+msgstr "Bu hesap henüz etkinleştirilmedi. Köprülenen {symbol}, gas için {symbol2} bakiyesi eklendikten sonra talep edilmelidir. Borsaya göndermeyin."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:968
+msgid "Self-custody {name} address only. Exchange deposit addresses will lose funds."
+msgstr "Yalnızca kişisel saklamalı {name} adresi kullanın. Borsa yatırma adreslerine gönderilen fonlar kaybolur."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:969
+msgid "{name} 0x address only. Do not enter a nu… or exchange address."
+msgstr "Yalnızca {name} 0x adresi girin. nu… adresi veya borsa adresi girmeyin."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:985
+msgid "max {maxSendable} {sourceSymbol}"
+msgstr "en fazla {maxSendable} {sourceSymbol}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1023
+msgid "Route"
+msgstr "Rota"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Testnet"
+msgstr "Testnet"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Mainnet"
+msgstr "Mainnet"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1032
+#: src/bridge/BridgeView.tsx:1037
+msgid "Numen bridge"
+msgstr "Numen köprüsü"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "{name} asset"
+msgstr "{name} varlığı"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1051
+msgid "ERC-20 ({value} decimals)"
+msgstr "ERC-20 ({value} ondalık)"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1052
+msgid "Domains"
+msgstr "Alanlar"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1058
+msgid "Add {name} to {name2} to view balance on {name3}"
+msgstr "{name3} üzerindeki bakiyeyi görmek için {name} ağını {name2} cüzdanına ekleyin"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1067
+msgid "Add {network}"
+msgstr "{network} ekle"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1071
+msgid "Import {baseSymbol} into {name} so the balance shows on {name3}"
+msgstr "Bakiyenin {name3} üzerinde görünmesi için {baseSymbol} tokenını {name} cüzdanına içe aktarın"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1081
+msgid "Import {network} {baseSymbol}"
+msgstr "{network} {baseSymbol} içe aktar"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1090
+msgid "Session transfers"
+msgstr "Oturum transferleri"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1100
+msgid "No bridge transfers in this session."
+msgstr "Bu oturumda köprü transferi yok."
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1127
+msgid "To {recipient}"
+msgstr "Alıcı: {recipient}"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1133
+msgid "Tx"
+msgstr "İşlem"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:105
+msgid "watch"
+msgstr "izleme"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:108
+msgid "local"
+msgstr "yerel"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:109
+#: src/accounts/AccountCard.tsx:283
+msgid "extension"
+msgstr "uzantı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:110
+msgid "multisig"
+msgstr "çoklu imza"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:111
+msgid "proxied"
+msgstr "vekaletli"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:176
+msgid "You have Frontier {symbol} to claim"
+msgstr "Talep edilecek Frontier {symbol} bakiyeniz var"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:177
+msgid "{amount} {symbol} from before the EVM upgrade"
+msgstr "EVM yükseltmesinden öncesine ait {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:203
+msgid "Needs {symbol} at the Numen address for the fee"
+msgstr "İşlem ücreti için Numen adresinde {symbol} gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:207
+msgid "You have {symbol} to claim"
+msgstr "Talep edilecek {symbol} bakiyeniz var"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:240
+msgid "Copy {kind} address"
+msgstr "{kind} adresini kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:244
+#: src/accounts/AccountCard.tsx:246
+#: src/accounts/ManageTokensPage.tsx:117
+#: src/accounts/ManageTokensPage.tsx:123
+#: src/accounts/ManageTokensPage.tsx:177
+#: src/accounts/ManageTokensPage.tsx:183
+#: src/accounts/TokenBalancesModal.tsx:113
+#: src/accounts/TokenBalancesModal.tsx:119
+msgid "View on the explorer"
+msgstr "Gezginde gör"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Edit the on chain identity"
+msgstr "Zincir üstü kimliği düzenle"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:319
+msgid "Set an on chain identity"
+msgstr "Zincir üstü kimlik ayarla"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:337
+#: src/accounts/JudgementModal.tsx:55
+msgid "Withdraw the request"
+msgstr "Talebi geri çek"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:328
+#: src/accounts/activity.ts:320
+#: src/accounts/JudgementModal.tsx:55
+msgid "Ask a registrar"
+msgstr "Kayıt kuruluşuna sor"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:332
+#: src/accounts/SubsModal.tsx:98
+msgid "Sub accounts"
+msgstr "Alt hesaplar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:333
+#: src/accounts/IdentityModal.tsx:275
+msgid "Clear on chain identity"
+msgstr "Zincir üstü kimliği temizle"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:339
+#: src/accounts/activity.ts:315
+#: src/accounts/SubsModal.tsx:198
+msgid "Reject the parent identity"
+msgstr "Üst kimliği reddet"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:347
+#: src/accounts/activity.ts:328
+#: src/accounts/JudgeModal.tsx:85
+msgid "Judge an identity"
+msgstr "Kimliği değerlendir"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:348
+#: src/accounts/activity.ts:340
+#: src/accounts/JudgeModal.tsx:204
+msgid "Set the judgement fee"
+msgstr "Değerlendirme ücretini ayarla"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:355
+#: src/accounts/activity.ts:192
+#: src/accounts/DelegateModal.tsx:344
+#: src/accounts/DelegateModal.tsx:452
+msgid "Delegate votes"
+msgstr "Oy devret"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:356
+#: src/accounts/activity.ts:201
+#: src/accounts/DelegateModal.tsx:537
+msgid "Take a delegation back"
+msgstr "Oy devrini geri al"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:361
+#: src/accounts/activity.ts:204
+#: src/accounts/ProxyModal.tsx:66
+msgid "Add proxy"
+msgstr "Vekil ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:362
+#: src/accounts/activity.ts:209
+#: src/accounts/ProxyModal.tsx:135
+msgid "Remove proxy"
+msgstr "Vekil kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:376
+msgid "Add {name} to {name2}"
+msgstr "{name} ağını {name2} cüzdanına ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:385
+#: src/accounts/PasswordModal.tsx:44
+msgid "Change password"
+msgstr "Parola değiştir"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:389
+#: src/accounts/BackupModal.tsx:31
+msgid "Create a backup file"
+msgstr "Yedek dosyası oluştur"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:390
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive an account"
+msgstr "Alt hesap türet"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:396
+#: src/accounts/PendingModal.tsx:62
+msgid "Multisig approvals"
+msgstr "Çoklu imza onayları"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:405
+#: src/accounts/SignModal.tsx:123
+msgid "Sign a message"
+msgstr "Mesaj imzala"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:409
+#: src/accounts/VestingModal.tsx:140
+msgid "Vesting"
+msgstr "Hak ediş"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:410
+#: src/accounts/UnlockModal.tsx:148
+msgid "Release vote locks"
+msgstr "Oy kilitlerini aç"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:415
+msgid "Identity"
+msgstr "Kimlik"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:416
+#: src/accounts/RegistrarField.tsx:28
+msgid "Registrar"
+msgstr "Kayıt kuruluşu"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:420
+msgid "Validator"
+msgstr "Doğrulayıcı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:422
+msgid "Seat and session keys"
+msgstr "Koltuk ve oturum anahtarları"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:427
+msgid "Delegate"
+msgstr "Oy devri"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:430
+#: src/accounts/ForgetModal.tsx:39
+msgid "Forget this account"
+msgstr "Bu hesabı unut"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:487
+msgid "View Numen-only 0x address"
+msgstr "Yalnızca Numen 0x adresini gör"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:496
+msgid "Account menu"
+msgstr "Hesap menüsü"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:522
+msgid "transferable {amount}"
+msgstr "aktarılabilir {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:523
+msgid "locked {amount}"
+msgstr "kilitli {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:537
+msgid "Send"
+msgstr "Gönder"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:542
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+msgid "Receive"
+msgstr "Al"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountCard.tsx:546
+msgid "Tokens"
+msgstr "Tokenlar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Clear all"
+msgstr "Tümünü temizle"
+
+#. js-lingui-explicit-id
+#: src/accounts/AccountsList.tsx:44
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:49
+msgid "call"
+msgstr "çağrı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:52
+msgid "refused"
+msgstr "reddedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:55
+msgid "transaction"
+msgstr "işlem"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:66
+msgid "Copy transaction hash"
+msgstr "İşlem hash'ini kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:126
+msgid "{value1} of {value2} failed"
+msgstr "{value2} işlemden {value1} başarısız"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:158
+msgid "Dismiss"
+msgstr "Kapat"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:162
+msgid "Edit and retry"
+msgstr "Düzenle ve yeniden dene"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:199
+msgid "Gone when the tab closes"
+msgstr "Sekme kapanınca silinir"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:204
+#: src/accounts/ActivitySheet.tsx:205
+msgid "Needs attention"
+msgstr "İlgilenilmesi gerekiyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:212
+msgid "History"
+msgstr "Geçmiş"
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:215
+msgid "Nothing sent yet. Every call any account in this wallet signs shows up here, which is all the wallet keeps. The chain's own record belongs to the explorer."
+msgstr "Henüz gönderilen işlem yok. Bu cüzdandaki herhangi bir hesabın imzaladığı her çağrı burada görünür; cüzdan yalnızca bunu tutar. Zincirin kendi kaydı gezginde bulunur."
+
+#. js-lingui-explicit-id
+#: src/accounts/ActivitySheet.tsx:218
+msgid "Sent from this tab"
+msgstr "Bu sekmeden gönderildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:58
+#: src/accounts/SignerPicker.tsx:121
+msgid "Browser extension"
+msgstr "Tarayıcı uzantısı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:59
+msgid "New account"
+msgstr "Yeni hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:60
+msgid "From seed"
+msgstr "Tohumdan aktar"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:61
+msgid "Watch only"
+msgstr "Yalnızca izleme"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:100
+msgid "Write this down"
+msgstr "Bunu bir yere not edin"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:109
+msgid "The secret seed value for this account. Ensure that you keep this in a safe place, with access to the seed you can re-create the account."
+msgstr "Bu hesabın gizli tohum değeri. Güvenli bir yerde sakladığınızdan emin olun; tohuma erişimle hesabı yeniden oluşturabilirsiniz."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:113
+msgid "Mnemonic seed"
+msgstr "Anımsatıcı tohum"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:127
+msgid "Raw seed"
+msgstr "Ham tohum"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:135
+msgid "I have written the seed down somewhere safe"
+msgstr "Tohumu güvenli bir yere not ettim"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:214
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} connected"
+msgstr "{count, plural, one {1 hesap} other {{count} hesap}} bağlandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:215
+msgid "{name} shared no accounts"
+msgstr "{name} hiçbir hesap paylaşmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:223
+msgid "{count, plural, =1 {1 account} other {{count} accounts}} imported"
+msgstr "{count, plural, one {1 hesap} other {{count} hesap}} içe aktarıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:224
+msgid "{value} shared no accounts"
+msgstr "{value} hiçbir hesap paylaşmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:231
+msgid "{name} refused the connection"
+msgstr "{name} bağlantıyı reddetti"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:238
+msgid "No signing extension found. Install one and reload the page."
+msgstr "İmzalama uzantısı bulunamadı. Bir uzantı kurup sayfayı yenileyin."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:239
+msgid "{value} refused the connection"
+msgstr "{value} bağlantıyı reddetti"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:249
+#: src/accounts/JudgeModal.tsx:76
+#: src/accounts/payments.ts:21
+#: src/accounts/SendModal.tsx:119
+#: src/accounts/VestingModal.tsx:279
+msgid "Enter a Numen or EVM address"
+msgstr "Bir Numen veya EVM adresi girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:257
+#: src/accounts/AddAccountModal.tsx:335
+msgid "Watched account"
+msgstr "İzlenen hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:259
+msgid "Watch account added"
+msgstr "İzleme hesabı eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:269
+#: src/accounts/PasswordModal.tsx:25
+msgid "Set a password. An empty one stores the account unencrypted"
+msgstr "Bir parola belirleyin. Boş bırakırsanız hesap şifrelenmeden saklanır"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:270
+#: src/accounts/DeriveModal.tsx:38
+msgid "The two passwords do not match"
+msgstr "İki parola eşleşmiyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:289
+msgid "That account could not be stored"
+msgstr "Bu hesap saklanamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:292
+msgid "Account created"
+msgstr "Hesap oluşturuldu"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:304
+#: src/accounts/FromJsonModal.tsx:38
+msgid "Account imported"
+msgstr "Hesap içe aktarıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:343
+msgid "Password"
+msgstr "Parola"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:351
+msgid "Repeat password"
+msgstr "Parolayı tekrarlayın"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:372
+msgid "Source"
+msgstr "Kaynak"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:393
+msgid "No wallet extension found"
+msgstr "Cüzdan uzantısı bulunamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:396
+msgid "Install MetaMask, Rabby, or a Substrate extension and reload. On mobile, open this page inside MetaMask's browser."
+msgstr "MetaMask, Rabby veya bir Substrate uzantısı kurup sayfayı yenileyin. Mobilde bu sayfayı MetaMask tarayıcısı içinde açın."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:403
+#: src/accounts/AddAccountModal.tsx:413
+msgid "Extension"
+msgstr "Uzantı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:440
+msgid "Your EVM wallet holds the keys and signs withdrawals, token transfers, governance votes, and vesting. Identity and staking need a Numen account."
+msgstr "Anahtarlar EVM cüzdanınızda tutulur; çekim, token transferi, yönetişim oyu ve hak ediş işlemlerini o imzalar. Kimlik ve staking için Numen hesabı gerekir."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:441
+msgid "Your EVM wallet holds the keys and signs withdrawals and token transfers. Governance, identity, and staking need a Numen account."
+msgstr "Anahtarlar EVM cüzdanınızda tutulur; çekim ve token transferlerini o imzalar. Yönetişim, kimlik ve staking için Numen hesabı gerekir."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:442
+msgid "Your extension holds the keys and signs every transfer. Numen Wallet only ever sees the addresses it hands over."
+msgstr "Anahtarlar uzantınızda tutulur ve her transferi o imzalar. Numen Wallet yalnızca paylaştığı adresleri görür."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:460
+msgid "Reroll"
+msgstr "Yeniden üret"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:467
+msgid "The account is kept in this browser, encrypted with this password. Losing both the password and the seed loses it."
+msgstr "Hesap bu tarayıcıda bu parolayla şifrelenerek saklanır. Hem parolayı hem tohumu kaybederseniz hesaba erişemezsiniz."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:479
+msgid "Numen (nu…) seeds only"
+msgstr "Yalnızca Numen (nu…) tohumları"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:481
+msgid "MetaMask and EVM seeds do not work here. Connect your extension instead."
+msgstr "MetaMask ve EVM tohumları burada çalışmaz. Bunun yerine uzantınızı bağlayın."
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:486
+msgid "Use extension"
+msgstr "Uzantı kullan"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:490
+msgid "Seed"
+msgstr "Tohum"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:494
+msgid "twelve words, or a seed and //path"
+msgstr "on iki kelime veya bir tohum ile //yol"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:506
+msgid "Numen address"
+msgstr "Numen adresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not an EVM address"
+msgstr "EVM adresi değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:290
+msgid "Not a Numen or EVM address"
+msgstr "Numen veya EVM adresi değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:301
+msgid "Use this address"
+msgstr "Bu adresi kullan"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Numen account"
+msgstr "Numen hesabı"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:304
+msgid "Resolving…"
+msgstr "Çözümleniyor…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:385
+msgid "nu… or 0x…"
+msgstr "nu… veya 0x…"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:444
+msgid "transferable {amount} {symbol}"
+msgstr "aktarılabilir {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:477
+msgid "Numen account {resolved}"
+msgstr "Numen hesabı {resolved}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AddressField.tsx:479
+msgid "EVM address {matchedTypedEvm}"
+msgstr "EVM adresi {matchedTypedEvm}"
+
+#. js-lingui-explicit-id
+#: src/accounts/AmountField.tsx:70
+msgid "MAX"
+msgstr "MAKS"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:51
+msgid "Account password"
+msgstr "Hesap parolası"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:104
+#: src/accounts/SignModal.tsx:136
+msgid "Unlocks this account for one signature"
+msgstr "Bu hesabın kilidini tek bir imza için açar"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:170
+msgid "Estimating fee…"
+msgstr "Ücret tahmin ediliyor…"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol} for {payers} accounts"
+msgstr "{payers} hesap için tahmini ücret {fee} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:171
+msgid "Estimated fee {fee} {symbol}"
+msgstr "Tahmini ücret {fee} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:175
+msgid "{payer} has only {payable} {symbol} spendable, not enough for the fee"
+msgstr "{payer} hesabında harcanabilir yalnızca {payable} {symbol} var, ücret için yeterli değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:268
+msgid "Nothing was sent"
+msgstr "Hiçbir şey gönderilmedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:352
+msgid "One of {threshold} signatures. Nothing runs until the rest are in, and starting it holds a small deposit from this account until it does."
+msgstr "{threshold} imzadan biri. Kalanlar tamamlanana kadar hiçbir şey çalışmaz ve başlatma işlemi o zamana kadar bu hesaptan küçük bir depozito kilitler."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:353
+msgid "This account registered the one above as a proxy, so the chain runs the call as this account."
+msgstr "Bu hesap yukarıdakini vekil olarak kaydetti; bu nedenle zincir çağrıyı bu hesap adına yürütür."
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:358
+msgid "Signing as"
+msgstr "İmzalayan hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:464
+#: src/accounts/SignModal.tsx:104
+msgid "Connect the EVM wallet for this account first"
+msgstr "Önce bu hesap için EVM cüzdanını bağlayın"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:488
+msgid "That account could not be opened"
+msgstr "Bu hesap açılamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/Authorize.tsx:560
+msgid "Cancelled in wallet"
+msgstr "Cüzdanda iptal edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:22
+#: src/accounts/ForgetModal.tsx:28
+#: src/accounts/FromJsonModal.tsx:41
+msgid "That account could not be read"
+msgstr "Bu hesap okunamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:26
+msgid "Backup file saved"
+msgstr "Yedek dosyası kaydedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:33
+msgid "Save file"
+msgstr "Dosyayı kaydet"
+
+#. js-lingui-explicit-id
+#: src/accounts/BackupModal.tsx:44
+msgid "The file carries this account under the same password, so it restores {name} into any wallet that reads the polkadot-js format."
+msgstr "Dosya bu hesabı aynı parolayla saklar; böylece {name} hesabını polkadot-js biçimini okuyan herhangi bir cüzdana geri yükleyebilirsiniz."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:36
+msgid "Nothing is waiting at this account's EVM address"
+msgstr "Bu hesabın EVM adresinde bekleyen bir bakiye yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:44
+msgid "Sign and claim"
+msgstr "İmzala ve talep et"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:56
+msgid "Someone paid this account's EVM address before the account existed. Claiming moves the funds here."
+msgstr "Birisi bu hesap oluşmadan önce EVM adresine ödeme göndermiş. Talep etmek fonları buraya taşır."
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:60
+#: src/accounts/TokenFields.tsx:106
+#: src/accounts/VestingModal.tsx:309
+msgid "To"
+msgstr "Alıcı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:72
+msgid "EVM address"
+msgstr "EVM adresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:73
+msgid "held at"
+msgstr "tutulduğu adres"
+
+#. js-lingui-explicit-id
+#: src/accounts/ClaimFallbackModal.tsx:75
+msgid "amount"
+msgstr "tutar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:23
+msgid "{weight}, locked {value2}"
+msgstr "{weight}, kilit {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:25
+msgid "while it stands"
+msgstr "geçerli olduğu sürece"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:26
+msgid "{weight}, no lock"
+msgstr "{weight}, kilit yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:30
+#: src/accounts/ConvictionField.tsx:35
+msgid "Conviction"
+msgstr "Kararlılık"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:76
+msgid "Tracks"
+msgstr "Kulvarlar"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:111
+#: src/accounts/SendModal.tsx:34
+msgid "Single"
+msgstr "Tekil"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:112
+msgid "Multiple"
+msgstr "Çoklu"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:253
+msgid "Enter the Numen or EVM address to delegate to"
+msgstr "Oy devredilecek Numen veya EVM adresini girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:256
+msgid "Enter an address other than the delegating accounts"
+msgstr "Devreden hesaplardan farklı bir adres girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:258
+#: src/accounts/DelegateModal.tsx:526
+msgid "Pick at least one track"
+msgstr "En az bir kulvar seçin"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:297
+msgid "Delegate to"
+msgstr "Devredilecek adres"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:334
+#: src/accounts/DelegateModal.tsx:434
+msgid "Nothing to send for the tracks picked"
+msgstr "Seçilen kulvarlar için gönderilecek bir şey yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:361
+#: src/accounts/DelegateModal.tsx:472
+#: src/accounts/DelegateModal.tsx:480
+msgid "Delegating as"
+msgstr "Devreden hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:370
+msgid "{lockable} {symbol} to delegate"
+msgstr "Devir için {lockable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:461
+msgid "Unlocks each account for its signatures"
+msgstr "Her hesabın kilidini kendi imzaları için açar"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:500
+msgid "All each account holds, less fees"
+msgstr "Ücretler düşüldükten sonra her hesabın tüm bakiyesi"
+
+#. js-lingui-explicit-id
+#: src/accounts/DelegateModal.tsx:552
+msgid "The votes come back to {name}. The balance behind them stays locked for as long as the conviction it was delegated under."
+msgstr "Oylar {name} hesabına geri döner. Arkasındaki bakiye, devredildiği kararlılık süresi boyunca kilitli kalır."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:34
+msgid "Set a password. An empty one stores the key unencrypted"
+msgstr "Bir parola belirleyin. Boş bırakırsanız anahtar şifrelenmeden saklanır"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:52
+msgid "That path could not be derived"
+msgstr "Bu yol türetilemedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:56
+msgid "Account derived"
+msgstr "Hesap türetildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:60
+msgid "Derive"
+msgstr "Türet"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:62
+msgid "The new account comes out of {name} and the path below. Both are needed to restore it, so keep the path with the seed."
+msgstr "Yeni hesap {name} ve aşağıdaki yoldan türetilir. Geri yüklemek için ikisi de gerekir, bu yüzden yolu tohumla birlikte saklayın."
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:65
+msgid "Derivation path"
+msgstr "Türetme yolu"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:86
+msgid "Password for {name}"
+msgstr "{name} için parola"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:95
+msgid "New account password"
+msgstr "Yeni hesap parolası"
+
+#. js-lingui-explicit-id
+#: src/accounts/DeriveModal.tsx:104
+msgid "Repeat"
+msgstr "Tekrar"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:76
+msgid "{name} would not say which accounts it holds"
+msgstr "{name} tuttuğu hesapları paylaşmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:134
+msgid "More than that address can send"
+msgstr "Bu adresin gönderebileceğinden fazla"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:146
+msgid "{name} is sending it"
+msgstr "{name} gönderiyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:161
+#: src/accounts/EvmSendModal.tsx:176
+msgid "Send from EVM"
+msgstr "EVM'den gönder"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:168
+msgid "No EVM wallet on this browser. The key to the EVM address lives in one, so nothing here can move those funds without it."
+msgstr "Bu tarayıcıda EVM cüzdanı yok. EVM adresinin anahtarı orada bulunduğu için cüzdan olmadan buradan bu fonlar taşınamaz."
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:178
+msgid "Ask {name}"
+msgstr "{name} ile onayla"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:190
+msgid "holds {there} {value2}"
+msgstr "bakiye {there} {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:195
+msgid "{name} has not been let into this address, so nothing here can move what sits there"
+msgstr "{name} bu adrese erişime izin vermedi, bu yüzden oradaki bakiye buradan taşınamaz"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:216
+msgid "Into"
+msgstr "Hedef"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:219
+msgid "This account is that EVM address, so its balance is already here"
+msgstr "Bu hesap zaten o EVM adresi olduğundan bakiyesi halihazırda burada"
+
+#. js-lingui-explicit-id
+#: src/accounts/EvmSendModal.tsx:236
+msgid "MAX keeps {amount} {symbol} back for gas."
+msgstr "MAKS, gas için {amount} {symbol} tutarını kenarda bırakır."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:34
+msgid "Account forgotten"
+msgstr "Hesap unutuldu"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:40
+msgid "Forget"
+msgstr "Unut"
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:55
+msgid "This browser holds the only copy of {name}. Without the seed or a backup file, the funds go with it."
+msgstr "{name} hesabının tek kopyası bu tarayıcıda. Tohum veya yedek dosya olmadan fonlar da onunla birlikte kaybolur."
+
+#. js-lingui-explicit-id
+#: src/accounts/ForgetModal.tsx:56
+msgid "This removes {name} from the wallet view. Funds on chain are not affected."
+msgstr "Bu işlem {name} hesabını cüzdan görünümünden kaldırır. Zincirdeki fonlar etkilenmez."
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:24
+msgid "Choose a keystore file"
+msgstr "Bir anahtar deposu dosyası seçin"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:25
+msgid "Enter the password for this file"
+msgstr "Bu dosyanın parolasını girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:31
+msgid "{name} is not a JSON file"
+msgstr "{name} bir JSON dosyası değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:49
+msgid "Import from JSON"
+msgstr "JSON'dan içe aktar"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:51
+msgid "Import"
+msgstr "İçe aktar"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:60
+msgid "Keystore file"
+msgstr "Anahtar deposu dosyası"
+
+#. js-lingui-explicit-id
+#: src/accounts/FromJsonModal.tsx:70
+msgid "File password"
+msgstr "Dosya parolası"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Expand group"
+msgstr "Grubu genişlet"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:106
+msgid "Collapse group"
+msgstr "Grubu daralt"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:125
+msgid "Group menu"
+msgstr "Grup menüsü"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "New accounts land here"
+msgstr "Yeni hesaplar buraya eklenir"
+
+#. js-lingui-explicit-id
+#: src/accounts/GroupSection.tsx:154
+msgid "Drop accounts here"
+msgstr "Hesapları buraya bırakın"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityLine.tsx:36
+msgid "{bytes} bytes, {value2} is the most the chain holds"
+msgstr "{bytes} bayt, zincir en fazla {value2} tutar"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:44
+msgid "Automatic"
+msgstr "Otomatik"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:45
+msgid "Manual"
+msgstr "Elle"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:157
+msgid "Fill in at least one field, or clear the identity instead"
+msgstr "En az bir alanı doldurun veya bunun yerine kimliği temizleyin"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:159
+#: src/accounts/VerifyIdentity.tsx:311
+msgid "The record needs a display name"
+msgstr "Kayıt için bir görünen ad gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:162
+msgid "{value1} is longer than {value2} bytes"
+msgstr "{value1}, {value2} bayttan uzun"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:178
+#: src/accounts/VerifyIdentity.tsx:267
+msgid "On chain identity"
+msgstr "Zincir üstü kimlik"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:185
+msgid "{amount} {symbol} deposit, returned when the identity is cleared"
+msgstr "{amount} {symbol} depozito, kimlik temizlendiğinde iade edilir"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:198
+msgid "Changing any field drops the judgement this identity already has. It has to be checked again."
+msgstr "Herhangi bir alanı değiştirmek bu kimliğin mevcut değerlendirmesini kaldırır. Yeniden doğrulanması gerekir."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:202
+msgid "Anyone can read this."
+msgstr "Bunu herkes okuyabilir."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:210
+msgid "No registrar takes a manual request on this chain. What goes on here is still public and still costs the deposit, there is simply nobody to ask about it from this tab."
+msgstr "Bu zincirde elle talep kabul eden kayıt kuruluşu yok. Buraya yazdıklarınız yine herkese açık olur ve depozito gerektirir; yalnızca bu sekmeden doğrulama istenecek kimse yoktur."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:215
+msgid "Checking"
+msgstr "Doğrulama"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:228
+msgid "Ask this registrar to check it in the same signature"
+msgstr "Aynı imzayla bu kayıt kuruluşundan inceleme iste"
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:235
+msgid "The request goes on chain beside it, and the {amount} {symbol} is paid whatever the registrar decides. Both calls land together or neither does."
+msgstr "Talep kimlikle birlikte zincire yazılır ve kayıt kuruluşunun kararı ne olursa olsun {amount} {symbol} ödenir. İki çağrı ya birlikte işlenir ya da hiçbiri işlenmez."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:239
+msgid "Registrar {pending} was already asked, and a paid request outlives an edit, so what you write here is what it looks at."
+msgstr "Kayıt kuruluşu {pending} için talep zaten iletildi ve ödemesi yapılmış talep düzenleme sonrası da geçerlidir; bu yüzden buraya yazdığınız incelenir."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:243
+msgid "No request goes on chain. Asking later is another signature, at whatever the registrar charges then."
+msgstr "Zincire talep gönderilmez. Daha sonra talep etmek, kayıt kuruluşunun o günkü ücretiyle ayrı bir imza gerektirir."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityModal.tsx:290
+msgid "{name} goes back to being an address with nothing attached, and the {amount} {symbol} deposit is released. Anything that gates on a checked identity stops letting this account through."
+msgstr "{name} hiçbir bilgisi olmayan sade bir adrese döner ve {amount} {symbol} depozito serbest kalır. Doğrulanmış kimlik şartı arayan işlemler artık bu hesaba izin vermez."
+
+#. js-lingui-explicit-id
+#: src/accounts/IdentityVerdict.tsx:25
+msgid "{value}, so this account clears the identity standard"
+msgstr "{value}; yani bu hesap kimlik standardını karşılıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:26
+msgid "{over} of {total} done, {value3}"
+msgstr "{total} işlemden {over} tamamlandı, {value3}"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed, {going} still going"
+msgstr "{total} işlemden {failed} başarısız, {going} sürüyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/Jobs.tsx:29
+msgid "{failed} of {total} failed"
+msgstr "{total} işlemden {failed} başarısız"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:75
+#: src/accounts/JudgeModal.tsx:193
+msgid "This account is not a registrar on this chain"
+msgstr "Bu hesap bu zincirde bir kayıt kuruluşu değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:77
+msgid "That account has no identity to judge"
+msgstr "Bu hesabın değerlendirilecek bir kimliği yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "Signing as registrar {index}"
+msgstr "Kayıt kuruluşu {index} olarak imzalanıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:89
+#: src/accounts/JudgeModal.tsx:207
+msgid "This account is not a registrar"
+msgstr "Bu hesap bir kayıt kuruluşu değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:108
+msgid "Nothing on chain for this account, so there is nothing to judge."
+msgstr "Bu hesap için zincirde hiçbir kayıt yok, değerlendirilecek bir şey bulunmuyor."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:112
+msgid "An identity with every field empty. There is nothing here to check."
+msgstr "Tüm alanları boş bir kimlik. Burada incelenecek hiçbir şey yok."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:129
+msgid "Your fee"
+msgstr "Ücretiniz"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Not paid"
+msgstr "Ödenmedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:136
+msgid "Paid"
+msgstr "Ödendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:146
+#: src/accounts/JudgeModal.tsx:151
+#: src/accounts/VerifyIdentity.tsx:186
+msgid "Judgement"
+msgstr "Değerlendirme"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:218
+msgid "Fee"
+msgstr "Ücret"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:221
+msgid "charges {amount} {symbol} today"
+msgstr "güncel ücret {amount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgeModal.tsx:224
+msgid "Whoever asks this registrar reserves the fee with the request, and it is handed over when the judgement lands. Zero makes the work free."
+msgstr "Bu kayıt kuruluşundan talep eden kişi ücreti taleple birlikte ayırır ve değerlendirme kaydedildiğinde ücret aktarılır. Sıfır girmek işlemi ücretsiz yapar."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:47
+msgid "Set an identity first, there is nothing to check yet"
+msgstr "Önce bir kimlik ayarlayın, henüz incelenecek bir şey yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:48
+msgid "This chain has no registrar to ask"
+msgstr "Bu zincirde başvurulacak kayıt kuruluşu yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:57
+msgid "Withdraw it"
+msgstr "Geri çek"
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:71
+msgid "Registrar {pending} is being paid to check this identity. Withdrawing takes the fee back and leaves the identity as it is."
+msgstr "Bu kimliği incelemesi için kayıt kuruluşu {pending} adına ödeme ayrıldı. Geri çekmek ücreti iade eder ve kimliği olduğu gibi bırakır."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:76
+msgid "The registrar checks that the handles on this identity are yours, then records that on chain. The fee is reserved with this signature and only handed over when the judgement lands."
+msgstr "Kayıt kuruluşu bu kimlikteki hesapların size ait olduğunu doğrular ve bunu zincire kaydeder. Ücret bu imzayla ayrılır ve yalnızca değerlendirme işlendiğinde aktarılır."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:81
+msgid "This identity claims no X, Telegram or Discord handle, so there is nothing to check."
+msgstr "Bu kimlikte hiçbir X, Telegram veya Discord hesabı belirtilmemiş; incelenecek bir şey yok."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:85
+msgid "Claiming {channels}."
+msgstr "Belirtilen kanallar: {channels}."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:91
+msgid "Registrar {registrar} has already checked this one."
+msgstr "Kayıt kuruluşu {registrar} bunu zaten doğruladı."
+
+#. js-lingui-explicit-id
+#: src/accounts/JudgementModal.tsx:99
+msgid "No registrar takes a manual request on this chain, so there is nobody to ask here."
+msgstr "Bu zincirde elle talep kabul eden kayıt kuruluşu yok, burada başvurulacak kimse bulunmuyor."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:52
+msgid "Enter a 0x contract address"
+msgstr "Bir 0x sözleşme adresi girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:54
+msgid "Already listed. It appears once an account holds a balance."
+msgstr "Zaten listede. Bir hesap bakiye tuttuğunda görünür."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:56
+msgid "Already added"
+msgstr "Zaten eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:58
+msgid "No ERC-20 token at this address"
+msgstr "Bu adreste ERC-20 tokenı yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:71
+#: src/accounts/TokenBalancesModal.tsx:72
+msgid "Manage tokens"
+msgstr "Tokenları yönet"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:82
+msgid "Add any ERC-20 token by contract address. Tokens you add show on all your accounts."
+msgstr "Herhangi bir ERC-20 tokenını sözleşme adresiyle ekleyin. Eklediğiniz tokenlar tüm hesaplarınızda görünür."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:86
+msgid "Contract address"
+msgstr "Sözleşme adresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:116
+msgid "{count} decimals"
+msgstr "{count} ondalık"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:141
+msgid "Anyone can deploy a token under any name. Only add contracts you trust."
+msgstr "Herkes herhangi bir adla token yayımlayabilir. Yalnızca güvendiğiniz sözleşmeleri ekleyin."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:145
+msgid "Added tokens"
+msgstr "Eklenen tokenlar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:147
+msgid "No custom tokens added."
+msgstr "Özel token eklenmedi."
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:171
+msgid "Unavailable contract"
+msgstr "Kullanılamayan sözleşme"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:176
+#: src/accounts/TokenBalancesModal.tsx:112
+msgid "Copy contract address"
+msgstr "Sözleşme adresini kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/ManageTokensPage.tsx:192
+#: src/accounts/ManageTokensPage.tsx:197
+msgid "Remove {label}"
+msgstr "{label} kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:41
+msgid "Enter at least two different signatory addresses and a threshold within their count"
+msgstr "En az iki farklı imzacı adresi ve bu sayıyı aşmayan bir eşik girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:45
+msgid "That multisig is already in the wallet"
+msgstr "Bu çoklu imza zaten cüzdanda"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:56
+msgid "Multisig added"
+msgstr "Çoklu imza eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:60
+msgid "Add multisig"
+msgstr "Çoklu imza ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:73
+msgid "Signatories"
+msgstr "İmzacılar"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:78
+msgid "Signatory {value}"
+msgstr "İmzacı {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:89
+msgid "Remove signatory {value}"
+msgstr "İmzacı {value} kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:101
+msgid "Add signatory"
+msgstr "İmzacı ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:106
+msgid "Threshold"
+msgstr "Eşik"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:123
+msgid "The address appears once the signatories and threshold add up"
+msgstr "İmzacılar ve eşik tutarlı olduğunda adres burada görünür"
+
+#. js-lingui-explicit-id
+#: src/accounts/MultisigModal.tsx:127
+msgid "Sending starts with one signatory here and runs once enough of the others have signed. A multisig with no signatory here only holds and receives."
+msgstr "Gönderim buradaki bir imzacıyla başlar ve diğerlerinden yeterli sayıda kişi imzaladığında çalışır. Burada imzacısı bulunmayan bir çoklu imza yalnızca fon tutar ve alır."
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:29
+msgid "The two new passwords do not match"
+msgstr "İki yeni parola eşleşmiyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:36
+msgid "That password could not be changed"
+msgstr "Bu parola değiştirilemedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:40
+msgid "Password changed"
+msgstr "Parola değiştirildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:45
+msgid "Current password"
+msgstr "Mevcut parola"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:53
+msgid "New password"
+msgstr "Yeni parola"
+
+#. js-lingui-explicit-id
+#: src/accounts/PasswordModal.tsx:61
+msgid "Repeat new password"
+msgstr "Yeni parolayı tekrarlayın"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:58
+msgid "Not in this wallet"
+msgstr "Bu cüzdanda değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:78
+msgid "Nothing is waiting. A call this multisig starts shows up here until enough signatories have put their name to it."
+msgstr "Bekleyen çağrı yok. Bu çoklu imzanın başlattığı çağrılar, yeterli sayıda imzacı onay verene kadar burada görünür."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:182
+msgid "Those bytes are not a call"
+msgstr "Bu baytlar geçerli bir çağrı değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:205
+msgid "{value1} of {threshold} signed"
+msgstr "{threshold} imzadan {value1} tamam"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:210
+msgid "Copy the call hash"
+msgstr "Çağrı hash'ini kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:225
+msgid "Nobody has shown this wallet what that hash stands for. Whoever started it can copy the call data across."
+msgstr "Bu hash'in neye karşılık geldiği henüz bu cüzdana gösterilmedi. Başlatan kişi çağrı verisini kopyalayıp iletebilir."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:243
+msgid "started it"
+msgstr "başlattı"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:250
+msgid "Holding {amount} {symbol} from whoever started it, until it lands or is called off"
+msgstr "İşlem tamamlanana veya iptal edilene kadar başlatan kişiden {amount} {symbol} kilitli tutulur"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:255
+msgid "Call data"
+msgstr "Çağrı verisi"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:271
+msgid "Read it"
+msgstr "Oku"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Run it"
+msgstr "Çalıştır"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Sign and run it"
+msgstr "İmzala ve çalıştır"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:284
+msgid "Add my signature"
+msgstr "İmzamı ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:289
+msgid "You have signed this one. It runs once the rest have."
+msgstr "Bunu imzaladınız. Kalanlar da imzaladığında çalışacaktır."
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:293
+msgid "Copy the call data"
+msgstr "Çağrı verisini kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/PendingModal.tsx:297
+msgid "Call it off"
+msgstr "İptal et"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:35
+msgid "Enter the Numen address being acted for"
+msgstr "Adına işlem yapılacak Numen adresini girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:39
+msgid "The wallet holds no account that could act as the proxy"
+msgstr "Cüzdanda vekil olarak hareket edebilecek hesap yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:45
+msgid "An account cannot be its own proxy"
+msgstr "Bir hesap kendisinin vekili olamaz"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:55
+msgid "Proxied account added"
+msgstr "Vekaletli hesap eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:59
+msgid "Add proxied account"
+msgstr "Vekaletli hesap ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:70
+msgid "Acting for"
+msgstr "Adına işlem yapılan"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:77
+msgid "Acting through"
+msgstr "Aracı hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxiedModal.tsx:87
+msgid "The proxy has to have been granted on chain already. Nothing here checks that, and the chain rejects calls from a pairing it never saw."
+msgstr "Vekalet zincir üstünde önceden verilmiş olmalıdır. Burada bu kontrol edilmez ve zincir tanımadığı eşleşmelerden gelen çağrıları reddeder."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:55
+msgid "Enter the Numen or EVM address to act for this account"
+msgstr "Bu hesap adına hareket edecek Numen veya EVM adresini girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:57
+msgid "This account already has {maxProxies} proxies"
+msgstr "Bu hesabın zaten {maxProxies} vekili var"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:72
+msgid "{deposit} {symbol} held on deposit"
+msgstr "{deposit} {symbol} depozito olarak tutuluyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:84
+msgid "Proxy account"
+msgstr "Vekil hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:90
+msgid "Allowed to do"
+msgstr "İzin verilen işlemler"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:95
+msgid "Proxy type"
+msgstr "Vekil türü"
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:103
+msgid "{amount} {symbol} is reserved while this proxy stands, and returns when it is removed."
+msgstr "Bu vekil aktif olduğu sürece {amount} {symbol} ayrılır ve kaldırıldığında iade edilir."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:151
+msgid "Nothing acts for {name}."
+msgstr "{name} adına hareket eden vekil yok."
+
+#. js-lingui-explicit-id
+#: src/accounts/ProxyModal.tsx:156
+msgid "Proxy"
+msgstr "Vekil"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:48
+msgid "{kind} address"
+msgstr "{kind} adresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:71
+msgid "Copy"
+msgstr "Kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Show the {kind} QR code"
+msgstr "{kind} QR kodunu göster"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:78
+msgid "Hide the {kind} QR code"
+msgstr "{kind} QR kodunu gizle"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Show QR code"
+msgstr "QR kodunu göster"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:81
+msgid "Hide QR code"
+msgstr "QR kodunu gizle"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:140
+#: src/accounts/ReceiveModal.tsx:164
+#: src/accounts/TokenBalancesModal.tsx:152
+#: src/accounts/TokenBalancesModal.tsx:157
+msgid "Receive {symbol}"
+msgstr "{symbol} al"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:179
+msgid "Receive from MetaMask or an EVM app"
+msgstr "MetaMask veya bir EVM uygulamasından al"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:180
+msgid "For senders that only accept 0x addresses"
+msgstr "Yalnızca 0x adresi kabul eden göndericiler için"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:191
+msgid "Check sender's network"
+msgstr "Göndericinin ağını kontrol edin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:194
+#: src/accounts/ReceiveModal.tsx:221
+#: src/accounts/ReceiveModal.tsx:248
+msgid "Back"
+msgstr "Geri"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:198
+msgid "Choose where the transfer comes from."
+msgstr "Transferin nereden geldiğini seçin."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:202
+msgid "Numen network"
+msgstr "Numen ağı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:203
+msgid "MetaMask on Numen, Numen ERC-20 tokens, or bridge back from Base"
+msgstr "Numen üzerindeki MetaMask, Numen ERC-20 tokenları veya Base'ten geri köprüleme"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:208
+msgid "Ethereum, Base, other chains, or an exchange"
+msgstr "Ethereum, Base, diğer zincirler veya bir borsa"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:209
+msgid "ETH, USDC, exchange withdrawals, or any network outside Numen"
+msgstr "ETH, USDC, borsa çekimleri veya Numen dışındaki herhangi bir ağ"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:218
+msgid "Numen-only 0x address"
+msgstr "Yalnızca Numen 0x adresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:233
+msgid "Numen only"
+msgstr "Yalnızca Numen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:234
+msgid "Valid on Numen network only. Funds sent on Ethereum, Base, or from exchanges are lost."
+msgstr "Yalnızca Numen ağında geçerlidir. Ethereum, Base veya borsalardan gönderilen fonlar kaybolur."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:236
+msgid "Not activated"
+msgstr "Etkinleştirilmedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:245
+msgid "Cannot receive from other networks"
+msgstr "Diğer ağlardan alım yapılamaz"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:257
+msgid "Do not use this account outside Numen"
+msgstr "Bu hesabı Numen dışında kullanmayın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:260
+msgid "{name} is a native Numen account and has no key on Ethereum, Base, or other EVM chains."
+msgstr "{name} yerel bir Numen hesabıdır; Ethereum, Base veya diğer EVM zincirlerinde anahtarı yoktur."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:269
+msgid "Permanent loss on other chains"
+msgstr "Diğer zincirlerde kalıcı kayıp"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:271
+msgid "Transfers sent to its derived 0x on Base, Ethereum, or from an exchange cannot be recovered."
+msgstr "Base, Ethereum veya bir borsadan türetilmiş 0x adresine gönderilen transferler kurtarılamaz."
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:278
+msgid "Use a standard EVM wallet instead"
+msgstr "Bunun yerine standart bir EVM cüzdanı kullanın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ReceiveModal.tsx:280
+msgid "Connect MetaMask or Rabby and receive with its 0x address."
+msgstr "MetaMask veya Rabby bağlayın ve onun 0x adresiyle alın."
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:67
+msgid "The rows come to more than this account can send, fee included"
+msgstr "Satırların toplamı, ücret dahil bu hesabın gönderebileceğinden fazla"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:75
+msgid "Batch send"
+msgstr "Toplu gönderim"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:82
+#: src/accounts/SendModal.tsx:160
+#: src/accounts/TokenSendModal.tsx:109
+msgid "Needs any {threshold} of {value2} signatures"
+msgstr "{value2} imzadan herhangi {threshold} tanesi gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:100
+#: src/accounts/SendModal.tsx:179
+msgid "transferable {transferable} {symbol}"
+msgstr "aktarılabilir {transferable} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:145
+msgid "Remove row {value}"
+msgstr "Satır {value} kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendManyModal.tsx:167
+msgid "{count, plural, =1 {1 payment} other {{count} payments}}, adding up to"
+msgstr "{count, plural, one {1 ödeme} other {{count} ödeme}}, toplam"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:35
+msgid "Batch"
+msgstr "Toplu"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:133
+msgid "Enter an amount within the transferable balance, fee included"
+msgstr "Ücret dahil aktarılabilir bakiye içinde bir tutar girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:138
+msgid "A new account needs {amount} {symbol} to exist"
+msgstr "Yeni bir hesabın oluşması için {amount} {symbol} gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:183
+#: src/accounts/SendModal.tsx:153
+#: src/accounts/TokenBalancesModal.tsx:135
+#: src/accounts/TokenBalancesModal.tsx:144
+msgid "Send {symbol}"
+msgstr "{symbol} gönder"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:168
+#: src/accounts/TokenSendModal.tsx:125
+msgid "Unlocks this account for one transfer"
+msgstr "Bu hesabın kilidini tek bir transfer için açar"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:191
+msgid "needs {amount} to start"
+msgstr "başlamak için {amount} gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/SendModal.tsx:211
+msgid "Send the full balance, closing this account"
+msgstr "Bu hesabı kapatarak tüm bakiyeyi gönder"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:22
+msgid "Sign"
+msgstr "İmzala"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:23
+msgid "Verify"
+msgstr "Doğrula"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:90
+msgid "This wallet holds no key that could sign it"
+msgstr "Bu cüzdanda bunu imzalayabilecek anahtar yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:94
+msgid "Write the message this account is putting its name to"
+msgstr "Bu hesabın imzalayacağı mesajı yazın"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:113
+msgid "That account would not sign it"
+msgstr "Bu hesap bunu imzalamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:125
+msgid "Sign it"
+msgstr "İmzala"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:147
+#: src/accounts/SignModal.tsx:232
+msgid "Signed by"
+msgstr "İmzalayan"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:157
+#: src/accounts/SignModal.tsx:242
+msgid "Message"
+msgstr "Mesaj"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:161
+msgid "Whatever this account is saying"
+msgstr "Bu hesabın beyan ettiği metin"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:172
+#: src/accounts/SignModal.tsx:256
+msgid "Signature"
+msgstr "İmza"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:173
+msgid "Copy the signature"
+msgstr "İmzayı kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:178
+msgid "Whoever you hand this to needs the message and {address} as well, since a signature on its own says nothing."
+msgstr "Bunu vereceğiniz kişinin mesaja ve {address} adresine de ihtiyacı vardır; imza tek başına bir anlam ifade etmez."
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:216
+msgid "That signature could not be read"
+msgstr "Bu imza okunamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:223
+msgid "Verify a message"
+msgstr "Mesaj doğrula"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:225
+msgid "Check it"
+msgstr "Kontrol et"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:246
+msgid "The message, exactly as it was signed"
+msgstr "İmzalandığı haliyle birebir mesaj"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:275
+msgid "That address signed that message, over {crypto}"
+msgstr "Bu adres bu mesajı {crypto} ile imzaladı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignModal.tsx:276
+msgid "That address did not sign that message"
+msgstr "Bu adres bu mesajı imzalamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:71
+#: src/accounts/SignerPicker.tsx:80
+msgid "{label} shared no accounts"
+msgstr "{label} hiçbir hesap paylaşmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:87
+#: src/accounts/SignerPicker.tsx:91
+msgid "{label} refused the connection"
+msgstr "{label} bağlantıyı reddetti"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:101
+msgid "No signing account or browser extension found"
+msgstr "İmzalama hesabı veya tarayıcı uzantısı bulunamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:102
+msgid "Needs a Numen account or Substrate extension"
+msgstr "Bir Numen hesabı veya Substrate uzantısı gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/SignerPicker.tsx:166
+msgid "Browser extensions"
+msgstr "Tarayıcı uzantıları"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:63
+msgid "Enter a Numen address"
+msgstr "Bir Numen adresi girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:68
+msgid "That account is already on the list"
+msgstr "Bu hesap zaten listede"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:72
+msgid "A name is at most {value} bytes"
+msgstr "Bir ad en fazla {value} bayt olabilir"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:86
+msgid "Add the account to the list before signing"
+msgstr "İmzalamadan önce hesabı listeye ekleyin"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:90
+msgid "This account has no identity of its own for a sub to hang off"
+msgstr "Bu hesabın alt hesap bağlayabileceği kendi kimliği yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:104
+msgid "{holding} {symbol} held while the list stands"
+msgstr "Liste durduğu sürece {holding} {symbol} kilitli tutulur"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:116
+msgid "Each of these reads as this account's name over its own, and passes the identity standard on this account's record. The whole list goes up in one call, so nothing changes until it is signed."
+msgstr "Bunların her biri kendi adının yanında bu hesabın adıyla görünür ve bu hesabın kaydı üzerinden kimlik standardını karşılar. Tüm liste tek çağrıda gönderilir; imzalanana kadar hiçbir şey değişmez."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:121
+msgid "This account has no identity of its own yet, and a sub has nothing to hang off without one."
+msgstr "Bu hesabın henüz kendi kimliği yok; kimlik olmadan alt hesap bağlanamaz."
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:136
+msgid "Remove {value}"
+msgstr "{value} kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:147
+msgid "Add an account"
+msgstr "Hesap ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:149
+msgid "Called"
+msgstr "Adı"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:153
+msgid "Payouts"
+msgstr "Ödemeler"
+
+#. js-lingui-explicit-id
+#: src/accounts/SubsModal.tsx:200
+msgid "Reject it"
+msgstr "Reddet"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:64
+msgid "Token balances"
+msgstr "Token bakiyeleri"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:88
+msgid "{name} holds none of the tokens the wallet shows."
+msgstr "{name} hesabında cüzdanın gösterdiği tokenlardan hiçbiri yok."
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:125
+msgid "Imported"
+msgstr "İçe aktarıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenBalancesModal.tsx:136
+#: src/accounts/types.ts:9
+msgid "Watch only account"
+msgstr "Yalnızca izleme hesabı"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+#: src/accounts/TokenFields.tsx:50
+msgid "Token"
+msgstr "Token"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:37
+msgid "holds {tokenAmount} {symbol}"
+msgstr "bakiye {tokenAmount} {symbol}"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:114
+msgid "That is the address sending it"
+msgstr "Bu gönderen adresin kendisi"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenFields.tsx:118
+msgid "That is the token's own contract. Anything sent there is gone for good"
+msgstr "Bu, tokenın kendi sözleşmesidir. Oraya gönderilen her şey kalıcı olarak kaybolur"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:78
+msgid "Enter a Numen or EVM address other than the sender and the token"
+msgstr "Gönderen ve token dışında bir Numen veya EVM adresi girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:79
+msgid "Enter an EVM address other than the sender and the token"
+msgstr "Gönderen ve token dışında bir EVM adresi girin"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:89
+msgid "More than this account holds"
+msgstr "Bu hesabın bakiyesinden fazla"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:107
+msgid "{amount} {symbol} storage deposit"
+msgstr "{amount} {symbol} depolama depozitosu"
+
+#. js-lingui-explicit-id
+#: src/accounts/TokenSendModal.tsx:114
+msgid "Send {value}"
+msgstr "{value} gönder"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:31
+msgid "free, cancelled"
+msgstr "serbest, iptal edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:32
+msgid "free, losing side"
+msgstr "serbest, kaybeden taraf"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "{daySpan} left"
+msgstr "{daySpan} kaldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:85
+msgid "held by the conviction"
+msgstr "kararlılık nedeniyle kilitli"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:91
+msgid "{count} running"
+msgstr "{count} devam ediyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:103
+msgid "still running"
+msgstr "devam ediyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:135
+msgid "Nothing is free to unlock yet"
+msgstr "Henüz kilidi açılabilecek bir şey yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:162
+#: src/accounts/VestingModal.tsx:157
+msgid "For"
+msgstr "Hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:171
+msgid "No vote is locking anything here."
+msgstr "Burada hiçbir oy bakiye kilitlemiyor."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:174
+msgid "Each track locks its largest vote, not the sum."
+msgstr "Her kulvar toplamı değil, en büyük oyunu kilitler."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:204
+msgid "votes taken back"
+msgstr "geri çekilen oylar"
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:221
+msgid "Unlocks {amount} {symbol} by taking back {takes, plural, =1 {1 vote} other {{takes} votes}}."
+msgstr "{takes, plural, one {1 oyu} other {{takes} oyu}} geri alarak {amount} {symbol} kilidini açar."
+
+#. js-lingui-explicit-id
+#: src/accounts/UnlockModal.tsx:225
+msgid "{after} {symbol} stays locked."
+msgstr "{after} {symbol} kilitli kalır."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:71
+msgid "Seat"
+msgstr "Koltuk"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:72
+#: src/accounts/ValidatorModal.tsx:478
+msgid "Session keys"
+msgstr "Oturum anahtarları"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:76
+msgid "membership"
+msgstr "üyelik"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:77
+msgid "seats"
+msgstr "koltuklar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:78
+msgid "session keys"
+msgstr "oturum anahtarları"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:79
+msgid "identity"
+msgstr "kimlik"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:80
+msgid "cooldown"
+msgstr "bekleme süresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:81
+msgid "balance"
+msgstr "bakiye"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:89
+#: src/accounts/VestingModal.tsx:276
+msgid "block {value1}{value2}"
+msgstr "blok {value1}{value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:136
+#: src/accounts/ValidatorModal.tsx:156
+msgid "Validator seat"
+msgstr "Doğrulayıcı koltuğu"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:195
+msgid "not in the set"
+msgstr "kümede değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already queued"
+msgstr "sırada"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:196
+msgid "already in the set"
+msgstr "zaten kümede"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:197
+msgid "{value1} of {value2} taken"
+msgstr "{value2} koltuktan {value1} dolu"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "replace under Session keys"
+msgstr "Oturum anahtarları sekmesinden değiştirin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:198
+msgid "none, set them under Session keys"
+msgstr "yok, Oturum anahtarları sekmesinden ayarlayın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:200
+msgid "clears the standard"
+msgstr "standardı karşılıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:201
+msgid "does not clear the standard"
+msgstr "standardı karşılamıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:204
+msgid "through {blockAt}"
+msgstr "{blockAt} bloğuna kadar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:205
+msgid "{balance}, {coins} needed"
+msgstr "{balance}, {coins} gerekli"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Leave the set"
+msgstr "Kümeden ayrıl"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:237
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Join the set"
+msgstr "Kümeye katıl"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+#: src/accounts/ValidatorModal.tsx:276
+msgid "stake"
+msgstr "stake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "exempt"
+msgstr "muaf"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:246
+msgid "non-exempt"
+msgstr "muaf değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:247
+msgid "locked until"
+msgstr "kilit bitişi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:248
+msgid "votes from"
+msgstr "oy başlangıcı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid "Have the node online with its session keys by "
+msgstr "Düğümü oturum anahtarlarıyla şu bloğa kadar çevrimiçi tutun: "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:253
+msgid ". Missing one session's heartbeat gets this account kicked."
+msgstr ". Tek bir oturumun yaşam sinyalini kaçırmak bu hesabın kümeden çıkarılmasına yol açar."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "{coins} locked"
+msgstr "{coins} kilitli"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:276
+msgid "none locked"
+msgstr "kilitli yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:278
+msgid "heartbeat"
+msgstr "yaşam sinyali"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "received this session"
+msgstr "bu oturumda alındı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:279
+msgid "none yet this session"
+msgstr "bu oturumda henüz alınmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "leaving takes effect"
+msgstr "ayrılma yürürlüğe girişi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:282
+msgid "at once"
+msgstr "hemen"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:283
+#: src/accounts/VestingModal.tsx:211
+#: src/accounts/VestingModal.tsx:357
+msgid "unlocks"
+msgstr "kilit açılışı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:288
+msgid "Nothing unlocks the stake before {until}. Joining again before then locks it for {duration} from that day."
+msgstr "{until} öncesinde stake kilidi açılmaz. Bundan önce yeniden katılmak, o günden itibaren {duration} boyunca tekrar kilitler."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:302
+#: src/accounts/ValidatorModal.tsx:341
+msgid "Add stake"
+msgstr "Stake ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:303
+msgid "Exit"
+msgstr "Çıkış"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:330
+msgid "Add at least {coins}"
+msgstr "En az {coins} ekleyin"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:331
+msgid "Leave enough for the fee and account deposit"
+msgstr "Ücret ve hesap depozitosu için yeterli bakiye bırakın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:356
+msgid "Target stake"
+msgstr "Hedef stake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Amount to add"
+msgstr "Eklenecek tutar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:362
+msgid "Stake amount"
+msgstr "Stake tutarı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:366
+msgid "Could not estimate the fee"
+msgstr "Ücret tahmin edilemedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum addition"
+msgstr "asgari ekleme"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:369
+msgid "minimum stake"
+msgstr "asgari stake"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:370
+msgid "per weight unit"
+msgstr "ağırlık birimi başına"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:371
+msgid "available"
+msgstr "kullanılabilir"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:376
+msgid "Rejoining cancels the pending refund. "
+msgstr "Yeniden katılmak bekleyen iadeyi iptal eder. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:377
+msgid "Your stake goes into escrow. Refunds become eligible {delay} after duties end."
+msgstr "Stake tutarınız emanete alınır. İadeler, görevler sona erdikten {delay} sonra hak kazanır."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:392
+msgid "earliest session"
+msgstr "en erken oturum"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:395
+msgid "exit requested"
+msgstr "çıkış talep edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "seat"
+msgstr "koltuk"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:397
+msgid "in escrow"
+msgstr "emanette"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "refund"
+msgstr "iade"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:399
+msgid "waiting for duties to end"
+msgstr "görevlerin bitmesi bekleniyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "awaiting automatic payout"
+msgstr "otomatik ödeme bekleniyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:400
+msgid "eligible from {at}"
+msgstr "{at} itibarıyla hak kazanır"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "GRANDPA vote"
+msgstr "GRANDPA oyu"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "recorded this session"
+msgstr "bu oturumda kaydedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:407
+msgid "none recorded yet"
+msgstr "henüz kaydedilmedi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "state proofs"
+msgstr "durum kanıtları"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}, challenged"
+msgstr "{total} kanıttan {submitted}, itiraz edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:408
+msgid "{submitted} of {total}"
+msgstr "{total} kanıttan {submitted}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:409
+msgid "voting weight"
+msgstr "oy ağırlığı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:410
+msgid "reward weight"
+msgstr "ödül ağırlığı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "missed sessions"
+msgstr "kaçırılan oturumlar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:411
+msgid "{offlineSessions} of {offlineThreshold}"
+msgstr "{offlineThreshold} içinden {offlineSessions}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "estimated end"
+msgstr "tahmini bitiş"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:426
+msgid "on exit"
+msgstr "çıkışta"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:427
+msgid "rejoin cooldown"
+msgstr "yeniden katılım beklemesi"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "earliest refund"
+msgstr "en erken iade"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:428
+msgid "nothing to refund"
+msgstr "iade edilecek tutar yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:432
+msgid "Keep your node online until all duties end. "
+msgstr "Tüm görevler sona erene kadar düğümünüzü çevrimiçi tutun. "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:433
+msgid "Refunds are automatic. Finality and the payout queue can delay payment."
+msgstr "İadeler otomatiktir. Kesinlik ve ödeme sırası ödemeyi geciktirebilir."
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:470
+msgid "Paste the keys the node answered with"
+msgstr "Düğümün döndürdüğü anahtarları yapıştırın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:471
+msgid "Paste the proof the node answered with"
+msgstr "Düğümün döndürdüğü kanıtı yapıştırın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:493
+msgid "Registered now"
+msgstr "Şu an kayıtlı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+#: src/accounts/ValidatorModal.tsx:500
+msgid "keys"
+msgstr "anahtarlar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:497
+msgid "reading the chain…"
+msgstr "zincir okunuyor…"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:506
+msgid "Run on the validator node"
+msgstr "Doğrulayıcı düğümde çalıştırın"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:511
+msgid "Copy the command"
+msgstr "Komutu kopyala"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:515
+msgid "Keys"
+msgstr "Anahtarlar"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:527
+msgid "Proof"
+msgstr "Kanıt"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:537
+msgid "Not a 0x hex string"
+msgstr "Geçerli bir 0x hex dizisi değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:541
+msgid "Pasted"
+msgstr "Yapıştırıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid "The keys in use keep voting until "
+msgstr "Kullanımdaki anahtarlar şu bloğa kadar oy vermeye devam eder: "
+
+#. js-lingui-explicit-id
+#: src/accounts/ValidatorModal.tsx:548
+msgid ". Keep the node holding them running until then."
+msgstr ". O zamana kadar bu anahtarları tutan düğümü çalışır durumda tutun."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:56
+msgid "Your sign-in lasts an hour. Sign too late and the registrar rejects your identity."
+msgstr "Oturum açma süreniz bir saattir. Çok geç imzalarsanız kayıt kuruluşu kimliğinizi reddeder."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:180
+msgid "Sign fee"
+msgstr "İmzalama ücreti"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:194
+msgid "Reserve"
+msgstr "Ayrılan"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:212
+msgid "The site proved nothing for this channel"
+msgstr "Site bu kanal için hiçbir şey doğrulamadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:221
+msgid "Nothing was proved"
+msgstr "Hiçbir şey doğrulanmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:244
+msgid "A sign in expired, verify that channel again"
+msgstr "Bir oturum açmanın süresi doldu, o kanalı tekrar doğrulayın"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:254
+msgid "The identity was refused"
+msgstr "Kimlik reddedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:285
+msgid "Sign ins here only work with the {network} endpoint."
+msgstr "Buradaki oturum açmalar yalnızca {network} uç noktasıyla çalışır."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:297
+msgid "The last check hasn't been judged yet. Wait for its verdict before you change anything. Whatever you sign until then never gets checked."
+msgstr "Son inceleme henüz karara bağlanmadı. Değişiklik yapmadan önce sonucunu bekleyin. O zamana kadar imzaladıklarınız incelenmez."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:302
+msgid "This replaces what is on chain now, so {fields} {count, plural, =1 {goes} other {go}} with it."
+msgstr "Bu işlem zincirde şu an kayıtlı olanın yerini alır, dolayısıyla {fields} {count, plural, one {alanı da silinir} other {alanları da silinir}}."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:319
+msgid "The avatar needs an https address ending in .png, .jpg, .jpeg, .gif or .webp"
+msgstr "Avatar .png, .jpg, .jpeg, .gif veya .webp ile biten bir https adresi olmalıdır"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:336
+msgid "Not verified"
+msgstr "Doğrulanmadı"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:338
+msgid "Removed when you sign"
+msgstr "İmzaladığınızda kaldırılır"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:339
+msgid "Verified as {stood}"
+msgstr "{stood} olarak doğrulandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:341
+msgid "Needs this account's key"
+msgstr "Bu hesabın anahtarı gerekir"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:345
+msgid "Expired"
+msgstr "Süresi doldu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:346
+msgid "None"
+msgstr "Yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Waiting for {name}…"
+msgstr "{name} bekleniyor…"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:357
+msgid "Verify with {name}"
+msgstr "{name} ile doğrula"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:360
+msgid "On chain"
+msgstr "Zincir üstü"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:362
+msgid "Sign-in"
+msgstr "Oturum açma"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:366
+msgid "Sign within"
+msgstr "İmzalama süresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:368
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:384
+msgid "Remove {name}"
+msgstr "{name} kaldır"
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:398
+msgid "Your {providers} {count, plural, =1 {sign in runs} other {sign ins run}} out within {minutes} min. If the identity lands after that, it's rejected in a way an edit won't undo. Verify again before you sign."
+msgstr "{providers} {count, plural, one {oturum açma işleminizin} other {oturum açma işlemlerinizin}} süresi {minutes} dk içinde dolacak. Kimlik bundan sonra zincire işlenirse düzenlemeyle geri alınamayacak şekilde reddedilir. İmzalamadan önce yeniden doğrulayın."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:404
+msgid "Nobody on this chain checks sign ins automatically yet."
+msgstr "Bu zincirde oturum açmaları otomatik olarak doğrulayan bir kayıt kuruluşu henüz yok."
+
+#. js-lingui-explicit-id
+#: src/accounts/VerifyIdentity.tsx:408
+msgid "Every channel is off this record, so there is nothing left to sign. Clear on chain identity in the account menu takes the whole identity down."
+msgstr "Bu kayıttan tüm kanallar çıkarıldı, imzalanacak bir şey kalmadı. Hesap menüsündeki Zincir üstü kimliği temizle seçeneği kimliğin tamamını kaldırır."
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:383
+#: src/accounts/VestingModal.tsx:47
+msgid "Unlock"
+msgstr "Kilidi aç"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:48
+msgid "Grant"
+msgstr "Tanımla"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:52
+msgid "unlocked"
+msgstr "kilidi açıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:53
+msgid "unlockable"
+msgstr "kilidi açılabilir"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:54
+msgid "still vesting"
+msgstr "hak ediş sürüyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:130
+msgid "block {value}"
+msgstr "blok {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:134
+msgid "{block}, fully vested"
+msgstr "{block}, tamamı hak edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:146
+msgid "Nothing new to unlock"
+msgstr "Kilidi açılacak yeni tutar yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:164
+msgid "Nothing is vesting on this account."
+msgstr "Bu hesapta hak ediş planı yok."
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:170
+msgid "Unlockable"
+msgstr "Kilidi açılabilir"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:171
+msgid "Still vesting"
+msgstr "Hak ediş sürüyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:185
+msgid "{done} vested"
+msgstr "{done} hak edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:212
+msgid "{amount} a day"
+msgstr "günde {amount}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:216
+#: src/accounts/VestingModal.tsx:359
+msgid "ends"
+msgstr "bitiş"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:282
+msgid "A grant has to be at least {shown}"
+msgstr "Bir hak ediş tanımı en az {shown} olmalıdır"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:284
+msgid "More than this account can send"
+msgstr "Bu hesabın gönderebileceğinden fazla"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:285
+msgid "Say how many days it unlocks over"
+msgstr "Kilidin kaç gün içinde açılacağını belirtin"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:307
+#: src/accounts/VestingModal.tsx:294
+msgid "Grant a vesting schedule"
+msgstr "Hak ediş planı tanımla"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:313
+msgid "this account, locking its own balance"
+msgstr "bu hesap, kendi bakiyesini kilitleyerek"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:320
+msgid "{shown} to send"
+msgstr "gönderilecek {shown}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:326
+msgid "Unlocks over"
+msgstr "Açılış süresi"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:327
+msgid "ends at block {value}"
+msgstr "blok {value} itibarıyla biter"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:332
+msgid "days"
+msgstr "gün"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "Starts at block"
+msgstr "Başlangıç bloğu"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:338
+msgid "now is {value}"
+msgstr "şu an {value}"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:355
+msgid "starts"
+msgstr "başlangıç"
+
+#. js-lingui-explicit-id
+#: src/accounts/VestingModal.tsx:357
+msgid "{shown} a day"
+msgstr "günde {shown}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:12
+msgid "signed"
+msgstr "imzalandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:13
+msgid "sent to the network"
+msgstr "ağa gönderildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:14
+msgid "in a block"
+msgstr "blokta"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:15
+msgid "final"
+msgstr "kesinleşti"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:20
+msgid "Signing"
+msgstr "İmzalanıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:21
+msgid "Broadcasting"
+msgstr "Yayınlanıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:22
+msgid "Being included"
+msgstr "Bloğa alınıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:28
+#: src/accounts/activity.ts:29
+msgid "Transfer confirmed"
+msgstr "Transfer onaylandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:30
+msgid "EVM balance claimed"
+msgstr "EVM bakiyesi talep edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:31
+msgid "Funds claimed"
+msgstr "Fonlar talep edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:32
+msgid "Token transfer confirmed"
+msgstr "Token transferi onaylandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:33
+msgid "Votes delegated"
+msgstr "Oylar devredildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:34
+msgid "Delegation ended"
+msgstr "Oy devri sonlandırıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:35
+msgid "Proxy added"
+msgstr "Vekil eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:36
+msgid "Proxy removed"
+msgstr "Vekil kaldırıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:37
+msgid "Identity registered"
+msgstr "Kimlik kaydedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:38
+msgid "Identity cleared"
+msgstr "Kimlik temizlendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:39
+msgid "Registrar asked"
+msgstr "Kayıt kuruluşuna soruldu"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:40
+msgid "Judgement recorded"
+msgstr "Değerlendirme kaydedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:41
+msgid "Request withdrawn"
+msgstr "Talep geri çekildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:42
+msgid "Judgement fee set"
+msgstr "Değerlendirme ücreti ayarlandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:43
+msgid "Session keys registered"
+msgstr "Oturum anahtarları kaydedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:44
+#: src/accounts/activity.ts:45
+msgid "Queued for the validator set"
+msgstr "Doğrulayıcı kümesi için sıraya alındı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:46
+msgid "Validator bond increased"
+msgstr "Doğrulayıcı teminatı artırıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:47
+msgid "Leaving the validator set"
+msgstr "Doğrulayıcı kümesinden ayrılıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:48
+msgid "Vote counted"
+msgstr "Oy sayıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:49
+#: src/accounts/activity.ts:50
+msgid "Vote taken back"
+msgstr "Oy geri çekildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:51
+msgid "Balance unlocked"
+msgstr "Bakiye kilidi açıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:52
+msgid "Decision deposit placed"
+msgstr "Karar depozitosu yatırıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:53
+msgid "Treasury spend paid"
+msgstr "Hazine harcaması ödendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:54
+msgid "Submission deposit returned"
+msgstr "Başvuru depozitosu iade edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:55
+msgid "Decision deposit returned"
+msgstr "Karar depozitosu iade edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:56
+msgid "Preimage cleared"
+msgstr "Ön görüntü temizlendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:57
+#: src/accounts/activity.ts:58
+msgid "Signature added"
+msgstr "İmza eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:59
+msgid "Multisig call called off"
+msgstr "Çoklu imza çağrısı iptal edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:60
+msgid "Sent as the proxied account"
+msgstr "Vekaletli hesap olarak gönderildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:61
+msgid "Sub accounts saved"
+msgstr "Alt hesaplar kaydedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:62
+msgid "Parent identity rejected"
+msgstr "Üst kimlik reddedildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:63
+#: src/accounts/activity.ts:64
+msgid "Vested balance unlocked"
+msgstr "Hak edilmiş bakiye kilidi açıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:65
+msgid "Vesting schedule granted"
+msgstr "Hak ediş planı tanımlandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:66
+msgid "Bounty proposed"
+msgstr "Ödül görevi önerildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:67
+msgid "Curator role accepted"
+msgstr "Küratörlük kabul edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:68
+msgid "Bounty awarded"
+msgstr "Ödül görevi tahsis edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:69
+msgid "Bounty paid out"
+msgstr "Ödül görevi ödendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:70
+msgid "Curator stood down"
+msgstr "Küratör görevden ayrıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:71
+msgid "Bounty expiry extended"
+msgstr "Ödül görevi süresi uzatıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:72
+msgid "Child bounty added"
+msgstr "Alt ödül görevi eklendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:73
+msgid "Child curator asked"
+msgstr "Alt küratöre teklif edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:74
+msgid "Child curator role accepted"
+msgstr "Alt küratörlük kabul edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:75
+msgid "Child bounty awarded"
+msgstr "Alt ödül görevi tahsis edildi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:76
+msgid "Child bounty paid out"
+msgstr "Alt ödül görevi ödendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:77
+msgid "Child curator stood down"
+msgstr "Alt küratör görevden ayrıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:78
+msgid "Child bounty closed"
+msgstr "Alt ödül görevi kapatıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:79
+msgid "Referendum opened"
+msgstr "Referandum açıldı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:80
+msgid "Referendum text updated"
+msgstr "Referandum metni güncellendi"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:81
+msgid "All of it went through"
+msgstr "Tümü başarıyla tamamlandı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:163
+msgid "any {threshold} of {value2}"
+msgstr "{value2} içinden herhangi {threshold}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:168
+msgid "Transfer"
+msgstr "Aktar"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:173
+msgid "Transfer all"
+msgstr "Tümünü aktar"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:174
+msgid "everything"
+msgstr "tümü"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:177
+msgid "Claim an EVM balance"
+msgstr "EVM bakiyesi talep et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:179
+msgid "Claim from the EVM address"
+msgstr "EVM adresinden talep et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:214
+msgid "Set identity"
+msgstr "Kimlik ayarla"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:235
+msgid "Set the sub accounts"
+msgstr "Alt hesapları ayarla"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:238
+msgid "none"
+msgstr "yok"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:239
+msgid "no name"
+msgstr "adsız"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:247
+msgid "Take on a bounty"
+msgstr "Bir ödül görevini üstlen"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:250
+msgid "Award a bounty"
+msgstr "Bir ödül görevini tahsis et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:254
+msgid "Claim a bounty"
+msgstr "Bir ödül görevini talep et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:258
+msgid "Extend a bounty"
+msgstr "Bir ödül görevinin süresini uzat"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:261
+msgid "Add a child bounty"
+msgstr "Alt ödül görevi ekle"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:266
+msgid "Ask somebody to curate a child bounty"
+msgstr "Alt ödül görevi için küratör öner"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:275
+msgid "Take on a child bounty"
+msgstr "Alt ödül görevini üstlen"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:280
+msgid "Award a child bounty"
+msgstr "Alt ödül görevini tahsis et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:288
+msgid "Claim a child bounty"
+msgstr "Alt ödül görevini talep et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:293
+msgid "Stand down from a child bounty"
+msgstr "Alt ödül görevinden ayrıl"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:298
+msgid "Close a child bounty"
+msgstr "Alt ödül görevini kapat"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:302
+#: src/accounts/activity.ts:304
+msgid "Unlock vested balance"
+msgstr "Hak edilmiş bakiyenin kilidini aç"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:311
+msgid "block {end}"
+msgstr "blok {end}"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:317
+msgid "Clear identity"
+msgstr "Kimliği temizle"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:345
+msgid "Set session keys"
+msgstr "Oturum anahtarlarını ayarla"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:349
+#: src/accounts/activity.ts:353
+msgid "Join the validator set"
+msgstr "Doğrulayıcı kümesine katıl"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:353
+msgid "Increase validator bond"
+msgstr "Doğrulayıcı teminatını artır"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:357
+msgid "Leave the validator set"
+msgstr "Doğrulayıcı kümesinden ayrıl"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:360
+msgid "Vote on referendum {poll}"
+msgstr "Referandum {poll} için oy ver"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:363
+msgid "abstain"
+msgstr "çekimser"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:373
+#: src/accounts/activity.ts:378
+msgid "Take back the vote on {poll}"
+msgstr "Referandum {poll} oyunu geri çek"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:387
+msgid "Place the decision deposit"
+msgstr "Karar depozitosu yatır"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:389
+msgid "Pay out a treasury spend"
+msgstr "Hazine harcamasını öde"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:392
+msgid "Return the submission deposit"
+msgstr "Başvuru depozitosunu iade et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:397
+msgid "Return the decision deposit"
+msgstr "Karar depozitosunu iade et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:401
+msgid "Clear a preimage"
+msgstr "Bir ön görüntüyü temizle"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:405
+msgid "Sign {value}"
+msgstr "{value} imzala"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:408
+msgid "signatures"
+msgstr "imzalar"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:414
+msgid "Sign a call this multisig has waiting"
+msgstr "Bu çoklu imzanın bekleyen çağrısını imzala"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:422
+msgid "Call off a multisig call"
+msgstr "Çoklu imza çağrısını iptal et"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:427
+msgid "as"
+msgstr "adına"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:436
+msgid "Edit the text of referendum {poll}"
+msgstr "Referandum {poll} metnini düzenle"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:446
+msgid "Nothing"
+msgstr "Hiçbiri"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:451
+msgid "{value} calls"
+msgstr "{value} çağrı"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:469
+msgid "over {count} payouts"
+msgstr "{count} ödemede"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:476
+msgid "{size} accounts"
+msgstr "{size} hesap"
+
+#. js-lingui-explicit-id
+#: src/accounts/activity.ts:503
+msgid "nothing"
+msgstr "hiçbiri"
+
+#. js-lingui-explicit-id
+#: src/accounts/bond.ts:23
+msgid "Target stake is below the current stake"
+msgstr "Hedef stake mevcut stake tutarının altında"
+
+#. js-lingui-explicit-id
+#: src/accounts/calls.ts:20
+msgid "Those bytes are some other call, not the one waiting here"
+msgstr "Bu baytlar burada bekleyen çağrıya değil başka bir çağrıya ait"
+
+#. js-lingui-explicit-id
+#: src/accounts/extensions.ts:79
+msgid "That signing extension is no longer available"
+msgstr "Bu imzalama uzantısı artık kullanılamıyor"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:7
+msgid "No signatory of this multisig is in this wallet"
+msgstr "Bu çoklu imzanın hiçbir imzacısı bu cüzdanda değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/types.ts:8
+msgid "The account it acts through is not in this wallet"
+msgstr "Aracı olduğu hesap bu cüzdanda değil"
+
+#. js-lingui-explicit-id
+#: src/accounts/useAccounts.ts:194
+msgid "No signing extension found"
+msgstr "İmzalama uzantısı bulunamadı"
+
+#. placeholder {0}: formatAmount(spend.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:75
+msgid "<0>{0} {symbol}</0> to <1/>"
+msgstr "<1/> adresine <0>{0} {symbol}</0>"
+
+#. placeholder {0}: account.name
+#. placeholder {1}: named || shorten(parent?.parent ?? '')
+#. placeholder {2}: facts && formatAmount(facts.subAccountDeposit, { precision: 2 })
+#: src/accounts/SubsModal.tsx:213
+msgid "<0>{0}</0> rejects <1>{1}</1>'s identity and takes their {2} {symbol} deposit as the penalty for it."
+msgstr "<0>{0}</0>, <1>{1}</1> hesabının kimliğini reddeder ve ceza olarak {2} {symbol} depozitosunu alır."
+
+#: src/accounts/activity.ts:120
+msgid "added"
+msgstr "eklenen"
+
+#. placeholder {0}: shorten(derived.address)
+#. placeholder {1}: derived.signatories.length
+#: src/accounts/MultisigModal.tsx:119
+msgid "Address <0>{0}</0>, spendable by any {threshold} of {1}"
+msgstr "<0>{0}</0> adresi, {1} imzacıdan herhangi {threshold} tanesiyle harcanabilir"
+
+#: src/accounts/activity.ts:133
+msgid "adds authority"
+msgstr "yetkili ekler"
+
+#: src/accounts/activity.ts:131
+msgid "adds registrar"
+msgstr "kayıt kuruluşu ekler"
+
+#: src/accounts/activity.ts:135
+msgid "allocation"
+msgstr "kota"
+
+#: src/accounts/activity.ts:100
+msgid "amount"
+msgstr "tutar"
+
+#: src/accounts/activity.ts:113
+msgid "bounty"
+msgstr "ödül görevi"
+
+#: src/accounts/activity.ts:125
+msgid "call"
+msgstr "çağrı"
+
+#. placeholder {0}: shorten(call.callHash)
+#: src/accounts/PendingModal.tsx:208
+msgid "call hash <0>{0}</0>"
+msgstr "çağrı hash'i <0>{0}</0>"
+
+#: src/accounts/activity.ts:129
+msgid "cancels"
+msgstr "iptal eder"
+
+#: src/accounts/activity.ts:108
+msgid "checked for"
+msgstr "incelenen"
+
+#: src/accounts/activity.ts:105
+msgid "conviction"
+msgstr "kararlılık"
+
+#: src/accounts/activity.ts:115
+msgid "curator"
+msgstr "küratör"
+
+#: src/accounts/activity.ts:117
+msgid "ends"
+msgstr "bitiş"
+
+#: src/accounts/activity.ts:116
+msgid "fee"
+msgstr "ücret"
+
+#: src/accounts/activity.ts:107
+msgid "filled in"
+msgstr "doldurulan"
+
+#: src/accounts/activity.ts:103
+msgid "for"
+msgstr "için"
+
+#: src/accounts/activity.ts:119
+msgid "judgement"
+msgstr "değerlendirme"
+
+#: src/accounts/activity.ts:101
+msgid "keys"
+msgstr "anahtarlar"
+
+#: src/accounts/activity.ts:130
+msgid "kills"
+msgstr "sonlandırır"
+
+#: src/accounts/activity.ts:111
+msgid "max fee"
+msgstr "azami ücret"
+
+#: src/accounts/activity.ts:114
+msgid "out of bounty"
+msgstr "üst ödül görevi"
+
+#: src/accounts/activity.ts:128
+msgid "paid"
+msgstr "ödenen"
+
+#: src/accounts/activity.ts:109
+msgid "paid to"
+msgstr "ödenecek hesap"
+
+#. placeholder {0}: formatAmount(total, { precision: 2 })
+#. placeholder {1}: spends.length
+#: src/governance/ReferendumCard.tsx:70
+msgid "Pay <0>{0} {symbol}</0> over {1} payouts"
+msgstr "{1} ödemede <0>{0} {symbol}</0> öde"
+
+#. placeholder {0}: formatAmount(first.amount, { precision: 2 })
+#: src/governance/ReferendumCard.tsx:61
+msgid "Pay <0>{0} {symbol}</0> to <1/>"
+msgstr "<1/> adresine <0>{0} {symbol}</0> öde"
+
+#. placeholder {0}: amount(bounty.value)
+#. placeholder {1}: amount(bounty.fee)
+#: src/governance/BountyCard.tsx:144
+msgid "Pays <0>{0}</0>, of which <1>{1}</1> goes to the curator"
+msgstr "<0>{0}</0> öder; bunun <1>{1}</1> kadarı küratöre gider"
+
+#: src/accounts/activity.ts:124
+msgid "preimage"
+msgstr "ön görüntü"
+
+#: src/accounts/activity.ts:122
+msgid "referendum"
+msgstr "referandum"
+
+#: src/accounts/activity.ts:110
+msgid "registrar"
+msgstr "kayıt kuruluşu"
+
+#: src/accounts/activity.ts:136
+msgid "removes authority"
+msgstr "yetkili kaldırır"
+
+#: src/accounts/activity.ts:132
+msgid "removes registrar"
+msgstr "kayıt kuruluşu kaldırır"
+
+#: src/accounts/activity.ts:126
+msgid "signatures"
+msgstr "imzalar"
+
+#: src/accounts/activity.ts:123
+msgid "spend"
+msgstr "harcama"
+
+#: src/accounts/activity.ts:112
+msgid "subs"
+msgstr "alt hesaplar"
+
+#: src/accounts/activity.ts:134
+msgid "suffix"
+msgstr "sonek"
+
+#: src/accounts/activity.ts:118
+msgid "target"
+msgstr "hedef"
+
+#: src/accounts/activity.ts:127
+msgid "title"
+msgstr "başlık"
+
+#: src/accounts/activity.ts:102
+msgid "to"
+msgstr "alıcı"
+
+#: src/governance/SpendCard.tsx:44
+msgid "To <0/>"
+msgstr "Alıcı: <0/>"
+
+#. placeholder {0}: SITE_NAMES[elsewhere.id]
+#. placeholder {1}: elsewhere.host
+#: src/accounts/VerifyIdentity.tsx:289
+msgid "To verify on {0}, go to <0>{1}</0>"
+msgstr "{0} üzerinde doğrulamak için <0>{1}</0> adresine gidin"
+
+#: src/accounts/activity.ts:104
+msgid "track"
+msgstr "kulvar"
+
+#: src/accounts/activity.ts:106
+msgid "type"
+msgstr "tür"
+
+#: src/accounts/activity.ts:121
+msgid "vote"
+msgstr "oy"

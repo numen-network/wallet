@@ -8,21 +8,6 @@ msgstr ""
 "Language: en\n"
 
 #. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:258
-msgid "AI translations may contain errors."
-msgstr "AI translations may contain errors."
-
-#. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:266
-msgid "Report an issue"
-msgstr "Report an issue"
-
-#. js-lingui-explicit-id
-#: src/ui/LanguageMenu.tsx:273
-msgid "Contributors"
-msgstr "Contributors"
-
-#. js-lingui-explicit-id
 #: src/App.tsx:96
 msgid "good link"
 msgstr "good link"
@@ -330,6 +315,21 @@ msgid "No languages found"
 msgstr "No languages found"
 
 #. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:258
+msgid "AI translations may contain errors."
+msgstr "AI translations may contain errors."
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:266
+msgid "Report an issue"
+msgstr "Report an issue"
+
+#. js-lingui-explicit-id
+#: src/ui/LanguageMenu.tsx:273
+msgid "Contributors"
+msgstr "Contributors"
+
+#. js-lingui-explicit-id
 #: src/ui/MarkdownField.tsx:16
 msgid "Write"
 msgstr "Write"
@@ -405,9 +405,22 @@ msgid "That is not an address this chain can read"
 msgstr "That is not an address this chain can read"
 
 #. js-lingui-explicit-id
+#: src/accounts/AddAccountModal.tsx:287
+#: src/accounts/AddAccountModal.tsx:303
+#: src/accounts/AddAccountModal.tsx:335
+#: src/signing/vault.ts:66
+msgid "Local account"
+msgstr "Local account"
+
+#. js-lingui-explicit-id
 #: src/signing/vault.ts:79
 msgid "No such account"
 msgstr "No such account"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:84
+msgid "Wrong password"
+msgstr "Wrong password"
 
 #. js-lingui-explicit-id
 #: src/signing/vault.ts:85
@@ -456,6 +469,11 @@ msgstr "That file backs up a whole keyring. Export the one account and try again
 #: src/signing/vault.ts:217
 msgid "That file is not a keystore"
 msgstr "That file is not a keystore"
+
+#. js-lingui-explicit-id
+#: src/signing/vault.ts:219
+msgid "Wrong password for this file"
+msgstr "Wrong password for this file"
 
 #. js-lingui-explicit-id
 #: src/signing/vault.ts:227
@@ -2385,6 +2403,16 @@ msgid "Route"
 msgstr "Route"
 
 #. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Testnet"
+msgstr "Testnet"
+
+#. js-lingui-explicit-id
+#: src/bridge/BridgeView.tsx:1025
+msgid "Mainnet"
+msgstr "Mainnet"
+
+#. js-lingui-explicit-id
 #: src/bridge/BridgeView.tsx:1032
 #: src/bridge/BridgeView.tsx:1037
 msgid "Numen bridge"
@@ -2895,13 +2923,6 @@ msgid "The two passwords do not match"
 msgstr "The two passwords do not match"
 
 #. js-lingui-explicit-id
-#: src/accounts/AddAccountModal.tsx:287
-#: src/accounts/AddAccountModal.tsx:303
-#: src/accounts/AddAccountModal.tsx:335
-msgid "Local account"
-msgstr "Local account"
-
-#. js-lingui-explicit-id
 #: src/accounts/AddAccountModal.tsx:289
 msgid "That account could not be stored"
 msgstr "That account could not be stored"
@@ -3183,6 +3204,11 @@ msgstr "amount"
 #: src/accounts/ConvictionField.tsx:23
 msgid "{weight}, locked {value2}"
 msgstr "{weight}, locked {value2}"
+
+#. js-lingui-explicit-id
+#: src/accounts/ConvictionField.tsx:25
+msgid "while it stands"
+msgstr "while it stands"
 
 #. js-lingui-explicit-id
 #: src/accounts/ConvictionField.tsx:26
